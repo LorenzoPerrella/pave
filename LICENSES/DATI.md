@@ -6,7 +6,7 @@ quali attribuzioni vanno mantenute. L'elenco delle immagini è in [IMMAGINI.md](
 ## Fondi delle tavole (`site/data/base/*.json`)
 
 I fondi sono basi di dati derivate: isolati, acque, vie e mura proiettati, ritagliati e
-semplificati da `tools/build_geo.py`. Sono quindi rilasciati con la stessa licenza delle fonti,
+semplificati da `pave build` (`src/pave/geo/build.py`). Sono quindi rilasciati con la stessa licenza delle fonti,
 la **Open Database License 1.0** (https://opendatacommons.org/licenses/odbl/1-0/), e il loro
 contenuto con la Database Contents License 1.0.
 
@@ -23,7 +23,7 @@ Il consorzio chiede che ogni carta prodotta dai suoi dati abbia la licenza
 **Creative Commons BY-SA 2.0** (https://creativecommons.org/licenses/by-sa/2.0/fr/) e la menzione
 «© ALPAGE: nome degli autori dei dati». Per questo le tavole che usano i dati ALPAGE
 (la pianta d'insieme, tutte quelle dal 1789 al 1851, compresa la tavola regionale di ottobre 1789) sono CC BY-SA 2.0. Ogni tavola
-riporta in basso la propria attribuzione (`ATTR` in `tools/build_geo.py`), e la sezione «Fonti»
+riporta in basso la propria attribuzione (`ATTR` in `src/pave/geo/build.py`), e la sezione «Fonti»
 della pagina la ripete.
 
 Anche `site/js/routes.js` (percorsi calcolati sulle vie di ALPAGE e OSM) e le coordinate di
@@ -33,17 +33,17 @@ la stessa licenza e la stessa attribuzione.
 ## Strati usati solo per controllare
 
 - **IGN, Géoplateforme** (Plan IGN v2, État-major, Cassini; WMS `data.geopf.fr`), Licence Ouverte
-  Etalab 2.0. Si scarica solo con `uv run tools/build_geo.py --debug` in `site/debug/`, che git
+  Etalab 2.0. Si scarica solo con `uv run pave build --debug` in `site/debug/`, che git
   ignora e che non viene pubblicata. Serve a controllare che luoghi e frecce cadano sulle vie giuste.
 
 ## Immagini d'epoca (`site/img/`)
 
 Sono copie ridotte di file di Wikimedia Commons, scelte solo tra pubblico dominio, CC0, CC BY e
-CC BY-SA (`tools/fetch_images.py` rifiuta il resto). Oggi sono 30 in pubblico dominio e 16 CC0.
+CC BY-SA (`pave images fetch` rifiuta il resto). Oggi sono 30 in pubblico dominio e 16 CC0.
 Autore, data, licenza e pagina Commons di ogni immagine sono in `site/img/credits.json`, in
 [IMMAGINI.md](IMMAGINI.md) e nella didascalia in pagina.
 
 ## Testi e codice
 
 Non è stata ancora scelta una licenza per i testi della pagina e per il codice (`site/js`,
-`site/css`, `tools/`). Finché non la si sceglie, valgono i diritti d'autore ordinari.
+`site/css`, `src/pave/`). Finché non la si sceglie, valgono i diritti d'autore ordinari.

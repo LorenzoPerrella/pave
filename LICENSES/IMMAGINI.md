@@ -1,6 +1,6 @@
 # Immagini d'epoca
 
-Generato da `tools/fetch_images.py` a partire da `site/img/credits.json`: non modificarlo a mano.
+Generato da `pave images fetch` a partire da `site/img/credits.json`: non modificarlo a mano.
 In `site/img/` ci sono copie ridotte dei file di Wikimedia Commons; la pagina di ciascun file
 riporta la descrizione completa, la collezione e lo stato dei diritti.
 

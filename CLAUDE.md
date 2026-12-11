@@ -50,16 +50,22 @@ site/                  è ciò che si pubblica (tranne debug/, debug.html, prova
   index.html           testo e markup, CSS a blocchi per sezione
   css/atlas.css        stili delle tavole, colori, tema
   js/places.js         PLACES: chiave -> [lon, lat, etichetta, ancora]
-  js/routes.js         ROUTES: percorsi lungo le vie dell'epoca (generato da tools/route.py --all)
+  js/routes.js         ROUTES: percorsi lungo le vie dell'epoca (generato da `pave route --all`)
   js/maps.js           MAPS: le tavole
   js/atlas.js          renderer SVG, zoom, posizionamento di etichette e numeri
   js/page.js           tema chiaro/scuro, schema tattico (TACT), gallerie e vista grande
-  js/images.js         IMAGES (generato da tools/fetch_images.py)
-  data/base/<id>.json  fondi già proiettati (generati da tools/build_geo.py)
+  js/images.js         IMAGES (generato da `pave images fetch`)
+  data/base/<id>.json  fondi già proiettati (generati da `pave build`)
   img/                 <id>.jpg (1600 px), <id>-t.jpg (galleria, 520 px di altezza), credits.json
   debug.html           fondo e simboli sopra il Plan IGN (solo locale)
   prova.html           una tavola alla volta: prova.html?m=ID
-tools/                 pipeline Python, sempre con uv run (dipendenze dichiarate nello script, PEP 723)
+src/pave/              pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
+  cli.py paths.py      comandi e percorsi del repo
+  geo/                 proj gpkg svg fetch osm build route where mapsfmt
+  images/              commons search fetch
+  qa/                  shots
+tests/                 pytest
+config/images.json     elenco delle immagini
 geo/maps.json          per ogni tavola: era del fondo, anno, bbox, etichette delle vie (sl), bastille
 geo/routes.json        punti di passaggio dei percorsi
 geo/raw/               dati grezzi (ignorata da git)
@@ -81,7 +87,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
 ## Le tavole
 
 **Fondo.**
-- Proiezione: equirettangolare locale in metri, con il nord in alto. È la stessa in `tools/geo_common.py` e in `atlas.js`.
+- Proiezione: equirettangolare locale in metri, con il nord in alto. È la stessa in `src/pave/geo/proj.py` e in `atlas.js`.
 - `build_geo.py` legge `geo/maps.json` e scrive per ogni tavola acque, ponti, isolati, parchi, mura, strade fuori città ed etichette di vie, ritagliati alla bbox.
 - Le ere del fondo:
   - `1791`: ALPAGE, isolati e vie da Verniquet;
@@ -143,14 +149,15 @@ Coordinate sempre in `[lon, lat]` WGS84 con 5 decimali (circa 1 m).
 Prima di tutto viene riservato lo spazio della scala grafica (in basso a sinistra) e dei pulsanti di zoom (in alto a destra). Se aggiungi o sposti qualcosa, ricontrolla con `shots.py`: le sovrapposizioni le segnala lui.
 
 **Strumenti per scrivere una tavola.**
-- `tools/where.py`: luoghi, vie, incroci, vie vicine, barricate lungo una via con l'angolo.
-- `tools/route.py`: percorso più breve sulle vie dell'epoca, attraverso punti dati. Si incolla in `geo/routes.json`, poi si lancia `route.py --all`.
+- `pave where`: luoghi, vie, incroci, vie vicine, barricate lungo una via con l'angolo.
+- `pave route`: percorso più breve sulle vie dell'epoca, attraverso punti dati. Si incolla in `geo/routes.json`, poi si lancia `pave route --all`.
+- `pave fmt-maps`: riformatta `geo/maps.json` nel formato compatto (un test lo controlla).
 
 ## Immagini
 
-- `tools/images.json` elenca le immagini: id, sezione, file Commons, didascalia, autore, data.
-- `tools/commons_search.py` aiuta a trovare i candidati.
-- `tools/fetch_images.py` legge licenza e metadati dall'API di Commons e accetta solo PD, CC0, CC BY e CC BY-SA. Scarica con curl: `upload.wikimedia.org` risponde 429 a Python `requests`, e gli originali hanno limiti più stretti, perciò usa le miniature standard da 1920 o 1280 px. Poi scrive le copie ridotte, `credits.json`, `js/images.js` e `LICENSES/IMMAGINI.md`.
+- `config/images.json` elenca le immagini: id, sezione, file Commons, didascalia, autore, data.
+- `pave images search` aiuta a trovare i candidati.
+- `pave images fetch` legge licenza e metadati dall'API di Commons e accetta solo PD, CC0, CC BY e CC BY-SA. Scarica con curl: `upload.wikimedia.org` risponde 429 a Python `requests`, e gli originali hanno limiti più stretti, perciò usa le miniature standard da 1920 o 1280 px. Poi scrive le copie ridotte, `credits.json`, `js/images.js` e `LICENSES/IMMAGINI.md`.
 - In pagina ogni sezione ha `<div class="gal" data-gal="SEZIONE">`: una striscia con scroll-snap e la vista grande in un `<dialog>` (frecce, Esc).
 - Didascalie e autori sono in italiano. Prima di aggiungere un'immagine, guardala: deve corrispondere alla didascalia.
 
@@ -165,15 +172,19 @@ Prima di tutto viene riservato lo spazio della scala grafica (in basso a sinistr
 ## Rigenerare e verificare
 
 ```sh
-uv run tools/fetch_geo.py              # ALPAGE + estratti OSM BBBike in geo/raw/
-uv run tools/osm_extract.py paris      # e berlin, vienna
-uv run tools/build_geo.py [ID ...]     # fondi; --debug scarica anche il Plan IGN per debug.html
-uv run tools/route.py --all            # routes.js
-uv run tools/fetch_images.py           # immagini e crediti
-uv run tools/shots.py                  # tutte le .fig a 1280 e 390 px, chiaro e scuro
-uv run tools/shots.py prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n]
-uv run tools/shots.py --gal [SEZIONI]  # gallerie e vista grande
+uv sync                                # venv .venv e dipendenze
+uv run pave fetch-geo                  # ALPAGE + estratti OSM BBBike in geo/raw/
+uv run pave osm paris                  # e berlin, vienna
+uv run pave build [ID ...]             # fondi; --debug scarica anche il Plan IGN per debug.html
+uv run pave route --all                # routes.js
+uv run pave images fetch               # immagini e crediti
+uv run pave shots                      # tutte le .fig a 1280 e 390 px, chiaro e scuro
+uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n]
+uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
+uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
 ```
+
+Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` su `src/pave` e `tests`, pytest. Il codice nuovo va tipizzato e deve passare tutti e quattro i controlli. Le rigenerazioni sono deterministiche: dopo `pave build` e `pave route --all` non deve esserci diff sui dati, salvo modifiche volute.
 
 `shots.py` serve `site/` con una CSP simile a quella di claude.ai e salva gli screenshot in `shots/`. Stampa poi errori di console, risorse bloccate e sovrapposizioni tra numeri, etichette e controlli. Guarda sempre gli screenshot, non solo il report. Per le posizioni, `debug.html` sovrappone tutto al Plan IGN attuale.
 

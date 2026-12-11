@@ -30,7 +30,12 @@ site/                  la pagina pubblicata
   js/images.js         elenco delle immagini con i crediti (generato)
   data/base/<id>.json  fondi delle tavole già proiettati (generati)
   img/                 immagini d'epoca e credits.json (generati)
-tools/                 pipeline in Python, da lanciare con uv run
+src/pave/              pipeline in Python (pacchetto pave, CLI `pave`)
+  geo/                 dati geografici: download, estratti OSM, fondi, percorsi, ricerca di luoghi
+  images/              immagini da Wikimedia Commons e crediti
+  qa/                  screenshot e controlli delle tavole
+tests/                 test pytest
+config/images.json     elenco delle immagini: file Commons, sezione, didascalia
 geo/maps.json          per ogni tavola: epoca del fondo, anno, bbox, etichette delle vie
 geo/routes.json        punti di passaggio dei percorsi
 geo/raw/               dati grezzi scaricati (ignorata da git)
@@ -39,28 +44,39 @@ LICENSES/              licenze e attribuzioni dei dati e delle immagini
 
 ## Rigenerare
 
-Serve [uv](https://docs.astral.sh/uv/): ogni script dichiara da sé le proprie dipendenze.
+Serve [uv](https://docs.astral.sh/uv/). `uv sync` crea il venv `.venv` con Python 3.14 e le
+dipendenze di `pyproject.toml`; poi ogni passo è un comando di `pave`:
 
 ```sh
-uv run tools/fetch_geo.py                 # ALPAGE e estratti OSM in geo/raw/ (circa 1 GB)
-uv run tools/osm_extract.py paris         # poi berlin e vienna: strati OSM in geojsonl
-uv run tools/build_geo.py                 # fondi in site/data/base/ (o solo alcune tavole: m1792 d1968)
-uv run tools/route.py --all               # percorsi di geo/routes.json -> site/js/routes.js
-uv run tools/fetch_images.py              # immagini di tools/images.json -> site/img/, crediti
-uv run tools/shots.py                     # screenshot di controllo in shots/ e report delle sovrapposizioni
+uv sync                                   # venv e dipendenze (una volta)
+uv run pave fetch-geo                     # ALPAGE e estratti OSM in geo/raw/ (circa 1 GB)
+uv run pave osm paris                     # poi berlin e vienna: strati OSM in geojsonl
+uv run pave build                         # fondi in site/data/base/ (o solo alcune tavole: m1792 d1968)
+uv run pave route --all                   # percorsi di geo/routes.json -> site/js/routes.js
+uv run pave images fetch                  # immagini di config/images.json -> site/img/, crediti
+uv run pave shots                         # screenshot di controllo in shots/ e report delle sovrapposizioni
 ```
 
-Per scrivere o correggere una tavola:
+`uv run pave --help` elenca tutti i comandi. Per scrivere o correggere una tavola:
 
 ```sh
-uv run tools/where.py name "Hôtel de Ville"                     # coordinate di un luogo
-uv run tools/where.py x "Saint-Honoré" "Échelle" --era 1791     # incrocio di due vie
-uv run tools/route.py 1791 2.3860,48.8497 2.3523,48.8562        # percorso lungo le vie del 1791
-uv run tools/commons_search.py "Prise des Tuileries"            # candidati per le immagini
+uv run pave where name "Hôtel de Ville"                     # coordinate di un luogo
+uv run pave where x "Saint.Honoré" "Echelle" --era 1791     # incrocio di due vie (i nomi sono regex)
+uv run pave route 1791 2.3860,48.8497 2.3523,48.8562        # percorso lungo le vie del 1791
+uv run pave images search "Prise des Tuileries"             # candidati per le immagini
+uv run pave fmt-maps                                        # riformatta geo/maps.json
 ```
 
-`uv run tools/build_geo.py --debug` scarica anche il Plan IGN attuale e permette di controllare
+`uv run pave build --debug` scarica anche il Plan IGN attuale e permette di controllare
 luoghi e frecce in `site/debug.html`.
+
+## Controlli del codice
+
+```sh
+uv run ruff check && uv run ruff format --check     # lint e formattazione
+uv run mypy                                         # tipi, in modalità strict
+uv run pytest                                       # test
+```
 
 ## Licenze
 
