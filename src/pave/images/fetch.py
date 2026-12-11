@@ -5,10 +5,10 @@
 
 Per ogni immagine:
   - geo/raw/img/<id>.<ext>   copia scaricata (miniatura Commons da 1920 px, ignorata da git)
-  - site/img/<id>.jpg        vista grande, lato lungo 1600 px
-  - site/img/<id>-t.jpg      per la galleria, alta 520 px
-Poi scrive site/img/credits.json (autore, data, collezione, licenza, pagina Commons),
-site/js/images.js (self.IMAGES, letto dalla pagina) e LICENSES/IMMAGINI.md.
+  - web/public/img/<id>.jpg        vista grande, lato lungo 1600 px
+  - web/public/img/<id>-t.jpg      per la galleria, alta 520 px
+Poi scrive web/public/img/credits.json (autore, data, collezione, licenza, pagina Commons),
+web/src/data/images.gen.json (importato dal bundle) e LICENSES/IMMAGINI.md.
 
 Si accettano solo pubblico dominio, CC0, CC BY e CC BY-SA.
 """
@@ -26,7 +26,7 @@ from typing import Any, NotRequired, TypedDict
 from PIL import Image
 
 from pave.images.commons import FREE, imageinfo, metadata, text
-from pave.paths import CONFIG, IMG, JS, LICENSES, RAW_IMG, UA
+from pave.paths import CONFIG, DATA, IMG, LICENSES, RAW_IMG, UA
 
 BIG, TH_H, TH_WMAX = 1600, 520, 1300  # vista grande (lato lungo), miniatura (altezza, larghezza massima)
 Q_BIG, Q_TH = 82, 78
@@ -102,8 +102,8 @@ def write_licenses(credits: list[Credit]) -> None:
     rows = [
         "# Immagini d'epoca",
         "",
-        "Generato da `pave images fetch` a partire da `site/img/credits.json`: non modificarlo a mano.",
-        "In `site/img/` ci sono copie ridotte dei file di Wikimedia Commons; la pagina di ciascun file",
+        "Generato da `pave images fetch` a partire da `web/public/img/credits.json`: non modificarlo a mano.",
+        "In `web/public/img/` ci sono copie ridotte dei file di Wikimedia Commons; la pagina di ciascun file",
         "riporta la descrizione completa, la collezione e lo stato dei diritti.",
         "",
         "| File | Sezione | Autore | Data | Licenza | Commons |",
@@ -125,12 +125,8 @@ def write_licenses(credits: list[Credit]) -> None:
 def write_outputs(credits: list[Credit]) -> None:
     (IMG / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=1) + "\n")
     public = [{k: c[k] for k in PUBLIC_KEYS} for c in credits]
-    js = (
-        "/* generato da pave images fetch: immagini d'epoca da Wikimedia Commons, con crediti */\nself.IMAGES="
-        + json.dumps(public, ensure_ascii=False, separators=(",", ":"))
-        + ";\n"
-    )
-    (JS / "images.js").write_text(js)
+    rows = ",\n".join(json.dumps(c, ensure_ascii=False, separators=(",", ":")) for c in public)
+    (DATA / "images.gen.json").write_text("[\n" + rows + "\n]\n")
     write_licenses(credits)
 
 
@@ -194,7 +190,7 @@ def main(argv: list[str] | None = None) -> None:
             credits.append(r)
     write_outputs(credits)
     total = sum(f.stat().st_size for f in IMG.glob("*.jpg"))
-    print(f"\n{len(credits)} immagini, {total / 1e6:.1f} MB in site/img")
+    print(f"\n{len(credits)} immagini, {total / 1e6:.1f} MB in web/public/img")
     for b in bad:
         print("ERRORE", b)
     if bad:

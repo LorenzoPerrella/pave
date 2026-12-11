@@ -1,7 +1,7 @@
 """Proiezione delle tavole.
 
 Equirettangolare locale centrata su una città, in metri, con il nord in alto
-(y cresce verso sud, come in SVG). La stessa formula è nel renderer (site/js/atlas.js).
+(y cresce verso sud, come in SVG). La stessa formula è nel renderer (web/src/atlas/project.ts).
 A scala urbana la differenza rispetto a una proiezione conforme resta sotto lo 0,1%.
 """
 

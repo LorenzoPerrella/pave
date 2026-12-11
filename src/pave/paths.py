@@ -15,10 +15,14 @@ CONFIG = ROOT / "config"
 LICENSES = ROOT / "LICENSES"
 SHOTS = ROOT / "shots"
 
-SITE = ROOT / "site"
-BASES = SITE / "data" / "base"
-IMG = SITE / "img"
-JS = SITE / "js"
+# sito (TypeScript + Vite): web/ è la sorgente, dist/ la build (npm run build)
+WEB = ROOT / "web"
+PUBLIC = WEB / "public"
+BASES = PUBLIC / "data" / "base"  # fondi delle tavole (pave build)
+IMG = PUBLIC / "img"  # immagini d'epoca e credits.json (pave images fetch)
+DATA = WEB / "src" / "data"  # routes.gen.json, images.gen.json: importati dal bundle
+DEBUG = WEB / "debug"  # Plan IGN sotto le tavole, solo per web/debug.html (ignorata da git)
+DIST = ROOT / "dist"
 
 # User-Agent generico per le richieste a servizi esterni (Commons, IGN, ALPAGE, BBBike)
 UA = "pave-atlas/1.0 (build script locale)"

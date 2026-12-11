@@ -2,8 +2,8 @@
 
     pave fetch-geo          scarica ALPAGE e gli estratti OSM in geo/raw/
     pave osm paris          estrae gli strati OSM (paris, berlin, vienna)
-    pave build [ID ...]     fondi delle tavole in site/data/base/
-    pave route ...          percorsi lungo le vie dell'epoca (--all: site/js/routes.js)
+    pave build [ID ...]     fondi delle tavole in web/public/data/base/
+    pave route ...          percorsi lungo le vie dell'epoca (--all: web/src/data/routes.gen.json)
     pave where ...          coordinate di luoghi, vie, incroci
     pave fmt-maps           riformatta geo/maps.json
     pave images search ...  candidati su Wikimedia Commons

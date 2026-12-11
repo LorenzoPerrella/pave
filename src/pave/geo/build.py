@@ -1,8 +1,8 @@
-"""Costruisce i fondi delle tavole: site/data/base/<id>.json
+"""Costruisce i fondi delle tavole: web/public/data/base/<id>.json
 
     pave build            # tutte le tavole di geo/maps.json
     pave build m1792      # solo alcune
-    pave build --debug    # scarica anche il Plan IGN attuale per site/debug.html
+    pave build --debug    # scarica anche il Plan IGN attuale per web/debug.html (in web/debug/)
 
 Per ogni tavola: Senna e acque, ponti, isolati, parchi, mura, strade fuori città, etichette di vie,
 tutto proiettato (metri, equirettangolare locale, vedi pave.geo.proj.Proj), ritagliato alla bbox
@@ -37,7 +37,7 @@ from pave.geo.gpkg import read_gpkg
 from pave.geo.proj import BERLIN, CITIES, PARIS, VIENNA, Proj
 from pave.geo.svg import svg_path
 from pave.geo.types import BBox, Feature, Geom, Named, Props
-from pave.paths import ALPAGE, BASES, CACHE, GEO, OSM, SITE, UA
+from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, UA
 
 T = TypeVar("T")
 
@@ -535,7 +535,7 @@ def street_label_path(streets: list[Named], rx: str, box: BBox) -> Geom | None:
 
 
 def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
-    """Scrive site/data/base/<mid>.json."""
+    """Scrive web/public/data/base/<mid>.json."""
     proj = CITIES[cfg.get("city", "paris")]
     west, south, east, north = cfg["bbox"]
     x0, y0 = proj.fwd(west, north)
@@ -587,7 +587,7 @@ def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
     f.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{mid}: {round(width)}×{round(height)} m, tol {tol:.2f} m, {f.stat().st_size // 1024} KB")
     if debug and paris:
-        fetch_raster(mid, "GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", cfg["bbox"], (width, height), SITE / "debug", 3000)
+        fetch_raster(mid, "GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", cfg["bbox"], (width, height), DEBUG, 3000)
 
 
 def fetch_raster(
