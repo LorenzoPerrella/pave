@@ -118,3 +118,39 @@ export const PLACES = {
  wlandstrasse:[16.39200,48.20150,'Landstraße','e'],
  wleopoldstadt:[16.38000,48.21900,'Leopoldstadt','w'],
 } satisfies Record<string, Place>;
+
+/* Anni in cui il luogo esisteva (o portava quel nome), per il controllo degli anacronismi di pave check.
+   Si dà solo per i luoghi nati o scomparsi nel periodo dell'atlante; 2100 = esiste ancora. */
+export const SPAN: Partial<Record<keyof typeof PLACES, readonly [since: number, until: number]>> = {
+ cdepr:[1719,1848],        // posto di guardia del Palais-Royal, distrutto il 24 febbraio 1848
+ tuil:[1564,1871],         // palazzo delle Tuileries, incendiato nel maggio 1871
+ manege:[1720,1803],       // Salle du Manège, sede delle assemblee 1789–98, demolita nel 1803–04
+ qorsay:[1853,2100],       // ministero degli Esteri al quai d'Orsay
+ capucines:[1820,1853],    // ministero degli Esteri sul boulevard des Capucines
+ bourse:[1826,2100],       // palazzo Brongniart
+ lepeletier:[1790,1795],   // le sezioni di Parigi
+ meurice:[1835,2100],
+ majestic:[1908,2100],
+ orsay:[1840,1871],        // palazzo d'Orsay (Corte dei conti), incendiato nel 1871
+ pref:[1871,2100],         // prefettura di polizia nella caserma della Cité
+ odeon:[1782,2100],
+ pantheon:[1790,2100],
+ denfert:[1879,2100],      // il nome
+ mparn:[1840,2100],
+ porl:[1845,2100],         // porte della cinta di Thiers
+ pital:[1845,2100],
+ charlety:[1939,2100],
+ trone:[1787,1860],        // barriera del muro dei Fermiers généraux
+ transnonain:[1300,1851],  // poi rue Beaubourg
+ arts:[1798,2100],         // Conservatoire des arts et métiers a Saint-Martin-des-Champs
+ cde:[1811,1879],          // place du Château-d'Eau, poi place de la République
+ prince:[1854,2100],       // caserma costruita nel 1854–57
+ napoleon:[1853,2100],
+ murfed:[1871,2100],
+ haxo:[1864,2100],
+ mtvalerien:[1841,2100],
+ jacobins:[1789,1794],
+ grandcerf:[1825,2100],
+ bfriedhof:[1848,2100],
+ wnordbahn:[1838,2100],
+};

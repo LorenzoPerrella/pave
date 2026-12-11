@@ -29,6 +29,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "plans": ("pave.geo.plans", "piante d'epoca: scarica, georeferenzia, tasselli, controllo"),
     "fmt-maps": ("pave.geo.mapsfmt", "riformatta geo/maps.json nel formato compatto"),
     "shots": ("pave.qa.shots", "screenshot e controlli delle tavole"),
+    "check": ("pave.qa.check", "controlli automatici sui dati delle tavole (docs/verifica/auto.md)"),
 }
 
 
