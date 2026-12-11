@@ -1,5 +1,5 @@
 {
-  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza.",
+  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin e vienna (OSM, con city: berlin|vienna per la proiezione). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza.",
   "maps": {
     "m0": {
       "era": "1830", "year": 1850,
@@ -115,6 +115,72 @@
       "bbox": [2.2800, 48.8160, 2.3780, 48.8780],
       "sl": [
         ["^Boulevard Saint-Michel$", "boulevard Saint-Michel"]
+      ]
+    },
+    "m1789o": {
+      "era": "region", "year": 1789,
+      "bbox": [2.0980, 48.7750, 2.3720, 48.8760],
+      "sl": []
+    },
+    "m1793s": {
+      "era": "1791", "year": 1793,
+      "bbox": [2.3220, 48.8540, 2.3600, 48.8685],
+      "sl": [
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"]
+      ]
+    },
+    "m1827": {
+      "era": "1830", "year": 1827,
+      "bbox": [2.3435, 48.8585, 2.3565, 48.8695],
+      "sl": [
+        ["^Rue Saint Denis$", "rue Saint-Denis"],
+        ["^Rue Saint Martin$", "rue Saint-Martin"],
+        ["^Rue aux Ours$", "rue aux Ours"]
+      ]
+    },
+    "d1792": {
+      "era": "1791", "year": 1792,
+      "bbox": [2.3255, 48.8585, 2.3400, 48.8665],
+      "sl": [
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"],
+        ["^rue Saint[- ]Nicaise$", "rue Saint-Nicaise"]
+      ]
+    },
+    "d1848": {
+      "era": "1830", "year": 1848,
+      "bbox": [2.3610, 48.8455, 2.3905, 48.8585],
+      "sl": [
+        ["^Rue du Faubourg Saint Antoine$", "rue du Faubourg-Saint-Antoine"],
+        ["^Rue de Charenton$", "rue de Charenton"],
+        ["^Rue de la Roquette$", "rue de la Roquette"]
+      ]
+    },
+    "d1968": {
+      "era": "osm", "year": 1968,
+      "bbox": [2.3355, 48.8410, 2.3495, 48.8495],
+      "sl": [
+        ["^Rue Gay-Lussac$", "rue Gay-Lussac"],
+        ["^Rue Saint-Jacques$", "rue Saint-Jacques"],
+        ["^Boulevard Saint-Michel$", "boulevard Saint-Michel"],
+        ["^Rue Soufflot$", "rue Soufflot"]
+      ]
+    },
+    "mberlin": {
+      "city": "berlin", "era": "berlin", "year": 1848,
+      "bbox": [13.3720, 52.5030, 13.4420, 52.5300],
+      "sl": [
+        ["^Unter den Linden$", "Unter den Linden"],
+        ["^Friedrichstraße$", "Friedrichstraße"],
+        ["^Leipziger Straße$", "Leipziger Straße"]
+      ]
+    },
+    "mwien": {
+      "city": "vienna", "era": "vienna", "year": 1848,
+      "bbox": [16.3300, 48.1860, 16.4150, 48.2280],
+      "sl": [
+        ["^Mariahilfer Straße$", "Mariahilfer Straße"],
+        ["^Praterstraße$", "Jägerzeile (oggi Praterstraße)"],
+        ["^Landstraßer Hauptstraße$", "Landstraßer Hauptstraße"]
       ]
     }
   }

@@ -77,4 +77,42 @@ self.PLACES={
  /* fuori città */
  pdj:[2.25650,48.83780,'Point-du-Jour','e'],        // porte de Saint-Cloud
  mtvalerien:[2.21231,48.87346,'Mont-Valérien','s'],
+ /* strada di Versailles (5–6 ottobre 1789) */
+ versailles:[2.12230,48.80470,'Reggia di Versailles','w'],   // cour de Marbre, al centro della facciata est
+ armes:[2.12500,48.80330,"Place d'Armes",'s'],
+ menus:[2.13382,48.80058,'Menus-Plaisirs (Assemblea)','s'],
+ sevres:[2.21271,48.82474,'Sèvres','s'],
+ chaville:[2.18829,48.80863,'Chaville','n'],
+ viroflay:[2.17306,48.79960,'Viroflay','s'],
+ auteuil:[2.26900,48.84750,'Auteuil','w'],
+ passy:[2.28400,48.85700,'Passy','w'],
+ chaillot:[2.29700,48.86450,'Chaillot','n'],
+ /* dettagli */
+ jacobins:[2.33240,48.86690,'Club dei Giacobini','n'],     // convento dei domenicani, rue Saint-Honoré (oggi place du Marché-Saint-Honoré)
+ saintleu:[2.35005,48.86345,'Saint-Leu','e'],
+ grandcerf:[2.34960,48.86480,'Passage du Grand-Cerf','w'],
+ rostand:[2.34030,48.84690,'Place Edmond-Rostand','w'],
+ /* Berlino */
+ bschloss:[13.40123,52.51703,'Castello','n'],
+ bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],
+ bzeughaus:[13.39696,52.51810,'Zeughaus','n'],
+ balex:[13.41300,52.52160,'Alexanderplatz','e'],
+ bgendarmen:[13.39271,52.51273,'Gendarmenmarkt','s'],
+ bbrtor:[13.37770,52.51628,'Brandenburger Tor','e'],
+ bspittel:[13.40420,52.51125,'Spittelmarkt','s'],
+ bfriedhof:[13.43670,52.52458,'Friedhof der Märzgefallenen','s'],
+ bkronen:[13.38930,52.51120,'Friedrichstr. / Kronenstr.','w'],
+ /* Vienna */
+ wstephan:[16.37313,48.20849,'Santo Stefano','e'],
+ whof:[16.36766,48.21111,'Am Hof (ministero della Guerra)','n'],
+ wzeughaus:[16.36700,48.21260,'Zeughaus','n'],
+ wlandhaus:[16.36575,48.20950,'Landhaus (Herrengasse)','w'],
+ wburgtor:[16.36270,48.20565,'Burgtor','w'],
+ whofburg:[16.36530,48.20660,'Hofburg','s'],
+ wtabor:[16.38330,48.22450,'Taborbrücke','e'],
+ wnordbahn:[16.39211,48.21901,'Nordbahnhof','e'],
+ wmariahilf:[16.34700,48.19750,'Mariahilf','s'],
+ wwieden:[16.36700,48.19300,'Wieden','e'],
+ wlandstrasse:[16.39200,48.20150,'Landstraße','e'],
+ wleopoldstadt:[16.38000,48.21900,'Leopoldstadt','w'],
 };

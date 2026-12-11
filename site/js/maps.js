@@ -7,10 +7,14 @@
    x scontro | p punto | l fronte (pg, lab, lp) | r nuovo asse (pg o r) | q solo numero (np).
    Comuni: s lato (ins gov def right ger all neu), n numero, np posizione del numero (facoltativa: se manca
    il renderer la sceglie evitando le collisioni), x testo nella chiave, ph fase (per l'animazione, wave 2). */
+{
+/* tracciati disegnati a mano (lon/lat), usati da più elementi */
+const VERS=[[2.35180,48.85660],[2.34500,48.85800],[2.33900,48.85930],[2.33300,48.86080],[2.32550,48.86330],[2.32100,48.86500],[2.31300,48.86450],[2.30500,48.86330],[2.29700,48.86180],[2.28800,48.85800],[2.27800,48.85250],[2.26900,48.84750],[2.25800,48.83900],[2.24500,48.83300],[2.23300,48.82950],[2.22720,48.82860],[2.21800,48.82650],[2.20800,48.82100],[2.19700,48.81400],[2.18830,48.80860],[2.17900,48.80300],[2.17300,48.79960],[2.16000,48.79950],[2.14700,48.79980],[2.13600,48.80120],[2.12850,48.80260],[2.12500,48.80330]];  // Parigi -> Versailles per Chaillot, Passy, Auteuil, Sèvres, Chaville, Viroflay
+const TUIL=[[2.33115,48.86074],[2.33134,48.86100],[2.33144,48.86097],[2.33198,48.86172],[2.33190,48.86174],[2.33209,48.86200],[2.33217,48.86198],[2.33287,48.86294],[2.33277,48.86297],[2.33294,48.86322],[2.33344,48.86306],[2.33326,48.86282],[2.33316,48.86285],[2.33246,48.86188],[2.33254,48.86186],[2.33235,48.86160],[2.33227,48.86162],[2.33173,48.86088],[2.33183,48.86085],[2.33164,48.86059]];  // palazzo, padiglioni di Flore, dell'Orologio e di Marsan (asse a 25,5°)
 self.MAPS={
 
-m0:{lm:['tuil','hdv','bastille','fsa','concorde','pbourbon','invalides','cdm','montmartre','belleville','pantheon','fsm','etoile','pere'],
- anc:{concorde:'n',pbourbon:'s',invalides:'w',hdv:'n'},names:{gov:'Quartieri del potere',ins:'Sobborghi popolari'},
+m0:{lm:['tuil','hdv','bastille','fsa','concorde','invalides','cdm','montmartre','belleville','pantheon','fsm','etoile','pere'],
+ anc:{concorde:'n',invalides:'s',hdv:'n'},names:{gov:'Quartieri del potere',ins:'Sobborghi popolari'},
  it:[
  {t:'z',s:'gov',e:[2.3190,48.8625,1650,900,0],n:1,x:`Ovest: Tuileries, ministeri, Camera, quartieri ricchi. Qui sta il potere, e da qui arrivano le truppe (Champ de Mars, Saint-Cloud, Versailles).`},
  {t:'z',s:'ins',e:[2.3850,48.8610,1450,1350,0],n:2,x:`Est: i sobborghi artigiani e operai, il Faubourg Saint-Antoine, il Temple, Belleville. Sono il serbatoio di quasi ogni insurrezione.`},
@@ -92,7 +96,7 @@ m1830:{lm:['tuil','hdv','bastille','vendome','innocents','etoile','pr','louvre']
  {t:'a',s:'gov',p:[[2.32900,48.86330],[2.32120,48.86560],[2.30800,48.86970],[2.29500,48.87380],[2.28600,48.87700]],dash:1,n:8,ph:'29 luglio, sera',x:`Le truppe abbandonano Parigi verso Saint-Cloud. Morti: tra 500 e 800 tra gli insorti (504 nomi sono incisi sulla colonna di Luglio), circa 150–200 tra i soldati.`}
  ]},
 
-m1848f:{lm:['madeleine','capucines','tuil','pr','hdv','pbourbon','stdenis','cdepr','concorde'],anc:{cdepr:'s',pr:'n',madeleine:'n'},
+m1848f:{lm:['madeleine','capucines','tuil','pr','hdv','pbourbon','stdenis','cdepr','concorde'],anc:{cdepr:'s',pr:'n',madeleine:'w'},
  it:[
  {t:'p',s:'ins',at:'madeleine',n:1,ph:'22 febbraio',x:`22 febbraio: il banchetto riformista è vietato; studenti e operai si radunano alla Madeleine e marciano verso la Camera. Primi scontri, prime barricate.`},
  {t:'z',s:'def',e:[2.34900,48.86500,950,420,0],dash:1,n:2,ph:'23 febbraio',x:`23 febbraio: le legioni della Guardia nazionale gridano «Viva la riforma!» e si mettono tra truppa e folla. Nel pomeriggio Luigi Filippo licenzia Guizot: sembra finita.`},
@@ -140,14 +144,14 @@ m1871a:{lm:['montmartre','belleville','hdv','tuil','concorde','bastille','mtvale
  {t:'k',s:'ins',p:[[2.34050,48.88660],[2.34200,48.88600],[2.34350,48.88650],[2.38250,48.87950],[2.38400,48.87880]],ph:'18 marzo'},
  {t:'z',s:'ins',e:[2.34200,48.88630,380,230,0],n:1,ph:'18 marzo',x:`Montmartre: il parco di circa 170 cannoni della Guardia nazionale, in parte pagati con sottoscrizioni popolari durante l'assedio.`},
  {t:'a',s:'gov',p:[[2.33750,48.88200],[2.33950,48.88400],[2.34150,48.88560]],n:2,ph:'18 marzo, alba',x:`18 marzo, all'alba: la brigata Lecomte sale sulla collina e prende i cannoni senza resistenza. Ma mancano i cavalli per portarli via, e le ore passano.`},
- {t:'x',s:'def',at:'rosiers',n:3,ph:'18 marzo, mattina',x:`Il quartiere si sveglia: donne, guardie nazionali e ragazzi circondano i soldati. L'88° di linea rifiuta di sparare e fraternizza; Lecomte è arrestato. Nel pomeriggio, nel giardino di rue des Rosiers, vengono fucilati prima Clément-Thomas, ex comandante della Guardia nazionale riconosciuto in borghese, poi Lecomte.`},
+ {t:'x',s:'def',at:'rosiers',n:3,np:[2.33000,48.88800],ph:'18 marzo, mattina',x:`Il quartiere si sveglia: donne, guardie nazionali e ragazzi circondano i soldati. L'88° di linea rifiuta di sparare e fraternizza; Lecomte è arrestato. Nel pomeriggio, nel giardino di rue des Rosiers, vengono fucilati prima Clément-Thomas, ex comandante della Guardia nazionale riconosciuto in borghese, poi Lecomte.`},
  {t:'a',s:'gov',r:'m1871a.belleville',n:4,ph:'18 marzo, mattina',x:`Stessa scena a Belleville, alle Buttes-Chaumont e alla Villette: l'operazione fallisce ovunque.`},
  {t:'a',s:'gov',r:'m1871a.evac',dash:1,n:5,ph:'18 marzo, pomeriggio',x:`Pomeriggio: Thiers ordina l'evacuazione totale di Parigi, ministeri e forti compresi. Governo ed esercito ripiegano su Versailles. È il piano che lo stesso Thiers aveva proposto a Luigi Filippo nel febbraio 1848: lasciare la città e riprenderla da fuori, come farà Windischgrätz a Vienna nell'ottobre 1848.`},
  {t:'a',s:'ins',r:'m1871a.hdv',n:6,ph:'18 marzo, notte',x:`Sera: i battaglioni della Guardia nazionale occupano l'Hôtel de Ville, abbandonato dal governo; il Comitato centrale vi si insedia quasi senza averlo deciso. La Comune viene eletta il 26 marzo.`},
  {t:'p',s:'gov',at:'mtvalerien',n:7,ph:'20 marzo–3 aprile',x:`Il forte del Mont-Valérien, sgomberato il 19 marzo, è rioccupato dal governo il 20. Il 3 aprile la sua artiglieria spezza la sortita dei federati verso Versailles.`}
  ]},
 
-m1871b:{lm:['pdj','etoile','concorde','hdv','montmartre','pantheon','bac','cde','bastille','belleville','murfed','roquette','haxo'],anc:{murfed:'e',haxo:'n'},names:{gov:'Esercito di Versailles',ins:'Federati della Comune'},
+m1871b:{lm:['pdj','etoile','concorde','hdv','montmartre','pantheon','bac','cde','bastille','belleville','murfed','roquette','haxo'],anc:{murfed:'e',haxo:'n',roquette:'s'},names:{gov:'Esercito di Versailles',ins:'Federati della Comune'},
  it:[
  {t:'x',s:'gov',at:'pdj',n:1,ph:'21 maggio',x:`21 maggio, pomeriggio: un informatore, Ducatel, segnala che la porta di Saint-Cloud, al Point-du-Jour, sotto il fuoco dell'artiglieria, è sguarnita. Le prime truppe entrano; nella notte ne passano decine di migliaia.`},
  {t:'l',s:'gov',pg:[[2.31350,48.89450],[2.32200,48.88300],[2.32500,48.87600],[2.32450,48.87010],[2.31950,48.86550],[2.31800,48.86100],[2.32250,48.85300],[2.32260,48.84240],[2.31500,48.83300],[2.30200,48.82700]],lab:'22',lp:[2.31350,48.89650],ph:'22 maggio'},
@@ -160,7 +164,7 @@ m1871b:{lm:['pdj','etoile','concorde','hdv','montmartre','pantheon','bac','cde',
  {t:'p',s:'ins',at:'cde',n:5,ph:'25 maggio',x:`25 maggio, sera: Delescluze, delegato alla guerra, va a farsi uccidere sulla barricata del Château-d'Eau.`},
  {t:'z',s:'ins',e:[2.39100,48.86900,1400,1100,0],dash:1,n:6,ph:'27–28 maggio',x:`27–28 maggio: l'ultima sacca, tra Belleville e il Père-Lachaise. Si combatte tra le tombe; l'ultima barricata cade il 28.`},
  {t:'x',s:'gov',at:'murfed',n:7,ph:'28 maggio',x:`Il muro dei Federati: 147 comunardi fucilati il 28 maggio. Le esecuzioni sommarie vanno avanti per giorni (parc Monceau, Luxembourg, caserma Lobau).`},
- {t:'p',s:'ins',at:'roquette',n:8,ph:'24 maggio',x:`24 maggio: alla prigione della Roquette la Comune fucila sei ostaggi, tra cui l'arcivescovo Darboy; il 26, in rue Haxo, una cinquantina tra preti, gendarmi e civili.`},
+ {t:'p',s:'ins',at:'roquette',n:8,np:[2.40070,48.85550],ph:'24 maggio',x:`24 maggio: alla prigione della Roquette la Comune fucila sei ostaggi, tra cui l'arcivescovo Darboy; il 26, in rue Haxo, una cinquantina tra preti, gendarmi e civili.`},
  {t:'p',s:'ins',at:'haxo',ph:'26 maggio'}
  ]},
 
@@ -190,14 +194,118 @@ m1944:{lm:['pref','hdv','meurice','pbourbon','lux','ecolemil','majestic','denfer
  {t:'a',s:'all',r:'m1944.degaulle',dash:1,n:9,ph:'26 agosto',x:`26 agosto: de Gaulle scende a piedi gli Champs-Élysées e va a Notre-Dame. La sera prima, all'Hôtel de Ville, si era rifiutato di proclamare la Repubblica: per lui non aveva mai smesso di esistere.`}
  ]},
 
-m1968:{lm:['sorbonne','pantheon','odeon','cde','denfert','concorde','etoile','bourse','charlety'],anc:{sorbonne:'n'},lab:{cde:'République'},names:{ins:'Studenti, sindacati, sinistra',gov:'Governo e gollisti'},
+m1968:{lm:['sorbonne','pantheon','odeon','cde','denfert','concorde','etoile','bourse','charlety'],anc:{sorbonne:'n',pantheon:'s'},lab:{cde:'République'},names:{ins:'Studenti, sindacati, sinistra',gov:'Governo e gollisti'},
  it:[
  {t:'x',s:'ins',at:'sorbonne',n:1,ph:'3 maggio',x:`3 maggio: la polizia sgombera il cortile della Sorbona, dove si è riunita un'assemblea di studenti contro la chiusura di Nanterre, e ne arresta alcune centinaia. Segue una settimana di scontri nel Quartiere Latino.`},
- {t:'b',s:'ins',p:[[2.34085,48.84655,-19],[2.34150,48.84540,-19],[2.34190,48.84460,-19],[2.34240,48.84360,-19],[2.34290,48.84250,-19],[2.34156,48.84659,27],[2.34195,48.84576,111],[2.34283,48.84586,20],[2.34160,48.84330,20],[2.34214,48.84266,90],[2.34477,48.84346,19]],n:2,ph:'10–11 maggio',x:`Notte del 10–11 maggio: circa 60 barricate attorno a rue Gay-Lussac. Alle 2:15 i CRS attaccano con lacrimogeni e granate; centinaia di feriti, nessun morto. Lo scontro conquista l'opinione pubblica, non il terreno.`},
+ {t:'b',s:'ins',p:[[2.34085,48.84655,-19],[2.34150,48.84540,-19],[2.34190,48.84460,-19],[2.34240,48.84360,-19],[2.34290,48.84250,-19],[2.34156,48.84659,27],[2.34195,48.84576,111],[2.34283,48.84586,20],[2.34160,48.84330,20],[2.34214,48.84266,90],[2.34477,48.84346,19]],n:2,ph:'10–11 maggio',x:`Notte del 10–11 maggio: circa 60 barricate attorno a rue Gay-Lussac. Poco dopo le 2 CRS e gendarmi mobili attaccano con lacrimogeni e granate; centinaia di feriti, nessun morto. Lo scontro conquista l'opinione pubblica, non il terreno.`},
  {t:'a',s:'ins',r:'m1968.march',n:3,ph:'13 maggio',x:`13 maggio: i sindacati e i partiti di sinistra si uniscono agli studenti. Corteo enorme dalla République a Denfert-Rochereau; poi lo sciopero generale arriva a 7–10 milioni di lavoratori, secondo le stime.`},
  {t:'p',s:'ins',at:'odeon',n:4,ph:'15 maggio',x:`15 maggio: occupazione del teatro dell'Odéon.`},
  {t:'x',s:'ins',at:'bourse',n:5,ph:'24 maggio',x:`24 maggio: notte di scontri e tentato incendio della Borsa.`},
  {t:'p',s:'ins',at:'charlety',n:6,ph:'27 maggio',x:`27 maggio: comizio allo stadio Charléty, con Mendès France presente: la sinistra non comunista sonda un governo provvisorio. Lo stesso giorno gli operai di Renault-Billancourt respingono gli accordi di Grenelle.`},
  {t:'a',s:'gov',r:'m1968.gaullist',n:7,ph:'30 maggio',x:`30 maggio: dopo il volo a Baden-Baden e il discorso alla radio con lo scioglimento dell'Assemblea, il corteo gollista sale dalla Concorde all'Étoile, centinaia di migliaia di persone. A giugno i gollisti stravincono le elezioni.`}
  ]}
+,
+m1789o:{lm:['hdv','tuil','chaillot','passy','auteuil','sevres','chaville','viroflay','versailles','menus'],anc:{versailles:'n',menus:'s',hdv:'e',tuil:'n'},lab:{menus:'Menus-Plaisirs'},
+ names:{ins:'Donne dei mercati e folla parigina',def:'Guardia nazionale di Lafayette',gov:'Il re e la corte'},
+ it:[
+ {t:'p',s:'ins',at:'hdv',n:1,ph:'5 ottobre, 7–10',x:`5 ottobre 1789: il pane manca, e da Versailles arriva la voce di un banchetto di ufficiali in cui la coccarda tricolore sarebbe stata calpestata. Dalle 7 le donne dei mercati e dei sobborghi si radunano in place de Grève e invadono l'Hôtel de Ville in cerca di pane e di armi. Verso le 10 partono per Versailles, alcune migliaia, guidate in parte da Stanislas Maillard, uno dei «vincitori della Bastiglia», con qualche cannone al traino.`},
+ {t:'a',s:'ins',p:VERS,o:-9,n:2,ph:'5 ottobre, 10–16',x:`Lungo i lungosenna fino a place Louis XV, poi per Chaillot, Passy e Auteuil sulla strada di Sèvres, sotto la pioggia: circa sei ore di marcia. Verso le 16 sono in place d'Armes, davanti alla reggia.`},
+ {t:'p',s:'ins',at:'menus',n:3,np:[2.13382,48.79050],ph:'5 ottobre, sera',x:`Una parte delle donne entra nella sala dell'Assemblea, ai Menus-Plaisirs. Il presidente Mounier porta una delegazione dal re, che promette grano per Parigi. In serata Luigi XVI accetta anche i decreti di agosto e la Dichiarazione dei diritti, che fino ad allora aveva lasciato in sospeso.`},
+ {t:'a',s:'def',p:VERS,n:4,ph:'5 ottobre, 17–24',x:`Lafayette esita per ore, poi cede ai suoi uomini: verso le 17 parte con la Guardia nazionale parigina, da 10 a 20.000 uomini secondo le fonti, e arriva verso mezzanotte. Non viene a reprimere ma a «proteggere» il re: in pratica, a portarlo a Parigi.`},
+ {t:'x',s:'ins',at:'versailles',n:5,ph:'6 ottobre, alba',x:`6 ottobre, all'alba: un gruppo entra nei cortili e sale verso gli appartamenti della regina. Due guardie del corpo vengono uccise e le loro teste issate su picche; la regina si rifugia dal re. La Guardia nazionale sgombera il palazzo. Il re si affaccia con la famiglia al balcone sulla cour de Marbre e accetta di trasferirsi a Parigi.`},
+ {t:'a',s:'gov',p:VERS.slice().reverse(),o:-9,dash:1,n:6,ph:'6 ottobre, 13–22',x:`Verso le 13 parte il corteo: la famiglia reale in carrozza, decine di migliaia di guardie nazionali e di parigini, carri di farina («il fornaio, la fornaia e il garzoncello»). All'Hôtel de Ville verso le 20, alle Tuileries verso le 22. Da qui in poi il re vive a Parigi, sotto gli occhi delle sezioni.`},
+ {t:'p',s:'gov',at:'tuil',n:7,ph:'19 ottobre',x:`L'Assemblea segue il re: il 19 ottobre tiene la prima seduta parigina nella cappella dell'arcivescovado, dal 9 novembre siede nella sala del Manège, accanto alle Tuileries.`}
+ ]},
+
+m1793s:{lm:['hdv','tuil','jacobins','pontneuf'],anc:{hdv:'n'},names:{ins:'Comune, sezioni, sanculotti',gov:'Convenzione'},
+ it:[
+ {t:'z',s:'ins',e:[2.35220,48.85640,120,85,0],n:1,ph:'4 settembre',x:`4 settembre 1793: operai dei cantieri e delle manifatture e sanculotti delle sezioni si radunano davanti all'Hôtel de Ville per il pane. Chaumette, procuratore della Comune, promette un'«armata rivoluzionaria» che vada nelle campagne a far uscire il grano; Hébert propone di portare le richieste alla Convenzione il giorno dopo.`},
+ {t:'a',s:'ins',r:'m1793s.march',n:2,ph:'5 settembre',x:`5 settembre: il sindaco Pache e Chaumette guidano alla Convenzione, che siede alle Tuileries, la Comune e le delegazioni delle sezioni; la folla riempie la sala. Anche i giacobini fanno pressione.`},
+ {t:'p',s:'ins',at:'jacobins',ph:'5 settembre'},
+ {t:'x',s:'gov',at:'tuil',n:3,ph:'5 settembre',x:`La Convenzione cede su quasi tutto: vota il principio dell'armata rivoluzionaria (6.000 uomini e 1.200 cannonieri, organizzata il 9), l'arresto dei sospetti, un'indennità di 40 soldi ai sanculotti poveri che partecipano alle assemblee di sezione, ridotte a due la settimana. Barère riprende la formula chiesta da una petizione giacobina: mettere «il terrore all'ordine del giorno». Non è un decreto, e gli storici discutono quanto quel giorno segni davvero l'inizio del Terrore. Seguono: il 6 settembre Billaud-Varenne e Collot d'Herbois entrano nel Comitato di salute pubblica, il 17 la legge dei sospetti, il 29 il maximum generale di prezzi e salari.`}
+ ]},
+
+m1827:{lm:['saintleu','grandcerf','innocents'],anc:{innocents:'w'},names:{ins:'Folla del quartiere Saint-Denis',gov:'Truppa e gendarmeria'},
+ it:[
+ {t:'z',s:'ins',e:[2.35010,48.86420,170,320,-20],dash:1,n:1,np:[2.34880,48.86480],ph:'19 novembre',x:`19 novembre 1827: a Parigi le elezioni le ha vinte l'opposizione liberale, una sconfitta per il governo Villèle. Nei quartieri Saint-Denis e Saint-Martin si festeggia con luminarie e petardi; la polizia ordina di smettere, la folla resiste.`},
+ {t:'b',s:'ins',p:[[2.34972,48.86302,16],[2.34995,48.86345,16],[2.35030,48.86480,9],[2.35062,48.86561,20]],n:2,ph:'19–20 novembre',x:`In serata giovani del quartiere rovesciano carretti e botti degli acquaioli e alzano barricate in rue Saint-Denis, davanti a Saint-Leu e vicino al passage du Grand-Cerf. Sono le prime barricate viste a Parigi da decenni: tre anni dopo, a luglio, ce ne saranno migliaia.`},
+ {t:'a',s:'gov',r:'m1827.sud',n:3,ph:'19–20 novembre',x:`Truppa di linea e gendarmeria risalgono rue Saint-Denis dal lato degli Innocenti e la scendono dal boulevard, chiudendo il quartiere tra due fuochi.`},
+ {t:'a',s:'gov',r:'m1827.nord',ph:'19–20 novembre'},
+ {t:'x',s:'gov',p:[2.35015,48.86420],n:4,ph:'19–20 novembre',x:`I soldati sparano sulle barricate e sulla folla, il 19 e di nuovo il 20. Ci sono morti, almeno quattro secondo i conti più prudenti, e molti feriti. L'opposizione accusa la polizia di aver provocato i disordini. A gennaio Villèle si dimette.`}
+ ]},
+
+d1792:{lm:['carrousel','manege','concorde','pontroyal'],lab:{concorde:'Place Louis XV',carrousel:'Place du Carrousel',manege:'Manège (Assemblea)'},anc:{carrousel:'e',manege:'n'},
+ names:{gov:'Guardie svizzere e difesa del palazzo',ins:'Federati e battaglioni delle sezioni',def:'Cannonieri della Guardia nazionale',neu:'Edifici e muri del 1792'},
+ it:[
+ {t:'g',pg:TUIL,n:1,x:`Il palazzo delle Tuileries, lungo circa 300 metri dal padiglione di Flore, sulla Senna, a quello di Marsan. Davanti, verso il Louvre, tre cortili chiusi da muri e cancelli: cour des Princes, cour Royale, cour des Suisses. Dietro, il giardino. Il palazzo brucerà nel 1871 e sarà demolito nel 1883. Posizione e forma ricostruite dai padiglioni superstiti e dall'asse del giardino.`},
+ {t:'w',pg:[[2.33263,48.86028],[2.33341,48.86135]]},{t:'w',pg:[[2.33350,48.86148],[2.33442,48.86275]]},
+ {t:'w',pg:[[2.33202,48.86127],[2.33310,48.86093]]},{t:'w',pg:[[2.33272,48.86224],[2.33380,48.86190]]},
+ {t:'g',pg:[[2.32887,48.86486],[2.32897,48.86501],[2.32983,48.86474],[2.32973,48.86459]]},
+ {t:'w',pg:[[2.33301,48.86351],[2.32450,48.86618]],dash:1,n:2,x:`Tratteggio: la terrazza dei Foglianti, lungo il lato nord del giardino. Dietro, la sala del Manège, dove siede l'Assemblea legislativa (oggi vi passa rue de Rivoli).`},
+ {t:'z',s:'gov',e:[2.33295,48.86163,150,48,-64.5],n:3,np:[2.33350,48.86270],ph:'9',x:`Alle 9 circa 900 guardie svizzere, due o trecento gentiluomini armati e alcuni battaglioni della Guardia nazionale tengono il palazzo e i cortili. Il comandante della Guardia nazionale, Mandat, è stato ucciso all'alba all'Hôtel de Ville: nessuno coordina la difesa.`},
+ {t:'a',s:'gov',p:[[2.33195,48.86184],[2.33084,48.86219],[2.33011,48.86306],[2.32945,48.86440]],n:4,ph:'8:30',x:`Verso le 8:30 il re, la regina e i figli lasciano il palazzo con una scorta di svizzeri e di guardie nazionali, attraversano il giardino e salgono alla terrazza dei Foglianti fino al Manège, tra la folla. L'Assemblea li accoglie; da quel momento il palazzo si difende senza il re.`},
+ {t:'a',s:'ins',p:[[2.33480,48.86120],[2.33397,48.86130],[2.33345,48.86141],[2.33285,48.86160]],n:5,ph:'9:30',x:`Verso le 9:30 i federati marsigliesi e bretoni e i battaglioni dei sobborghi entrano dalla place du Carrousel nella cour Royale. Gli artiglieri della Guardia nazionale passano dalla loro parte e girano i cannoni verso il palazzo.`},
+ {t:'a',s:'ins',p:[[2.33355,48.86009],[2.33318,48.86040],[2.33316,48.86091],[2.33325,48.86118]],ph:'9:30'},
+ {t:'k',s:'def',p:[[2.33300,48.86147],[2.33312,48.86168],[2.33318,48.86125]],ph:'9:30'},
+ {t:'x',s:'gov',p:[2.33245,48.86178],n:6,ph:'10',x:`Gli assalitori si affollano sotto lo scalone del padiglione centrale; gli svizzeri sparano dalle scale e dalle finestre. Il cortile si riempie di morti.`},
+ {t:'a',s:'gov',p:[[2.33253,48.86170],[2.33321,48.86149],[2.33385,48.86134],[2.33440,48.86126]],o:7,n:7,ph:'10',x:`Una sortita degli svizzeri sgombera la cour Royale e il Carrousel e prende alcuni cannoni. Ma gli insorti tornano più numerosi, e arriva un biglietto del re che ordina di cessare il fuoco e di raggiungerlo all'Assemblea.`},
+ {t:'a',s:'gov',p:[[2.33191,48.86180],[2.32970,48.86249],[2.32840,48.86330],[2.32930,48.86440]],o:-7,n:8,ph:'10:30',x:`Ritirata attraverso il giardino: una colonna raggiunge il Manège e vi viene disarmata.`},
+ {t:'a',s:'gov',p:[[2.33191,48.86180],[2.32970,48.86249],[2.32716,48.86359],[2.32640,48.86395]],o:7,ph:'10:30'},
+ {t:'x',s:'ins',p:[2.32600,48.86405],n:9,ph:'11',x:`Altri gruppi, sotto il fuoco, cercano di uscire verso place Louis XV e vengono massacrati nel giardino; nel palazzo vengono uccisi gli svizzeri rimasti e parte dei servitori. Svizzeri morti: tra 300 e 600 secondo le fonti.`}
+ ]},
+
+d1848:{lm:['bastille','fsa'],lab:{bastille:'Place de la Bastille',fsa:'Faubourg Saint-Antoine'},anc:{bastille:'n',fsa:'s'},names:{ins:'Insorti del faubourg',gov:'Esercito e Guardia mobile'},
+ it:[
+ {t:'z',s:'ins',e:[2.37900,48.85130,900,330,-8],dash:1,n:1,ph:'23–26 giugno',x:`Il Faubourg Saint-Antoine, roccaforte dell'insurrezione: falegnami, ebanisti, operai degli Ateliers nationaux appena chiusi. Ogni strada che sbocca sulla Bastiglia è chiusa da una barricata; dietro, altre barricate e case trasformate in fortini.`},
+ {t:'b',s:'ins',p:[[2.37085,48.85268,-69],[2.37200,48.85130,-43],[2.37075,48.85370,34],[2.37419,48.85239,29],[2.37371,48.85194,-69],[2.37745,48.85098,-69],[2.37800,48.84715,-43],[2.37475,48.85556,59],[2.38054,48.85044,-86],[2.38341,48.85023,-80]],n:2,ph:'23–26 giugno',x:`La grande barricata all'imbocco di rue du Faubourg-Saint-Antoine, alta fino al primo piano, e quelle di rue de Charenton, rue de la Roquette e rue de Charonne: le più solide di Parigi.`},
+ {t:'z',s:'gov',e:[2.36800,48.85330,150,110,0],n:3,ph:'25 giugno',x:`Il 25 l'esercito, avanzato da ovest lungo rue Saint-Antoine e i boulevard, occupa place de la Bastille e punta i cannoni sul faubourg. Il generale Négrier cade nei combattimenti di quel giorno.`},
+ {t:'k',s:'gov',p:[[2.36930,48.85300],[2.36940,48.85250],[2.36910,48.85350]],ph:'25–26 giugno'},
+ {t:'x',s:'ins',p:[2.37085,48.85268],n:4,ph:'25 giugno, sera',x:`La sera del 25 l'arcivescovo Affre sale sulla barricata all'imbocco del faubourg per fermare il combattimento. Nel fuoco che riprende viene colpito; muore il 27.`},
+ {t:'a',s:'gov',p:[[2.36850,48.85330],[2.37050,48.85280],[2.37450,48.85170],[2.37850,48.85080]],n:5,ph:'26 giugno, mattina',x:`Nella notte i delegati del faubourg trattano; Cavaignac vuole la resa senza condizioni. Il 26 mattina, dopo un ultimatum e un breve bombardamento, il faubourg si arrende. È la fine delle giornate di giugno.`},
+ {t:'a',s:'gov',p:[[2.38050,48.85820],[2.37480,48.85560],[2.37150,48.85400]],n:6,ph:'26 giugno',x:`Da nord premono le truppe di Lamoricière, che nei giorni precedenti hanno ripreso il faubourg du Temple e Popincourt: il faubourg è preso tra due fuochi.`}
+ ]},
+
+d1968:{lm:['sorbonne','pantheon','lux','rostand'],anc:{rostand:'w',sorbonne:'n'},names:{ins:'Studenti e giovani del Quartiere Latino',gov:'CRS e gendarmi mobili'},
+ it:[
+ {t:'z',s:'ins',e:[2.34230,48.84450,330,240,-20],dash:1,n:1,ph:'10 maggio, 21',x:`10 maggio 1968, sera: dopo il corteo partito da Denfert-Rochereau, migliaia di studenti si fermano nel Quartiere Latino, davanti alla Sorbona chiusa e presidiata dalla polizia. Dalle 21 si scalza il selciato: nasce un quartiere trincerato tra boulevard Saint-Michel, rue Gay-Lussac e rue Saint-Jacques.`},
+ {t:'b',s:'ins',p:[[2.34098,48.84638,-22],[2.34144,48.84553,-18],[2.34187,48.84468,-18],[2.34230,48.84383,-18],[2.34273,48.84298,-18],[2.34316,48.84212,-18],[2.34152,48.84654,27],[2.34083,48.84357,-66],[2.34133,48.84271,6],[2.34236,48.84488,19],[2.34214,48.84266,-81],[2.34514,48.84418,18],[2.34561,48.84512,18]],n:2,ph:'10–11 maggio',x:`Circa 60 barricate, molte in rue Gay-Lussac: pavé, automobili rovesciate, grate e tavole dei cantieri. Le radio trasmettono in diretta; dalle finestre gli abitanti calano acqua e viveri.`},
+ {t:'p',s:'ins',at:'sorbonne',n:3,ph:'10 maggio, notte',x:`Nella notte il rettore Roche riceve una delegazione con Cohn-Bendit, Geismar e Sauvageot: chiedono la riapertura della Sorbona, il ritiro della polizia, la liberazione dei condannati del 3 maggio. Non c'è accordo.`},
+ {t:'a',s:'gov',p:[[2.33980,48.84740],[2.34098,48.84638],[2.34187,48.84468],[2.34273,48.84298]],n:4,ph:'11 maggio, 2–6',x:`Poco dopo le 2 arriva l'ordine di sgomberare. CRS e gendarmi mobili attaccano da place Edmond-Rostand lungo rue Gay-Lussac e dal lato di rue Saint-Jacques e rue d'Ulm, con granate lacrimogene e offensive; le barricate cadono una per una, diverse in fiamme. Verso le 6 è finita.`},
+ {t:'a',s:'gov',p:[[2.34560,48.84650],[2.34330,48.84660],[2.34260,48.84530],[2.34180,48.84360]],ph:'11 maggio, 2–6'},
+ {t:'a',s:'gov',p:[[2.34620,48.84700],[2.34600,48.84560],[2.34540,48.84420],[2.34380,48.84330]],ph:'11 maggio, 3–6'},
+ {t:'f',p:[[2.34144,48.84553],[2.34230,48.84383],[2.34316,48.84212]],n:5,ph:'11 maggio',x:`All'alba: 367 feriti ricoverati (251 tra le forze dell'ordine), centinaia di feriti lievi, circa 460 fermati, 60 auto bruciate e più di cento danneggiate. Nessun morto. L'indignazione per la violenza della polizia porta i sindacati a proclamare lo sciopero generale per il 13 maggio.`}
+ ]},
+
+mberlin:{lm:['bschloss','bzeughaus','balex','bgendarmen','bbrtor','bspittel','bfriedhof'],anc:{bschloss:'n',bgendarmen:'s'},names:{ins:'Insorti (artigiani, operai, studenti)',gov:'Esercito prussiano'},
+ it:[
+ {t:'z',s:'ins',e:[13.40248,52.51671,130,95,0],n:1,ph:'18 marzo, 13–14:30',x:`18 marzo 1848: dopo le notizie di Parigi e di Vienna, dove Metternich è caduto il 13, oltre 10.000 persone riempiono lo Schlossplatz. Il re ha appena annunciato riforme: fine della censura, convocazione della Dieta, una costituzione. Verso le 13:30 si affaccia al balcone.`},
+ {t:'x',s:'gov',p:[13.40180,52.51630],n:2,ph:'18 marzo, 14:30',x:`Il re fa sgomberare la piazza. I dragoni avanzano a sciabole sguainate, dalla fanteria partono due colpi, quasi certamente per errore, che non colpiscono nessuno. Ma si grida al tradimento, e in poche ore la città si copre di barricate: centinaia.`},
+ {t:'b',s:'ins',p:[[13.40661,52.51818,55],[13.40852,52.51900,55],[13.41043,52.51982,55],[13.41250,52.52130,30],[13.40540,52.51425,-39],[13.38930,52.51120,2],[13.38935,52.51297,2],[13.39700,52.51400,4],[13.40420,52.51125,20],[13.40750,52.51330,70],[13.39500,52.52450,-73]],n:3,ph:'18–19 marzo',x:`Le barricate principali: Königstraße (oggi Rathausstraße) e Alexanderplatz, Breite Straße, Friedrichstraße all'angolo con Kronenstraße, Taubenstraße e Jägerstraße, Spittelmarkt, Oranienburger Straße. Le difendono soprattutto artigiani, garzoni e operai delle fabbriche di macchine fuori porta.`},
+ {t:'a',s:'gov',p:[[13.40300,52.51690],[13.40431,52.51720],[13.40862,52.51907],[13.41196,52.52048]],n:4,ph:'18 marzo, notte',x:`Il generale von Prittwitz ha circa 14.000 uomini e 36 cannoni. Le truppe avanzano dal castello lungo la Königstraße verso l'Alexanderplatz e nelle vie della Friedrichstadt, prendendo le barricate a cannonate e le case una per una. Si combatte tutta la notte.`},
+ {t:'a',s:'gov',p:[[13.40254,52.51648],[13.40274,52.51626],[13.40520,52.51440]],ph:'18 marzo, notte'},
+ {t:'a',s:'gov',p:[[13.39313,52.51738],[13.38900,52.51700],[13.38925,52.51420],[13.38930,52.51170]],ph:'18 marzo, notte'},
+ {t:'p',s:'gov',at:'bschloss',n:5,ph:'19 marzo',x:`Nella notte il re scrive il proclama «An meine lieben Berliner»: ritirerà le truppe se le barricate verranno smontate. Una delegazione di cittadini chiede il ritiro completo e verso le 10:30 del 19 il re cede: l'esercito lascia la città alla milizia civica. Nel pomeriggio i caduti vengono portati nel cortile del castello e il re deve scoprirsi il capo davanti a loro.`},
+ {t:'p',s:'ins',at:'bgendarmen',n:6,ph:'22 marzo',x:`22 marzo: 183 bare davanti al Deutscher Dom, sul Gendarmenmarkt, poi il corteo fino al cimitero dei caduti di marzo nel Friedrichshain. I morti civili sono più di 200; tra i soldati meno di 50 secondo i conti ufficiali, molti di più secondo le voci di allora.`},
+ {t:'p',s:'ins',at:'bfriedhof',ph:'22 marzo'},
+ {t:'a',s:'gov',p:[[13.37770,52.51628],[13.38500,52.51680],[13.38960,52.51700],[13.39050,52.51500],[13.39200,52.51350]],dash:1,n:7,ph:'10 novembre',x:`10 novembre 1848: il generale Wrangel rientra con le truppe dalla Porta di Brandeburgo senza incontrare resistenza e caccia l'Assemblea nazionale prussiana dallo Schauspielhaus, sul Gendarmenmarkt. Il 12 proclama lo stato d'assedio; a dicembre il re concede una costituzione dall'alto.`}
+ ]},
+
+mwien:{lm:['wstephan','whofburg','wburgtor','whof','wzeughaus','wlandhaus','wtabor','wnordbahn','wmariahilf','wwieden','wlandstrasse','wleopoldstadt'],anc:{whof:'n',wzeughaus:'w',wlandhaus:'w',wburgtor:'w'},
+ names:{ins:'Insorti, Guardia nazionale, Legione accademica',gov:'Esercito imperiale (Windischgrätz, Jelačić)'},
+ it:[
+ {t:'p',s:'ins',at:'wlandhaus',n:1,ph:'13 marzo',x:`13 marzo 1848: studenti e cittadini davanti al Landhaus, in Herrengasse, dove si riuniscono gli Stati della Bassa Austria. La truppa spara; ci sono morti in città e nei sobborghi operai, dove si incendiano fabbriche e uffici daziari. In serata Metternich si dimette e fugge.`},
+ {t:'q',s:'neu',np:[16.35560,48.20650],n:2,x:`La Vienna del 1848: la città interna dentro i bastioni (linea continua), poi gli spalti, una fascia libera larga diverse centinaia di metri (in verde), poi i sobborghi fino al Linienwall (tratteggio, lungo l'attuale Gürtel). Dopo il 1857 al posto di bastioni e spalti nascerà il Ring.`},
+ {t:'x',s:'ins',at:'wtabor',n:3,ph:'6 ottobre',x:`6 ottobre: un battaglione di granatieri deve partire contro l'Ungheria in rivolta. Studenti della Legione accademica, guardie nazionali e operai lo fermano al ponte del Tabor e parte dei soldati passa con loro. Il generale Bredy viene ucciso.`},
+ {t:'x',s:'ins',at:'whof',n:4,ph:'6 ottobre',x:`Lo stesso giorno la folla entra nel ministero della Guerra, Am Hof, e lincia il ministro Latour, che aveva ordinato la partenza: il corpo viene appeso a un lampione.`},
+ {t:'p',s:'ins',at:'wzeughaus',n:5,ph:'6–7 ottobre',x:`Gli insorti prendono lo Zeughaus imperiale in Renngasse e si dividono le armi. L'esercito esce dalla città; il 7 la corte fugge a Olmütz, in Moravia, e a fine mese il parlamento viene trasferito a Kremsier.`},
+ {t:'z',s:'ins',e:[16.36900,48.20850,1200,1000,0],dash:1,n:6,ph:'ottobre',x:`La città insorta si organizza: Guardia nazionale comandata da Messenhauser, Legione accademica, compagnie di operai, e il generale polacco Bem per la difesa. Molti armati, poco addestrati, senza un comando unico.`},
+ {t:'b',s:'ins',p:[[16.38700,48.21600,52],[16.38600,48.20450,-64],[16.35300,48.19930,62],[16.36740,48.19690,2]],ph:'26–28 ottobre'},
+ {t:'a',s:'gov',p:[[16.40107,48.19051],[16.39763,48.19404],[16.39392,48.19957],[16.39173,48.20166],[16.38755,48.20501],[16.38264,48.20663]],n:7,ph:'26–28 ottobre',x:`Windischgrätz, ora feldmaresciallo, chiude l'assedio con le truppe venute dalla Boemia e con i croati di Jelačić: alla fine 33 battaglioni, 52 squadroni, quasi 200 cannoni. Dal 26 ottobre bombardamento e assalto ai sobborghi; Jelačić attacca da sud-est, Landstraße ed Erdberg, altre colonne da Mariahilf e dalla Wieden.`},
+ {t:'a',s:'gov',p:[[16.33240,48.19194],[16.33588,48.19461],[16.34062,48.19605],[16.34759,48.19747],[16.35149,48.19888]],ph:'28 ottobre'},
+ {t:'a',s:'gov',p:[[16.36672,48.19135],[16.36716,48.19373],[16.36704,48.19557],[16.36744,48.19697]],ph:'28 ottobre'},
+ {t:'a',s:'gov',p:[[16.39074,48.21754],[16.39010,48.21763],[16.38470,48.21484],[16.38100,48.21330]],n:8,ph:'26–27 ottobre',x:`A nord il generale Hartlieb prende una dopo l'altra le barricate della Jägerzeile (oggi Praterstraße) fino al Donaukanal.`},
+ {t:'a',s:'gov',p:[[16.35400,48.20300],[16.35900,48.20450],[16.36170,48.20530]],ph:'31 ottobre'},
+ {t:'x',s:'gov',at:'wburgtor',n:9,ph:'31 ottobre',x:`Il 29 la Guardia nazionale offre la resa; il 30 un'armata ungherese arriva in soccorso, la città riprende le armi, ma gli ungheresi vengono battuti a Schwechat. Il 31 le truppe imperiali entrano nella città interna dal Burgtor; un incendio colpisce la Hofburg. Morti in tutto: circa 2.000. Il 9 novembre viene fucilato Robert Blum, deputato del parlamento di Francoforte; dopo di lui Messenhauser e altri.`}
+ ]}
 };
+}

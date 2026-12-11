@@ -35,18 +35,19 @@ function dp(p,eps){if(p.length<3)return p;const keep=new Uint8Array(p.length);ke
 /* linea spostata di lato di d (positivo = a destra nel verso di marcia); prima la semplifica, così i tratti più corti dello spostamento non fanno riccioli */
 function offset(p,d){p=dp(p,Math.abs(d)*1.5);return p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)];let nx=a[1]-b[1],ny=b[0]-a[0];const l=Math.hypot(nx,ny)||1;return[q[0]+nx/l*d,q[1]+ny/l*d]})}
 const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
-const side=i=>i.t==='r'?'gov':i.t==='f'?'ins':(i.s||'gov');
+const side=i=>i.t==='r'?'gov':i.t==='f'?'ins':(i.s||(i.t==='g'||i.t==='w'?'neu':'gov'));
 
 /* ------------------------------------------------------------ preparazione */
 function prepare(svg,m,B){
  const id=svg.dataset.map,uid=id+'-'+(svg.dataset.uid||(svg.dataset.uid=Math.random().toString(36).slice(2,7)));
  const P=projector(B.c),pt=q=>P(typeof q==='string'?PLACES[q]:q);
  const items=m.it.map(i=>{
-  const g={i,sd:i.s||'gov'};
+  const g={i,sd:side(i)};
   if(i.t==='z'){if(i.e){g.c=pt(i.e.slice(0,2));g.rx=i.e[2];g.ry=i.e[3];g.rot=i.e[4]||0}else g.pp=i.pg.map(pt)}
   else if(i.t==='l'||i.t==='r'){g.pp=(i.r?(self.ROUTES||{})[i.r]||[]:i.pg).map(pt);g.lp=i.lp?pt(i.lp):null}
   else if(i.t==='a'){const src=i.r?(self.ROUTES||{})[i.r]:i.p;if(!src){console.warn('percorso mancante',i.r);g.pp=[[0,0],[0,0]]}else g.pp=src.map(pt);if(i.cut)g.pp=g.pp.slice(i.cut[0]||0,i.cut[1]||undefined)}
   else if(i.t==='k'||i.t==='f')g.pp=i.p.map(pt);
+  else if(i.t==='g'||i.t==='w')g.pp=i.pg.map(pt);
   else if(i.t==='b')g.bb=i.p.map(q=>[pt(q),q[2]]);
   else if(i.t==='x'||i.t==='p')g.c=pt(i.at||i.p);
   g.np=i.np?pt(i.np):null;
@@ -89,7 +90,11 @@ function overlay(svg,A){
   const mid=(best[0]+best[1])/2/N*100;
   sl+=`<text class="b-sname h" style="font:italic ${f1(13*k)}px Spectral,serif;stroke-width:${f1(3*k)}px"><textPath href="#sp-${uid}-${j}" startOffset="${f1(mid)}%" text-anchor="middle">${esc(st.n)}</textPath></text>`});
  /* elementi */
- const z=[],ln=[],ar=[],mk=[],pts=[];const occ=[];const badges=[];
+ const z=[],ln=[],ar=[],mk=[],pts=[];const badges=[];
+ /* scala grafica (in basso a sinistra) e pulsanti dello zoom (in alto a destra): zone da lasciare libere */
+ const nice=[20,50,100,200,250,500,1000,2000,5000],len=nice.find(x=>x>=v[2]*0.12)||5000,lt=len>=1000?len/1000+' km':len+' m';
+ const sx=v[0]+24*k,sy=v[1]+v[3]-24*k,sw=len+12*k+textW(lt,14*k)+10*k;
+ const occ=[[sx-6*k,sy-26*k,sx-6*k+sw,sy+12*k],[box[2]-62*k,box[1],box[2],box[1]+212*k]];
  const ph=i=>i.ph!=null?` data-ph="${esc(i.ph)}"`:'';
  for(const g of A.items){
   const i=g.i,sd=g.sd,c=COL[sd],dn=i.n?` data-n="${i.n}"`:'';
@@ -97,6 +102,8 @@ function overlay(svg,A){
   if(i.t==='z'){const st=`fill:${c};fill-opacity:.14;stroke:${c};stroke-width:${f1(2*k)}${i.dash?`;stroke-dasharray:${f1(7*k)} ${f1(5*k)}`:''}`;
    if(g.rx){const q=g.c;z.push(`<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="${g.rx}" ry="${g.ry}"${g.rot?` transform="rotate(${g.rot} ${f1(q[0])} ${f1(q[1])})"`:''} style="${st}"${dn}${ph(i)}/>`);cands=[q,[q[0],q[1]-g.ry],[q[0]+g.rx,q[1]],[q[0]-g.rx,q[1]],[q[0],q[1]+g.ry]]}
    else{const pp=g.pp;z.push(`<path d="${blob(pp)}" style="${st}"${dn}${ph(i)}/>`);cands=[[pp.reduce((a,q)=>a+q[0],0)/pp.length,pp.reduce((a,q)=>a+q[1],0)/pp.length],...pp]}}
+  else if(i.t==='g'){const pp=g.pp,neu=sd==='neu';z.push(`<path d="M${pp.map(q=>f1(q[0])+','+f1(q[1])).join('L')}Z" style="fill:${neu?'var(--wall)':c};fill-opacity:${neu?.75:.45};stroke:${neu?'var(--wall)':c};stroke-width:${f1(1.2*k)}"${dn}${ph(i)}/>`);cands=[[pp.reduce((a,q)=>a+q[0],0)/pp.length,pp.reduce((a,q)=>a+q[1],0)/pp.length],...pp]}
+  else if(i.t==='w'){const pp=g.pp;ln.push(`<path d="M${pp.map(q=>f1(q[0])+','+f1(q[1])).join('L')}" style="fill:none;stroke:${sd==='neu'?'var(--wall)':c};stroke-width:${f1(2.4*k)};stroke-linejoin:round${i.dash?`;stroke-dasharray:${f1(5*k)} ${f1(4*k)}`:''}"${dn}${ph(i)}/>`);cands=[0.5,0.25,0.75].map(t=>along(pp,t))}
   else if(i.t==='l'){const pp=g.pp;ln.push(`<path d="${sm(pp)}" style="fill:none;stroke:${c};stroke-width:${f1(2.6*k)};stroke-dasharray:${f1(9*k)} ${f1(6*k)}"${dn}${ph(i)}/>`);
    if(i.lab&&g.lp){const q=g.lp;ln.push(`<text x="${f1(q[0])}" y="${f1(q[1])}" text-anchor="middle" class="h"${dn}${ph(i)} style="font:600 ${f1(fs)}px ${FONT};fill:${c};stroke-width:${f1(4*k)}px">${esc(i.lab)}</text>`);occ.push([q[0]-12*k,q[1]-fs,q[0]+12*k,q[1]+4*k])}
    cands=[0.1,0.3,0.5,0.7,0.9].map(t=>along(pp,t))}
@@ -125,7 +132,7 @@ function overlay(svg,A){
   const w=textW(L.t,fs),h=fs;
   const opts={e:[q[0]+9*k,q[1]+0.35*h,'start'],w:[q[0]-9*k,q[1]+0.35*h,'end'],n:[q[0],q[1]-9*k,'middle'],s:[q[0],q[1]+9*k+0.8*h,'middle'],ne:[q[0]+6*k,q[1]-7*k,'start'],nw:[q[0]-6*k,q[1]-7*k,'end'],se:[q[0]+6*k,q[1]+6*k+0.8*h,'start'],sw:[q[0]-6*k,q[1]+6*k+0.8*h,'end']};
   const order=[L.a,...['e','w','n','s','ne','se','nw','sw'].filter(x=>x!==L.a)];
-  const bb=([x,y,an])=>{const x0=an==='start'?x:an==='end'?x-w:x-w/2;return[x0-2*k,y-0.8*h,x0+w+2*k,y+0.25*h]};
+  const bb=([x,y,an])=>{const x0=an==='start'?x:an==='end'?x-w:x-w/2;return[x0-2*k,y-0.9*h,x0+w+2*k,y+0.32*h]};
   const ch=opts[best(order,o=>bb(opts[o]))];
   occ.push(bb(ch));occ.push([q[0]-4*k,q[1]-4*k,q[0]+4*k,q[1]+4*k]);
   lb+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(3.6*k)}" style="fill:var(--ink)"/><text x="${f1(ch[0])}" y="${f1(ch[1])}" text-anchor="${ch[2]}" class="h" style="font:400 ${f1(fs)}px ${FONT};fill:var(--ink);stroke-width:${f1(4*k)}px">${esc(L.t)}</text>`;
@@ -138,9 +145,7 @@ function overlay(svg,A){
   putBadge(b,best(ring,q=>[q[0]-r0-pad,q[1]-r0-pad,q[0]+r0+pad,q[1]+r0+pad]));
  }
  /* scala grafica e nord, nell'angolo della vista corrente */
- const nice=[20,50,100,200,250,500,1000,2000,5000],len=nice.find(x=>x>=v[2]*0.12)||5000,lt=len>=1000?len/1000+' km':len+' m';
- const sx=v[0]+24*k,sy=v[1]+v[3]-24*k;
- const sb=`<g class="scale"><rect x="${f1(sx-6*k)}" y="${f1(sy-26*k)}" width="${f1(len+12*k+textW(lt,14*k)+10*k)}" height="${f1(36*k)}" rx="${f1(3*k)}" style="fill:var(--land);fill-opacity:.82"/><path d="M${f1(sx)},${f1(sy-6*k)} V${f1(sy)} H${f1(sx+len)} V${f1(sy-6*k)} M${f1(sx+len/2)},${f1(sy-3.5*k)} V${f1(sy)}" style="fill:none;stroke:var(--ink);stroke-width:${f1(1.6*k)}"/><text x="${f1(sx+len+6*k)}" y="${f1(sy)}" style="font:400 ${f1(14*k)}px ${FONT};fill:var(--ink)">${lt}</text><path d="M${f1(sx+6*k)},${f1(sy-22*k)} l${f1(4*k)},${f1(10*k)} l${f1(-4*k)},${f1(-3*k)} l${f1(-4*k)},${f1(3*k)}z" style="fill:var(--ink)"/><text x="${f1(sx+16*k)}" y="${f1(sy-12*k)}" style="font:600 ${f1(12*k)}px ${FONT};fill:var(--ink)">N</text></g>`;
+ const sb=`<g class="scale"><rect x="${f1(sx-6*k)}" y="${f1(sy-26*k)}" width="${f1(sw)}" height="${f1(36*k)}" rx="${f1(3*k)}" style="fill:var(--land);fill-opacity:.82"/><path d="M${f1(sx)},${f1(sy-6*k)} V${f1(sy)} H${f1(sx+len)} V${f1(sy-6*k)} M${f1(sx+len/2)},${f1(sy-3.5*k)} V${f1(sy)}" style="fill:none;stroke:var(--ink);stroke-width:${f1(1.6*k)}"/><text x="${f1(sx+len+6*k)}" y="${f1(sy)}" style="font:400 ${f1(14*k)}px ${FONT};fill:var(--ink)">${lt}</text><path d="M${f1(sx+6*k)},${f1(sy-22*k)} l${f1(4*k)},${f1(10*k)} l${f1(-4*k)},${f1(-3*k)} l${f1(-4*k)},${f1(3*k)}z" style="fill:var(--ink)"/><text x="${f1(sx+16*k)}" y="${f1(sy-12*k)}" style="font:600 ${f1(12*k)}px ${FONT};fill:var(--ink)">N</text></g>`;
  svg.querySelector('g.ov').innerHTML=`<g clip-path="url(#cp-${uid})">${sl}${z.join('')}${ln.join('')}${ar.join('')}${mk.join('')}${pts.join('')}</g>${lb}${bd.join('')}${sb}`;
  if(A.hl&&performance.now()<A.hl.t)svg.querySelectorAll(`g.ov [data-n="${A.hl.n}"]`).forEach(e=>e.classList.add('hl'));
 }
@@ -258,6 +263,8 @@ const ro='ResizeObserver' in window?new ResizeObserver(es=>es.forEach(e=>{const 
 function render(svg,m,B){
  const A=prepare(svg,m,B);svg._A=A;
  interact(svg,A);drawBase(svg,A);furniture(svg,A);apply(svg,A,A.full);
+ /* su schermo stretto la tavola scorre di lato: si parte dal centro (o da m.sx, frazione 0–1) */
+ const bx=svg.closest('.mapbox');if(bx&&bx.scrollWidth>bx.clientWidth+4)bx.scrollLeft=(bx.scrollWidth-bx.clientWidth)*(m.sx!=null?m.sx:.5);
  ro&&ro.observe(svg);return A;
 }
 async function draw(svg){
