@@ -1,0 +1,17 @@
+{
+  "_doc": "Configurazione dei fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (stato attuale, con esclusioni per epoca). sl = etichette di vie: [regex sul nome nei dati, testo mostrato]. raster = fondo d'epoca da WMS IGN (solo variante B).",
+  "maps": {
+    "m1792": {
+      "era": "1791",
+      "bbox": [2.3115, 48.8360, 2.3895, 48.8730],
+      "sl": [
+        ["^rue Saint Honoré$", "rue Saint-Honoré"],
+        ["^rue Saint Antoine$", "rue Saint-Antoine"],
+        ["^grande rue du Faubourg Saint Antoine$", "rue du Faubourg-Saint-Antoine"],
+        ["^rue Saint Jacques$", "rue Saint-Jacques"],
+        ["^rue Mouffetard$", "rue Mouffetard"]
+      ],
+      "raster": "GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40"
+    }
+  }
+}
