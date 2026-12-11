@@ -1,5 +1,5 @@
 {
-  "_doc": "Percorsi delle frecce: tools/route.py --all li calcola lungo le vie dell'epoca e scrive site/js/routes.js. via: punti [lon, lat] nell'ordine ([lon, lat, 0] = in linea retta dal precedente); prefer: regex delle vie preferite; tol: semplificazione in metri. I percorsi sono plausibili ma, salvo dove il testo lo dice, le fonti non danno l'itinerario esatto delle colonne.",
+  "_doc": "Percorsi delle frecce: pave route --all li calcola lungo le vie dell'epoca e scrive site/js/routes.js. via: punti [lon, lat] nell'ordine ([lon, lat, 0] = in linea retta dal precedente); prefer: regex delle vie preferite; tol: semplificazione in metri. I percorsi sono plausibili ma, salvo dove il testo lo dice, le fonti non danno l'itinerario esatto delle colonne.",
   "m1789.invalides": {"era": "1791", "tol": 18, "prefer": "quay|pont Royal|Grenouillère|Invalides",
     "via": [[2.3512, 48.8563], [2.3410, 48.8585], [2.3304, 48.8604], [2.3294, 48.8592], [2.3135, 48.8600], [2.3128, 48.8574, 0]]},
   "m1789.bastille": {"era": "1791", "tol": 12, "prefer": "Saint Antoine",
