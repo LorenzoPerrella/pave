@@ -19,7 +19,14 @@ describe('tavole', () => {
       const withText = m.it.filter((i) => i.n != null && i.x).map((i) => i.n);
       expect(new Set(withText).size).toBe(withText.length);
       for (const n of ns) expect(withText).toContain(n);
-      if (m.phases) for (const i of m.it) if (i.ph) expect(m.phases).toContain(i.ph);
+      // ogni tavola con fasi le dichiara in ordine; ph e to sono fasi dichiarate
+      const ids = (m.phases ?? []).map((p) => (typeof p === 'string' ? p : p.id));
+      expect(new Set(ids).size).toBe(ids.length);
+      if (m.phases)
+        for (const i of m.it) {
+          if (i.ph) expect(ids).toContain(i.ph);
+          if (i.to) expect(ids).toContain(i.to);
+        }
       for (const k of m.lm ?? []) expect(PLACES).toHaveProperty(k);
       for (const i of m.it) if ((i.t === 'a' || i.t === 'r') && i.r) expect(ROUTES).toHaveProperty(i.r);
       expect(existsSync(join(WEB, 'public', 'data', 'base', `${m.base ?? id}.json`))).toBe(true);

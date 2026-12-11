@@ -20,6 +20,7 @@ export function textW(t: string, px: number, wt = 400): number {
 
 interface Badge {
   g: Geo;
+  idx: number;
   i: Item;
   sd: Side;
   np: XY | null;
@@ -27,9 +28,9 @@ interface Badge {
   onLine: boolean;
 }
 
-/** Attributi delle fasi, per l'animazione. */
-function phaseAttr(A: Atlas, i: Item): string {
-  return i.ph != null ? ` data-ph="${esc(i.ph)}" data-pi="${A.phases.indexOf(i.ph)}"` : '';
+/** Attributi delle fasi, per l'animazione: fase, indice della fase, indice dell'elemento. */
+function phaseAttr(A: Atlas, i: Item, idx: number): string {
+  return i.ph != null ? ` data-ph="${esc(i.ph)}" data-pi="${A.phases.indexOf(i.ph)}" data-i="${idx}"` : '';
 }
 
 /** Nomi delle vie: al centro del tratto visibile, se c'è posto. */
@@ -91,10 +92,12 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
     [sx - 6 * k, sy - 26 * k, sx - 6 * k + sw, sy + 12 * k],
     [box[2] - 62 * k, box[1], box[2], box[1] + 212 * k],
   ];
-  const ph = (i: Item) => phaseAttr(A, i);
+  let cur = 0;
+  const ph = (i: Item) => phaseAttr(A, i, cur);
   const around = (q: XY, a: number, b: number): Box => [q[0] - a, q[1] - a, q[0] + b, q[1] + b];
 
-  for (const g of A.items) {
+  for (const [idx, g] of A.items.entries()) {
+    cur = idx;
     const i = g.i;
     const sd = g.sd;
     const c = COL[sd];
@@ -210,6 +213,7 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
     if (i.n)
       badges.push({
         g,
+        idx,
         i,
         sd: side(i),
         np: g.np,
@@ -245,7 +249,7 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
   const putBadge = (b: Badge, q: XY) => {
     occ.push(around(q, r0 + pad, r0 + pad));
     bd.push(
-      `<g class="bdg" data-n="${b.i.n}"${ph(b.i)} tabindex="-1"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r0)}" style="fill:${COL[b.sd]};stroke:var(--land);stroke-width:${f1(2.5 * k)}"/><text x="${f1(q[0])}" y="${f1(q[1] + 5.6 * k)}" text-anchor="middle" style="font:600 ${f1(16 * k)}px ${FONT};fill:var(--land)">${b.i.n}</text></g>`,
+      `<g class="bdg" data-n="${b.i.n}"${phaseAttr(A, b.i, b.idx)} tabindex="-1"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r0)}" style="fill:${COL[b.sd]};stroke:var(--land);stroke-width:${f1(2.5 * k)}"/><text x="${f1(q[0])}" y="${f1(q[1] + 5.6 * k)}" text-anchor="middle" style="font:600 ${f1(16 * k)}px ${FONT};fill:var(--land)">${b.i.n}</text></g>`,
     );
   };
   for (const b of badges) if (b.np) putBadge(b, b.np);

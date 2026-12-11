@@ -4,7 +4,7 @@ import ROUTES from '../data/routes.gen.json';
 import { type Projector, projector } from './project';
 import type { Raster } from './raster';
 import { side } from './sides';
-import type { Anchor, BaseData, Box, Item, LonLat, MapDef, Pt, Side, View, XY } from './types';
+import type { Anchor, BaseData, Box, Item, LonLat, MapDef, Phase, Pt, Side, View, XY } from './types';
 
 /** Un elemento con la geometria proiettata. */
 export interface Geo {
@@ -44,7 +44,11 @@ export interface Atlas {
   uid: string;
   items: Geo[];
   labels: Label[];
+  /** id delle fasi, in ordine, e loro definizioni */
   phases: string[];
+  phaseDefs: Phase[];
+  /** tempo dell'animazione, 0–numero di fasi; il valore massimo è lo stato finale (tutto visibile) */
+  t: number;
   /** vista intera e vista corrente */
   full: View;
   v: View;
@@ -145,6 +149,25 @@ export function prepare(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
     labels.push({ q: P(pl), t: m.lab?.[key] ?? pl[2], a: a ?? pl[3] ?? 'e', fixed: !!a });
   }
   // fasi: m.phases se c'è, altrimenti i valori di ph nell'ordine in cui compaiono
-  const phases = m.phases ? [...m.phases] : [...new Set(m.it.map((i) => i.ph).filter((x) => x != null))];
-  return { id, m, B, P, uid, items, labels, phases, full: [...B.v], v: [...B.v], hl: null, raf: 0, hooks: [] };
+  const phaseDefs: Phase[] = m.phases
+    ? m.phases.map((p) => (typeof p === 'string' ? { id: p } : p))
+    : [...new Set(m.it.map((i) => i.ph).filter((x) => x != null))].map((id) => ({ id }));
+  const phases = phaseDefs.map((p) => p.id);
+  return {
+    id,
+    m,
+    B,
+    P,
+    uid,
+    items,
+    labels,
+    phases,
+    phaseDefs,
+    t: phases.length,
+    full: [...B.v],
+    v: [...B.v],
+    hl: null,
+    raf: 0,
+    hooks: [],
+  };
 }
