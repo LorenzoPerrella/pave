@@ -4,6 +4,8 @@
     pave shots --file                         # stesse pagine aperte da file:// (doppio clic)
     pave shots episodi/1792.html --w 1280 --themes light
     pave shots prova.html?m=m1792 --zoom 7    # una tavola, poi zoom sull'elemento 7
+    pave shots prova.html?m=d1792 --phases    # uno screenshot per fase dell'animazione
+    pave shots prova.html?m=d1792 --video     # video del player in shots/video/
     pave shots --only m1792                   # solo le figure con quella tavola
     pave shots --gal e1789 e1848g             # gallerie d'epoca e vista grande
     pave shots --compare                      # confronto in pixel con shots/ref/
@@ -182,6 +184,21 @@ def shoot_figures(pg: Page, tag: str, a: argparse.Namespace, check: bool) -> lis
             if a.plan:
                 pg.wait_for_load_state("networkidle")
             f.screenshot(path=str(OUT / f"fig-{mid}-{tag}-view.png"))
+        if a.phases and has_map:
+            n = pg.evaluate(f"ATLAS.phases({svg}).length")
+            for j in range(n if n > 1 else 0):
+                # a metà della fase: le frecce si stanno disegnando; poi la camera finisce il suo passaggio
+                pg.evaluate(f"ATLAS.anim({svg}, {j} + {a.phases_at})")
+                pg.wait_for_timeout(1300)
+                f.screenshot(path=str(OUT / f"fig-{mid}-{tag}-p{j}.png"))
+            if n > 1:
+                pg.evaluate(f"ATLAS.anim({svg}, {n})")
+                pg.wait_for_timeout(1300)
+        if a.video and has_map and pg.evaluate(f"ATLAS.phases({svg}).length") > 1:
+            n = pg.evaluate(f"ATLAS.phases({svg}).length")
+            f.scroll_into_view_if_needed()
+            f.locator(".player button[data-a=play]").click()
+            pg.wait_for_timeout(int(n * 2600 + 2500))
     if check:
         issues += pg.evaluate(OVERLAP_JS)
     return issues
@@ -230,6 +247,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--file", action="store_true", help="apre le pagine da file:// invece che in HTTP")
     ap.add_argument("--compare", action="store_true", help="confronto in pixel con shots/ref/")
     ap.add_argument("--plan", action="store_true", help="con la pianta d'epoca accesa (file con suffisso -plan)")
+    ap.add_argument("--phases", action="store_true", help="uno screenshot per fase (file -pN)")
+    ap.add_argument("--phases-at", type=float, default=0.6, help="punto della fase per --phases (0–0,999)")
+    ap.add_argument("--video", action="store_true", help="registra in shots/video/ il player di ogni tavola")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args(argv)
     if not (DIST / "index.html").exists():
@@ -245,7 +265,11 @@ def main(argv: list[str] | None = None) -> None:
                 tag = f"{w}-{th}" + ("-plan" if a.plan else "")
                 for page in pages(a.page):
                     pg = b.new_page(
-                        viewport={"width": w, "height": 900}, device_scale_factor=2 if w < 800 else 1, color_scheme=th
+                        viewport={"width": w, "height": 900},
+                        device_scale_factor=2 if w < 800 else 1,
+                        color_scheme=th,
+                        record_video_dir=str(OUT / "video") if a.video else None,
+                        record_video_size={"width": w, "height": 900} if a.video else None,
                     )
                     logs = collect_logs(pg, base)
                     pg.add_init_script(f"try{{localStorage.setItem('pave-plan','{int(a.plan)}')}}catch(e){{}}")
@@ -266,7 +290,11 @@ def main(argv: list[str] | None = None) -> None:
                     else:
                         issues += shoot_figures(pg, tag, a, check=w >= 800 and th == a.themes[0])
                     issues += [f"[{w}/{th}] {page}: {line}" for line in logs]
+                    video = pg.video
                     pg.close()
+                    if video:  # il file ha un nome casuale: lo si rinomina come gli screenshot
+                        name = stem + (f"-{page.split('m=')[1].split('&')[0]}" if "m=" in page else "")
+                        Path(video.path()).replace(OUT / "video" / f"{name}-{tag}.webm")
         b.close()
     print("\n".join(sorted(set(issues))) or "nessun problema rilevato")
     print("screenshot in", OUT)
