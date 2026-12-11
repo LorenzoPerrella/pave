@@ -52,7 +52,7 @@ known-first-party = ["pave"]
 python_version = "3.12"
 strict = true
 mypy_path = "src"
-packages = ["pave"]
+files = ["src/pave", "tests"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]

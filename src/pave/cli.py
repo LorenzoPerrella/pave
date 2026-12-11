@@ -5,6 +5,7 @@
     pave build [ID ...]     fondi delle tavole in site/data/base/
     pave route ...          percorsi lungo le vie dell'epoca (--all: site/js/routes.js)
     pave where ...          coordinate di luoghi, vie, incroci
+    pave fmt-maps           riformatta geo/maps.json
     pave images search ...  candidati su Wikimedia Commons
     pave images fetch       scarica le immagini di config/images.json e scrive i crediti
     pave shots ...          screenshot di controllo e report delle sovrapposizioni
@@ -25,6 +26,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "where": ("pave.geo.where", "trova coordinate nei dati"),
     "images search": ("pave.images.search", "cerca immagini su Commons"),
     "images fetch": ("pave.images.fetch", "scarica le immagini e scrive i crediti"),
+    "fmt-maps": ("pave.geo.mapsfmt", "riformatta geo/maps.json nel formato compatto"),
     "shots": ("pave.qa.shots", "screenshot e controlli delle tavole"),
 }
 
