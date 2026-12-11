@@ -3,6 +3,16 @@ import type { MapDef } from '../../atlas/types';
 
 export const maps = {
 m1851:{lm:['hdv','cde','bastille','fsa','stdenis','tuil','concorde','pantheon'],anc:{hdv:'s'},names:{gov:'Esercito e nuovi assi di Haussmann'},
+ phases:[
+  {id:'3 dicembre 1851'},
+  {id:'4 dicembre 1851'},
+  {id:'1849–56'},
+  {id:'1852–59'},
+  {id:'1854–58'},
+  {id:'1855–77'},
+  {id:'1857–62'},
+  {id:'1859–62'},
+ ],
  it:[
  {t:'x',s:'ins',p:[2.37760,48.85150],n:1,ph:'3 dicembre 1851',x:`3 dicembre 1851: il deputato Baudin cade su una barricata del Faubourg Saint-Antoine, all'angolo di rue Sainte-Marguerite. Gli operai non si muovono.`},
  {t:'x',s:'gov',p:[2.34400,48.87140],n:2,ph:'4 dicembre 1851',x:`4 dicembre: sui boulevard Montmartre e Poissonnière la truppa spara sulla folla e sulle facciate. Da circa cento a diverse centinaia di morti a seconda delle fonti, in gran parte passanti. Parigi non insorge.`},
