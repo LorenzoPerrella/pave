@@ -1,11 +1,7 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["osmium>=4", "shapely>=2"]
-# ///
 """Estrae dagli estratti OSM (BBBike, file .osm.pbf in geo/raw/osm) gli strati che servono
 alle tavole, in GeoJSON a una feature per riga (lon/lat).
 
-    uv run tools/osm_extract.py paris        # o berlin, vienna
+    pave osm paris        # o berlin, vienna
 
 Output in geo/raw/osm/<città>_<strato>.geojsonl:
   highways  vie con nome e classe
@@ -16,13 +12,12 @@ Output in geo/raw/osm/<città>_<strato>.geojsonl:
 """
 import json
 import sys
-from pathlib import Path
 
 import osmium
 import shapely
 from shapely import wkb
 
-RAW = Path(__file__).resolve().parent.parent / "geo" / "raw" / "osm"
+from pave.paths import OSM as RAW
 
 BOX = {  # lon_min, lat_min, lon_max, lat_max
     "paris": (2.10, 48.70, 2.60, 48.96),
@@ -40,7 +35,7 @@ NAMED_KEYS = ("building", "amenity", "tourism", "historic", "place", "railway", 
               "public_transport", "man_made", "office", "government", "highway", "bridge")
 
 
-def main(city: str):
+def extract(city: str):
     box = BOX[city]
     src = RAW / PBF[city]
     inbox = lambda x, y: box[0] <= x <= box[2] and box[1] <= y <= box[3]
@@ -112,6 +107,11 @@ def _kind(t):
     return ""
 
 
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    for c in argv or ["paris"]:
+        extract(c)
+
+
 if __name__ == "__main__":
-    for c in sys.argv[1:] or ["paris"]:
-        main(c)
+    main()

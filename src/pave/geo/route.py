@@ -1,12 +1,8 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["shapely>=2", "pyproj>=3", "requests>=2"]
-# ///
 """Percorso lungo le vie di un'epoca, per le frecce delle tavole.
 
-    uv run tools/route.py 1791 2.3860,48.8497 2.3523,48.8562 2.3342,48.8616
-    uv run tools/route.py osm1944 2.3567,48.8186 2.3522,48.8564 --tol 20 --prefer "Avenue d'Italie|quai"
-    uv run tools/route.py --all          # tutti i percorsi di geo/routes.json -> site/js/routes.js
+    pave route 1791 2.3860,48.8497 2.3523,48.8562 2.3342,48.8616
+    pave route osm1944 2.3567,48.8186 2.3522,48.8564 --tol 20 --prefer "Avenue d'Italie|quai"
+    pave route --all          # tutti i percorsi di geo/routes.json -> site/js/routes.js
 
 In geo/routes.json ogni percorso ha: era, via (punti [lon, lat] nell'ordine; [lon, lat, 0] = arrivo in
 linea retta dal punto precedente, dove i dati non collegano due vie), tol (metri, facoltativo),
@@ -20,14 +16,13 @@ la lista [lon, lat] da incollare in js/maps.js, più i nomi delle vie percorse.
 import argparse
 import heapq
 import sys
-from pathlib import Path
 
 import shapely
 from shapely.ops import unary_union
 
-sys.path.insert(0, str(Path(__file__).parent))
-from build_geo import cached, era  # noqa: E402
-from geo_common import PARIS  # noqa: E402
+from pave.geo.build import cached, era
+from pave.geo.proj import PARIS
+from pave.paths import GEO, JS
 
 
 def graph(era_key):
@@ -135,11 +130,11 @@ def route(era_key, via, tol=12, prefer=None, quiet=False):
     return ll, seq, line.length
 
 
-def main():
+def main(argv=None):
     import json
-    if "--all" in sys.argv:
-        root = Path(__file__).resolve().parent.parent
-        cfg = json.loads((root / "geo" / "routes.json").read_text())
+    argv = sys.argv[1:] if argv is None else argv
+    if "--all" in argv:
+        cfg = json.loads((GEO / "routes.json").read_text())
         out = {}
         for k, r in cfg.items():
             if k.startswith("_"):
@@ -151,16 +146,16 @@ def main():
                 continue
             out[k] = ll
             print(f"{k}: {L:.0f} m, {len(ll)} punti: " + " > ".join(seq[:14]) + (" …" if len(seq) > 14 else ""))
-        js = ("/* Generato da tools/route.py --all a partire da geo/routes.json: percorsi lungo le vie dell'epoca. */\n"
+        js = ("/* Generato da pave route --all a partire da geo/routes.json: percorsi lungo le vie dell'epoca. */\n"
               "self.ROUTES={\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in out.items()) + "\n};\n")
-        (root / "site" / "js" / "routes.js").write_text(js)
+        (JS / "routes.js").write_text(js)
         return
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(prog="pave route")
     ap.add_argument("era")
     ap.add_argument("pts", nargs="+", help="lon,lat")
     ap.add_argument("--tol", type=float, default=12)
     ap.add_argument("--prefer", default=None)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     ll, seq, L = route(a.era, [tuple(map(float, p.split(","))) for p in a.pts], a.tol, a.prefer)  # lon,lat[,0]
     print(json.dumps(ll, separators=(",", ":")))
     print(f"# {L:.0f} m, {len(ll)} punti: " + " > ".join(seq), file=sys.stderr)

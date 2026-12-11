@@ -1,15 +1,11 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["shapely>=2", "pyproj>=3", "requests>=2"]
-# ///
 """Costruisce i fondi delle tavole: site/data/base/<id>.json
 
-    uv run tools/build_geo.py            # tutte le tavole di geo/maps.json
-    uv run tools/build_geo.py m1792      # solo alcune
-    uv run tools/build_geo.py --debug    # scarica anche il Plan IGN attuale per site/debug.html
+    pave build            # tutte le tavole di geo/maps.json
+    pave build m1792      # solo alcune
+    pave build --debug    # scarica anche il Plan IGN attuale per site/debug.html
 
 Per ogni tavola: Senna e acque, ponti, isolati, parchi, mura, strade fuori città, etichette di vie,
-tutto proiettato (metri, equirettangolare locale, vedi geo_common.Proj), ritagliato alla bbox
+tutto proiettato (metri, equirettangolare locale, vedi pave.geo.proj.Proj), ritagliato alla bbox
 e semplificato in proporzione alla scala.
 
 Epoche:
@@ -25,21 +21,18 @@ import json
 import pickle
 import re
 import sys
-from pathlib import Path
 
 import requests
 import shapely
 from shapely.geometry import Polygon, shape
 from shapely.ops import linemerge, unary_union
 
-sys.path.insert(0, str(Path(__file__).parent))
-from geo_common import ALPAGE, BERLIN, OSM, PARIS, RAW, ROOT, SITE, VIENNA, read_gpkg, svg_path  # noqa: E402
+from pave.geo.gpkg import read_gpkg
+from pave.geo.proj import BERLIN, PARIS, VIENNA
+from pave.geo.svg import svg_path
+from pave.paths import ALPAGE, BASES, CACHE, GEO, OSM, SITE, UA
 
-CACHE = RAW / "cache"
-CACHE.mkdir(parents=True, exist_ok=True)
-OUT = SITE / "data" / "base"
-OUT.mkdir(parents=True, exist_ok=True)
-UA = {"User-Agent": "paris-atlas-build/1.0 (historical atlas; offline build)"}
+OUT = BASES
 
 ATTR = {
     "1791": "isolati, vie e acque 1791: ALPAGE (P. Rouet, L. Hermenault), ODbL; mura: ALPAGE (A.-L. Bethe et al.)",
@@ -60,6 +53,7 @@ def norm(s):
 
 
 def cached(name, fn):
+    CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / f"{name}.pkl"
     if f.exists():
         return pickle.loads(f.read_bytes())
@@ -437,6 +431,7 @@ def build(mid, cfg, debug=False):
     src = ATTR[cfg["era"]] + ("; " + ATTR_THIERS if "wallt" in L and paris else "")
     out = {"id": mid, "c": [proj.lon0, proj.lat0], "v": [round(x0, 1), round(y0, 1), round(W, 1), round(H, 1)],
            "era": cfg["era"], "year": year, "L": L, "S": S, "src": src[0].upper() + src[1:]}
+    OUT.mkdir(parents=True, exist_ok=True)
     f = OUT / f"{mid}.json"
     f.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{mid}: {round(W)}×{round(H)} m, tol {tol:.2f} m, {f.stat().st_size // 1024} KB")
@@ -454,19 +449,20 @@ def fetch_raster(mid, layer, bbox, xywh, folder, px=2000):
     folder.mkdir(parents=True, exist_ok=True)
     f = folder / f"{mid}.jpg"
     if not f.exists():
-        r = requests.get(url, headers=UA, timeout=180)
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=180)
         r.raise_for_status()
         f.write_bytes(r.content)
     return f
 
 
-def main(args):
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
     debug = "--debug" in args
     ids = [a for a in args if not a.startswith("--")]
-    cfg = json.loads((ROOT / "geo" / "maps.json").read_text())["maps"]
+    cfg = json.loads((GEO / "maps.json").read_text())["maps"]
     for mid in ids or cfg:
         build(mid, cfg[mid], debug)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

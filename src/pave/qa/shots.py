@@ -1,14 +1,10 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["playwright>=1.40"]
-# ///
 """Screenshot delle tavole e controlli automatici.
 
-    uv run tools/shots.py                       # index.html, tutte le .fig, 1280 e 390 px, chiaro e scuro
-    uv run tools/shots.py prova.html --w 1280 --themes light --zoom 7
-    uv run tools/shots.py debug.html --w 1400 --themes light   # fondo sopra il Plan IGN attuale
-    uv run tools/shots.py --only m1792          # solo le figure che contengono quella tavola
-    uv run tools/shots.py --gal e1789 e1848g     # gallerie d'epoca e vista grande
+    pave shots                       # index.html, tutte le .fig, 1280 e 390 px, chiaro e scuro
+    pave shots prova.html --w 1280 --themes light --zoom 7
+    pave shots debug.html --w 1400 --themes light   # fondo sopra il Plan IGN attuale
+    pave shots --only m1792          # solo le figure che contengono quella tavola
+    pave shots --gal e1789 e1848g     # gallerie d'epoca e vista grande
 
 Serve site/ con un server locale che invia una CSP simile a quella di claude.ai, così risorse
 esterne non ammesse falliscono come nell'artifact. Scrive le immagini in shots/ e stampa:
@@ -24,9 +20,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
-OUT = ROOT / "shots"
+from pave.paths import SHOTS as OUT
+from pave.paths import SITE
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; "
        "img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'")
@@ -67,8 +62,8 @@ OVERLAP_JS = r"""
 """
 
 
-def main():
-    ap = argparse.ArgumentParser()
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="pave shots")
     ap.add_argument("page", nargs="?", default="index.html")
     ap.add_argument("--w", type=int, nargs="*", default=[1280, 390])
     ap.add_argument("--themes", nargs="*", default=["light", "dark"])
@@ -78,7 +73,7 @@ def main():
     ap.add_argument("--view", default=None, help="zoom su una bbox lon/lat: ovest,sud,est,nord")
     ap.add_argument("--gal", nargs="*", default=None, help="screenshot delle gallerie (tutte, o le sezioni indicate) e della vista grande")
     ap.add_argument("--port", type=int, default=8765)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     OUT.mkdir(exist_ok=True)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", a.port), functools.partial(H, directory=str(SITE)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()

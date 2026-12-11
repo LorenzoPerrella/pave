@@ -1,14 +1,10 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["shapely>=2", "pyproj>=3"]
-# ///
 """Aiuto per scrivere le tavole: trova coordinate reali nei dati.
 
-    uv run tools/where.py name "Hôtel de Ville"            # luoghi OSM con quel nome (regex)
-    uv run tools/where.py street "Saint-Antoine" --era 1791  # vie (1791 | 1830 | osm)
-    uv run tools/where.py x "Saint-Honoré" "Échelle" --era 1791   # incrocio tra due vie
-    uv run tools/where.py near 2.3325 48.8625 --era 1791     # vie entro 60 m da un punto
-    uv run tools/where.py bar "^rue Saint Denis$" 0.2 0.5 0.8 --era 1830 --box 2.34,48.85,2.36,48.87
+    pave where name "Hôtel de Ville"            # luoghi OSM con quel nome (regex)
+    pave where street "Saint-Antoine" --era 1791  # vie (1791 | 1830 | osm)
+    pave where x "Saint-Honoré" "Échelle" --era 1791   # incrocio tra due vie
+    pave where near 2.3325 48.8625 --era 1791     # vie entro 60 m da un punto
+    pave where bar "^rue Saint Denis$" 0.2 0.5 0.8 --era 1830 --box 2.34,48.85,2.36,48.87
                                    # barricate: punti lungo la via (frazioni) con l'angolo di traverso, [lon,lat,angolo]
 
 Le coordinate sono stampate come [lon, lat] con 5 decimali (circa 1 m).
@@ -16,15 +12,14 @@ Le coordinate sono stampate come [lon, lat] con 5 decimali (circa 1 m).
 import argparse
 import json
 import re
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-import shapely  # noqa: E402
-from shapely.geometry import shape  # noqa: E402
-from shapely.ops import linemerge, unary_union  # noqa: E402
+import shapely
+from shapely.geometry import shape
+from shapely.ops import linemerge, unary_union
 
-from geo_common import ALPAGE, OSM, PARIS, read_gpkg  # noqa: E402
+from pave.geo.gpkg import read_gpkg
+from pave.geo.proj import PARIS
+from pave.paths import ALPAGE, OSM
 
 
 def streets(era: str, city: str = "paris"):
@@ -49,14 +44,14 @@ def fmt(x, y):
     return f"[{x:.5f},{y:.5f}]"
 
 
-def main():
-    ap = argparse.ArgumentParser()
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="pave where")
     ap.add_argument("cmd")
     ap.add_argument("args", nargs="*")
     ap.add_argument("--era", default="osm")
     ap.add_argument("--city", default="paris")
     ap.add_argument("--box", default=None, help="ovest,sud,est,nord: considera solo questo riquadro")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     if a.cmd == "name":
         with open(OSM / f"{a.city}_named.geojsonl") as f:
             rows = [json.loads(l) for l in f]

@@ -1,11 +1,7 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["requests", "pillow"]
-# ///
-"""Scarica da Wikimedia Commons le immagini d'epoca elencate in tools/images.json.
+"""Scarica da Wikimedia Commons le immagini d'epoca elencate in config/images.json.
 
-    uv run tools/fetch_images.py            # scarica quelle mancanti e riscrive i crediti
-    uv run tools/fetch_images.py --force    # riscarica tutto
+    pave images fetch            # scarica quelle mancanti e riscrive i crediti
+    pave images fetch --force    # riscarica tutto
 
 Per ogni immagine:
   - geo/raw/img/<id>.<ext>   copia scaricata (miniatura Commons da 1920 px, ignorata da git)
@@ -27,11 +23,14 @@ from pathlib import Path
 import requests
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "geo" / "raw" / "img"
-OUT = ROOT / "site" / "img"
+from pave.paths import UA as UA_STR
+
+from pave.paths import CONFIG, IMG, JS, LICENSES, RAW_IMG
+
+RAW = RAW_IMG
+OUT = IMG
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "parigi-in-armi-atlas/1.0 (build script locale)"}
+UA = {"User-Agent": UA_STR}
 OK = re.compile(r"^(Public domain|PD\b|CC0|CC BY(-SA)? [\d.]+)", re.I)
 BIG, TH_H, TH_WMAX = 1600, 520, 1300
 Image.MAX_IMAGE_PIXELS = 200_000_000
@@ -92,7 +91,7 @@ def write_licenses(credits: list) -> None:
     """LICENSES/IMMAGINI.md: un elenco leggibile dei crediti, generato da credits.json."""
     rows = ["# Immagini d'epoca",
             "",
-            "Generato da `tools/fetch_images.py` a partire da `site/img/credits.json`: non modificarlo a mano.",
+            "Generato da `pave images fetch` a partire da `site/img/credits.json`: non modificarlo a mano.",
             "In `site/img/` ci sono copie ridotte dei file di Wikimedia Commons; la pagina di ciascun file",
             "riporta la descrizione completa, la collezione e lo stato dei diritti.",
             "",
@@ -101,13 +100,13 @@ def write_licenses(credits: list) -> None:
     cell = lambda v: str(v or "").replace("|", "\\|").replace("\n", " ")
     for c in credits:
         rows.append(f"| `{c['id']}.jpg` | {c['sec']} | {cell(c['by'])} | {cell(c['date'])} | {cell(c['lic'])} | [pagina]({c['page']}) |")
-    d = ROOT / "LICENSES"
-    d.mkdir(exist_ok=True)
-    (d / "IMMAGINI.md").write_text("\n".join(rows) + "\n")
+    LICENSES.mkdir(exist_ok=True)
+    (LICENSES / "IMMAGINI.md").write_text("\n".join(rows) + "\n")
 
 
-def main(force: bool) -> None:
-    man = json.loads((ROOT / "tools" / "images.json").read_text())["images"]
+def main(argv=None) -> None:
+    force = "--force" in (sys.argv[1:] if argv is None else argv)
+    man = json.loads((CONFIG / "images.json").read_text())["images"]
     RAW.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     meta = info([m["file"] for m in man])
@@ -164,10 +163,10 @@ def main(force: bool) -> None:
             "th": f"img/{m['id']}-t.jpg", "tw": tw, "thh": thh})
         print(f"{m['id']:24} {lic:18} {bw}×{bh}  {big.stat().st_size // 1024} KB + {th.stat().st_size // 1024} KB", flush=True)
     (OUT / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=1) + "\n")
-    js = "/* generato da tools/fetch_images.py: immagini d'epoca da Wikimedia Commons, con crediti */\nself.IMAGES=" + json.dumps(
+    js = "/* generato da pave images fetch: immagini d'epoca da Wikimedia Commons, con crediti */\nself.IMAGES=" + json.dumps(
         [{k: c[k] for k in ("id", "sec", "cap", "by", "date", "lic", "licUrl", "page", "src", "w", "h", "th", "tw", "thh")} for c in credits],
         ensure_ascii=False, separators=(",", ":")) + ";\n"
-    (ROOT / "site" / "js" / "images.js").write_text(js)
+    (JS / "images.js").write_text(js)
     write_licenses(credits)
     tot = sum(f.stat().st_size for f in OUT.glob("*.jpg"))
     print(f"\n{len(credits)} immagini, {tot / 1e6:.1f} MB in site/img")
@@ -178,4 +177,4 @@ def main(force: bool) -> None:
 
 
 if __name__ == "__main__":
-    main("--force" in sys.argv)
+    main()

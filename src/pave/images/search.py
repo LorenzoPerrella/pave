@@ -1,14 +1,10 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["requests"]
-# ///
 """Cerca immagini su Wikimedia Commons e stampa i candidati con licenza, autore, data e dimensioni.
 
-    uv run tools/commons_search.py "Prise de la Bastille Houël" ["altra ricerca" ...]
-    uv run tools/commons_search.py --file "File:Prise de la Bastille.jpg"
-    uv run tools/commons_search.py --cat "Category:May 1968 events in France"
+    pave images search "Prise de la Bastille Houël" ["altra ricerca" ...]
+    pave images search --file "File:Prise de la Bastille.jpg"
+    pave images search --cat "Category:May 1968 events in France"
 
-Serve a scegliere a mano le opere da mettere in tools/images.json; il download lo fa fetch_images.py.
+Serve a scegliere a mano le opere da mettere in config/images.json; il download lo fa `pave images fetch`.
 """
 import re
 import sys
@@ -16,8 +12,10 @@ import time
 
 import requests
 
+from pave.paths import UA as UA_STR
+
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "parigi-in-armi-atlas/1.0 (build script locale)"}
+UA = {"User-Agent": UA_STR}
 OK = re.compile(r"^(Public domain|PD|CC0|CC BY(-SA)? [\d.]+|CC-BY(-SA)?-[\d.]+)", re.I)
 
 
@@ -51,7 +49,8 @@ def show(pages: dict) -> None:
         print(f"{flag} {p['title']}\n     {ii['width']}×{ii['height']}  {lic}  | {md.get('Artist', '')[:70]} | {md.get('DateTimeOriginal', '')[:40]}\n     {md.get('ImageDescription', '')[:160]}")
 
 
-def main(argv: list[str]) -> None:
+def main(argv: list[str] | None = None) -> None:
+    argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "--cat":  # file di una categoria: --cat "Category:..."
         for c in argv[1:]:
             print(f"\n=== {c}")
@@ -70,4 +69,4 @@ def main(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()
