@@ -21,7 +21,7 @@ d1968:{lm:['sorbonne','pantheon','lux','rostand'],anc:{rostand:'w',sorbonne:'n'}
  {t:'p',s:'ins',at:'sorbonne',n:3,ph:'10 maggio, notte',x:`Nella notte il rettore Roche riceve una delegazione con Cohn-Bendit, Geismar e Sauvageot: chiedono la riapertura della Sorbona, il ritiro della polizia, la liberazione dei condannati del 3 maggio. Non c'è accordo.`},
  {t:'a',s:'gov',p:[[2.33980,48.84740],[2.34098,48.84638],[2.34187,48.84468],[2.34273,48.84298]],n:4,ph:'11 maggio, 2–6',x:`Poco dopo le 2 arriva l'ordine di sgomberare. CRS e gendarmi mobili attaccano da place Edmond-Rostand lungo rue Gay-Lussac e dal lato di rue Saint-Jacques e rue d'Ulm, con granate lacrimogene e offensive; le barricate cadono una per una, diverse in fiamme. Verso le 6 è finita.`},
  {t:'a',s:'gov',p:[[2.34560,48.84650],[2.34330,48.84660],[2.34260,48.84530],[2.34180,48.84360]],ph:'11 maggio, 2–6'},
- {t:'a',s:'gov',p:[[2.34620,48.84700],[2.34600,48.84560],[2.34540,48.84420],[2.34380,48.84330]],ph:'11 maggio, 3–6'},
+ {t:'a',s:'gov',p:[[2.34620,48.84700],[2.34589,48.84569],[2.34470,48.84340],[2.34359,48.84127],[2.34316,48.84212]],ph:'11 maggio, 3–6'},  // giù per rue d'Ulm, poi su per rue Gay-Lussac dal fondo
  {t:'f',p:[[2.34144,48.84553],[2.34230,48.84383],[2.34316,48.84212]],n:5,ph:'11 maggio',x:`All'alba: 367 feriti ricoverati (251 tra le forze dell'ordine), centinaia di feriti lievi, circa 460 fermati, 60 auto bruciate e più di cento danneggiate. Nessun morto. L'indignazione per la violenza della polizia porta i sindacati a proclamare lo sciopero generale per il 13 maggio.`}
  ]},
 } satisfies Record<string, MapDef>;
