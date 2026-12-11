@@ -273,10 +273,14 @@ def main(argv: list[str] | None = None) -> None:
                     )
                     logs = collect_logs(pg, base)
                     pg.add_init_script(f"try{{localStorage.setItem('pave-plan','{int(a.plan)}')}}catch(e){{}}")
+                    pg.add_init_script("window.PAVE_STATIC = true")
                     pg.goto(f"{base}/{page}", wait_until="load")
                     pg.evaluate(f"document.documentElement.dataset.theme='{th}'")
                     if not a.full:  # la barra fissa in alto coprirebbe la cima delle figure
-                        pg.add_style_tag(content=".top{position:static!important}")
+                        pg.add_style_tag(
+                            content=".top,.fig.scrolly>div:first-child{position:static!important}"
+                            ".fig.scrolly .mapwrap{position:relative!important}"
+                        )
                     missing = pg.evaluate(READY_JS)
                     issues += [f"[{w}/{th}] {page}: tavola non disegnata: {m}" for m in missing]
                     pg.wait_for_timeout(300)

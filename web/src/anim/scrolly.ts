@@ -15,7 +15,7 @@ export function initScrolly(svg: SVGSVGElement, P: Player): void {
       for (const e of es) {
         if (!e.isIntersecting) continue;
         const li = e.target as HTMLElement;
-        if (li === cur) continue;
+        if (li === cur || window.PAVE_STATIC) continue;
         cur = li;
         for (const x of items) x.classList.toggle('step', x === li);
         P.goTo(Number(li.dataset.pi), true);
@@ -25,4 +25,11 @@ export function initScrolly(svg: SVGSVGElement, P: Player): void {
     { rootMargin: matchMedia('(max-width: 900px)').matches ? '-55% 0px -40% 0px' : '-45% 0px -50% 0px' },
   );
   for (const li of items) io.observe(li);
+}
+
+declare global {
+  interface Window {
+    /** gli screenshot di pave shots fotografano lo stato finale: lo scrollytelling non scatta */
+    PAVE_STATIC?: boolean;
+  }
 }

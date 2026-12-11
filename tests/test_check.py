@@ -45,10 +45,17 @@ def test_anachronism_and_phase_year() -> None:
     span = {"new": [1850, 2100]}
     assert codes({"lm": ["new"], "it": []}, span) == ["anacronismo"]
     # l'anno nella fase giustifica il luogo
-    m = {"it": [{"t": "p", "p": [2.34, 48.86], "at": "new", "ph": "giugno 1851"}]}
+    m = {"phases": ["giugno 1851"], "it": [{"t": "p", "p": [2.34, 48.86], "at": "new", "ph": "giugno 1851"}]}
     assert codes(m, span) == []
     # anche un'etichetta propria della tavola
     assert codes({"lm": ["new"], "lab": {"new": "Futuro"}, "it": []}, span) == []
+
+
+def test_phases_must_be_declared() -> None:
+    m = {"it": [{"t": "x", "p": [2.35, 48.86], "n": 1, "x": "a", "ph": "28 luglio"}]}
+    assert codes(m) == ["fasi"]
+    m = {"phases": [{"id": "28 luglio", "v": [2.40, 48.80, 2.50, 48.90]}], "it": m["it"]}
+    assert codes(m) == ["fasi"]  # inquadratura fuori dalla tavola
 
 
 def test_years_in() -> None:

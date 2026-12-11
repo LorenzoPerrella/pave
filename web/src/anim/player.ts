@@ -54,6 +54,8 @@ export function initPlayer(svg: SVGSVGElement, A: Atlas): Player | null {
   let follow = true;
   let raf = 0;
   let last = 0;
+  /** orologio della riproduzione: con il movimento ridotto la tavola mostra la fase intera, l'orologio avanza */
+  let clock = A.t;
   /** passaggio animato in corso: da t0 a t1 */
   let go: { t0: number; t1: number; s: number } | null = null;
 
@@ -81,6 +83,7 @@ export function initPlayer(svg: SVGSVGElement, A: Atlas): Player | null {
   };
   /** imposta il tempo; la camera si muove quando cambia la fase */
   const setT = (t: number) => {
+    clock = t;
     const before = phaseAt(A.t, n);
     const shown = reduceMotion.matches && t < n ? endOf(Math.floor(t)) : t;
     applyState(svg, A, Math.min(n, Math.max(0, shown)));
@@ -96,7 +99,7 @@ export function initPlayer(svg: SVGSVGElement, A: Atlas): Player | null {
       setT(go.t0 + (go.t1 - go.t0) * u);
       if (u >= 1) go = null;
     } else if (playing) {
-      const t = A.t + (dt * speed) / PHASE_MS;
+      const t = clock + (dt * speed) / PHASE_MS;
       if (t >= n) {
         playing = false;
         setT(n);
@@ -113,7 +116,7 @@ export function initPlayer(svg: SVGSVGElement, A: Atlas): Player | null {
     bar,
     play() {
       go = null;
-      if (phaseAt(A.t, n) < 0 || A.t >= n - 0.001) setT(0);
+      if (phaseAt(clock, n) < 0 || clock >= n - 0.001) setT(0);
       playing = true;
       ui();
       run();
