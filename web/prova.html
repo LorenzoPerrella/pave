@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova delle tavole · Pavé</title>
+<meta name="robots" content="noindex">
+<!--pave:head-->
+<script type="module" src="/src/main.ts"></script>
+<style>
+body{padding:32px max(5vw,16px)}
+h1{font-size:30px;margin:0 0 8px}
+.fig h2{font:600 20px/1.3 "IBM Plex Sans Condensed",sans-serif;margin:0 0 10px}
+.fig{margin:28px auto 0;max-width:1180px}
+</style>
+</head>
+<body data-page="prova">
+<h1>Prova delle tavole</h1>
+<script>/* ?m=id1,id2 per vedere altre tavole */
+for(const id of (new URLSearchParams(location.search).get('m')||'m1792').split(','))
+ document.write(`<section class="fig"><div><h2>${id}</h2><div class="mapbox"><svg class="map" data-map="${id}"></svg></div></div><div><div class="legend" data-legend></div><ol class="key" data-key></ol></div></section>`);
+</script>
+</body>
+</html>
