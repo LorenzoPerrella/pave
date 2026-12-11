@@ -1,0 +1,259 @@
+/* Variabili di colore e stili delle tavole, condivisi da tutte le pagine. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111215);
+  --ink: light-dark(#17171b, #ecebe6);
+  --mute: light-dark(#5b5b64, #a6a6ae);
+  --rule: light-dark(#e4e2dc, #2b2d32);
+  --tint: light-dark(#f6f5f1, #17191d);
+  --land: light-dark(#f3f1ea, #1b1d22);
+  --block: light-dark(#dcd5c6, #2c2f36);
+  --green: light-dark(#d3dcc0, #25302a);
+  --water: light-dark(#a9c9e0, #284660);
+  --street: light-dark(#d6cfbf, #3a3d45);
+  --rail: light-dark(#9a9488, #6d6a64);
+  --wall: light-dark(#7d766a, #8d877e);
+  --ins: light-dark(#c8102e, #ff6b7d);
+  --gov: light-dark(#1d3f91, #88a8ff);
+  --def: light-dark(#b06d05, #f2b552);
+  --rgt: light-dark(#6b4a1f, #d3a970);
+  --ger: light-dark(#3b3e44, #c5c8ce);
+  --all: light-dark(#0b7a75, #52cbc3);
+  --fire: #e8590c;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* contenitore: su telefono la mappa scorre di lato; i controlli dello zoom restano fermi nell'angolo */
+.mapwrap {
+  position: relative;
+}
+.mapbox {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--land);
+}
+svg.map {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+  touch-action: pan-x pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+svg.map.zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+svg.map.drag {
+  cursor: grabbing;
+}
+svg.map:focus {
+  outline: none;
+}
+svg.map:focus-visible {
+  outline: 2px solid var(--gov);
+  outline-offset: -2px;
+}
+svg .h {
+  paint-order: stroke;
+  stroke: var(--land);
+  stroke-linejoin: round;
+}
+
+/* fondo: i tratti non si ingrossano con lo zoom */
+.b-land {
+  fill: var(--land);
+}
+.b-water {
+  fill: var(--water);
+}
+.b-block {
+  fill: var(--block);
+}
+.b-bridges {
+  fill: var(--land);
+}
+.b-green {
+  fill: var(--green);
+}
+.b-road {
+  fill: none;
+  stroke: var(--street);
+  stroke-width: 1.15px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.b-rail {
+  fill: none;
+  stroke: var(--rail);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+  vector-effect: non-scaling-stroke;
+}
+.b-wall {
+  fill: var(--wall);
+  stroke: var(--wall);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.b-wallt {
+  fill: none;
+  stroke: var(--wall);
+  stroke-width: 2.6px;
+  stroke-dasharray: 9 5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.b-fort {
+  fill: var(--wall);
+}
+.b-sname {
+  fill: var(--mute);
+  letter-spacing: 0.02em;
+}
+
+/* controlli dello zoom */
+.zctl {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2;
+}
+.zctl button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--land) 90%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.zctl button:hover:not(:disabled) {
+  background: var(--tint);
+  border-color: var(--mute);
+}
+.zctl button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.zctl button:focus-visible {
+  outline: 2px solid var(--gov);
+  outline-offset: 1px;
+}
+.zctl svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zhint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  font:
+    600 16px "IBM Plex Sans Condensed",
+    sans-serif;
+  color: #fff;
+  background: rgb(0 0 0 / 0.42);
+  border-radius: 6px;
+  z-index: 1;
+}
+.zhint.on {
+  opacity: 1;
+}
+
+/* schermo intero (dentro la pagina, senza Fullscreen API) */
+.mapwrap.big {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--land);
+}
+.mapwrap.big .mapbox {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.mapwrap.big svg.map {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+.mapwrap.big .zctl {
+  top: 12px;
+  right: 12px;
+}
+html.mapbig,
+html.mapbig body {
+  overflow: hidden;
+}
+
+/* evidenza: voce della chiave cliccata e numero cliccato */
+svg .hl {
+  animation: hl 0.45s ease-in-out 6 alternate;
+}
+@keyframes hl {
+  to {
+    opacity: 0.15;
+  }
+}
+.key li[data-n] {
+  cursor: pointer;
+  border-radius: 5px;
+  margin-left: -4px;
+  padding: 2px 4px;
+  transition: background 0.2s;
+}
+.key li[data-n]:hover {
+  background: var(--tint);
+}
+.key li[data-n]:focus-visible {
+  outline: 2px solid var(--gov);
+  outline-offset: 1px;
+}
+.key li.hl {
+  background: color-mix(in srgb, var(--def) 22%, transparent);
+}
+svg .bdg {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  svg .hl {
+    animation: none;
+    filter: drop-shadow(0 0 3px var(--def));
+  }
+}
+
+.mapsrc {
+  font:
+    13px / 1.4 "IBM Plex Sans Condensed",
+    "Arial Narrow",
+    sans-serif;
+  color: var(--mute);
+  margin: 6px 0 0;
+  max-width: none;
+}

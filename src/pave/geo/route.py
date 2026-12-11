@@ -2,7 +2,7 @@
 
     pave route 1791 2.3860,48.8497 2.3523,48.8562 2.3342,48.8616
     pave route osm1944 2.3567,48.8186 2.3522,48.8564 --tol 20 --prefer "Avenue d'Italie|quai"
-    pave route --all          # tutti i percorsi di geo/routes.json -> site/js/routes.js
+    pave route --all          # tutti i percorsi di geo/routes.json -> web/src/data/routes.gen.json
 
 In geo/routes.json ogni percorso ha: era, via (punti [lon, lat] nell'ordine; [lon, lat, 0] = arrivo in
 linea retta dal punto precedente, dove i dati non collegano due vie), tol (metri, facoltativo),
@@ -11,7 +11,7 @@ prefer (regex: le vie con quel nome costano un terzo, per restare sugli assi pri
 Calcola il cammino più breve sulla rete delle vie dell'epoca (1791: ALPAGE da Verniquet;
 1830: catasto Vasserot; osmANNO: OpenStreetMap con le esclusioni per quell'anno) passando
 per i punti dati, nell'ordine. Semplifica il tracciato (Douglas-Peucker, --tol metri) e stampa
-la lista [lon, lat] da incollare in js/maps.js, più i nomi delle vie percorse.
+la lista [lon, lat] da incollare in una tavola (web/src/data/maps), più i nomi delle vie percorse.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from shapely.ops import unary_union
 from pave.geo.build import cached, era, geoms
 from pave.geo.proj import PARIS
 from pave.geo.types import XY, Geom
-from pave.paths import GEO, JS
+from pave.paths import DATA, GEO
 
 type Node = tuple[float, float]
 type Adjacency = dict[Node, list[tuple[Node, float]]]
@@ -179,7 +179,7 @@ def route(
 
 
 def route_all() -> None:
-    """Tutti i percorsi di geo/routes.json -> site/js/routes.js."""
+    """Tutti i percorsi di geo/routes.json -> web/src/data/routes.gen.json."""
     cfg = json.loads((GEO / "routes.json").read_text())
     out: dict[str, list[list[float]]] = {}
     for k, r in cfg.items():
@@ -193,12 +193,13 @@ def route_all() -> None:
         out[k] = ll
         more = " …" if len(seq) > 14 else ""
         print(f"{k}: {length:.0f} m, {len(ll)} punti: " + " > ".join(seq[:14]) + more)
+    write_routes(out)
+
+
+def write_routes(out: dict[str, list[list[float]]]) -> None:
+    """web/src/data/routes.gen.json: un percorso per riga, per avere diff leggibili."""
     body = ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in out.items())
-    js = (
-        "/* Generato da pave route --all a partire da geo/routes.json: percorsi lungo le vie dell'epoca. */\n"
-        "self.ROUTES={\n" + body + "\n};\n"
-    )
-    (JS / "routes.js").write_text(js)
+    (DATA / "routes.gen.json").write_text("{\n" + body + "\n}\n")
 
 
 def main(argv: list[str] | None = None) -> None:

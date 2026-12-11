@@ -1,40 +1,41 @@
-# Parigi in armi, 1789–1968
+# Pavé, atlante delle insurrezioni urbane
 
-Un atlante illustrato, in italiano, delle insurrezioni di Parigi dal 1789 al 1968, con un
-confronto con Berlino e Vienna nel 1848. Si concentra sugli aspetti tattici e militari: chi aveva
-le armi, chi passò dall'altra parte, dove si combatté. Le tavole sono disegnate sulla geografia
-reale di ogni epoca e si possono ingrandire.
+Un atlante illustrato, in italiano, delle insurrezioni urbane. Il volume I, **Parigi in armi,
+1789–1968**, segue le insurrezioni di Parigi dal 1789 al 1968; sotto «Altre città» ci sono i
+confronti, per ora Berlino e Vienna nel 1848. Si concentra sugli aspetti tattici e militari: chi
+aveva le armi, chi passò dall'altra parte, dove si combatté. Le tavole sono disegnate sulla
+geografia reale di ogni epoca e si possono ingrandire.
 
-Pubblicato come artifact di claude.ai: https://claude.ai/artifact/DoZvPPmY9r2brvwFf5RwxE
+## Aprire il sito
 
-## Aprire la pagina
-
-La pagina carica i fondi delle tavole con `fetch`, quindi va servita via HTTP e non aperta con
-doppio clic:
+Dopo la build basta un doppio clic su `dist/index.html`: il sito non usa moduli ES né `fetch` e
+funziona anche da file://.
 
 ```sh
-cd site && python3 -m http.server 8000     # poi http://localhost:8000/
+npm install            # una volta (Node LTS, ≥ 24)
+npm run build          # -> dist/
+open dist/index.html
 ```
+
+Per lavorarci: `npm run dev` (http://localhost:5173/, con ricarica automatica).
 
 ## Struttura
 
 ```
-site/                  la pagina pubblicata
-  index.html           testo, markup e stili delle sezioni
-  css/atlas.css        stili delle tavole
-  js/places.js         luoghi: chiave -> [lon, lat, etichetta, ancora]
-  js/routes.js         percorsi lungo le vie dell'epoca (generato)
-  js/maps.js           definizioni delle tavole (elementi in lon/lat, testi della chiave, fasi)
-  js/atlas.js          renderer SVG: fondo, simboli, etichette, zoom
-  js/page.js           tema, schema tattico, gallerie e vista grande delle immagini
-  js/images.js         elenco delle immagini con i crediti (generato)
-  data/base/<id>.json  fondi delle tavole già proiettati (generati)
-  img/                 immagini d'epoca e credits.json (generati)
+web/                   il sito (sorgente di Vite)
+  index.html           home: volume I, pianta d'insieme, indice degli episodi, sintesi
+  episodi/*.html       una pagina per episodio
+  fonti.html           bibliografia, cartografia e licenze
+  src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom (TypeScript)
+  src/data/            luoghi, tavole per episodio, percorsi e immagini (generati)
+  src/page/            tema, gallerie, schema tattico
+  src/styles/          CSS
+  public/              fondi delle tavole (data/base) e immagini d'epoca (img)
 src/pave/              pipeline in Python (pacchetto pave, CLI `pave`)
   geo/                 dati geografici: download, estratti OSM, fondi, percorsi, ricerca di luoghi
   images/              immagini da Wikimedia Commons e crediti
   qa/                  screenshot e controlli delle tavole
-tests/                 test pytest
+tests/                 test pytest (quelli del sito sono accanto al codice, *.test.ts)
 config/images.json     elenco delle immagini: file Commons, sezione, didascalia
 geo/maps.json          per ogni tavola: epoca del fondo, anno, bbox, etichette delle vie
 geo/routes.json        punti di passaggio dei percorsi
@@ -42,7 +43,7 @@ geo/raw/               dati grezzi scaricati (ignorata da git)
 LICENSES/              licenze e attribuzioni dei dati e delle immagini
 ```
 
-## Rigenerare
+## Rigenerare i dati
 
 Serve [uv](https://docs.astral.sh/uv/). `uv sync` crea il venv `.venv` con Python 3.14 e le
 dipendenze di `pyproject.toml`; poi ogni passo è un comando di `pave`:
@@ -51,10 +52,10 @@ dipendenze di `pyproject.toml`; poi ogni passo è un comando di `pave`:
 uv sync                                   # venv e dipendenze (una volta)
 uv run pave fetch-geo                     # ALPAGE e estratti OSM in geo/raw/ (circa 1 GB)
 uv run pave osm paris                     # poi berlin e vienna: strati OSM in geojsonl
-uv run pave build                         # fondi in site/data/base/ (o solo alcune tavole: m1792 d1968)
-uv run pave route --all                   # percorsi di geo/routes.json -> site/js/routes.js
-uv run pave images fetch                  # immagini di config/images.json -> site/img/, crediti
-uv run pave shots                         # screenshot di controllo in shots/ e report delle sovrapposizioni
+uv run pave build                         # fondi in web/public/data/base/ (o solo alcune tavole: m1792 d1968)
+uv run pave route --all                   # percorsi di geo/routes.json -> web/src/data/routes.gen.json
+uv run pave images fetch                  # immagini di config/images.json -> web/public/img/, crediti
+uv run pave shots                         # screenshot della build in shots/ e report (--file: da file://)
 ```
 
 `uv run pave --help` elenca tutti i comandi. Per scrivere o correggere una tavola:
@@ -67,15 +68,14 @@ uv run pave images search "Prise des Tuileries"             # candidati per le i
 uv run pave fmt-maps                                        # riformatta geo/maps.json
 ```
 
-`uv run pave build --debug` scarica anche il Plan IGN attuale e permette di controllare
-luoghi e frecce in `site/debug.html`.
+`uv run pave build --debug` scarica anche il Plan IGN attuale in `web/debug/`: con `npm run dev`,
+`/debug.html` mostra luoghi e frecce sopra la pianta di oggi.
 
-## Controlli del codice
+## Controlli
 
 ```sh
-uv run ruff check && uv run ruff format --check     # lint e formattazione
-uv run mypy                                         # tipi, in modalità strict
-uv run pytest                                       # test
+uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest   # Python
+npm run check                                                                     # tsc, Biome, Vitest, build
 ```
 
 ## Licenze
