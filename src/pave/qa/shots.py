@@ -166,6 +166,8 @@ def shoot_figures(pg: Page, tag: str, a: argparse.Namespace, check: bool) -> lis
         if a.zoom is not None and has_map:
             pg.evaluate(f"ATLAS.focusItem({svg}, {a.zoom})")
             pg.wait_for_timeout(900)
+            if a.plan:
+                pg.wait_for_load_state("networkidle")
             f.screenshot(path=str(OUT / f"fig-{mid}-{tag}-z{a.zoom}.png"))
             if check:
                 issues += pg.evaluate(OVERLAP_JS)
@@ -177,6 +179,8 @@ def shoot_figures(pg: Page, tag: str, a: argparse.Namespace, check: bool) -> lis
                 "ATLAS.zoom(s,[p[0],p[1],q[0]-p[0],q[1]-p[1]])})()"
             )
             pg.wait_for_timeout(300)
+            if a.plan:
+                pg.wait_for_load_state("networkidle")
             f.screenshot(path=str(OUT / f"fig-{mid}-{tag}-view.png"))
     if check:
         issues += pg.evaluate(OVERLAP_JS)
@@ -225,6 +229,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--gal", nargs="*", default=None, help="gallerie (tutte, o le sezioni indicate) e vista grande")
     ap.add_argument("--file", action="store_true", help="apre le pagine da file:// invece che in HTTP")
     ap.add_argument("--compare", action="store_true", help="confronto in pixel con shots/ref/")
+    ap.add_argument("--plan", action="store_true", help="con la pianta d'epoca accesa (file con suffisso -plan)")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args(argv)
     if not (DIST / "index.html").exists():
@@ -237,12 +242,13 @@ def main(argv: list[str] | None = None) -> None:
         b = launch(p)
         for w in a.w:
             for th in a.themes:
-                tag = f"{w}-{th}"
+                tag = f"{w}-{th}" + ("-plan" if a.plan else "")
                 for page in pages(a.page):
                     pg = b.new_page(
                         viewport={"width": w, "height": 900}, device_scale_factor=2 if w < 800 else 1, color_scheme=th
                     )
                     logs = collect_logs(pg, base)
+                    pg.add_init_script(f"try{{localStorage.setItem('pave-plan','{int(a.plan)}')}}catch(e){{}}")
                     pg.goto(f"{base}/{page}", wait_until="load")
                     pg.evaluate(f"document.documentElement.dataset.theme='{th}'")
                     if not a.full:  # la barra fissa in alto coprirebbe la cima delle figure
@@ -250,6 +256,8 @@ def main(argv: list[str] | None = None) -> None:
                     missing = pg.evaluate(READY_JS)
                     issues += [f"[{w}/{th}] {page}: tavola non disegnata: {m}" for m in missing]
                     pg.wait_for_timeout(300)
+                    if a.plan:  # i tasselli arrivano dopo il disegno
+                        pg.wait_for_load_state("networkidle")
                     stem = Path(page.split("?")[0]).stem
                     if a.full:
                         pg.screenshot(path=str(OUT / f"page-{stem}-{tag}-full.png"), full_page=True)

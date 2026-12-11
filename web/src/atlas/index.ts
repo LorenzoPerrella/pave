@@ -13,6 +13,7 @@ import { loadBase } from './load';
 import { overlay } from './overlay';
 import { type Atlas, prepare } from './prepare';
 import { projector } from './project';
+import { initRaster } from './raster';
 import type { BaseData, MapDef, View } from './types';
 import { apply, focusItem, interact } from './zoom';
 
@@ -34,6 +35,7 @@ export function render(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
   states.set(svg, A);
   interact(svg, A);
   drawBase(svg, A);
+  A.rast = initRaster(svg, A);
   furniture(svg, A, (n) => focusItem(svg, A, n));
   apply(svg, A, A.full);
   // su schermo stretto la tavola scorre di lato: si parte dal centro (o da m.sx, frazione 0–1)

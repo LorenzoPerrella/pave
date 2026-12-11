@@ -257,3 +257,78 @@ svg .bdg {
   margin: 6px 0 0;
   max-width: none;
 }
+
+/* pianta d'epoca: tasselli sotto i simboli, interruttore e opacità sotto la tavola */
+.rast image {
+  image-rendering: auto;
+}
+[data-theme="dark"] .rast {
+  filter: brightness(0.72) contrast(1.05) saturate(0.85);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rast {
+    filter: brightness(0.72) contrast(1.05) saturate(0.85);
+  }
+}
+.plbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 8px 0 0;
+  font:
+    13px / 1.3 "IBM Plex Sans Condensed",
+    system-ui,
+    sans-serif;
+  color: var(--mute);
+}
+.plbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--land);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.plbar button:hover {
+  border-color: var(--mute);
+}
+.plbar button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.plbar button:focus-visible {
+  outline: 2px solid var(--gov);
+  outline-offset: 1px;
+}
+.plbar svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.plbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.plbar label[hidden] {
+  display: none;
+}
+.plbar input[type="range"] {
+  width: 120px;
+  accent-color: var(--ink);
+}
+.mapsrc .plsrc {
+  display: none;
+}
+.plan > .mapsrc .plsrc {
+  display: inline;
+}

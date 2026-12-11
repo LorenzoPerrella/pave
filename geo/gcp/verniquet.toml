@@ -1,0 +1,14 @@
+# Plan de Verniquet (riproduzione BHVP): punti di partenza per la georeferenziazione.
+# [nome, x, y in pixel della scansione, lon, lat]. Il resto lo fa `pave plans georef verniquet`.
+points = [
+  ["Halle au blé (Bourse de commerce)", 5284, 3612, 2.34282, 48.86285],
+  ["Louvre, Cour carrée", 4912, 3936, 2.33765, 48.86040],
+  ["Place des Victoires", 5164, 3228, 2.34104, 48.86561],
+  ["Place du Trône", 9900, 5555, 2.39587, 48.84837],
+  ["Dôme des Invalides", 2674, 4700, 2.31247, 48.85503],
+]
+# 3×2 fogli montati con strisce bianche: rettangoli [x0, y0, x1, y1] in pixel
+sheets = [
+  [0, 0, 3425, 4308], [3425, 0, 6965, 4308], [6965, 0, 10895, 4308],
+  [0, 4308, 3425, 8719], [3425, 4308, 6965, 8719], [6965, 4308, 10895, 8719],
+]

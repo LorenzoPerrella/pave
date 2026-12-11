@@ -48,6 +48,7 @@ class MapCfg(TypedDict):
     era: str
     year: int
     bbox: list[float]
+    plan: NotRequired[str]
     sl: NotRequired[list[list[str]]]
     bastille: NotRequired[bool]
     city: NotRequired[str]
@@ -534,6 +535,28 @@ def street_label_path(streets: list[Named], rx: str, box: BBox) -> Geom | None:
     return shapely.LineString(c)
 
 
+def raster_index(plan: str, box: BBox) -> dict[str, Any] | None:
+    """Pianta d'epoca della tavola: titolo, attribuzione e, per livello, i tasselli che toccano la tavola."""
+    import tomllib
+
+    from pave.geo.tiles import existing, tiles_for
+
+    cfg = tomllib.loads((GEO / "plans.toml").read_text()).get(plan)
+    if not cfg:
+        print(f"  ! pianta sconosciuta: {plan}")
+        return None
+    have = existing(plan)
+    levels = []
+    for res in sorted(have):
+        want = sorted(set(tiles_for(box, res)) & have[res], key=lambda t: (t[1], t[0]))
+        if want:
+            levels.append({"r": int(res) if res.is_integer() else res, "t": " ".join(f"{i}_{j}" for i, j in want)})
+    if not levels:
+        print(f"  ! nessun tassello per la pianta {plan} (pave plans tiles {plan})")
+        return None
+    return {"id": plan, "t": cfg["title"], "a": cfg["credit"], "z": levels}
+
+
 def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
     """Scrive web/public/data/base/<mid>.json."""
     proj = CITIES[cfg.get("city", "paris")]
@@ -572,7 +595,7 @@ def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
         if ln is not None and ln.length > 120:
             labels.append({"n": text, "d": svg_path(ln.simplify(tol * 3), nd)})
     src = ATTR[cfg["era"]] + ("; " + ATTR_THIERS if "wallt" in layers and paris else "")
-    out = {
+    out: dict[str, Any] = {
         "id": mid,
         "c": [proj.lon0, proj.lat0],
         "v": [round(x0, 1), round(y0, 1), round(width, 1), round(height, 1)],
@@ -582,6 +605,8 @@ def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
         "S": labels,
         "src": src[0].upper() + src[1:],
     }
+    if "plan" in cfg and (r := raster_index(cfg["plan"], box)):
+        out["R"] = r
     BASES.mkdir(parents=True, exist_ok=True)
     f = BASES / f"{mid}.json"
     f.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

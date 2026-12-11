@@ -11,6 +11,7 @@ dependencies = [
     "playwright>=1.48",
     "pyproj>=3.7",
     "requests>=2.32",
+    "scipy>=1.18.1",
     "shapely>=2.1",
 ]
 
@@ -22,6 +23,7 @@ dev = [
     "mypy>=1.13",
     "pytest>=8.3",
     "ruff>=0.8",
+    "scipy-stubs>=1.18.1.1",
     "types-requests>=2.32",
 ]
 

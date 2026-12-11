@@ -1,0 +1,65 @@
+# Piante d'epoca commutabili sotto le tavole (pave plans). Una sezione per pianta.
+#   kind     scan (scansione georeferenziata, geo/gcp/<id>.toml e .json) | wms (IGN, data.geopf.fr)
+#   title    nome breve, nel pulsante e nella didascalia della tavola
+#   credit   attribuzione completa (didascalia e LICENSES/DATI.md)
+#   file     scansione in geo/raw/plans/ (scaricata da `pave plans fetch` da commons)
+#   ref      [era, anno] del fondo vettoriale con cui si confronta (pave.geo.build.era)
+#   area     bbox lon/lat su cui si cercano le corrispondenze
+#   finest   livello più fine dei tasselli, in metri per pixel
+#   clip     "fg" | "thiers": si mostra solo l'interno del muro dei Fermiers généraux o della cinta
+#            di Thiers, più buffer metri (fuori: cartigli, tabelle, campagna)
+# Le tavole che la usano si scelgono in geo/maps.json (campo plan).
+
+[verniquet]
+kind = "scan"
+title = "Pianta di Verniquet (1789–1798)"
+credit = "Edme Verniquet, Plan de la ville de Paris avec sa nouvelle enceinte (1789–1798), fac-simile in eliogravura dell'Atlas des anciens plans de Paris (1880); Bibliothèque historique de la Ville de Paris, via Wikimedia Commons; pubblico dominio"
+file = "verniquet.jpg"
+commons = "File:Atlas des anciens plans de Paris - Paris de 1789 à 1798 - BHVP.jpg"
+ref = ["1791", 1791]
+area = [2.270, 48.815, 2.420, 48.900]
+finest = 1
+clip = "fg"
+buffer = 250
+
+[goujon1830]
+kind = "scan"
+title = "Pianta di Girard, Goujon e Andriveau (1830)"
+credit = "X. Girard, Plan de la ville de Paris divisé en 12 arrondissements et 48 quartiers, ed. J. Goujon e J. Andriveau (1820, riveduta nel 1830); Bibliothèque nationale de France (Gallica), via Wikimedia Commons; pubblico dominio"
+file = "goujon1830.jpg"
+commons = "File:Paris map of 1830 published by Goujon and Andriveau - Gallica.jpg"
+ref = ["1830", 1830]
+area = [2.270, 48.815, 2.420, 48.900]
+finest = 1
+clip = "fg"
+buffer = 120
+
+[logerot1871]
+kind = "scan"
+title = "Pianta di Logerot (1871)"
+credit = "Auguste Logerot (ed.) e Charles Smith, Nouveau plan de Paris divisé en 20 arrondissements dans un rayon de 10 kilomètres (1871); University of Wisconsin–Milwaukee Libraries, via Wikimedia Commons; pubblico dominio"
+file = "logerot1871.jpg"
+commons = "File:Nouveau plan de Paris divisé en 20 arrondissements, 1871 - UWM Libraries.jpg"
+ref = ["osm", 1871]
+area = [2.250, 48.815, 2.420, 48.902]
+finest = 1
+clip = "thiers"
+buffer = 1200
+
+[ortho1950]
+kind = "wms"
+title = "Foto aeree IGN (1950–1965)"
+credit = "IGN, ortofotografie storiche 1950–1965 (Géoplateforme, ORTHOIMAGERY.ORTHOPHOTOS.1950-1965), Licence Ouverte Etalab 2.0"
+layer = "ORTHOIMAGERY.ORTHOPHOTOS.1950-1965"
+format = "image/png"
+finest = 1
+quality = 68
+
+[cassini]
+kind = "wms"
+title = "Carta di Cassini (XVIII secolo)"
+credit = "Carta di Cassini, «exemplaire du roi» (Archives nationales), rilevata 1756–1789; IGN e Archives nationales, Géoplateforme (AN-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI), Licence Ouverte Etalab 2.0"
+layer = "AN-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI"
+format = "image/png"
+finest = 4
+quality = 72

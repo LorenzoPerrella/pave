@@ -1,5 +1,6 @@
 /* Legenda dei lati, chiave numerata e riga delle fonti sotto la tavola. */
 import type { Atlas } from './prepare';
+import { type Raster, rasterOpacity, setOpacity, setRaster } from './raster';
 import { COL, esc, NAME, side } from './sides';
 
 export function furniture(svg: SVGSVGElement, A: Atlas, focus: (n: number) => void): void {
@@ -41,6 +42,52 @@ export function furniture(svg: SVGSVGElement, A: Atlas, focus: (n: number) => vo
       src.className = 'mapsrc';
       wrap.after(src);
     }
-    src.textContent = `Fondo: ${A.B.src}. Geografia reale, proiezione locale; ricostruzione degli eventi: vedi testo e fonti.`;
+    const R = A.B.R;
+    src.innerHTML =
+      `Fondo: ${esc(A.B.src)}. Geografia reale, proiezione locale; ricostruzione degli eventi: vedi testo e fonti.` +
+      (R ? `<span class="plsrc"> Pianta d'epoca: ${esc(R.a)}.</span>` : '');
+    if (R && A.rast) planBar(svg, A, A.rast, src as HTMLElement);
   }
+}
+
+const LAYERS_ICON =
+  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 5.3 8 8.6l6-3.3zM2 8.2l6 3.3 6-3.3M2 11l6 3.3 6-3.3"/></svg>';
+
+/** Interruttore e opacità della pianta d'epoca, sotto la tavola; la scelta vale per tutte le tavole. */
+function planBar(svg: SVGSVGElement, A: Atlas, st: Raster, src: HTMLElement): void {
+  const R = A.B.R;
+  if (!R || src.previousElementSibling?.classList.contains('plbar')) return;
+  const bar = document.createElement('div');
+  bar.className = 'plbar';
+  bar.innerHTML = `<button type="button" aria-pressed="${st.on}" title="Mostra sotto la tavola la pianta d'epoca georeferenziata">${LAYERS_ICON}<span>${esc(R.t)}</span></button><label${st.on ? '' : ' hidden'}><span>Opacità</span><input type="range" min="20" max="100" step="5" value="${Math.round(rasterOpacity() * 100)}"></label>`;
+  src.before(bar);
+  const btn = bar.querySelector('button') as HTMLButtonElement;
+  const lab = bar.querySelector('label') as HTMLLabelElement;
+  const rng = bar.querySelector('input') as HTMLInputElement;
+  const show = (on: boolean) => {
+    btn.setAttribute('aria-pressed', String(on));
+    lab.hidden = !on;
+  };
+  btn.addEventListener('click', () => {
+    const on = !st.on;
+    setRaster(svg, A, st, on);
+    show(on);
+    document.dispatchEvent(new CustomEvent('pave:plan', { detail: { on, from: svg } }));
+  });
+  rng.addEventListener('input', () => {
+    setOpacity(st, Number(rng.value) / 100);
+    document.dispatchEvent(new CustomEvent('pave:plan-op', { detail: { op: Number(rng.value) / 100, from: svg } }));
+  });
+  document.addEventListener('pave:plan', (e) => {
+    const d = (e as CustomEvent<{ on: boolean; from: SVGSVGElement }>).detail;
+    if (d.from === svg) return;
+    setRaster(svg, A, st, d.on);
+    show(d.on);
+  });
+  document.addEventListener('pave:plan-op', (e) => {
+    const d = (e as CustomEvent<{ op: number; from: SVGSVGElement }>).detail;
+    if (d.from === svg) return;
+    setOpacity(st, d.op);
+    rng.value = String(Math.round(d.op * 100));
+  });
 }

@@ -1,0 +1,15 @@
+# Pianta di Girard, Goujon e Andriveau (1830): punti di partenza per la georeferenziazione.
+# [nome, x, y in pixel della scansione, lon, lat]. Il resto lo fa `pave plans georef goujon1830`.
+points = [
+  ["Dôme des Invalides", 3870, 3850, 2.31247, 48.85503],
+  ["Place du Trône", 9800, 4420, 2.39587, 48.84837],
+]
+# tabelle della nomenclatura e cartigli, in pixel: non si mostrano
+masks = [
+  [[0, 0], [1720, 0], [1720, 7192], [0, 7192]],
+  [[10320, 0], [12058, 0], [12058, 7192], [10320, 7192]],
+  [[8700, 540], [10320, 540], [10320, 2150], [8700, 2150]],
+  [[1720, 4940], [3520, 4940], [3520, 6600], [1720, 6600]],
+  [[0, 0], [12058, 0], [12058, 540], [0, 540]],
+  [[0, 6600], [12058, 6600], [12058, 7192], [0, 7192]],
+]

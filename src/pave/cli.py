@@ -26,6 +26,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "where": ("pave.geo.where", "trova coordinate nei dati"),
     "images search": ("pave.images.search", "cerca immagini su Commons"),
     "images fetch": ("pave.images.fetch", "scarica le immagini e scrive i crediti"),
+    "plans": ("pave.geo.plans", "piante d'epoca: scarica, georeferenzia, tasselli, controllo"),
     "fmt-maps": ("pave.geo.mapsfmt", "riformatta geo/maps.json nel formato compatto"),
     "shots": ("pave.qa.shots", "screenshot e controlli delle tavole"),
 }
