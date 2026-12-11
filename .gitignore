@@ -1,9 +1,13 @@
-# dati grezzi scaricati (ALPAGE, estratti OSM, immagini originali, WMS): si riscaricano con tools/fetch_geo.py e tools/fetch_images.py
+# dati grezzi scaricati (ALPAGE, estratti OSM, immagini originali, WMS): si riscaricano con pave fetch-geo e pave images fetch
 geo/raw/
 # screenshot di verifica
 shots/
+# Plan IGN per web/debug.html (pave build --debug)
+web/debug/
+# build del sito (npm run build) e dipendenze npm
+dist/
+node_modules/
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
-site/debug/
