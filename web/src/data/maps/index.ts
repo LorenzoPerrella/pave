@@ -1,0 +1,19 @@
+/* Tutte le tavole, per id. Ogni file raccoglie le tavole di un episodio. */
+import type { MapDef } from '../../atlas/types';
+import { maps as e1789 } from './e1789';
+import { maps as e1792 } from './e1792';
+import { maps as e1793 } from './e1793';
+import { maps as e1795 } from './e1795';
+import { maps as e1827 } from './e1827';
+import { maps as e1830 } from './e1830';
+import { maps as e1848f } from './e1848f';
+import { maps as e1848g } from './e1848g';
+import { maps as e1848x } from './e1848x';
+import { maps as e1851 } from './e1851';
+import { maps as e1871 } from './e1871';
+import { maps as e1934 } from './e1934';
+import { maps as e1944 } from './e1944';
+import { maps as e1968 } from './e1968';
+import { maps as home } from './home';
+
+export const MAPS: Record<string, MapDef> = { ...home, ...e1789, ...e1792, ...e1793, ...e1795, ...e1827, ...e1830, ...e1848f, ...e1848g, ...e1848x, ...e1851, ...e1871, ...e1934, ...e1944, ...e1968 };

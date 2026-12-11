@@ -1,0 +1,120 @@
+/* Luoghi: chiave -> [lon, lat, etichetta, ancora preferita dell'etichetta (e|w|n|s|ne|nw|se|sw)].
+   Coordinate WGS84, verificate su OpenStreetMap (edifici esistenti: centroide) e, per i luoghi
+   scomparsi, sugli isolati del 1791 e del catasto Vasserot (ALPAGE) e sul Plan IGN (web/debug.html).
+   Per cercarne di nuovi: uv run pave where name "..." | street "..." --era 1791|1830|osm */
+import type { Place } from '../atlas/types';
+
+export const PLACES = {
+ /* centro del potere */
+ hdv:[2.35253,48.85643,'Hôtel de Ville','s'],
+ greve:[2.35144,48.85650,'Place de Grève','w'],
+ tuil:[2.33222,48.86180,'Tuileries','w'],          // palazzo (bruciato 1871, demolito 1883): tra i padiglioni di Flore e di Marsan
+ carrousel:[2.33420,48.86160,'Carrousel','e'],
+ tuilg:[2.32700,48.86350,'Giardino delle Tuileries','s'],
+ manege:[2.32935,48.86480,'Manège','n'],           // Salle du Manège, lungo la terrazza dei Foglianti (oggi rue de Rivoli, angolo rue de Castiglione)
+ louvre:[2.33760,48.86060,'Louvre','s'],
+ pr:[2.33776,48.86491,'Palais-Royal','n'],          // giardino
+ cdepr:[2.33640,48.86250,"Château-d'Eau",'s'],     // posto di guardia in place du Palais-Royal (demolito 1848)
+ concorde:[2.32122,48.86557,'Place de la Concorde','w'],
+ pbourbon:[2.31791,48.86160,'Palais-Bourbon','s'],
+ qorsay:[2.31480,48.86250,"Quai d'Orsay",'s'],      // ministero degli Esteri (dal 1853)
+ invalides:[2.31265,48.85640,'Invalides','w'],
+ cdm:[2.29950,48.85550,'Champ de Mars','w'],
+ ecolemil:[2.30476,48.85185,'École militaire','s'],
+ etoile:[2.29504,48.87378,'Étoile','n'],
+ madeleine:[2.32454,48.87013,'Madeleine','w'],
+ capucines:[2.32900,48.86975,'Capucines','n'],      // ministero degli Esteri nel 1848, boulevard des Capucines
+ vendome:[2.32943,48.86746,'Place Vendôme','n'],
+ bourse:[2.34137,48.86914,'Borsa','n'],
+ lepeletier:[2.34137,48.86914,'Sezione Lepeletier','n'], // convento delle Filles-Saint-Thomas, oggi la Borsa
+ victoires:[2.34120,48.86560,'Place des Victoires','e'],
+ innocents:[2.34843,48.86057,'Innocenti','e'],
+ stroch:[2.33265,48.86538,'Saint-Roch','n'],
+ pontroyal:[2.33000,48.85995,'Pont-Royal','s'],
+ meurice:[2.32822,48.86528,'Hôtel Meurice','n'],
+ majestic:[2.29331,48.87074,'Hôtel Majestic','w'],
+ orsay:[2.32658,48.85992,'Corte dei conti','s'],   // palais d'Orsay, oggi museo
+ /* Cité e rive gauche */
+ cite:[2.34700,48.85500,'Cité','s'],
+ nd:[2.35005,48.85294,'Notre-Dame','s'],
+ eveche:[2.35100,48.85230,'Évêché','s'],            // palazzo arcivescovile (demolito 1831)
+ pref:[2.34622,48.85435,'Prefettura','s'],
+ justice:[2.34530,48.85600,'Palazzo di giustizia','n'],
+ pontneuf:[2.34155,48.85717,'Pont-Neuf','n'],
+ cordeliers:[2.34140,48.85050,'Cordeliers','w'],
+ odeon:[2.33873,48.84945,'Odéon','w'],
+ lux:[2.33715,48.84830,'Luxembourg','w'],
+ sorbonne:[2.34340,48.84870,'Sorbona','w'],
+ pantheon:[2.34605,48.84619,'Panthéon','e'],
+ fsm:[2.35130,48.83900,'Faubourg Saint-Marcel','e'],
+ italie:[2.35560,48.83110,"Place d'Italie",'e'],
+ fontaineb:[2.35560,48.83110,'Barrière de Fontainebleau','e'], // barrière d'Italie, oggi place d'Italie
+ bac:[2.35050,48.82700,'Butte-aux-Cailles','e'],
+ denfert:[2.33236,48.83397,'Denfert-Rochereau','w'],
+ mparn:[2.32260,48.84240,'Gare Montparnasse','w'],  // la stazione del 1944, oggi Tour Montparnasse
+ porl:[2.32600,48.82190,"Porte d'Orléans",'w'],
+ pital:[2.35670,48.81880,"Porte d'Italie",'e'],
+ charlety:[2.34614,48.81805,'Stadio Charléty','e'],
+ /* est e nord */
+ bastille:[2.36900,48.85320,'Bastiglia','e'],
+ fsa:[2.38236,48.85050,'Faubourg Saint-Antoine','s'],
+ trone:[2.39587,48.84837,'Barrière du Trône','e'],
+ vosges:[2.36540,48.85560,'Place Royale','n'],
+ stmerry:[2.35080,48.85908,'Saint-Merry','w'],
+ transnonain:[2.35390,48.86300,'Rue Transnonain','e'],
+ arts:[2.35542,48.86678,'Arts-et-Métiers','e'],
+ stdenis:[2.35269,48.86979,'Porte Saint-Denis','n'],
+ cde:[2.36396,48.86754,"Château-d'Eau",'e'],       // place du Château-d'Eau, oggi place de la République
+ prince:[2.36351,48.86851,'Caserma Prince-Eugène','n'],
+ napoleon:[2.35460,48.85730,'Caserma Napoléon','n'],
+ fdt:[2.37200,48.87050,'Faubourg du Temple','e'],
+ stlazare:[2.35300,48.88000,'Clos Saint-Lazare','e'],
+ roquette:[2.38750,48.85880,'La Roquette','e'],     // prigione della Grande Roquette (demolita 1900)
+ pere:[2.39401,48.86113,'Père-Lachaise','e'],
+ murfed:[2.40008,48.85968,'Muro dei Federati','e'],
+ belleville:[2.38800,48.87300,'Belleville','e'],
+ haxo:[2.40309,48.87452,'Rue Haxo','e'],
+ montmartre:[2.34200,48.88620,'Montmartre','n'],
+ rosiers:[2.34250,48.88720,'Rue des Rosiers','e'],  // oggi rue du Chevalier-de-La-Barre
+ /* fuori città */
+ pdj:[2.25650,48.83780,'Point-du-Jour','e'],        // porte de Saint-Cloud
+ mtvalerien:[2.21231,48.87346,'Mont-Valérien','s'],
+ /* strada di Versailles (5–6 ottobre 1789) */
+ versailles:[2.12230,48.80470,'Reggia di Versailles','w'],   // cour de Marbre, al centro della facciata est
+ armes:[2.12500,48.80330,"Place d'Armes",'s'],
+ menus:[2.13382,48.80058,'Menus-Plaisirs (Assemblea)','s'],
+ sevres:[2.21271,48.82474,'Sèvres','s'],
+ chaville:[2.18829,48.80863,'Chaville','n'],
+ viroflay:[2.17306,48.79960,'Viroflay','s'],
+ auteuil:[2.26900,48.84750,'Auteuil','w'],
+ passy:[2.28400,48.85700,'Passy','w'],
+ chaillot:[2.29700,48.86450,'Chaillot','n'],
+ /* dettagli */
+ jacobins:[2.33240,48.86690,'Club dei Giacobini','n'],     // convento dei domenicani, rue Saint-Honoré (oggi place du Marché-Saint-Honoré)
+ saintleu:[2.35005,48.86345,'Saint-Leu','e'],
+ grandcerf:[2.34960,48.86480,'Passage du Grand-Cerf','w'],
+ rostand:[2.34030,48.84690,'Place Edmond-Rostand','w'],
+ /* Berlino */
+ bschloss:[13.40123,52.51703,'Castello','n'],
+ bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],
+ bzeughaus:[13.39696,52.51810,'Zeughaus','n'],
+ balex:[13.41300,52.52160,'Alexanderplatz','e'],
+ bgendarmen:[13.39271,52.51273,'Gendarmenmarkt','s'],
+ bbrtor:[13.37770,52.51628,'Brandenburger Tor','e'],
+ bspittel:[13.40420,52.51125,'Spittelmarkt','s'],
+ bfriedhof:[13.43670,52.52458,'Friedhof der Märzgefallenen','s'],
+ bkronen:[13.38930,52.51120,'Friedrichstr. / Kronenstr.','w'],
+ /* Vienna */
+ wstephan:[16.37313,48.20849,'Santo Stefano','e'],
+ whof:[16.36766,48.21111,'Am Hof (ministero della Guerra)','n'],
+ wzeughaus:[16.36700,48.21260,'Zeughaus','n'],
+ wlandhaus:[16.36575,48.20950,'Landhaus (Herrengasse)','w'],
+ wburgtor:[16.36270,48.20565,'Burgtor','w'],
+ whofburg:[16.36530,48.20660,'Hofburg','s'],
+ wtabor:[16.38330,48.22450,'Taborbrücke','e'],
+ wnordbahn:[16.39211,48.21901,'Nordbahnhof','e'],
+ wmariahilf:[16.34700,48.19750,'Mariahilf','s'],
+ wwieden:[16.36700,48.19300,'Wieden','e'],
+ wlandstrasse:[16.39200,48.20150,'Landstraße','e'],
+ wleopoldstadt:[16.38000,48.21900,'Leopoldstadt','w'],
+} satisfies Record<string, Place>;
