@@ -81,7 +81,8 @@ src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, u
   cli.py paths.py          comandi e percorsi del repo
   geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans
   images/                  commons search fetch
-  qa/                      shots
+  qa/                      shots check
+scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
 tests/                     pytest
 config/images.json         elenco delle immagini
 geo/maps.json              per ogni tavola: era del fondo, anno, pianta d'epoca (plan), bbox, etichette delle vie (sl), bastille
@@ -89,6 +90,7 @@ geo/plans.toml             piante d'epoca: titolo, attribuzione, sorgente (scans
 geo/gcp/<pianta>.toml      punti di partenza scelti a mano; <pianta>.json: modello e punti della georeferenziazione
 geo/routes.json            punti di passaggio dei percorsi
 geo/raw/                   dati grezzi (ignorata da git)
+docs/verifica/             registro della verifica: auto.md (generato da pave check), tavole.md, un file per episodio
 LICENSES/                  DATI.md (fonti e licenze), IMMAGINI.md (generato)
 package.json tsconfig.json vite.config.ts biome.json
 ```
@@ -184,6 +186,7 @@ Prima di tutto viene riservato lo spazio della scala grafica (in basso a sinistr
 - `pave where`: luoghi, vie, incroci, vie vicine, barricate lungo una via con l'angolo.
 - `pave route`: percorso più breve sulle vie dell'epoca, attraverso punti dati. Si incolla in `geo/routes.json`, poi si lancia `pave route --all`.
 - `pave fmt-maps`: riformatta `geo/maps.json` nel formato compatto (un test lo controlla).
+- `pave check`: numeri e chiave, fasi, luoghi fuori tavola, distanza di luoghi (120 m), barricate (20 m) e vertici delle frecce (35 m) dalle vie dell'epoca, anacronismi (`SPAN` in `places.ts`, anni in cui il luogo esisteva). Le eccezioni verificate a mano vanno in `ALLOW` (`src/pave/qa/check.py`) con il motivo. Deve finire con 0 problemi aperti.
 
 ## Piante d'epoca
 
@@ -237,6 +240,7 @@ npm run build                          # dist/
 uv run pave shots [--file] [--compare] # home ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
 uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n] [--plan]
 uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
+uv run pave check                      # controllo delle tavole; report in docs/verifica/auto.md
 uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
 npm run check                          # tsc, biome, vitest, build
 ```
@@ -249,7 +253,7 @@ Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` 
 
 ## Wave 2 (in corso)
 
-Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (`pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (player e scrollytelling; CP2 dopo il prototipo sul 10 agosto 1792), `feat/immagini` (8–10 per episodio, zoom profondo), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
+Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (player e scrollytelling; CP2 dopo il prototipo sul 10 agosto 1792), `feat/immagini` (8–10 per episodio, zoom profondo), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
 
 **Animazioni.** Il modello dei dati è pronto:
 
