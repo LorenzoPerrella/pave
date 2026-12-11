@@ -75,15 +75,18 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   public/
     data/base/<id>.json    fondi già proiettati (generati da pave build)
     img/                   <id>.jpg (1600 px), <id>-t.jpg (520 px di altezza), credits.json
+    tiles/<pianta>/<r>/    tasselli WebP delle piante d'epoca (generati da pave plans tiles)
 dist/                      build (npm run build, ignorata da git): si apre con doppio clic
 src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
   cli.py paths.py          comandi e percorsi del repo
-  geo/                     proj gpkg svg fetch osm build route where mapsfmt
+  geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans
   images/                  commons search fetch
   qa/                      shots
 tests/                     pytest
 config/images.json         elenco delle immagini
-geo/maps.json              per ogni tavola: era del fondo, anno, bbox, etichette delle vie (sl), bastille
+geo/maps.json              per ogni tavola: era del fondo, anno, pianta d'epoca (plan), bbox, etichette delle vie (sl), bastille
+geo/plans.toml             piante d'epoca: titolo, attribuzione, sorgente (scansione o WMS IGN), livelli
+geo/gcp/<pianta>.toml      punti di partenza scelti a mano; <pianta>.json: modello e punti della georeferenziazione
 geo/routes.json            punti di passaggio dei percorsi
 geo/raw/                   dati grezzi (ignorata da git)
 LICENSES/                  DATI.md (fonti e licenze), IMMAGINI.md (generato)
@@ -182,6 +185,23 @@ Prima di tutto viene riservato lo spazio della scala grafica (in basso a sinistr
 - `pave route`: percorso più breve sulle vie dell'epoca, attraverso punti dati. Si incolla in `geo/routes.json`, poi si lancia `pave route --all`.
 - `pave fmt-maps`: riformatta `geo/maps.json` nel formato compatto (un test lo controlla).
 
+## Piante d'epoca
+
+Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `legend.ts`): accende i tasselli tra il fondo vettoriale e i simboli, con l'opacità regolabile. La scelta vale per tutte le tavole e resta in `localStorage` (`pave-plan`, `pave-plan-op`).
+
+| Pianta        | Fonte                                                    | Tavole                            | Errore medio |
+| ------------- | -------------------------------------------------------- | --------------------------------- | ------------ |
+| `verniquet`   | Verniquet 1789–98, fac-simile BHVP (Commons)             | 1789 (città), 1792, 1793, 1794–95 | circa 2 m    |
+| `goujon1830`  | Girard, Goujon e Andriveau 1830 (Gallica, Commons)       | m0, 1827, 1830, 1848, 1851        | circa 12 m   |
+| `logerot1871` | Logerot e Smith 1871 (UWM, Commons)                      | 1870–71                           | circa 18 m   |
+| `ortho1950`   | IGN, ortofoto 1950–65 (WMS)                              | 1934, 1944, 1968                  | –            |
+| `cassini`     | Cassini, «exemplaire du roi» (IGN e Archives nationales) | 5–6 ottobre 1789                  | –            |
+
+- **Griglia comune.** I tasselli sono 512 px nella proiezione di Parigi: il tassello `(i, j)` al livello `r` (m/px) copre `x ∈ [i·512·r, (i+1)·512·r)`. Livelli da `finest` raddoppiando. Il fondo di ogni tavola (`R` nel JSON) elenca i tasselli che la toccano; il renderer sceglie il livello dai pixel dello schermo.
+- **Georeferenziazione** (`pave plans georef`): da 2–5 punti scelti a mano (`geo/gcp/<pianta>.toml`) a un polinomio per foglio (il Verniquet ha 3×2 fogli con strisce bianche in mezzo), raffinato confrontando a finestre la scansione con gli isolati di riferimento (ALPAGE 1791, Vasserot, OSM) per correlazione di fase. Le maschere in pixel tolgono tabelle e cartigli; `clip` in `plans.toml` taglia fuori la campagna oltre il muro o la cinta.
+- Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a zoom massimo si vedono scarti di qualche decina di metri. Il fondo vettoriale resta il riferimento per i simboli.
+- `pave plans preview ID [bbox]` scrive in `shots/plans/` la pianta raddrizzata con sopra gli isolati di riferimento in rosso: è il controllo a occhio da fare dopo ogni georeferenziazione.
+
 ## Immagini
 
 - `config/images.json` elenca le immagini: id, sezione, file Commons, didascalia, autore, data.
@@ -208,11 +228,14 @@ uv run pave fetch-geo                  # ALPAGE + estratti OSM BBBike in geo/raw
 uv run pave osm paris                  # e berlin, vienna
 uv run pave build [ID ...]             # fondi in web/public/data/base/; --debug scarica il Plan IGN in web/debug/
 uv run pave route --all                # web/src/data/routes.gen.json
+uv run pave plans fetch                # scansioni delle piante d'epoca in geo/raw/plans/
+uv run pave plans georef ID            # geo/gcp/ID.json (pochi minuti per pianta)
+uv run pave plans tiles [ID ...]       # web/public/tiles/; poi di nuovo pave build
 uv run pave images fetch               # immagini e crediti
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
 uv run pave shots [--file] [--compare] # home ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
-uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n]
+uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n] [--plan]
 uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
 uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
 npm run check                          # tsc, biome, vitest, build
@@ -226,7 +249,7 @@ Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` 
 
 ## Wave 2 (in corso)
 
-Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (questo: TypeScript, Vite, una pagina per episodio; checkpoint CP1 con l'utente), `feat/piante-epoca` (piante d'epoca georeferenziate e commutabili), `fix/verifica` (`pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (player e scrollytelling; CP2 dopo il prototipo sul 10 agosto 1792), `feat/immagini` (8–10 per episodio, zoom profondo), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
+Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (`pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (player e scrollytelling; CP2 dopo il prototipo sul 10 agosto 1792), `feat/immagini` (8–10 per episodio, zoom profondo), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
 
 **Animazioni.** Il modello dei dati è pronto:
 
@@ -239,6 +262,7 @@ Metodo: lo stato è una funzione pura del tempo t ∈ [0, numero di fasi]; frecc
 ## Idee ancora aperte
 
 - Tavole regionali per il 1870–71 (assedio prussiano, forti) e per il 1944 (avanzata della 2ª DB da Rambouillet).
-- Fondi più fedeli per il 1871: oggi sono isolati OSM con le vie posteriori tolte, non una pianta del 1871.
+- Fondi più fedeli per il 1871: oggi sono isolati OSM con le vie posteriori tolte, non una pianta del 1871 (la pianta di Logerot, commutabile, aiuta a vedere le differenze).
+- Piante d'epoca per Berlino e Vienna (per esempio le piante di Berlino e Vienna degli anni 1840 su Commons).
 - Scelta di una licenza per testi e codice.
 - Pubblicazione su GitHub Pages (`dist/` va già bene così com'è).

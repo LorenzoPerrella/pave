@@ -30,9 +30,27 @@ Anche `web/src/data/routes.gen.json` (percorsi calcolati sulle vie di ALPAGE e O
 `web/src/data/places.ts` (verificate su OSM e sugli isolati ALPAGE) derivano da queste basi: valgono
 la stessa licenza e la stessa attribuzione.
 
+## Piante d'epoca (`web/public/tiles/<pianta>/`)
+
+Tasselli WebP generati da `pave plans tiles` (`src/pave/geo/tiles.py`) e mostrati sotto le tavole
+quando si accende «pianta d'epoca». Le scansioni sono state georeferenziate da `pave plans georef`
+(`src/pave/geo/georef.py`): i punti e i coefficienti sono in `geo/gcp/<pianta>.json`.
+
+| Pianta                                                                                                  | Fonte                                                               | Licenza                    | Tavole                                   |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------- | ---------------------------------------- |
+| E. Verniquet, _Plan de la ville de Paris_ (1789–1798), fac-simile dell'_Atlas des anciens plans_ (1880) | Bibliothèque historique de la Ville de Paris, via Wikimedia Commons | pubblico dominio           | 1789 (città), 1792, 1793, 1794–95        |
+| X. Girard, _Plan de la ville de Paris_, ed. Goujon e Andriveau (1820, riveduta 1830)                    | Bibliothèque nationale de France (Gallica), via Wikimedia Commons   | pubblico dominio           | pianta d'insieme, 1827, 1830, 1848, 1851 |
+| A. Logerot e Ch. Smith, _Nouveau plan de Paris divisé en 20 arrondissements_ (1871)                     | University of Wisconsin–Milwaukee Libraries, via Wikimedia Commons  | pubblico dominio           | 1870–71                                  |
+| Ortofotografie storiche 1950–1965 (`ORTHOIMAGERY.ORTHOPHOTOS.1950-1965`)                                | IGN, Géoplateforme (WMS `data.geopf.fr`)                            | Licence Ouverte Etalab 2.0 | 1934, 1944, 1968                         |
+| Carta di Cassini, «exemplaire du roi» (`AN-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI`)                       | IGN e Archives nationales, Géoplateforme                            | Licence Ouverte Etalab 2.0 | 5–6 ottobre 1789 (Parigi–Versailles)     |
+
+Le riproduzioni fotografiche fedeli di opere bidimensionali in pubblico dominio restano in pubblico
+dominio (è anche la posizione di Wikimedia Commons). Le attribuzioni complete sono in `geo/plans.toml`
+e compaiono sotto ogni tavola quando la pianta è accesa.
+
 ## Strati usati solo per controllare
 
-- **IGN, Géoplateforme** (Plan IGN v2, État-major, Cassini; WMS `data.geopf.fr`), Licence Ouverte
+- **IGN, Géoplateforme** (Plan IGN v2; WMS `data.geopf.fr`), Licence Ouverte
   Etalab 2.0. Si scarica solo con `uv run pave build --debug` in `web/debug/`, che git
   ignora e che non viene pubblicata. Serve a controllare che luoghi e frecce cadano sulle vie giuste.
 

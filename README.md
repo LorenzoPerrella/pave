@@ -30,7 +30,7 @@ web/                   il sito (sorgente di Vite)
   src/data/            luoghi, tavole per episodio, percorsi e immagini (generati)
   src/page/            tema, gallerie, schema tattico
   src/styles/          CSS
-  public/              fondi delle tavole (data/base) e immagini d'epoca (img)
+  public/              fondi delle tavole (data/base), immagini d'epoca (img), piante d'epoca (tiles)
 src/pave/              pipeline in Python (pacchetto pave, CLI `pave`)
   geo/                 dati geografici: download, estratti OSM, fondi, percorsi, ricerca di luoghi
   images/              immagini da Wikimedia Commons e crediti
@@ -39,6 +39,8 @@ tests/                 test pytest (quelli del sito sono accanto al codice, *.te
 config/images.json     elenco delle immagini: file Commons, sezione, didascalia
 geo/maps.json          per ogni tavola: epoca del fondo, anno, bbox, etichette delle vie
 geo/routes.json        punti di passaggio dei percorsi
+geo/plans.toml         piante d'epoca commutabili (Verniquet, Goujon 1830, Logerot 1871, IGN 1950, Cassini)
+geo/gcp/               georeferenziazione delle piante: punti scelti a mano e modello calcolato
 geo/raw/               dati grezzi scaricati (ignorata da git)
 LICENSES/              licenze e attribuzioni dei dati e delle immagini
 ```
@@ -55,6 +57,9 @@ uv run pave osm paris                     # poi berlin e vienna: strati OSM in g
 uv run pave build                         # fondi in web/public/data/base/ (o solo alcune tavole: m1792 d1968)
 uv run pave route --all                   # percorsi di geo/routes.json -> web/src/data/routes.gen.json
 uv run pave images fetch                  # immagini di config/images.json -> web/public/img/, crediti
+uv run pave plans fetch                   # scansioni delle piante d'epoca (Commons) in geo/raw/plans/
+uv run pave plans georef verniquet        # georeferenziazione -> geo/gcp/verniquet.json
+uv run pave plans tiles                   # tasselli in web/public/tiles/ (poi di nuovo pave build)
 uv run pave shots                         # screenshot della build in shots/ e report (--file: da file://)
 ```
 
