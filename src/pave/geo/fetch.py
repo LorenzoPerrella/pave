@@ -4,13 +4,15 @@
     pave fetch-geo --no-osm   # solo ALPAGE (gli estratti OSM pesano circa 530 MB)
 
   geo/raw/alpage/*.zip   archivi ALPAGE (alpage.huma-num.fr, licenza ODbL)
-  geo/raw/alpage/x/      i geopackage usati da build_geo.py, estratti senza cartelle
+  geo/raw/alpage/x/      i geopackage usati da pave build, estratti senza cartelle
   geo/raw/osm/*.osm.pbf  estratti OpenStreetMap di BBBike per Parigi, Berlino e Vienna (ODbL)
 
 Dopo: pave osm paris berlin vienna, poi pave build.
 Gli indirizzi degli archivi ALPAGE sono quelli della pagina «Données SIG» del sito ALPAGE:
 se cambiano, aggiornare ALPAGE_ZIPS.
 """
+
+from __future__ import annotations
 
 import argparse
 import subprocess
@@ -27,7 +29,7 @@ ALPAGE_ZIPS = [
     "Vasserot_2_Hydro.zip",
     "Vasserot_2_Ilots_calibres.zip",
 ]
-# geopackage letti da build_geo.py, route.py e where.py
+# geopackage letti da pave.geo.build, route e where
 GPKG = [
     "Enceintes.gpkg",
     "Bastille.gpkg",
@@ -41,7 +43,8 @@ GPKG = [
 OSM_PBF = {"Paris": "Paris.osm.pbf", "Berlin": "Berlin.osm.pbf", "Wien": "Wien.osm.pbf"}
 
 
-def get(url: str, dest: Path):
+def get(url: str, dest: Path) -> None:
+    """Scarica url in dest con curl, se non c'è già (prima in un file .part)."""
     if dest.exists() and dest.stat().st_size > 0:
         print("c'è già", dest.relative_to(ROOT))
         return
@@ -52,10 +55,11 @@ def get(url: str, dest: Path):
     tmp.rename(dest)
 
 
-def extract():
+def extract() -> None:
+    """Estrae dagli archivi ALPAGE i geopackage usati, senza cartelle, in geo/raw/alpage/x."""
     out = RAW / "alpage" / "x"
     out.mkdir(parents=True, exist_ok=True)
-    want = set(GPKG + ["LICENCE_ODbL.pdf"])
+    want = {*GPKG, "LICENCE_ODbL.pdf"}
     for z in ALPAGE_ZIPS:
         with zipfile.ZipFile(RAW / "alpage" / z) as zf:
             for info in zf.infolist():
@@ -70,7 +74,7 @@ def extract():
         print("ATTENZIONE, mancano:", ", ".join(missing))
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="pave fetch-geo")
     ap.add_argument("--no-osm", action="store_true")
     a = ap.parse_args(argv)

@@ -14,163 +14,210 @@ per i punti dati, nell'ordine. Semplifica il tracciato (Douglas-Peucker, --tol m
 la lista [lon, lat] da incollare in js/maps.js, più i nomi delle vie percorse.
 """
 
+from __future__ import annotations
+
 import argparse
 import heapq
+import itertools
+import json
+import math
+import re
 import sys
+from collections.abc import Callable, Sequence
 
 import shapely
 from shapely.ops import unary_union
 
-from pave.geo.build import cached, era
+from pave.geo.build import cached, era, geoms
 from pave.geo.proj import PARIS
+from pave.geo.types import XY, Geom
 from pave.paths import GEO, JS
 
+type Node = tuple[float, float]
+type Adjacency = dict[Node, list[tuple[Node, float]]]
+type EdgeNames = dict[tuple[Node, Node], str]
+type Cost = Callable[[Node, Node, float], float]
 
-def graph(era_key):
-    def build():
-        if era_key.startswith("osm"):
-            E = era({"era": "osm", "year": int(era_key[3:])})
-        else:
-            E = era({"era": era_key, "year": 1830 if era_key == "1830" else 1791})
-        lines = [(n, g) for n, g in E["streets"] if g.geom_type in ("LineString", "MultiLineString")]
+EXTEND_M = 8.0  # allungamento delle estremità delle vie (nei dati storici spesso non si toccano)
+SNAP_M = 12.0  # vicoli ciechi collegati a un nodo vicino entro questa distanza
+WARN_M = 40.0  # avviso se un punto dato è più lontano di così dalla via più vicina
 
-        def ext(g, e=8.0):
-            """allunga di qualche metro le estremità: nei dati storici le vie spesso non si toccano"""
-            out = []
-            for ln in getattr(g, "geoms", [g]):
-                c = list(ln.coords)
-                if len(c) < 2:
-                    continue
 
-                def push(a, b):
-                    dx, dy = a[0] - b[0], a[1] - b[1]
-                    d = (dx * dx + dy * dy) ** 0.5 or 1
-                    return (a[0] + dx / d * e, a[1] + dy / d * e)
+class NoRouteError(Exception):
+    """Nessun percorso tra due nodi della rete."""
 
-                out.append(shapely.LineString([push(c[0], c[1])] + c + [push(c[-1], c[-2])]))
-            return out
 
-        noded = unary_union([x for _, g in lines for x in ext(g)])  # spezza le linee agli incroci
+def _node(c: Sequence[float]) -> Node:
+    return (round(c[0], 1), round(c[1], 1))
+
+
+def _dist(a: Sequence[float], b: Sequence[float]) -> float:
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def _extend(g: Geom, e: float = EXTEND_M) -> list[Geom]:
+    """Allunga di e metri le estremità di ogni linea."""
+    out = []
+    for ln in geoms(g):
+        c = list(ln.coords)
+        if len(c) < 2:
+            continue
+
+        def push(a: XY, b: XY) -> XY:
+            d = _dist(a, b) or 1
+            return (a[0] + (a[0] - b[0]) / d * e, a[1] + (a[1] - b[1]) / d * e)
+
+        out.append(shapely.LineString([push(c[0], c[1]), *c, push(c[-1], c[-2])]))
+    return out
+
+
+def era_of(era_key: str) -> tuple[str, int]:
+    """'1791' | '1830' | 'osmANNO' -> (era, anno) per pave.geo.build.era."""
+    if era_key.startswith("osm"):
+        return "osm", int(era_key[3:])
+    return era_key, 1830 if era_key == "1830" else 1791
+
+
+def graph(era_key: str) -> tuple[Adjacency, EdgeNames]:
+    """Rete delle vie dell'epoca: lista di adiacenza (metri) e nome della via di ogni arco."""
+
+    def build() -> tuple[Adjacency, EdgeNames]:
+        lines = [
+            (n, g) for n, g in era(*era_of(era_key))["streets"] if g.geom_type in ("LineString", "MultiLineString")
+        ]
+        noded = unary_union([x for _, g in lines for x in _extend(g)])  # spezza le linee agli incroci
         # nome della via per ogni tratto: la linea originale più vicina al punto medio
         tree = shapely.STRtree([g for _, g in lines])
-        adj, names = {}, {}
-        key = lambda c: (round(c[0], 1), round(c[1], 1))
-        for seg in getattr(noded, "geoms", [noded]):
+        adj: Adjacency = {}
+        names: EdgeNames = {}
+        for seg in geoms(noded):
             cs = list(seg.coords)
-            mid = seg.interpolate(0.5, normalized=True)
-            nm = lines[tree.nearest(mid)][0]
-            for a, b in zip(cs, cs[1:]):
-                ka, kb = key(a), key(b)
-                d = ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+            nm = lines[tree.nearest(seg.interpolate(0.5, normalized=True))][0]
+            for a, b in itertools.pairwise(cs):
+                ka, kb = _node(a), _node(b)
+                d = _dist(a, b)
                 adj.setdefault(ka, []).append((kb, d))
                 adj.setdefault(kb, []).append((ka, d))
                 names[(ka, kb)] = names[(kb, ka)] = nm
-        # vicoli ciechi a meno di 12 m da un altro nodo: nei dati storici le vie non sempre si toccano
+        # vicoli ciechi vicini a un altro nodo: nei dati storici le vie non sempre si toccano
         ks = list(adj)
-        pts = shapely.points(ks)
-        tr = shapely.STRtree(pts)
+        near = shapely.STRtree(shapely.points(ks))
         for k in ks:
             if len(adj[k]) != 1:
                 continue
-            for j in tr.query(shapely.Point(k).buffer(12)):
+            for j in near.query(shapely.Point(k).buffer(SNAP_M)):
                 o = ks[j]
                 if o == k or any(v == o for v, _ in adj[k]):
                     continue
-                d = ((k[0] - o[0]) ** 2 + (k[1] - o[1]) ** 2) ** 0.5
+                d = _dist(k, o)
                 adj[k].append((o, d))
                 adj[o].append((k, d))
-                nm = names.get((k, adj[k][0][0]), "")
-                names[(k, o)] = names[(o, k)] = nm
+                names[(k, o)] = names[(o, k)] = names.get((k, adj[k][0][0]), "")
         return adj, names
 
     return cached(f"graph-{era_key}", build)
 
 
-def nearest(adj, p):
+def nearest(adj: Adjacency, p: XY) -> Node:
     return min(adj, key=lambda k: (k[0] - p[0]) ** 2 + (k[1] - p[1]) ** 2)
 
 
-def dijkstra(adj, s, t, cost=None):
-    dist, prev, q = {s: 0}, {}, [(0, s)]
+def dijkstra(adj: Adjacency, s: Node, t: Node, cost: Cost | None = None) -> list[Node]:
+    dist: dict[Node, float] = {s: 0}
+    prev: dict[Node, Node] = {}
+    q: list[tuple[float, Node]] = [(0, s)]
     while q:
         d, u = heapq.heappop(q)
         if u == t:
             break
-        if d > dist.get(u, 1e18):
+        if d > dist.get(u, math.inf):
             continue
         for v, w in adj[u]:
             nd = d + (cost(u, v, w) if cost else w)
-            if nd < dist.get(v, 1e18):
+            if nd < dist.get(v, math.inf):
                 dist[v], prev[v] = nd, u
                 heapq.heappush(q, (nd, v))
     if t not in prev and s != t:
-        raise SystemExit(f"nessun percorso tra {s} e {t}")
+        raise NoRouteError(f"nessun percorso tra {s} e {t}")
     path = [t]
     while path[-1] != s:
         path.append(prev[path[-1]])
     return path[::-1]
 
 
-def route(era_key, via, tol=12, prefer=None, quiet=False):
-    import re
+def route(
+    era_key: str, via: Sequence[Sequence[float]], tol: float = 12, prefer: str | None = None, quiet: bool = False
+) -> tuple[list[list[float]], list[str], float]:
+    """Percorso per i punti via ([lon, lat] o [lon, lat, 0] = in linea retta).
 
+    Restituisce i punti [lon, lat] semplificati, la sequenza dei nomi di via e la lunghezza in metri.
+    """
     adj, names = graph(era_key)
     rx = re.compile(prefer, re.I) if prefer else None
-    cost = (lambda u, v, w: w * 0.33 if rx.search(names.get((u, v), "")) else w) if rx else None
-    straight = [len(p) > 2 and p[2] == 0 for p in via]  # [lon, lat, 0]: ci si arriva in linea retta
-    pts = [PARIS.fwd(*p[:2]) for p in via]
+
+    def preferred(u: Node, v: Node, w: float) -> float:
+        return w * 0.33 if rx and rx.search(names.get((u, v), "")) else w
+
+    straight = [len(p) > 2 and p[2] == 0 for p in via]
+    pts = [PARIS.fwd(p[0], p[1]) for p in via]
     nodes = [nearest(adj, p) for p in pts]
-    for p, n in zip(pts, nodes):
-        off = ((p[0] - n[0]) ** 2 + (p[1] - n[1]) ** 2) ** 0.5
-        if off > 40 and not quiet:
+    for p, n in zip(pts, nodes, strict=True):
+        off = _dist(p, n)
+        if off > WARN_M and not quiet:
             print(f"# attenzione: punto {PARIS.inv(*p)} a {off:.0f} m dalla via più vicina", file=sys.stderr)
     path = [nodes[0]]
-    for i, (s_, t_) in enumerate(zip(nodes, nodes[1:])):
-        path += [t_] if straight[i + 1] else dijkstra(adj, s_, t_, cost)[1:]
-    seq = []
-    for a_, b_ in zip(path, path[1:]):
-        nm = names.get((a_, b_), "")
+    for i, (s, t) in enumerate(itertools.pairwise(nodes)):
+        path += [t] if straight[i + 1] else dijkstra(adj, s, t, preferred if rx else None)[1:]
+    seq: list[str] = []
+    for a, b in itertools.pairwise(path):
+        nm = names.get((a, b), "")
         if nm and (not seq or seq[-1] != nm):
             seq.append(nm)
-    line = shapely.LineString([pts[0]] + path + [pts[-1]]).simplify(tol)
+    line = shapely.LineString([pts[0], *path, pts[-1]]).simplify(tol)
     ll = [[round(x, 5), round(y, 5)] for x, y in (PARIS.inv(x, y) for x, y in line.coords)]
-    return ll, seq, line.length
+    return ll, seq, float(line.length)
 
 
-def main(argv=None):
-    import json
+def route_all() -> None:
+    """Tutti i percorsi di geo/routes.json -> site/js/routes.js."""
+    cfg = json.loads((GEO / "routes.json").read_text())
+    out: dict[str, list[list[float]]] = {}
+    for k, r in cfg.items():
+        if k.startswith("_"):
+            continue
+        try:
+            ll, seq, length = route(r["era"], r["via"], r.get("tol", 12), r.get("prefer"))
+        except NoRouteError as e:
+            print(f"{k}: ERRORE {e}")
+            continue
+        out[k] = ll
+        more = " …" if len(seq) > 14 else ""
+        print(f"{k}: {length:.0f} m, {len(ll)} punti: " + " > ".join(seq[:14]) + more)
+    body = ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in out.items())
+    js = (
+        "/* Generato da pave route --all a partire da geo/routes.json: percorsi lungo le vie dell'epoca. */\n"
+        "self.ROUTES={\n" + body + "\n};\n"
+    )
+    (JS / "routes.js").write_text(js)
 
+
+def main(argv: list[str] | None = None) -> None:
     argv = sys.argv[1:] if argv is None else argv
     if "--all" in argv:
-        cfg = json.loads((GEO / "routes.json").read_text())
-        out = {}
-        for k, r in cfg.items():
-            if k.startswith("_"):
-                continue
-            try:
-                ll, seq, L = route(r["era"], r["via"], r.get("tol", 12), r.get("prefer"))
-            except SystemExit as e:
-                print(f"{k}: ERRORE {e}")
-                continue
-            out[k] = ll
-            print(f"{k}: {L:.0f} m, {len(ll)} punti: " + " > ".join(seq[:14]) + (" …" if len(seq) > 14 else ""))
-        js = (
-            "/* Generato da pave route --all a partire da geo/routes.json: percorsi lungo le vie dell'epoca. */\n"
-            "self.ROUTES={\n"
-            + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in out.items())
-            + "\n};\n"
-        )
-        (JS / "routes.js").write_text(js)
+        route_all()
         return
     ap = argparse.ArgumentParser(prog="pave route")
-    ap.add_argument("era")
-    ap.add_argument("pts", nargs="+", help="lon,lat")
+    ap.add_argument("era", help="1791 | 1830 | osmANNO (per esempio osm1944)")
+    ap.add_argument("pts", nargs="+", help="lon,lat oppure lon,lat,0 (in linea retta dal punto precedente)")
     ap.add_argument("--tol", type=float, default=12)
     ap.add_argument("--prefer", default=None)
     a = ap.parse_args(argv)
-    ll, seq, L = route(a.era, [tuple(map(float, p.split(","))) for p in a.pts], a.tol, a.prefer)  # lon,lat[,0]
+    try:
+        ll, seq, length = route(a.era, [tuple(map(float, p.split(","))) for p in a.pts], a.tol, a.prefer)
+    except NoRouteError as e:
+        raise SystemExit(str(e)) from e
     print(json.dumps(ll, separators=(",", ":")))
-    print(f"# {L:.0f} m, {len(ll)} punti: " + " > ".join(seq), file=sys.stderr)
+    print(f"# {length:.0f} m, {len(ll)} punti: " + " > ".join(seq), file=sys.stderr)
 
 
 if __name__ == "__main__":

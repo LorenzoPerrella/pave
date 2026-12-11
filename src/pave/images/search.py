@@ -5,73 +5,53 @@
     pave images search --cat "Category:May 1968 events in France"
 
 Serve a scegliere a mano le opere da mettere in config/images.json; il download lo fa `pave images fetch`.
+I file con una licenza non ammessa sono segnati con «!!».
 """
 
-import re
+from __future__ import annotations
+
 import sys
 import time
+from typing import Any
 
-import requests
+from pave.images.commons import FREE, api, metadata, text
 
-from pave.paths import UA as UA_STR
-
-API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": UA_STR}
-OK = re.compile(r"^(Public domain|PD|CC0|CC BY(-SA)? [\d.]+|CC-BY(-SA)?-[\d.]+)", re.I)
+QUERY = {"action": "query", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata"}
 
 
-def clean(s: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
-
-
-def query(params: dict) -> dict:
-    base = {
-        "action": "query",
-        "format": "json",
-        "prop": "imageinfo",
-        "iiprop": "url|size|mime|extmetadata",
-        "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ObjectName|Credit|ImageDescription",
-    }
-    for attempt in range(6):
-        r = requests.get(API, params={**base, **params}, headers=UA, timeout=60)
-        if r.status_code in (429, 503):  # troppe richieste: aspetta e riprova
-            time.sleep(float(r.headers.get("Retry-After") or 0) or 5 * 2**attempt)
-            continue
-        r.raise_for_status()
-        return r.json()
-    r.raise_for_status()
-    return {}
-
-
-def show(pages: dict) -> None:
+def show(pages: dict[str, Any]) -> None:
     for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
         ii = (p.get("imageinfo") or [{}])[0]
         if not ii or not ii.get("mime", "").startswith("image/"):
             continue
-        md = {k: clean(v.get("value", "")) for k, v in (ii.get("extmetadata") or {}).items()}
+        md = {k: text(v) for k, v in metadata(ii).items()}
         lic = md.get("LicenseShortName", "?")
-        flag = "  " if OK.match(lic) else "!!"
-        print(
-            f"{flag} {p['title']}\n     {ii['width']}×{ii['height']}  {lic}  | {md.get('Artist', '')[:70]} | {md.get('DateTimeOriginal', '')[:40]}\n     {md.get('ImageDescription', '')[:160]}"
-        )
+        flag = "  " if FREE.match(lic) else "!!"
+        artist, date = md.get("Artist", "")[:70], md.get("DateTimeOriginal", "")[:40]
+        print(f"{flag} {p['title']}")
+        print(f"     {ii['width']}×{ii['height']}  {lic}  | {artist} | {date}")
+        print(f"     {md.get('ImageDescription', '')[:160]}")
+
+
+def pages(params: dict[str, Any]) -> dict[str, Any]:
+    result: dict[str, Any] = api({**QUERY, **params}, attempts=6).get("query", {}).get("pages", {})
+    return result
 
 
 def main(argv: list[str] | None = None) -> None:
     argv = sys.argv[1:] if argv is None else argv
-    if argv and argv[0] == "--cat":  # file di una categoria: --cat "Category:..."
+    if argv and argv[0] == "--cat":
         for c in argv[1:]:
             print(f"\n=== {c}")
-            d = query({"generator": "categorymembers", "gcmtitle": c, "gcmtype": "file", "gcmlimit": 40})
-            show(d.get("query", {}).get("pages", {}))
+            show(pages({"generator": "categorymembers", "gcmtitle": c, "gcmtype": "file", "gcmlimit": 40}))
             time.sleep(2)
         return
     if argv and argv[0] == "--file":
-        show(query({"titles": "|".join(argv[1:])}).get("query", {}).get("pages", {}))
+        show(pages({"titles": "|".join(argv[1:])}))
         return
     for q in argv:
         print(f"\n=== {q}")
-        d = query({"generator": "search", "gsrsearch": q, "gsrnamespace": 6, "gsrlimit": 12})
-        show(d.get("query", {}).get("pages", {}))
+        show(pages({"generator": "search", "gsrsearch": q, "gsrnamespace": 6, "gsrlimit": 12}))
         time.sleep(2)
 
 

@@ -2,15 +2,35 @@
 
 from __future__ import annotations
 
-import shapely
+from collections.abc import Callable, Iterable
+
+from pave.geo.types import Geom
 
 
-def svg_path(geom, nd: int = 0) -> str:
-    """Geometria proiettata -> attributo d di un path SVG (coordinate arrotondate)."""
+def _number_format(nd: int) -> Callable[[float], str]:
+    if nd == 0:
+        return lambda v: str(int(v))
+    return lambda v: f"{v:.{nd}f}".rstrip("0").rstrip(".")
+
+
+def _join(tokens: list[str]) -> str:
+    """Numeri separati da spazi, ma nessuno spazio davanti ai negativi (il segno basta)."""
+    out = tokens[0]
+    for t in tokens[1:]:
+        out += t if t.startswith("-") else " " + t
+    return out
+
+
+def svg_path(geom: Geom, nd: int = 0) -> str:
+    """Geometria proiettata -> attributo d di un path SVG, con nd decimali.
+
+    Ogni anello è «M x y l dx dy dx dy …»: il comando l una volta sola, poi coppie relative.
+    """
     parts: list[str] = []
+    fmt = _number_format(nd)
 
-    def ring(coords, close):
-        pts = []
+    def ring(coords: Iterable[tuple[float, float]], close: bool) -> None:
+        pts: list[tuple[float, float]] = []
         last = None
         for x, y in coords:
             p = (round(x, nd), round(y, nd))
@@ -19,30 +39,20 @@ def svg_path(geom, nd: int = 0) -> str:
                 last = p
         if len(pts) < 2:
             return
-        f = (lambda v: str(int(v))) if nd == 0 else (lambda v: f"{v:.{nd}f}".rstrip("0").rstrip("."))
-        # "l" una volta sola, poi coppie relative; nessuno spazio davanti ai numeri negativi
-        toks = [f(pts[0][0]), f(pts[0][1])]
         px, py = pts[0]
-        rel = []
+        rel: list[str] = []
         for x, y in pts[1:]:
-            rel += [f(x - px), f(y - py)]
+            rel += [fmt(x - px), fmt(y - py)]
             px, py = x, y
+        parts.append("M" + _join([fmt(pts[0][0]), fmt(pts[0][1])]) + "l" + _join(rel) + ("z" if close else ""))
 
-        def join(ts):
-            o = ts[0]
-            for t in ts[1:]:
-                o += t if t.startswith("-") else " " + t
-            return o
-
-        parts.append("M" + join(toks) + "l" + join(rel) + ("z" if close else ""))
-
-    def walk(g):
+    def walk(g: Geom) -> None:
         t = g.geom_type
         if t == "Polygon":
             ring(g.exterior.coords, True)
             for i in g.interiors:
                 ring(i.coords, True)
-        elif t == "LineString" or t == "LinearRing":
+        elif t in ("LineString", "LinearRing"):
             ring(g.coords, False)
         elif t.startswith("Multi") or t == "GeometryCollection":
             for s in g.geoms:
@@ -50,8 +60,3 @@ def svg_path(geom, nd: int = 0) -> str:
 
     walk(geom)
     return "".join(parts)
-
-
-def clip(geom, box):
-    """box = (minx, miny, maxx, maxy) in metri."""
-    return shapely.clip_by_rect(geom, *box)

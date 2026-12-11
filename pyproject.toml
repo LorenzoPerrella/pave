@@ -56,7 +56,7 @@ packages = ["pave"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-module = ["osmium", "osmium.*", "shapely", "shapely.*", "pyproj", "pyproj.*"]
+module = ["shapely", "shapely.*", "pyproj", "pyproj.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

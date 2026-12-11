@@ -1,5 +1,5 @@
 {
-  "_doc": "Immagini d'epoca per sezione. file = titolo su Wikimedia Commons; cap = didascalia in italiano (cosa mostra e perché conta). Autore, data, collezione e licenza li legge fetch_images.py da Commons e li scrive in site/img/credits.json e site/js/images.js.",
+  "_doc": "Immagini d'epoca per sezione. file = titolo su Wikimedia Commons; cap = didascalia in italiano (cosa mostra e perché conta). Autore, data, collezione e licenza li legge pave images fetch da Commons e li scrive in site/img/credits.json e site/js/images.js.",
   "images": [
     {"id": "1789-desmoulins", "sec": "e1789", "file": "File:MOTION FAITE AU PALAIS ROYAL, PAR CAMILLE DESMOULINS. Le 12 Juillet 1789. G.27679.jpg", "cap": "12 luglio 1789: al Palais-Royal Camille Desmoulins annuncia il licenziamento di Necker e chiama alle armi. Tavola dei «Tableaux historiques de la Révolution française».", "by": "Pierre-Gabriel Berthault da Jean-Louis Prieur", "date": "1791–1804"},
     {"id": "1789-houel", "sec": "e1789", "file": "File:Prise de la Bastille clean.jpg", "cap": "La presa della Bastiglia, 14 luglio 1789, dipinta da Jean-Pierre Houël nello stesso anno. Al centro l'arresto del governatore de Launay.", "by": "Jean-Pierre Houël", "date": "1789"},
