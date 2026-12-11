@@ -10,6 +10,6 @@ m1934:{lm:['concorde','pbourbon','madeleine','invalides','tuilg'],lab:{tuilg:'Tu
  {t:'a',s:'right',p:[[2.33000,48.86400],[2.32550,48.86520],[2.32250,48.86590]],ph:'6 febbraio, sera'},
  {t:'a',s:'right',p:[[2.30600,48.87100],[2.31300,48.86870],[2.31900,48.86620]],n:4,ph:'6 febbraio, sera',x:`Dagli Champs-Élysées: l'UNC, l'associazione degli ex combattenti, di destra moderata.`},
  {t:'a',s:'right',r:'m1934.cdf',n:5,ph:'6 febbraio, sera',x:`Croix-de-Feu (La Rocque) sulla rive gauche: arrivano a ridosso della Camera da rue de Bourgogne, il lato meno difeso, poi si ritirano senza forzare.`},
- {t:'x',s:'gov',p:[2.32050,48.86520],n:6,ph:'19:30–24',x:`Dalle 19:30 a mezzanotte: cariche, un autobus incendiato, sassi e lame contro i cavalli. La polizia spara. Bilancio: 15 morti nella notte, quasi tutti manifestanti, altri nei giorni seguenti; oltre 1.400 feriti. Il giorno dopo Daladier si dimette.`}
+ {t:'x',s:'gov',p:[2.32050,48.86520],n:6,ph:'19:30–24',x:`Dalle 19:30 a mezzanotte: cariche, un autobus incendiato, sassi e lame contro i cavalli. La polizia spara. Bilancio: 15 morti nella notte, quasi tutti manifestanti, altri nei giorni seguenti; tra mille e duemila feriti secondo le fonti. Il giorno dopo Daladier si dimette.`}
  ]},
 } satisfies Record<string, MapDef>;

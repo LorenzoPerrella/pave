@@ -20,8 +20,8 @@ m1795:{lm:['stroch','concorde','invalides','lepeletier','tuil','pontroyal','etoi
  {t:'a',s:'right',r:'m1795.honore',n:2,ph:'pomeriggio',x:`13 vendemmiaio anno IV (5 ottobre 1795): la colonna principale avanza verso le Tuileries per rue Saint-Honoré e si attesta davanti a Saint-Roch.`},
  {t:'a',s:'right',r:'m1795.quai',n:3,ph:'pomeriggio',x:`Una seconda colonna, con Lafond, arriva dalla rive gauche lungo i lungosenna e cerca di forzare il Pont-Royal.`},
  {t:'a',s:'gov',p:[[2.27050,48.88280],[2.28260,48.87800],[2.29500,48.87380],[2.30800,48.86970],[2.31900,48.86620],[2.32600,48.86400]],n:4,ph:'notte',x:`Nella notte Murat, con 260 cavalieri, galoppa al campo dei Sablons, a Neuilly, e porta alla Convenzione i 40 cannoni del parco d'artiglieria, prima degli insorti.`},
- {t:'z',s:'gov',e:[2.33270,48.86185,140,200,26],n:5,ph:'mattina',x:`La Convenzione ha circa 6.000 difensori tra truppa, gendarmi e «patrioti dell'89». Barras ha il comando, Bonaparte dispone l'artiglieria.`},
- {t:'k',s:'gov',p:[[2.33150,48.86440],[2.33000,48.86090],[2.33400,48.86120]],ph:'pomeriggio'},
+ {t:'z',s:'gov',e:[2.33191,48.86211,140,200,26],n:5,ph:'mattina',x:`La Convenzione ha circa 6.000 difensori tra truppa, gendarmi e «patrioti dell'89». Barras ha il comando, Bonaparte dispone l'artiglieria.`},
+ {t:'k',s:'gov',p:[[2.33150,48.86440],[2.33000,48.86090],[2.33331,48.86142]],ph:'pomeriggio'},
  {t:'x',s:'gov',at:'stroch',n:6,ph:'16:30',x:`Mitraglia a bruciapelo sulla scalinata di Saint-Roch e al Pont-Royal. In poche ore è finita: alcune centinaia di morti e feriti. La repressione è mite (due condanne a morte eseguite, tra cui Lafond); Bonaparte ne esce generale di divisione.`}
  ]},
 } satisfies Record<string, MapDef>;
