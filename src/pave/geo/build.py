@@ -17,6 +17,7 @@ Epoche:
 Per tutte: muro dei Fermiers généraux (ALPAGE, fino al 1860), cinta di Thiers (dal 1844, ricavata
 dai boulevards des Maréchaux, che corrono lungo l'antica via militare interna).
 """
+
 import json
 import pickle
 import re
@@ -39,11 +40,11 @@ ATTR = {
     "1830": "isolati e acque 1810–1836: ALPAGE, catasto Vasserot (P. Rouet; A.-L. Bethe), ODbL",
     "osm": "isolati ricavati da © OpenStreetMap contributors, ODbL, togliendo le vie aperte dopo la data",
     "region": "Parigi: isolati e acque 1791, ALPAGE (ODbL); Senna, boschi e Versailles: © OpenStreetMap contributors "
-              "(ODbL), dati attuali semplificati",
+    "(ODbL), dati attuali semplificati",
     "berlin": "isolati ricavati da © OpenStreetMap contributors (ODbL): sono quelli di oggi, e nel centro storico "
-              "il tessuto del 1848 è stato in gran parte cancellato da guerra e ricostruzione",
+    "il tessuto del 1848 è stato in gran parte cancellato da guerra e ricostruzione",
     "vienna": "isolati ricavati da © OpenStreetMap contributors (ODbL); spalti e bastioni ricostruiti dal Ring, "
-              "Linienwall lungo il Gürtel: tracciati indicativi",
+    "Linienwall lungo il Gürtel: tracciati indicativi",
 }
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
 
@@ -74,24 +75,68 @@ def osm_iter(layer, city="paris", pre=None):
 
 # Ponti sulla Senna: nome OSM -> anno di apertura (nello stesso sito). Solo questi vengono disegnati.
 BRIDGES = {
-    "Pont Notre-Dame": 1507, "Pont Saint-Michel": 1378, "Petit-Pont": 1186, "Petit Pont": 1186,
-    "Pont Neuf": 1607, "Pont Marie": 1635, "Pont Saint-Louis": 1634, "Pont au Double": 1634,
-    "Pont au Change": 1647, "Pont de la Tournelle": 1656, "Pont Royal": 1689, "Pont de la Concorde": 1791,
-    "Pont des Arts": 1804, "Pont d'Austerlitz": 1807, "Pont d'Iéna": 1814, "Pont de Grenelle": 1827,
-    "Pont d'Arcole": 1828, "Pont de l'Archevêché": 1828, "Pont des Invalides": 1829, "Pont de Bercy": 1832,
-    "Pont Louis-Philippe": 1834, "Pont du Carrousel": 1834, "Pont National": 1853, "Pont de l'Alma": 1856,
-    "Passerelle Léopold-Sédar-Senghor": 1861, "Pont du Garigliano": 1866, "Pont de Sully": 1876,
-    "Pont de Bir-Hakeim": 1878, "Pont de Tolbiac": 1882, "Pont Mirabeau": 1896, "Pont Alexandre III": 1900,
-    "Pont Alexandre-III": 1900, "Passerelle Debilly": 1900,
-    "Petit-Pont - Cardinal Lustiger": 1186, "Pont de Bir Hakeim": 1878, "Pont de Grenelle - Cadets de Saumur": 1827,
+    "Pont Notre-Dame": 1507,
+    "Pont Saint-Michel": 1378,
+    "Petit-Pont": 1186,
+    "Petit Pont": 1186,
+    "Pont Neuf": 1607,
+    "Pont Marie": 1635,
+    "Pont Saint-Louis": 1634,
+    "Pont au Double": 1634,
+    "Pont au Change": 1647,
+    "Pont de la Tournelle": 1656,
+    "Pont Royal": 1689,
+    "Pont de la Concorde": 1791,
+    "Pont des Arts": 1804,
+    "Pont d'Austerlitz": 1807,
+    "Pont d'Iéna": 1814,
+    "Pont de Grenelle": 1827,
+    "Pont d'Arcole": 1828,
+    "Pont de l'Archevêché": 1828,
+    "Pont des Invalides": 1829,
+    "Pont de Bercy": 1832,
+    "Pont Louis-Philippe": 1834,
+    "Pont du Carrousel": 1834,
+    "Pont National": 1853,
+    "Pont de l'Alma": 1856,
+    "Passerelle Léopold-Sédar-Senghor": 1861,
+    "Pont du Garigliano": 1866,
+    "Pont de Sully": 1876,
+    "Pont de Bir-Hakeim": 1878,
+    "Pont de Tolbiac": 1882,
+    "Pont Mirabeau": 1896,
+    "Pont Alexandre III": 1900,
+    "Pont Alexandre-III": 1900,
+    "Passerelle Debilly": 1900,
+    "Petit-Pont - Cardinal Lustiger": 1186,
+    "Pont de Bir Hakeim": 1878,
+    "Pont de Grenelle - Cadets de Saumur": 1827,
     # fuori Parigi
-    "Pont de Neuilly": 1772, "Pont de Saint-Cloud": 1600, "Pont de Sèvres": 1820, "Pont de Suresnes": 1842,
-    "Pont d'Asnières": 1823, "Pont de Clichy": 1822, "Pont d'Ivry": 1829, "Pont de Charenton": 1300,
+    "Pont de Neuilly": 1772,
+    "Pont de Saint-Cloud": 1600,
+    "Pont de Sèvres": 1820,
+    "Pont de Suresnes": 1842,
+    "Pont d'Asnières": 1823,
+    "Pont de Clichy": 1822,
+    "Pont d'Ivry": 1829,
+    "Pont de Charenton": 1300,
 }
 CITY = (2.19, 48.79, 2.50, 48.93)  # area in cui si leggono i dati OSM di Parigi (lon/lat)
-HW_W = {"trunk": 26, "primary": 24, "secondary": 18, "tertiary": 14, "unclassified": 10, "residential": 10,
-        "living_street": 8, "pedestrian": 10, "road": 10, "trunk_link": 10, "primary_link": 10,
-        "secondary_link": 10, "tertiary_link": 10}
+HW_W = {
+    "trunk": 26,
+    "primary": 24,
+    "secondary": 18,
+    "tertiary": 14,
+    "unclassified": 10,
+    "residential": 10,
+    "living_street": 8,
+    "pedestrian": 10,
+    "road": 10,
+    "trunk_link": 10,
+    "primary_link": 10,
+    "secondary_link": 10,
+    "tertiary_link": 10,
+}
 # vie aperte dopo una certa data: (regex sul nome, anno di apertura, bbox lon/lat del tratto o None)
 EXCL = [
     (r"^Avenue de l'Opéra$", 1879, None),
@@ -107,20 +152,33 @@ EXCL = [
     (r"Périphérique", 1973, None),
 ]
 GREEN = [  # parchi: (regex, anno di apertura al pubblico o di sistemazione)
-    (r"^Jardin des Tuileries$", 1667), (r"^Jardin du Luxembourg$", 1612), (r"^Jardin des Plantes$", 1640),
-    (r"^Parc Monceau$", 1861), (r"^Parc des Buttes-Chaumont$", 1867), (r"^Parc Montsouris$", 1878),
-    (r"^Bois de Boulogne$", 1858), (r"^Bois de Vincennes$", 1860), (r"^Champ-de-Mars$", 1909),
-    (r"^Jardins? du Trocadéro$", 1878), (r"^Jardins des Champs-Élysées$", 1840), (r"^Square du Temple", 1857),
+    (r"^Jardin des Tuileries$", 1667),
+    (r"^Jardin du Luxembourg$", 1612),
+    (r"^Jardin des Plantes$", 1640),
+    (r"^Parc Monceau$", 1861),
+    (r"^Parc des Buttes-Chaumont$", 1867),
+    (r"^Parc Montsouris$", 1878),
+    (r"^Bois de Boulogne$", 1858),
+    (r"^Bois de Vincennes$", 1860),
+    (r"^Champ-de-Mars$", 1909),
+    (r"^Jardins? du Trocadéro$", 1878),
+    (r"^Jardins des Champs-Élysées$", 1840),
+    (r"^Square du Temple", 1857),
 ]
 
 
 def thiers():
     """Poligono della cinta di Thiers: bordo a circa 60 m oltre l'asse dei boulevards des Maréchaux."""
-    rx = re.compile(r"^(Boulevard (Masséna|Poniatowski|Soult|Davout|Mortier|Sérurier|Macdonald|Ney|Bessières|Berthier|"
-                    r"Gouvion[- ]Saint[- ]Cyr|de l'Amiral[- ]Bruix|Lannes|Suchet|Murat|du Général[- ]Martial[- ]Valin|"
-                    r"Victor|Lefebvre|Brune|Jourdan|Kellermann|d'Indochine|d'Algérie|du Général d'Armée Jean Simon)|Pont National|Pont du Garigliano)$")
-    lines = [PARIS.geom(g) for p, g in osm_iter("highways", pre=lambda l: '"Boulevard ' in l or '"Pont ' in l)
-             if rx.match(p["name"]) and p["hw"] not in ("cycleway", "footway", "path", "service", "steps")]
+    rx = re.compile(
+        r"^(Boulevard (Masséna|Poniatowski|Soult|Davout|Mortier|Sérurier|Macdonald|Ney|Bessières|Berthier|"
+        r"Gouvion[- ]Saint[- ]Cyr|de l'Amiral[- ]Bruix|Lannes|Suchet|Murat|du Général[- ]Martial[- ]Valin|"
+        r"Victor|Lefebvre|Brune|Jourdan|Kellermann|d'Indochine|d'Algérie|du Général d'Armée Jean Simon)|Pont National|Pont du Garigliano)$"
+    )
+    lines = [
+        PARIS.geom(g)
+        for p, g in osm_iter("highways", pre=lambda l: '"Boulevard ' in l or '"Pont ' in l)
+        if rx.match(p["name"]) and p["hw"] not in ("cycleway", "footway", "path", "service", "steps")
+    ]
     u = unary_union(lines).buffer(260, quad_segs=4)
     big = max(getattr(u, "geoms", [u]), key=lambda g: g.area)
     poly = Polygon(big.exterior).buffer(-200, quad_segs=4)
@@ -131,10 +189,15 @@ def thiers():
 def era_osm(year):
     def build():
         inside = cached("thiers", thiers)
-        if year >= 1925:   # cinta demolita (1919–29), la «zone» annessa e costruita: il limite si sposta verso l'esterno
+        if year >= 1925:  # cinta demolita (1919–29), la «zone» annessa e costruita: il limite si sposta verso l'esterno
             inside = inside.buffer(250, quad_segs=4)
-        seine = unary_union([PARIS.geom(g).buffer(0) for p, g in osm_iter("water")
-                             if "Seine" in (p["name"] or "") and g.intersects(shapely.box(*CITY))])
+        seine = unary_union(
+            [
+                PARIS.geom(g).buffer(0)
+                for p, g in osm_iter("water")
+                if "Seine" in (p["name"] or "") and g.intersects(shapely.box(*CITY))
+            ]
+        )
         streets, major, bridges, names = [], [], [], []
         ex = [(re.compile(r), y, b) for r, y, b in EXCL]
         for p, g in osm_iter("highways", pre=lambda l: '"tunnel": "yes"' not in l):
@@ -166,9 +229,14 @@ def era_osm(year):
             streets.append(gp.buffer(HW_W[hw] / 2, quad_segs=2))
             if n:
                 names.append((n, gp))
-        water = unary_union([PARIS.geom(g).buffer(0) for p, g in osm_iter("water")
-                             if p["water"] in ("river", "canal", "riverbank", "lake", "pond", "basin", "")
-                             and g.intersects(shapely.box(*CITY))])
+        water = unary_union(
+            [
+                PARIS.geom(g).buffer(0)
+                for p, g in osm_iter("water")
+                if p["water"] in ("river", "canal", "riverbank", "lake", "pond", "basin", "")
+                and g.intersects(shapely.box(*CITY))
+            ]
+        )
         green = []
         gx = [(re.compile(r), y) for r, y in GREEN]
         for p, g in osm_iter("green"):
@@ -179,10 +247,17 @@ def era_osm(year):
         su = unary_union(streets)
         blocks = inside.difference(su).difference(water)
         blocks = [b for b in getattr(blocks, "geoms", [blocks]) if b.area > 150]
-        return {"blocks": blocks, "water": water, "streets": names, "roads": unary_union(major).difference(inside),
-                "green": unary_union(green), "bridges": unary_union(bridges).intersection(water.buffer(30)),
-                # la cinta di Thiers è demolita nel 1919–29: dopo non si disegna più
-                "wallt": inside.exterior if year < 1920 else None}
+        return {
+            "blocks": blocks,
+            "water": water,
+            "streets": names,
+            "roads": unary_union(major).difference(inside),
+            "green": unary_union(green),
+            "bridges": unary_union(bridges).intersection(water.buffer(30)),
+            # la cinta di Thiers è demolita nel 1919–29: dopo non si disegna più
+            "wallt": inside.exterior if year < 1920 else None,
+        }
+
     return build
 
 
@@ -203,14 +278,22 @@ def bridges_1791(streets):
 def era_1791():
     blocks = [g.buffer(0) for _, g in _alpage("Ilots_1791.gpkg")]
     water = unary_union([g.buffer(0) for _, g in _alpage("Hydro_1791.gpkg")])
-    streets = [(norm(" ".join(str(p.get(k) or "") for k in ("type_voie", "particule", "nom_voie"))), g)
-               for p, g in _alpage("Rues_1791.gpkg")]
+    streets = [
+        (norm(" ".join(str(p.get(k) or "") for k in ("type_voie", "particule", "nom_voie"))), g)
+        for p, g in _alpage("Rues_1791.gpkg")
+    ]
     city = unary_union(blocks).buffer(60).buffer(-45)
     roads = unary_union([g for _, g in streets]).difference(city)
     bastille = unary_union([g for p, g in _alpage("Bastille.gpkg") if str(p.get("DD1")) == "1370"])
-    return {"blocks": blocks, "water": water, "streets": streets, "roads": roads,
-            "bridges": unary_union(bridges_1791(streets)).intersection(water.buffer(20)),
-            "wallf": unary_union(fg_wall()), "bastille": bastille}
+    return {
+        "blocks": blocks,
+        "water": water,
+        "streets": streets,
+        "roads": roads,
+        "bridges": unary_union(bridges_1791(streets)).intersection(water.buffer(20)),
+        "wallf": unary_union(fg_wall()),
+        "bastille": bastille,
+    }
 
 
 def era_1830():
@@ -218,12 +301,20 @@ def era_1830():
     water = unary_union([g.buffer(0) for _, g in _alpage("Vasserot_2_Hydro.gpkg")])
     streets = [(norm(p.get("NOM_ENTIER") or p.get("NOM")), g) for p, g in _alpage("Vasserot_1_Voies.gpkg")]
     city = unary_union(blocks).buffer(60).buffer(-45)
-    s1791 = [(norm(" ".join(str(p.get(k) or "") for k in ("type_voie", "particule", "nom_voie"))), g)
-             for p, g in _alpage("Rues_1791.gpkg")]
+    s1791 = [
+        (norm(" ".join(str(p.get(k) or "") for k in ("type_voie", "particule", "nom_voie"))), g)
+        for p, g in _alpage("Rues_1791.gpkg")
+    ]
     # fuori dal muro Vasserot non disegna: si usano le vie del 1791 (la rete esterna cambia poco)
     roads = unary_union([g for _, g in s1791]).difference(city)
-    return {"blocks": blocks, "water": water, "streets": streets, "roads": roads,
-            "b1791": unary_union(bridges_1791(s1791)), "wallf": unary_union(fg_wall())}
+    return {
+        "blocks": blocks,
+        "water": water,
+        "streets": streets,
+        "roads": roads,
+        "b1791": unary_union(bridges_1791(s1791)),
+        "wallf": unary_union(fg_wall()),
+    }
 
 
 def osm_bridges(year, lo):
@@ -288,31 +379,78 @@ def era_region():
     box = (2.08, 48.76, 2.39, 48.89)
     fgl = unary_union(fg_wall()).buffer(80)
     fg = Polygon(max(getattr(fgl, "geoms", [fgl]), key=lambda g: g.area).exterior)
-    wout = osm_water("paris", PARIS, box, lambda p: p["water"] in ("river", "canal", "riverbank", "lake", "pond",
-                                                                   "basin", "reservoir", ""), 2500).difference(fg)
+    wout = osm_water(
+        "paris",
+        PARIS,
+        box,
+        lambda p: p["water"] in ("river", "canal", "riverbank", "lake", "pond", "basin", "reservoir", ""),
+        2500,
+    ).difference(fg)
     water = unary_union([E["water"], wout])
-    green = osm_green("paris", PARIS, box, lambda p, g: (p["kind"] in ("forest", "wood") and PARIS.geom(g).area > 1.5e5)
-                      or (p["kind"] in ("park", "garden") and PARIS.geom(g).area > 3e5)).difference(fg)
-    vpoly = PARIS.geom(Polygon([(2.1180, 48.8000), (2.1185, 48.8090), (2.1290, 48.8135), (2.1420, 48.8125),
-                                (2.1430, 48.8030), (2.1370, 48.7945), (2.1240, 48.7950)]))
+    green = osm_green(
+        "paris",
+        PARIS,
+        box,
+        lambda p, g: (
+            (p["kind"] in ("forest", "wood") and PARIS.geom(g).area > 1.5e5)
+            or (p["kind"] in ("park", "garden") and PARIS.geom(g).area > 3e5)
+        ),
+    ).difference(fg)
+    vpoly = PARIS.geom(
+        Polygon(
+            [
+                (2.1180, 48.8000),
+                (2.1185, 48.8090),
+                (2.1290, 48.8135),
+                (2.1420, 48.8125),
+                (2.1430, 48.8030),
+                (2.1370, 48.7945),
+                (2.1240, 48.7950),
+            ]
+        )
+    )
     vst, _, _ = osm_streets("paris", PARIS, (2.11, 48.79, 2.15, 48.82))
     vblocks = vpoly.difference(vst).difference(water)
-    return {"blocks": E["blocks"] + parts(vblocks), "water": water, "green": green, "streets": E["streets"],
-            "bridges": E.get("bridges")}
+    return {
+        "blocks": E["blocks"] + parts(vblocks),
+        "water": water,
+        "green": green,
+        "streets": E["streets"],
+        "bridges": E.get("bridges"),
+    }
 
 
 def era_berlin():
     box = (13.355, 52.492, 13.445, 52.538)
     bb = proj_box(BERLIN, box)
-    water = osm_water("berlin", BERLIN, box, lambda p: p["water"] in ("river", "canal", "riverbank", "")
-                      and (p["name"] or "") not in ("Landwehrkanal", "Engelbecken", "Urbanhafen", "Humboldthafen"), 3000)
+    water = osm_water(
+        "berlin",
+        BERLIN,
+        box,
+        lambda p: (
+            p["water"] in ("river", "canal", "riverbank", "")
+            and (p["name"] or "") not in ("Landwehrkanal", "Engelbecken", "Urbanhafen", "Humboldthafen")
+        ),
+        3000,
+    )
     # vie aperte dopo il 1848 che tagliano isolati di allora
     st, names, br = osm_streets("berlin", BERLIN, box, excl=[r"^Karl-Liebknecht-Straße$", r"^Grunerstraße$"])
     blocks = bb.difference(st).difference(water)
-    green = osm_green("berlin", BERLIN, box, lambda p, g: re.search(
-        r"^(Großer Tiergarten|Tiergarten|Lustgarten|Monbijoupark|Volkspark Friedrichshain)$", p["name"] or ""))
-    return {"blocks": parts(blocks), "water": water, "green": green, "streets": names,
-            "bridges": br.intersection(water.buffer(15))}
+    green = osm_green(
+        "berlin",
+        BERLIN,
+        box,
+        lambda p, g: re.search(
+            r"^(Großer Tiergarten|Tiergarten|Lustgarten|Monbijoupark|Volkspark Friedrichshain)$", p["name"] or ""
+        ),
+    )
+    return {
+        "blocks": parts(blocks),
+        "water": water,
+        "green": green,
+        "streets": names,
+        "bridges": br.intersection(water.buffer(15)),
+    }
 
 
 def era_vienna():
@@ -320,8 +458,10 @@ def era_vienna():
     bb = proj_box(VIENNA, box)
     water = osm_water("vienna", VIENNA, box, lambda p: (p["name"] or "") in ("Wien", "Donaukanal"), 3000)
     st, names, br = osm_streets("vienna", VIENNA, box)
-    rx = re.compile(r"^(Universitätsring|Schottenring|Burgring|Opernring|Kärntner Ring|Schubertring|Parkring|"
-                    r"Stubenring|Julius-Raab-Platz|Franz-Josefs-Kai)$")
+    rx = re.compile(
+        r"^(Universitätsring|Schottenring|Burgring|Opernring|Kärntner Ring|Schubertring|Parkring|"
+        r"Stubenring|Julius-Raab-Platz|Franz-Josefs-Kai)$"
+    )
     rl = unary_union([g for n, g in names if rx.match(n)]).buffer(150, quad_segs=4)
     ring = Polygon(max(getattr(rl, "geoms", [rl]), key=lambda g: g.area).exterior).buffer(-150, quad_segs=4)
     inner = ring.buffer(-25)
@@ -330,13 +470,30 @@ def era_vienna():
     gl = ring.buffer(400).difference(inner).difference(water.buffer(10))
     glacis = max(getattr(gl, "geoms", [gl]), key=lambda g: g.area)
     blocks = bb.difference(st).difference(water).difference(glacis)
-    green = unary_union([glacis, osm_green("vienna", VIENNA, box, lambda p, g: re.search(
-        r"^(Volksgarten|Burggarten|Augarten|Belvederegarten|Schwarzenberggarten|Liechtensteinpark|.*Prater.*)$",
-        p["name"] or ""))])
+    green = unary_union(
+        [
+            glacis,
+            osm_green(
+                "vienna",
+                VIENNA,
+                box,
+                lambda p, g: re.search(
+                    r"^(Volksgarten|Burggarten|Augarten|Belvederegarten|Schwarzenberggarten|Liechtensteinpark|.*Prater.*)$",
+                    p["name"] or "",
+                ),
+            ),
+        ]
+    )
     gu = unary_union([g for n, g in names if n.endswith("gürtel") or n.endswith("Gürtel")])
-    return {"blocks": parts(blocks), "water": water, "green": green, "streets": names,
-            "bridges": br.intersection(water.buffer(15)),
-            "wallf": inner.exterior.buffer(5), "wallt": gu}
+    return {
+        "blocks": parts(blocks),
+        "water": water,
+        "green": green,
+        "streets": names,
+        "bridges": br.intersection(water.buffer(15)),
+        "wallf": inner.exterior.buffer(5),
+        "wallt": gu,
+    }
 
 
 def era(cfg):
@@ -419,7 +576,7 @@ def build(mid, cfg, debug=False):
         L["wallf"] = path_of(unary_union(fg_wall()), box, tol * 0.5, nd)
     if E.get("wallt") is not None:
         L["wallt"] = path_of(E["wallt"], box, tol, nd)
-    elif paris and 1844 <= year < 1920:   # cinta di Thiers: costruita 1841–44, demolita 1919–29
+    elif paris and 1844 <= year < 1920:  # cinta di Thiers: costruita 1841–44, demolita 1919–29
         L["wallt"] = path_of(cached("thiers", thiers).exterior, box, tol, nd)
     if cfg.get("bastille") and E.get("bastille") is not None:
         L["bastille"] = path_of(E["bastille"], box, 0.3, 1)
@@ -430,8 +587,16 @@ def build(mid, cfg, debug=False):
         if ln is not None and ln.length > 120:
             S.append({"n": text, "d": svg_path(ln.simplify(tol * 3), nd)})
     src = ATTR[cfg["era"]] + ("; " + ATTR_THIERS if "wallt" in L and paris else "")
-    out = {"id": mid, "c": [proj.lon0, proj.lat0], "v": [round(x0, 1), round(y0, 1), round(W, 1), round(H, 1)],
-           "era": cfg["era"], "year": year, "L": L, "S": S, "src": src[0].upper() + src[1:]}
+    out = {
+        "id": mid,
+        "c": [proj.lon0, proj.lat0],
+        "v": [round(x0, 1), round(y0, 1), round(W, 1), round(H, 1)],
+        "era": cfg["era"],
+        "year": year,
+        "L": L,
+        "S": S,
+        "src": src[0].upper() + src[1:],
+    }
     OUT.mkdir(parents=True, exist_ok=True)
     f = OUT / f"{mid}.json"
     f.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
@@ -445,8 +610,10 @@ def fetch_raster(mid, layer, bbox, xywh, folder, px=2000):
     w_, s_, e_, n_ = bbox
     W, H = xywh[2], xywh[3]
     h = round(px * H / W)
-    url = ("https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:4326&STYLES="
-           f"&FORMAT=image/jpeg&LAYERS={layer}&BBOX={s_},{w_},{n_},{e_}&WIDTH={px}&HEIGHT={h}")
+    url = (
+        "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:4326&STYLES="
+        f"&FORMAT=image/jpeg&LAYERS={layer}&BBOX={s_},{w_},{n_},{e_}&WIDTH={px}&HEIGHT={h}"
+    )
     folder.mkdir(parents=True, exist_ok=True)
     f = folder / f"{mid}.jpg"
     if not f.exists():

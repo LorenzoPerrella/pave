@@ -6,6 +6,7 @@
 
 Serve a scegliere a mano le opere da mettere in config/images.json; il download lo fa `pave images fetch`.
 """
+
 import re
 import sys
 import time
@@ -24,13 +25,17 @@ def clean(s: str) -> str:
 
 
 def query(params: dict) -> dict:
-    base = {"action": "query", "format": "json", "prop": "imageinfo",
-            "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter":
-            "LicenseShortName|Artist|DateTimeOriginal|ObjectName|Credit|ImageDescription"}
+    base = {
+        "action": "query",
+        "format": "json",
+        "prop": "imageinfo",
+        "iiprop": "url|size|mime|extmetadata",
+        "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ObjectName|Credit|ImageDescription",
+    }
     for attempt in range(6):
         r = requests.get(API, params={**base, **params}, headers=UA, timeout=60)
         if r.status_code in (429, 503):  # troppe richieste: aspetta e riprova
-            time.sleep(float(r.headers.get("Retry-After") or 0) or 5 * 2 ** attempt)
+            time.sleep(float(r.headers.get("Retry-After") or 0) or 5 * 2**attempt)
             continue
         r.raise_for_status()
         return r.json()
@@ -46,7 +51,9 @@ def show(pages: dict) -> None:
         md = {k: clean(v.get("value", "")) for k, v in (ii.get("extmetadata") or {}).items()}
         lic = md.get("LicenseShortName", "?")
         flag = "  " if OK.match(lic) else "!!"
-        print(f"{flag} {p['title']}\n     {ii['width']}×{ii['height']}  {lic}  | {md.get('Artist', '')[:70]} | {md.get('DateTimeOriginal', '')[:40]}\n     {md.get('ImageDescription', '')[:160]}")
+        print(
+            f"{flag} {p['title']}\n     {ii['width']}×{ii['height']}  {lic}  | {md.get('Artist', '')[:70]} | {md.get('DateTimeOriginal', '')[:40]}\n     {md.get('ImageDescription', '')[:160]}"
+        )
 
 
 def main(argv: list[str] | None = None) -> None:

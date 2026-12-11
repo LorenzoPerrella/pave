@@ -13,6 +13,7 @@ Calcola il cammino più breve sulla rete delle vie dell'epoca (1791: ALPAGE da V
 per i punti dati, nell'ordine. Semplifica il tracciato (Douglas-Peucker, --tol metri) e stampa
 la lista [lon, lat] da incollare in js/maps.js, più i nomi delle vie percorse.
 """
+
 import argparse
 import heapq
 import sys
@@ -32,6 +33,7 @@ def graph(era_key):
         else:
             E = era({"era": era_key, "year": 1830 if era_key == "1830" else 1791})
         lines = [(n, g) for n, g in E["streets"] if g.geom_type in ("LineString", "MultiLineString")]
+
         def ext(g, e=8.0):
             """allunga di qualche metro le estremità: nei dati storici le vie spesso non si toccano"""
             out = []
@@ -39,12 +41,15 @@ def graph(era_key):
                 c = list(ln.coords)
                 if len(c) < 2:
                     continue
+
                 def push(a, b):
                     dx, dy = a[0] - b[0], a[1] - b[1]
                     d = (dx * dx + dy * dy) ** 0.5 or 1
                     return (a[0] + dx / d * e, a[1] + dy / d * e)
+
                 out.append(shapely.LineString([push(c[0], c[1])] + c + [push(c[-1], c[-2])]))
             return out
+
         noded = unary_union([x for _, g in lines for x in ext(g)])  # spezza le linee agli incroci
         # nome della via per ogni tratto: la linea originale più vicina al punto medio
         tree = shapely.STRtree([g for _, g in lines])
@@ -77,6 +82,7 @@ def graph(era_key):
                 nm = names.get((k, adj[k][0][0]), "")
                 names[(k, o)] = names[(o, k)] = nm
         return adj, names
+
     return cached(f"graph-{era_key}", build)
 
 
@@ -107,10 +113,11 @@ def dijkstra(adj, s, t, cost=None):
 
 def route(era_key, via, tol=12, prefer=None, quiet=False):
     import re
+
     adj, names = graph(era_key)
     rx = re.compile(prefer, re.I) if prefer else None
     cost = (lambda u, v, w: w * 0.33 if rx.search(names.get((u, v), "")) else w) if rx else None
-    straight = [len(p) > 2 and p[2] == 0 for p in via]   # [lon, lat, 0]: ci si arriva in linea retta
+    straight = [len(p) > 2 and p[2] == 0 for p in via]  # [lon, lat, 0]: ci si arriva in linea retta
     pts = [PARIS.fwd(*p[:2]) for p in via]
     nodes = [nearest(adj, p) for p in pts]
     for p, n in zip(pts, nodes):
@@ -132,6 +139,7 @@ def route(era_key, via, tol=12, prefer=None, quiet=False):
 
 def main(argv=None):
     import json
+
     argv = sys.argv[1:] if argv is None else argv
     if "--all" in argv:
         cfg = json.loads((GEO / "routes.json").read_text())
@@ -146,8 +154,12 @@ def main(argv=None):
                 continue
             out[k] = ll
             print(f"{k}: {L:.0f} m, {len(ll)} punti: " + " > ".join(seq[:14]) + (" …" if len(seq) > 14 else ""))
-        js = ("/* Generato da pave route --all a partire da geo/routes.json: percorsi lungo le vie dell'epoca. */\n"
-              "self.ROUTES={\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in out.items()) + "\n};\n")
+        js = (
+            "/* Generato da pave route --all a partire da geo/routes.json: percorsi lungo le vie dell'epoca. */\n"
+            "self.ROUTES={\n"
+            + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in out.items())
+            + "\n};\n"
+        )
         (JS / "routes.js").write_text(js)
         return
     ap = argparse.ArgumentParser(prog="pave route")

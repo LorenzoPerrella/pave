@@ -1,4 +1,5 @@
 """Geometrie proiettate -> attributo d dei path SVG."""
+
 from __future__ import annotations
 
 import shapely
@@ -26,11 +27,13 @@ def svg_path(geom, nd: int = 0) -> str:
         for x, y in pts[1:]:
             rel += [f(x - px), f(y - py)]
             px, py = x, y
+
         def join(ts):
             o = ts[0]
             for t in ts[1:]:
                 o += t if t.startswith("-") else " " + t
             return o
+
         parts.append("M" + join(toks) + "l" + join(rel) + ("z" if close else ""))
 
     def walk(g):

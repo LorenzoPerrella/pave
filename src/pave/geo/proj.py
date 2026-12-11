@@ -4,6 +4,7 @@ Equirettangolare locale centrata su una città, in metri, con il nord in alto
 (y cresce verso sud, come in SVG). La stessa formula è nel renderer (site/js/atlas.js).
 A scala urbana la differenza rispetto a una proiezione conforme resta sotto lo 0,1%.
 """
+
 from __future__ import annotations
 
 import shapely
@@ -35,6 +36,7 @@ class Proj:
             out[:, 0] = (c[:, 0] - self.lon0) * self.kx
             out[:, 1] = -(c[:, 1] - self.lat0) * self.ky
             return out
+
         return shapely.transform(g, f)
 
 

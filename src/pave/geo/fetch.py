@@ -11,6 +11,7 @@ Dopo: pave osm paris berlin vienna, poi pave build.
 Gli indirizzi degli archivi ALPAGE sono quelli della pagina «Données SIG» del sito ALPAGE:
 se cambiano, aggiornare ALPAGE_ZIPS.
 """
+
 import argparse
 import subprocess
 import zipfile
@@ -19,11 +20,24 @@ from pathlib import Path
 from pave.paths import RAW, ROOT, UA
 
 ALPAGE_BASE = "https://alpage.huma-num.fr/wp-content/uploads/2026/09/"
-ALPAGE_ZIPS = ["Donnees_SIG_ALPAGE.zip", "Vasserot_2_Arrond.zip", "Vasserot_2_Emprise_voirie.zip",
-               "Vasserot_2_Hydro.zip", "Vasserot_2_Ilots_calibres.zip"]
+ALPAGE_ZIPS = [
+    "Donnees_SIG_ALPAGE.zip",
+    "Vasserot_2_Arrond.zip",
+    "Vasserot_2_Emprise_voirie.zip",
+    "Vasserot_2_Hydro.zip",
+    "Vasserot_2_Ilots_calibres.zip",
+]
 # geopackage letti da build_geo.py, route.py e where.py
-GPKG = ["Enceintes.gpkg", "Bastille.gpkg", "Ilots_1791.gpkg", "Hydro_1791.gpkg", "Rues_1791.gpkg",
-        "Vasserot_1_Voies.gpkg", "Vasserot_2_Ilots_calibres.gpkg", "Vasserot_2_Hydro.gpkg"]
+GPKG = [
+    "Enceintes.gpkg",
+    "Bastille.gpkg",
+    "Ilots_1791.gpkg",
+    "Hydro_1791.gpkg",
+    "Rues_1791.gpkg",
+    "Vasserot_1_Voies.gpkg",
+    "Vasserot_2_Ilots_calibres.gpkg",
+    "Vasserot_2_Hydro.gpkg",
+]
 OSM_PBF = {"Paris": "Paris.osm.pbf", "Berlin": "Berlin.osm.pbf", "Wien": "Wien.osm.pbf"}
 
 

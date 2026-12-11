@@ -10,11 +10,10 @@ Serve site/ con un server locale che invia una CSP simile a quella di claude.ai,
 esterne non ammesse falliscono come nell'artifact. Scrive le immagini in shots/ e stampa:
 errori di console, richieste bloccate, sovrapposizioni tra numeri ed etichette.
 """
+
 import argparse
 import functools
 import http.server
-import json
-import os
 import threading
 from pathlib import Path
 
@@ -22,9 +21,12 @@ from playwright.sync_api import sync_playwright
 
 from pave.paths import SHOTS as OUT
 from pave.paths import SITE
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
-       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; "
-       "img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'")
+
+CSP = (
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; "
+    "img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'"
+)
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -71,7 +73,12 @@ def main(argv=None):
     ap.add_argument("--full", action="store_true", help="screenshot dell'intera pagina")
     ap.add_argument("--zoom", type=int, default=None, help="dopo la vista intera, zoom sull'elemento n di ogni tavola")
     ap.add_argument("--view", default=None, help="zoom su una bbox lon/lat: ovest,sud,est,nord")
-    ap.add_argument("--gal", nargs="*", default=None, help="screenshot delle gallerie (tutte, o le sezioni indicate) e della vista grande")
+    ap.add_argument(
+        "--gal",
+        nargs="*",
+        default=None,
+        help="screenshot delle gallerie (tutte, o le sezioni indicate) e della vista grande",
+    )
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args(argv)
     OUT.mkdir(exist_ok=True)
@@ -83,10 +90,13 @@ def main(argv=None):
         b = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
         for w in a.w:
             for th in a.themes:
-                pg = b.new_page(viewport={"width": w, "height": 900}, device_scale_factor=2 if w < 800 else 1,
-                                color_scheme=th)
+                pg = b.new_page(
+                    viewport={"width": w, "height": 900}, device_scale_factor=2 if w < 800 else 1, color_scheme=th
+                )
                 logs = []
-                pg.on("console", lambda m: logs.append(f"{m.type}: {m.text}") if m.type in ("error", "warning") else None)
+                pg.on(
+                    "console", lambda m: logs.append(f"{m.type}: {m.text}") if m.type in ("error", "warning") else None
+                )
                 pg.on("requestfailed", lambda r: logs.append(f"richiesta fallita: {r.url}"))
                 pg.goto(f"http://127.0.0.1:{a.port}/{a.page}", wait_until="networkidle")
                 pg.evaluate(f"document.documentElement.dataset.theme='{th}'")
@@ -105,7 +115,10 @@ def main(argv=None):
                         g.scroll_into_view_if_needed()
                         pg.wait_for_timeout(400)
                         g.screenshot(path=str(OUT / f"{stem}-gal-{sec}-{w}-{th}.png"))
-                        bad = pg.evaluate("g => [...g.querySelectorAll('img')].filter(i => i.complete && !i.naturalWidth).map(i => i.src)", g.element_handle())
+                        bad = pg.evaluate(
+                            "g => [...g.querySelectorAll('img')].filter(i => i.complete && !i.naturalWidth).map(i => i.src)",
+                            g.element_handle(),
+                        )
                         issues += [f"[{w}/{th}] immagine non caricata: {u}" for u in bad]
                     if gals.count():
                         gals.first.locator("button.gimg").first.click()
@@ -119,18 +132,26 @@ def main(argv=None):
                 figs = pg.locator(".fig")
                 for i in range(figs.count()):
                     f = figs.nth(i)
-                    mid = f.locator("svg[data-map]").first.get_attribute("data-map") if f.locator("svg[data-map]").count() else f"fig{i}"
+                    mid = (
+                        f.locator("svg[data-map]").first.get_attribute("data-map")
+                        if f.locator("svg[data-map]").count()
+                        else f"fig{i}"
+                    )
                     if a.only and a.only != mid:
                         continue
                     f.scroll_into_view_if_needed()
                     f.screenshot(path=str(OUT / f"{stem}-{mid}-{w}-{th}.png"))
                     if a.zoom is not None and f.locator("svg[data-map]").count():
-                        pg.evaluate(f"ATLAS.focusItem(document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'), {a.zoom})")
+                        pg.evaluate(
+                            f"ATLAS.focusItem(document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'), {a.zoom})"
+                        )
                         pg.wait_for_timeout(900)
                         f.screenshot(path=str(OUT / f"{stem}-{mid}-{w}-{th}-z{a.zoom}.png"))
                         if w >= 800 and th == a.themes[0]:
                             issues += pg.evaluate(OVERLAP_JS)
-                        pg.evaluate(f"ATLAS.zoom(document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'), [-1e9,-1e9,1e12,1e12])")
+                        pg.evaluate(
+                            f"ATLAS.zoom(document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'), [-1e9,-1e9,1e12,1e12])"
+                        )
                     if a.view and f.locator("svg[data-map]").count():
                         w_, s_, e_, n_ = [float(x) for x in a.view.split(",")]
                         pg.evaluate(f"""(() => {{const s=document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'),A=s._A;

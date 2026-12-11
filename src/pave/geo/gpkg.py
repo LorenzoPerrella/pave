@@ -1,8 +1,9 @@
 """Lettura dei GeoPackage (ALPAGE) senza GDAL: sqlite3 + WKB di shapely + pyproj."""
+
 from __future__ import annotations
 
 import sqlite3
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 from pyproj import CRS, Transformer
@@ -10,7 +11,7 @@ from shapely import wkb
 from shapely.ops import transform as shp_transform
 
 
-@lru_cache(maxsize=None)
+@cache
 def _to_wgs84(definition: str) -> Transformer:
     return Transformer.from_crs(CRS.from_user_input(definition), CRS.from_epsg(4326), always_xy=True)
 
@@ -40,7 +41,7 @@ def _gpkg_blob_to_geom(blob: bytes):
     flags = blob[3]
     env = (flags >> 1) & 0b111
     env_len = {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[env]
-    return wkb.loads(blob[8 + env_len:])
+    return wkb.loads(blob[8 + env_len :])
 
 
 def read_gpkg(path: Path, table: str | None = None, to_wgs84: bool = True):
