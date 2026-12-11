@@ -11,8 +11,8 @@ Per ogni immagine:
   - geo/raw/img/<id>.<ext>   copia scaricata (miniatura Commons da 1920 px, ignorata da git)
   - site/img/<id>.jpg        vista grande, lato lungo 1600 px
   - site/img/<id>-t.jpg      per la galleria, alta 520 px
-Poi scrive site/img/credits.json (autore, data, collezione, licenza, pagina Commons) e
-site/js/images.js (self.IMAGES, letto dalla pagina).
+Poi scrive site/img/credits.json (autore, data, collezione, licenza, pagina Commons),
+site/js/images.js (self.IMAGES, letto dalla pagina) e LICENSES/IMMAGINI.md.
 
 Si accettano solo pubblico dominio, CC0, CC BY e CC BY-SA.
 """
@@ -88,6 +88,24 @@ def save_jpeg(im: Image.Image, path: Path, q: int) -> None:
     im.save(path, "JPEG", quality=q, optimize=True, progressive=True)
 
 
+def write_licenses(credits: list) -> None:
+    """LICENSES/IMMAGINI.md: un elenco leggibile dei crediti, generato da credits.json."""
+    rows = ["# Immagini d'epoca",
+            "",
+            "Generato da `tools/fetch_images.py` a partire da `site/img/credits.json`: non modificarlo a mano.",
+            "In `site/img/` ci sono copie ridotte dei file di Wikimedia Commons; la pagina di ciascun file",
+            "riporta la descrizione completa, la collezione e lo stato dei diritti.",
+            "",
+            "| File | Sezione | Autore | Data | Licenza | Commons |",
+            "|---|---|---|---|---|---|"]
+    cell = lambda v: str(v or "").replace("|", "\\|").replace("\n", " ")
+    for c in credits:
+        rows.append(f"| `{c['id']}.jpg` | {c['sec']} | {cell(c['by'])} | {cell(c['date'])} | {cell(c['lic'])} | [pagina]({c['page']}) |")
+    d = ROOT / "LICENSES"
+    d.mkdir(exist_ok=True)
+    (d / "IMMAGINI.md").write_text("\n".join(rows) + "\n")
+
+
 def main(force: bool) -> None:
     man = json.loads((ROOT / "tools" / "images.json").read_text())["images"]
     RAW.mkdir(parents=True, exist_ok=True)
@@ -150,6 +168,7 @@ def main(force: bool) -> None:
         [{k: c[k] for k in ("id", "sec", "cap", "by", "date", "lic", "licUrl", "page", "src", "w", "h", "th", "tw", "thh")} for c in credits],
         ensure_ascii=False, separators=(",", ":")) + ";\n"
     (ROOT / "site" / "js" / "images.js").write_text(js)
+    write_licenses(credits)
     tot = sum(f.stat().st_size for f in OUT.glob("*.jpg"))
     print(f"\n{len(credits)} immagini, {tot / 1e6:.1f} MB in site/img")
     for b in bad:

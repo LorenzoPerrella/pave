@@ -1,4 +1,4 @@
-# dati grezzi scaricati (ALPAGE, Overpass, WMS): si rigenerano con tools/fetch_geo.py
+# dati grezzi scaricati (ALPAGE, estratti OSM, immagini originali, WMS): si riscaricano con tools/fetch_geo.py e tools/fetch_images.py
 geo/raw/
 # screenshot di verifica
 shots/
