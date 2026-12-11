@@ -43,7 +43,13 @@ class Proj:
         return self.lon0 + x / self.kx, self.lat0 - y / self.ky
 
     def geom(self, g):
-        return shp_transform(lambda x, y, z=None: self.fwd(x, y), g)
+        # vettoriale: shapely passa un array (N, 2) di lon/lat
+        def f(c):
+            out = c.copy()
+            out[:, 0] = (c[:, 0] - self.lon0) * self.kx
+            out[:, 1] = -(c[:, 1] - self.lat0) * self.ky
+            return out
+        return shapely.transform(g, f)
 
 
 PARIS = Proj(2.3522, 48.8566)
@@ -128,12 +134,19 @@ def svg_path(geom, nd: int = 0) -> str:
         if len(pts) < 2:
             return
         f = (lambda v: str(int(v))) if nd == 0 else (lambda v: f"{v:.{nd}f}".rstrip("0").rstrip("."))
-        s = "M" + f(pts[0][0]) + " " + f(pts[0][1])
+        # "l" una volta sola, poi coppie relative; nessuno spazio davanti ai numeri negativi
+        toks = [f(pts[0][0]), f(pts[0][1])]
         px, py = pts[0]
+        rel = []
         for x, y in pts[1:]:
-            s += "l" + f(x - px) + " " + f(y - py)
+            rel += [f(x - px), f(y - py)]
             px, py = x, y
-        parts.append(s + ("z" if close else ""))
+        def join(ts):
+            o = ts[0]
+            for t in ts[1:]:
+                o += t if t.startswith("-") else " " + t
+            return o
+        parts.append("M" + join(toks) + "l" + join(rel) + ("z" if close else ""))
 
     def walk(g):
         t = g.geom_type

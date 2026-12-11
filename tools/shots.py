@@ -5,7 +5,8 @@
 """Screenshot delle tavole e controlli automatici.
 
     uv run tools/shots.py                       # index.html, tutte le .fig, 1280 e 390 px, chiaro e scuro
-    uv run tools/shots.py prova-stili.html --w 1280 --themes light
+    uv run tools/shots.py prova.html --w 1280 --themes light --zoom 7
+    uv run tools/shots.py debug.html --w 1400 --themes light   # fondo sopra il Plan IGN attuale
     uv run tools/shots.py --only m1792          # solo le figure che contengono quella tavola
 
 Serve site/ con un server locale che invia una CSP simile a quella di claude.ai, così risorse
@@ -53,11 +54,11 @@ OVERLAP_JS = r"""
   for (const svg of document.querySelectorAll('svg.map[data-map]')) {
     const items = [];
     svg.querySelectorAll('g.bdg').forEach(g => items.push({k: 'n' + g.dataset.n, r: g.getBoundingClientRect()}));
-    svg.querySelectorAll(':scope > text.h').forEach(t => items.push({k: t.textContent, r: t.getBoundingClientRect()}));
+    svg.querySelectorAll('g.ov > text.h').forEach(t => items.push({k: t.textContent, r: t.getBoundingClientRect()}));
     for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
       const a = items[i].r, b = items[j].r;
       const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (ox > 2 && oy > 2) out.push(`${svg.dataset.map}/${svg.dataset.style || 'a'}: «${items[i].k}» × «${items[j].k}» (${Math.round(ox)}×${Math.round(oy)} px)`);
+      if (ox > 2 && oy > 2) out.push(`${svg.dataset.map}${svg.classList.contains('zoomed') ? ' (zoom)' : ''}: «${items[i].k}» × «${items[j].k}» (${Math.round(ox)}×${Math.round(oy)} px)`);
     }
   }
   return out;
@@ -72,6 +73,8 @@ def main():
     ap.add_argument("--themes", nargs="*", default=["light", "dark"])
     ap.add_argument("--only", default=None)
     ap.add_argument("--full", action="store_true", help="screenshot dell'intera pagina")
+    ap.add_argument("--zoom", type=int, default=None, help="dopo la vista intera, zoom sull'elemento n di ogni tavola")
+    ap.add_argument("--view", default=None, help="zoom su una bbox lon/lat: ovest,sud,est,nord")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
@@ -99,12 +102,23 @@ def main():
                 for i in range(figs.count()):
                     f = figs.nth(i)
                     mid = f.locator("svg[data-map]").first.get_attribute("data-map") if f.locator("svg[data-map]").count() else f"fig{i}"
-                    sty = f.locator("svg[data-map]").first.get_attribute("data-style") if f.locator("svg[data-map]").count() else None
                     if a.only and a.only != mid:
                         continue
-                    name = f"{stem}-{mid}{'-' + sty if sty else ''}-{w}-{th}.png"
                     f.scroll_into_view_if_needed()
-                    f.screenshot(path=str(OUT / name))
+                    f.screenshot(path=str(OUT / f"{stem}-{mid}-{w}-{th}.png"))
+                    if a.zoom is not None and f.locator("svg[data-map]").count():
+                        pg.evaluate(f"ATLAS.focusItem(document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'), {a.zoom})")
+                        pg.wait_for_timeout(900)
+                        f.screenshot(path=str(OUT / f"{stem}-{mid}-{w}-{th}-z{a.zoom}.png"))
+                        if w >= 800 and th == a.themes[0]:
+                            issues += pg.evaluate(OVERLAP_JS)
+                        pg.evaluate(f"ATLAS.zoom(document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'), [-1e9,-1e9,1e12,1e12])")
+                    if a.view and f.locator("svg[data-map]").count():
+                        w_, s_, e_, n_ = [float(x) for x in a.view.split(",")]
+                        pg.evaluate(f"""(() => {{const s=document.querySelectorAll('.fig')[{i}].querySelector('svg[data-map]'),A=s._A;
+                          const p=A.P([{w_},{n_}]),q=A.P([{e_},{s_}]);ATLAS.zoom(s,[p[0],p[1],q[0]-p[0],q[1]-p[1]])}})()""")
+                        pg.wait_for_timeout(300)
+                        f.screenshot(path=str(OUT / f"{stem}-{mid}-{w}-{th}-view.png"))
                 if w >= 800 and th == a.themes[0]:
                     issues += pg.evaluate(OVERLAP_JS)
                 for l in logs:

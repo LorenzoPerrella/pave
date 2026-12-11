@@ -8,6 +8,8 @@
     uv run tools/where.py street "Saint-Antoine" --era 1791  # vie (1791 | 1830 | osm)
     uv run tools/where.py x "Saint-Honoré" "Échelle" --era 1791   # incrocio tra due vie
     uv run tools/where.py near 2.3325 48.8625 --era 1791     # vie entro 60 m da un punto
+    uv run tools/where.py bar "^rue Saint Denis$" 0.2 0.5 0.8 --era 1830 --box 2.34,48.85,2.36,48.87
+                                   # barricate: punti lungo la via (frazioni) con l'angolo di traverso, [lon,lat,angolo]
 
 Le coordinate sono stampate come [lon, lat] con 5 decimali (circa 1 m).
 """
@@ -53,6 +55,7 @@ def main():
     ap.add_argument("args", nargs="*")
     ap.add_argument("--era", default="osm")
     ap.add_argument("--city", default="paris")
+    ap.add_argument("--box", default=None, help="ovest,sud,est,nord: considera solo questo riquadro")
     a = ap.parse_args()
     if a.cmd == "name":
         with open(OSM / f"{a.city}_named.geojsonl") as f:
@@ -92,6 +95,30 @@ def main():
             for p in getattr(I, "geoms", [I]):
                 c = p.centroid
                 print(fmt(c.x, c.y))
+    elif a.cmd == "bar":
+        import math
+        rx = re.compile(a.args[0], re.I)
+        gs = [g for n, g in streets(a.era, a.city) if rx.search(n)]
+        u = unary_union(gs)
+        if a.box:
+            u = shapely.clip_by_rect(u, *[float(v) for v in a.box.split(",")])
+        um = PARIS.geom(u)
+        # nei dati storici i tratti spesso non si toccano: si ordinano tutti i vertici lungo l'asse principale
+        import numpy as np
+        xy = np.array([c for p in getattr(um, "geoms", [um]) for c in p.coords])
+        ctr = xy.mean(0)
+        _, _, vt = np.linalg.svd(xy - ctr)
+        order = np.argsort((xy - ctr) @ vt[0])
+        bp = shapely.LineString(xy[order]).simplify(6)
+        out = []
+        for t in a.args[1:]:
+            t = float(t)
+            p0, p1 = bp.interpolate(max(0, t - 0.02), normalized=True), bp.interpolate(min(1, t + 0.02), normalized=True)
+            ang = math.degrees(math.atan2(p1.y - p0.y, p1.x - p0.x)) + 90  # di traverso (coordinate svg, y verso sud)
+            ang = (ang + 90) % 180 - 90
+            q = PARIS.inv(*bp.interpolate(t, normalized=True).coords[0])
+            out.append(f"[{q[0]:.5f},{q[1]:.5f},{round(ang)}]")
+        print(",".join(out), f"  # {round(bp.length)} m")
     elif a.cmd == "near":
         x, y = float(a.args[0]), float(a.args[1])
         r = float(a.args[2]) if len(a.args) > 2 else 60

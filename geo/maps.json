@@ -1,17 +1,121 @@
 {
-  "_doc": "Configurazione dei fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (stato attuale, con esclusioni per epoca). sl = etichette di vie: [regex sul nome nei dati, testo mostrato]. raster = fondo d'epoca da WMS IGN (solo variante B).",
+  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza.",
   "maps": {
+    "m0": {
+      "era": "1830", "year": 1850,
+      "bbox": [2.2230, 48.8120, 2.4720, 48.9060],
+      "sl": []
+    },
+    "m1789": {
+      "era": "1791", "year": 1789, "bastille": true,
+      "bbox": [2.2840, 48.8405, 2.3940, 48.8735],
+      "sl": [
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"],
+        ["^rue Saint[- ]Antoine$", "rue Saint-Antoine"],
+        ["^grande rue du Faubourg Saint Antoine$", "rue du Faubourg-Saint-Antoine"]
+      ]
+    },
     "m1792": {
-      "era": "1791",
+      "era": "1791", "year": 1792,
       "bbox": [2.3115, 48.8360, 2.3895, 48.8730],
       "sl": [
-        ["^rue Saint Honoré$", "rue Saint-Honoré"],
-        ["^rue Saint Antoine$", "rue Saint-Antoine"],
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"],
+        ["^rue Saint[- ]Antoine$", "rue Saint-Antoine"],
         ["^grande rue du Faubourg Saint Antoine$", "rue du Faubourg-Saint-Antoine"],
-        ["^rue Saint Jacques$", "rue Saint-Jacques"],
+        ["^rue Saint[- ]Jacques$", "rue Saint-Jacques"],
         ["^rue Mouffetard$", "rue Mouffetard"]
-      ],
-      "raster": "GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40"
+      ]
+    },
+    "m1793": {
+      "era": "1791", "year": 1793,
+      "bbox": [2.3110, 48.8360, 2.3920, 48.8760],
+      "sl": [
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"],
+        ["^rue Saint[- ]Antoine$", "rue Saint-Antoine"],
+        ["^grande rue du Faubourg Saint Antoine$", "rue du Faubourg-Saint-Antoine"],
+        ["^rue du Faubourg du Temple$", "rue du Faubourg-du-Temple"]
+      ]
+    },
+    "m1794": {
+      "era": "1791", "year": 1795,
+      "bbox": [2.3200, 48.8400, 2.3990, 48.8690],
+      "sl": [
+        ["^rue Saint[- ]Antoine$", "rue Saint-Antoine"],
+        ["^grande rue du Faubourg Saint Antoine$", "rue du Faubourg-Saint-Antoine"]
+      ]
+    },
+    "m1795": {
+      "era": "1791", "year": 1795,
+      "bbox": [2.2690, 48.8470, 2.3500, 48.8830],
+      "sl": [
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"],
+        ["^rue du Bac$", "rue du Bac"]
+      ]
+    },
+    "m1830": {
+      "era": "1830", "year": 1830,
+      "bbox": [2.2830, 48.8455, 2.3770, 48.8790],
+      "sl": [
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"],
+        ["^rue Saint[- ]Antoine$", "rue Saint-Antoine"],
+        ["^rue Saint[- ]Denis$", "rue Saint-Denis"]
+      ]
+    },
+    "m1848f": {
+      "era": "1830", "year": 1848,
+      "bbox": [2.3020, 48.8460, 2.3780, 48.8770],
+      "sl": [
+        ["^rue Saint[- ]Honoré$", "rue Saint-Honoré"],
+        ["^rue Saint[- ]Denis$", "rue Saint-Denis"],
+        ["^rue Saint[- ]Antoine$", "rue Saint-Antoine"]
+      ]
+    },
+    "m1848g": {
+      "era": "1830", "year": 1848,
+      "bbox": [2.3010, 48.8270, 2.4060, 48.8850],
+      "sl": [
+        ["^rue Saint[- ]Antoine$", "rue Saint-Antoine"],
+        ["^rue du Faubourg Saint Antoine$", "rue du Faubourg-Saint-Antoine"],
+        ["^rue Saint[- ]Jacques$", "rue Saint-Jacques"],
+        ["^rue du Faubourg du Temple$", "rue du Faubourg-du-Temple"]
+      ]
+    },
+    "m1851": {
+      "era": "1830", "year": 1851,
+      "bbox": [2.2990, 48.8350, 2.4060, 48.8860],
+      "sl": []
+    },
+    "m1871a": {
+      "era": "osm", "year": 1871,
+      "bbox": [2.2050, 48.8125, 2.4180, 48.9050],
+      "sl": []
+    },
+    "m1871b": {
+      "era": "osm", "year": 1871,
+      "bbox": [2.2200, 48.8125, 2.4180, 48.9050],
+      "sl": []
+    },
+    "m1934": {
+      "era": "osm", "year": 1934,
+      "bbox": [2.2955, 48.8545, 2.3365, 48.8765],
+      "sl": [
+        ["^Avenue des Champs-Élysées$", "avenue des Champs-Élysées"],
+        ["^Rue Royale$", "rue Royale"],
+        ["^Boulevard Saint-Germain$", "boulevard Saint-Germain"],
+        ["^Rue de Rivoli$", "rue de Rivoli"]
+      ]
+    },
+    "m1944": {
+      "era": "osm", "year": 1944,
+      "bbox": [2.2600, 48.8115, 2.3880, 48.8800],
+      "sl": []
+    },
+    "m1968": {
+      "era": "osm", "year": 1968,
+      "bbox": [2.2800, 48.8160, 2.3780, 48.8780],
+      "sl": [
+        ["^Boulevard Saint-Michel$", "boulevard Saint-Michel"]
+      ]
     }
   }
 }
