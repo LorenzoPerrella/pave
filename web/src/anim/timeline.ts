@@ -88,6 +88,8 @@ function unitMark(u: Unit, q: XY, c: string, k: number): string {
   if (u === 'inf')
     return `${box}<path d="M${f1(x)},${f1(y)}L${f1(x + w)},${f1(y + h)}M${f1(x + w)},${f1(y)}L${f1(x)},${f1(y + h)}" ${ln}/>`;
   if (u === 'cav') return `${box}<path d="M${f1(x)},${f1(y + h)}L${f1(x + w)},${f1(y)}" ${ln}/>`;
+  if (u === 'arm')
+    return `${box}<rect x="${f1(x + 4 * k)}" y="${f1(y + 3.5 * k)}" width="${f1(w - 8 * k)}" height="${f1(h - 7 * k)}" rx="${f1(3.5 * k)}" style="fill:none;stroke:${c};stroke-width:${f1(1.6 * k)}"/>`;
   return `${box}<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(3.2 * k)}" style="fill:${c}"/>`;
 }
 
@@ -118,24 +120,26 @@ export function applyState(svg: SVGSVGElement, A: Atlas, t: number): void {
       const mk = el.getAttribute('marker-end');
       if (mk) el.dataset.mk = mk;
       el.removeAttribute('marker-end');
-      if (g.i.t === 'a' && g.i.u && s.draw > 0) {
-        const p = el as unknown as SVGPathElement;
-        el.removeAttribute('pathLength');
-        const q = p.getPointAtLength(p.getTotalLength() * s.draw);
-        el.setAttribute('pathLength', '1');
-        units.push(unitMark(g.i.u, [q.x, q.y], COL[g.sd], k));
-      }
     } else {
       if (el.dataset.mk) {
         el.setAttribute('marker-end', el.dataset.mk);
         delete el.dataset.mk;
       }
-      if (isArrow) {
+      if (isArrow && !dashed) {
         el.removeAttribute('pathLength');
         el.style.strokeDasharray = '';
       }
       // le frecce tratteggiate non si disegnano: compaiono in dissolvenza mentre avanza la fase
       el.style.opacity = fin ? '' : String(dashed && s.now ? s.draw : s.op);
+    }
+    // reparto in marcia: sulla freccia, nel punto raggiunto
+    if (isArrow && g.i.t === 'a' && g.i.u && s.now && s.draw > 0 && s.draw < 1) {
+      const p = el as unknown as SVGPathElement;
+      const pl = el.getAttribute('pathLength');
+      el.removeAttribute('pathLength');
+      const q = p.getPointAtLength(p.getTotalLength() * s.draw);
+      if (pl) el.setAttribute('pathLength', pl);
+      units.push(unitMark(g.i.u, [q.x, q.y], COL[g.sd], k));
     }
   }
   const layer = svg.querySelector('g.ov');

@@ -38,8 +38,8 @@ interface ItemBase {
   to?: string;
 }
 
-/** Segno del reparto che si muove lungo una freccia: fanteria, cavalleria, artiglieria, folla. */
-export type Unit = 'inf' | 'cav' | 'art' | 'fol';
+/** Segno del reparto che si muove lungo una freccia: fanteria, cavalleria, artiglieria, corazzati, folla. */
+export type Unit = 'inf' | 'cav' | 'art' | 'arm' | 'fol';
 
 /** Fase dell'animazione. */
 export interface Phase {

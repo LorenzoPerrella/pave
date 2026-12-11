@@ -22,6 +22,8 @@ describe('tavole', () => {
       // ogni tavola con fasi le dichiara in ordine; ph e to sono fasi dichiarate
       const ids = (m.phases ?? []).map((p) => (typeof p === 'string' ? p : p.id));
       expect(new Set(ids).size).toBe(ids.length);
+      // con elementi in fase l'ordine delle fasi va dichiarato: quello di comparsa non è affidabile
+      if (m.it.some((i) => i.ph)) expect(ids.length).toBeGreaterThan(1);
       if (m.phases)
         for (const i of m.it) {
           if (i.ph) expect(ids).toContain(i.ph);
