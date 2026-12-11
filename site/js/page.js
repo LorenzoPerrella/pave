@@ -1,4 +1,4 @@
-/* Parti della pagina che non sono tavole: lo schema tattico del 1830–1871 e i link a Commons e Wikipedia. */
+/* Parti della pagina che non sono tavole: lo schema tattico del 1830–1871, le gallerie d'epoca e i link a Commons e Wikipedia. */
 {
 const COL={ins:'var(--ins)',gov:'var(--gov)'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -35,6 +35,31 @@ function tactics(svg){
 }
 
 try{tactics(document.querySelector('svg[data-diagram]'))}catch(e){console.error(e)}
+
+/* gallerie d'epoca: self.IMAGES (js/images.js) → [data-gal=sezione]; clic → vista grande in un <dialog> */
+const IM=self.IMAGES||[];
+const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const credit=i=>`${esc(up([i.by,i.date].filter(Boolean).join(', ')))}${i.by||i.date?'. ':''}<a href="${esc(i.page)}" rel="noopener" target="_blank">${esc(i.lic)}, Wikimedia Commons</a>`;
+let lb=null,lbList=[],lbAt=0;
+function lbShow(k){lbAt=(k+lbList.length)%lbList.length;const i=lbList[lbAt];
+ lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.cap;lb.querySelector('img').width=i.w;lb.querySelector('img').height=i.h;
+ lb.querySelector('.lbcap').innerHTML=`${esc(i.cap)} <span class="cr">${credit(i)}</span>`;
+ lb.querySelector('.lbn').textContent=`${lbAt+1} / ${lbList.length}`;lb.querySelectorAll('.lbp,.lbx').forEach(b=>b.hidden=lbList.length<2)}
+function lbOpen(list,k){
+ if(!lb){lb=document.createElement('dialog');lb.className='lb';lb.setAttribute('aria-label','Immagine ingrandita');
+  lb.innerHTML=`<div class="lbin"><img alt=""><p class="lbcap"></p><div class="lbbar"><button type="button" class="lbp" aria-label="Precedente">‹</button><span class="lbn"></span><button type="button" class="lbx" aria-label="Successiva">›</button><button type="button" class="lbc" aria-label="Chiudi">✕</button></div></div>`;
+  document.body.append(lb);
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lbc'))lb.close();else if(e.target.closest('.lbp'))lbShow(lbAt-1);else if(e.target.closest('.lbx'))lbShow(lbAt+1)});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();lbShow(lbAt-1)}else if(e.key==='ArrowRight'){e.preventDefault();lbShow(lbAt+1)}})}
+ lbList=list;lbShow(k);lb.showModal();lb.querySelector('.lbc').focus()}
+document.querySelectorAll('[data-gal]').forEach(g=>{
+ const list=IM.filter(i=>i.sec===g.dataset.gal);if(!list.length){g.remove();return}
+ g.innerHTML=`<div class="gtrack" tabindex="0" aria-label="Immagini d'epoca: frecce per scorrere">${list.map((i,j)=>`<figure style="--r:${(i.tw/i.thh).toFixed(3)}"><button type="button" class="gimg" data-j="${j}" aria-label="Ingrandisci l'immagine"><img src="${esc(i.th)}" width="${i.tw}" height="${i.thh}" loading="lazy" decoding="async" alt="${esc(i.cap)}"></button><figcaption>${esc(i.cap)} <span class="cr">${credit(i)}</span></figcaption></figure>`).join('')}</div>`
+  +(list.length>1?`<div class="gnav"><button type="button" data-d="-1" aria-label="Immagini precedenti">‹</button><button type="button" data-d="1" aria-label="Immagini successive">›</button></div>`:'');
+ const tr=g.querySelector('.gtrack'),step=d=>tr.scrollBy({left:d*tr.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)step(+b.dataset.d);else if(b.dataset.j)lbOpen(list,+b.dataset.j)});
+ tr.addEventListener('keydown',e=>{if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+});
 document.querySelectorAll('a[data-c]').forEach(a=>{a.href='https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search='+encodeURIComponent(a.dataset.c);a.rel='noopener'});
 document.querySelectorAll('a[data-w]').forEach(a=>{a.href='https://it.wikipedia.org/w/index.php?search='+encodeURIComponent(a.dataset.w);a.rel='noopener'});
 }

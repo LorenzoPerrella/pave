@@ -70,7 +70,7 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 @media(min-width:900px){nav{position:sticky;top:0}}
 </style>
 <nav aria-label="Episodi"><div class="row scroll">
-<a href="#e1789">1789</a><a href="#e1792">1792</a><a href="#e1793">1793</a><a href="#e1795">1794–95</a><a href="#e1827">1827</a><a href="#e1830">1830</a><a href="#e1839">1832–39</a><a href="#e1848f">Febbraio 1848</a><a href="#e1848g">Giugno 1848</a><a href="#e1848x">Vienna e Berlino</a><a href="#e1851">1851 e Haussmann</a><a href="#e1871">1870–71</a><a href="#e1934">1934</a><a href="#e1944">1944</a><a href="#e1968">1968</a><a href="#sintesi">Sintesi</a>
+<a href="#e1789">1789</a><a href="#e1792">1792</a><a href="#e1793">1793</a><a href="#e1795">1794–95</a><a href="#e1827">1827</a><a href="#e1830">1830</a><a href="#e1839">1832–39</a><a href="#e1848f">Febbraio 1848</a><a href="#e1848g">Giugno 1848</a><a href="#e1848x">Vienna e Berlino</a><a href="#e1851">1851 e Haussmann</a><a href="#e1871">1870–71</a><a href="#e1934">1934</a><a href="#e1944">1944</a><a href="#e1968">1968</a><a href="#sintesi">Sintesi</a><a href="#fonti">Fonti</a>
 </div></nav>
 
 <style>
@@ -84,6 +84,28 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 .links a{display:inline-block;margin:4px 14px 4px 0;color:var(--gov)}
 .fig + .fig{margin-top:34px}
 </style>
+<style>
+/* gallerie d'epoca */
+.gal{position:relative;margin-top:30px;--gh:250px}
+.gtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;scrollbar-width:thin}
+.gtrack:focus-visible{outline:2px solid var(--gov);outline-offset:3px}
+.gal figure{flex:none;margin:0;width:clamp(230px,calc(var(--gh) * var(--r)),min(560px,82vw));scroll-snap-align:start}
+.gimg{display:block;width:100%;height:var(--gh);padding:0;border:1px solid var(--rule);border-radius:4px;background:var(--tint);cursor:zoom-in;overflow:hidden}
+.gimg img{width:100%;height:100%;object-fit:contain;display:block}
+.gimg:focus-visible{outline:2px solid var(--gov);outline-offset:2px}
+.gal figcaption,.lbcap{font:14px/1.4 "IBM Plex Sans Condensed","Arial Narrow",sans-serif;color:var(--ink);margin-top:8px}
+.cr{color:var(--mute)}.cr a{color:var(--mute)}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.gnav button,.lbbar button{width:36px;height:36px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:20px/1 "IBM Plex Sans Condensed",sans-serif;cursor:pointer}
+.gnav button:hover,.lbbar button:hover{background:var(--tint)}
+@media(max-width:600px){.gal{--gh:200px}}
+dialog.lb{max-width:min(1400px,96vw);max-height:96vh;padding:14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog.lb::backdrop{background:rgb(0 0 0 / .78)}
+.lbin img{display:block;max-width:100%;max-height:calc(96vh - 150px);width:auto;height:auto;margin:0 auto}
+.lbcap{max-width:90ch;margin:10px auto 0}
+.lbbar{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font:14px "IBM Plex Sans Condensed",sans-serif;color:var(--mute)}
+.lbc{margin-left:18px}
+</style>
 <main>
 
 <section class="band ep" id="e1789"><div class="wrap">
@@ -93,28 +115,30 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <p>Gli Stati generali, convocati per la bancarotta della monarchia, a giugno si sono proclamati Assemblea nazionale. Luigi XVI concentra intorno a Parigi e Versailles circa 20.000 soldati, molti di reggimenti stranieri, e l'11 luglio licenzia Necker, il ministro popolare. Parigi lo legge come il preludio di un colpo di forza contro l'Assemblea. Intanto il pane è al prezzo più alto del secolo.</p>
 <h3>Dinamica</h3>
 <p>In tre giorni la città si arma da sola: incendia le barriere del dazio, saccheggia i depositi d'armi, crea all'Hôtel de Ville una milizia borghese che deve tenere a bada sia il re sia la plebe. Il fatto militare decisivo è la defezione delle Gardes françaises, circa 3.600 uomini che conoscono la città e sanno usare i cannoni. Besenval, che comanda le truppe al Champ de Mars, non si fida dei suoi soldati e non attacca. Il 15 il re ritira le truppe, il 17 viene a Parigi e si mette la coccarda.</p>
-<p>Il 5–6 ottobre una marcia guidata dalle donne dei mercati va a Versailles a chiedere pane. La Guardia nazionale di Lafayette la segue invece di fermarla. Re e Assemblea vengono riportati a Parigi: da qui in poi chi governa è ostaggio della città.</p>
+<p>Il 5–6 ottobre una marcia guidata dalle donne dei mercati va a Versailles a chiedere pane. La Guardia nazionale di Lafayette la segue invece di fermarla. Il re viene riportato a Parigi il 6 ottobre, l'Assemblea lo segue il 19: da qui in poi chi governa è ostaggio della città.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1789"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1789"></div><ol class="key" data-key="m1789"></ol></div></div>
 <h3>Le giornate di ottobre</h3>
 <p>La seconda tavola allarga lo sguardo ai circa 20 chilometri di strada tra Parigi e Versailles. La marcia del 5 ottobre non è un'insurrezione armata in senso stretto: è una folla, in gran parte di donne, che va a chiedere pane e a riportare il re in città, seguita a distanza da una Guardia nazionale che il suo comandante non controlla più. A Versailles nessun reparto la ferma: il reggimento di Fiandra, chiamato a settembre proprio per proteggere la corte, non interviene. In meno di ventiquattr'ore il re cede due volte, prima sui decreti, poi sul trasferimento a Parigi.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1789o"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1789o"></div><ol class="key" data-key="m1789o"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Houël Prise de la Bastille">Houël, La presa della Bastiglia</a><a data-c="Camille Desmoulins Palais-Royal 12 juillet 1789">Desmoulins al Palais-Royal</a><a data-c="Lafayette portrait Court">Lafayette, ritratto</a><a data-c="Marche sur Versailles 5 octobre 1789">La marcia su Versailles</a><a data-w="Presa della Bastiglia">Wikipedia</a></p>
+<div class="gal" data-gal="e1789"></div>
+<p class="links">Per approfondire: <a data-w="Presa della Bastiglia">Wikipedia</a><a data-c="Houël Prise de la Bastille">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1792"><div class="wrap">
 <p class="date">17 luglio 1791 – 10 agosto 1792</p>
 <h2>Dal Campo di Marte alle Tuileries: la prima insurrezione pianificata</h2>
 <h3>Contesto</h3>
-<p>Nel giugno 1791 il re tenta la fuga e viene ripreso a Varennes. Il 17 luglio, al Campo di Marte, la Guardia nazionale di Lafayette spara sui firmatari di una petizione repubblicana: alcune decine di morti. La milizia borghese ora difende l'ordine, non la rivoluzione.</p>
-<p>Dall'aprile 1792 la Francia è in guerra con Austria e Prussia, e la guerra va male. Il re mette il veto ai decreti contro i preti refrattari e al campo di federati sotto Parigi. Il 20 giugno la folla invade le Tuileries e gli calca in testa il berretto frigio, senza fargli del male. A fine luglio il manifesto di Brunswick minaccia Parigi di "esecuzione militare" se si toccherà il re. Le sezioni, le assemblee di quartiere ormai in seduta permanente e aperte anche ai cittadini "passivi" senza diritto di voto, preparano la deposizione.</p>
+<p>Nel giugno 1791 il re tenta la fuga e viene ripreso a Varennes. Il 17 luglio, al Campo di Marte, la Guardia nazionale di Lafayette spara sulla folla venuta a firmare una petizione dei Cordiglieri che chiede di sostituire il re: da una dozzina a una cinquantina di morti secondo le stime. La milizia borghese ora difende l'ordine, non la rivoluzione.</p>
+<p>Dall'aprile 1792 la Francia è in guerra con l'Austria, cui si unisce presto la Prussia, e la guerra va male. Il re mette il veto ai decreti contro i preti refrattari e al campo di federati sotto Parigi. Il 20 giugno la folla invade le Tuileries; il re accetta di mettersi in testa il berretto rosso e beve alla salute della nazione, ma non ritira i veti. A fine luglio il manifesto di Brunswick minaccia Parigi di "esecuzione militare" se si toccherà il re. Le sezioni, le assemblee di quartiere ormai in seduta permanente e aperte anche ai cittadini "passivi" senza diritto di voto, preparano la deposizione.</p>
 <h3>Dinamica</h3>
-<p>Il 10 agosto è un'operazione quasi da manuale: si decapita il comando avversario la notte prima, si fanno convergere più colonne su un unico obiettivo, con i federati, gli unici veri combattenti, in testa. La difesa ha un punto debole fatale nel re stesso, che lascia il palazzo e poi ordina di cessare il fuoco quando gli svizzeri stavano tenendo.</p>
+<p>Il 10 agosto è un'operazione quasi da manuale: si decapita il comando avversario la notte prima, si fanno convergere più colonne su un unico obiettivo, con in testa i federati marsigliesi e bretoni, i più agguerriti, accanto ai battaglioni dei sobborghi. La difesa ha un punto debole fatale nel re stesso, che lascia il palazzo e poi ordina di cessare il fuoco quando gli svizzeri stavano tenendo.</p>
 <div class="call"><b>Precisazione: non è la presa del potere dei giacobini</b><p>Il 10 agosto abbatte la monarchia, ma non porta al potere i giacobini come partito. Nasce un Consiglio esecutivo provvisorio in cui l'uomo forte è Danton, ministro della giustizia; la Comune insurrezionale domina Parigi (e a settembre arrivano i massacri nelle prigioni); si elegge la Convenzione a suffragio maschile quasi universale. Nella Convenzione, riunita il 21 settembre, a guidare sono però i girondini, anch'essi usciti dal club dei giacobini. Il potere della Montagna, i giacobini robespierristi, arriva solo con il 2 giugno 1793.</p></div>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1792"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1792"></div><ol class="key" data-key="m1792"></ol></div></div>
 <h3>Dettaglio: le Tuileries la mattina del 10 agosto</h3>
 <p>Lo spazio dello scontro oggi non esiste più. Il palazzo delle Tuileries chiudeva a ovest il complesso del Louvre; davanti, verso est, tre cortili cintati da muri e cancelli; oltre, la piccola place du Carrousel tra case e vicoli. Dietro il palazzo si stendeva il giardino, con lungo il lato nord la terrazza dei Foglianti e, a ridosso, il Manège dove sedeva l'Assemblea. Il re percorre a piedi le poche centinaia di metri tra le due sedi: da quel momento chi difende il palazzo non difende più nessuno.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="d1792"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="d1792"></div><ol class="key" data-key="d1792"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Duplessis-Bertaux Prise du palais des Tuileries">Duplessis-Bertaux, Presa delle Tuileries</a><a data-c="Fusillade du Champ-de-Mars 1791">Fucilata del Campo di Marte</a><a data-c="Journée du 20 juin 1792">20 giugno 1792</a><a data-c="Georges Danton portrait">Danton, ritratti</a><a data-w="Giornata del 10 agosto 1792">Wikipedia</a></p>
+<div class="gal" data-gal="e1792"></div>
+<p class="links">Per approfondire: <a data-w="Giornata del 10 agosto 1792">Wikipedia</a><a data-c="Duplessis-Bertaux Prise du palais des Tuileries">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1793"><div class="wrap">
@@ -129,18 +153,20 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <h3>Il 4–5 settembre: la piazza detta il programma</h3>
 <p>Tre mesi dopo la stessa macchina si rimette in moto, con un altro obiettivo: non cambiare chi governa, ma imporgli una politica. Il 2 settembre arriva a Parigi la notizia che Tolone si è consegnata agli inglesi, e il pane manca di nuovo. Il 4 operai e sanculotti si radunano davanti all'Hôtel de Ville; il 5 la Comune li porta alla Convenzione. Senza un colpo di fucile, l'assemblea adotta quasi tutto il programma dei sanculotti. È anche l'apice della Comune hébertista: nella primavera del 1794 il Comitato di salute pubblica le si rivolta contro e manda alla ghigliottina Hébert, poi Chaumette.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1793s"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1793s"></div><ol class="key" data-key="m1793s"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Journée du 2 juin 1793 Convention">2 giugno 1793</a><a data-c="François Hanriot">Hanriot</a><a data-c="Robespierre portrait Carnavalet">Robespierre, ritratto</a><a data-w="Insurrezione del 31 maggio - 2 giugno 1793">Wikipedia</a></p>
+<div class="gal" data-gal="e1793"></div>
+<p class="links">Per approfondire: <a data-w="Insurrezione del 31 maggio - 2 giugno 1793">Wikipedia</a><a data-c="Journée du 2 juin 1793 Convention">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1795"><div class="wrap">
 <p class="date">27 luglio 1794 – 5 ottobre 1795</p>
 <h2>Il riflusso: quando l'esercito torna in città</h2>
-<p>Il Terrore ha addomesticato le sezioni: i capi più radicali, gli hébertisti, sono stati ghigliottinati a marzo, le assemblee ridotte a due sedute a settimana. Così il 9 termidoro la Comune robespierrista chiama all'insurrezione e quasi nessuno risponde.</p>
+<p>Il Terrore ha addomesticato le sezioni: i capi più radicali, gli hébertisti, sono stati ghigliottinati a marzo, le assemblee ridotte a due sedute a settimana. Così il 9 termidoro, quando la Comune robespierrista chiama all'insurrezione, la risposta è incerta: in serata in place de Grève si radunano alcune migliaia di guardie nazionali con decine di cannoni, mandate da una parte delle sezioni, ma restano senza ordini e nella notte si disperdono. Le colonne della Convenzione entrano nell'Hôtel de Ville senza combattere.</p>
 <p>Nel 1795 la fame è peggiore che nel '93: gli assegnati crollano e il maximum è stato abolito. Germinale e pratile sono le ultime insurrezioni dei sanculotti. Invadono la Convenzione ma non hanno un piano né un comando. La novità è l'esercito: per la prima volta dal 1789 la truppa di linea viene usata contro i sobborghi, e il Faubourg Saint-Antoine viene disarmato. Per una generazione l'est operaio resterà senza armi e senza organizzazione.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1794"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1794"></div><ol class="key" data-key="m1794"></ol></div></div>
 <p style="margin-top:28px">Il 13 vendemmiaio il pericolo viene da destra. Le sezioni benestanti, contrarie ai decreti che riservano ai membri della Convenzione due terzi dei seggi nelle nuove assemblee, marciano sulle Tuileries. Hanno il numero, ma la Convenzione ha l'artiglieria e un giovane generale che non esita a usarla. Finisce l'età delle "journées": da qui il potere a Parigi si difende con i soldati.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1795"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1795"></div><ol class="key" data-key="m1795"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="9 thermidor Robespierre Hôtel de Ville">9 termidoro</a><a data-c="Boissy d'Anglas Féraud tête">La testa di Féraud alla Convenzione</a><a data-c="13 vendémiaire Saint-Roch">13 vendemmiaio, Saint-Roch</a><a data-c="Joachim Murat portrait Gérard">Murat, ritratto</a><a data-w="13 vendemmiaio">Wikipedia</a></p>
+<div class="gal" data-gal="e1795"></div>
+<p class="links">Per approfondire: <a data-w="13 vendemmiaio">Wikipedia</a><a data-c="9 thermidor Robespierre Hôtel de Ville">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1827"><div class="wrap">
@@ -151,7 +177,8 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <h3>Dinamica</h3>
 <p>La festa per il risultato diventa sommossa nei quartieri mercantili e popolari tra rue Saint-Denis e rue Saint-Martin. Giovani e operai alzano barricate con carretti, botti e materiali di cantiere; gendarmeria e truppa di linea le prendono sparando, due sere di seguito. In sé è un episodio minore, con pochi morti. Ma anticipa due cose che torneranno tre anni dopo: le vie strette del centro si chiudono in pochi minuti, e un governo che fa sparare sulla folla perde Parigi anche quando vince in strada. A gennaio Villèle, senza più maggioranza, se ne va.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1827"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1827"></div><ol class="key" data-key="m1827"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Barricades rue Saint-Denis 1827">Barricate di rue Saint-Denis, 1827</a><a data-c="Jean-Baptiste de Villèle portrait">Villèle, ritratto</a><a data-w="Jean-Baptiste de Villèle">Wikipedia</a></p>
+<div class="gal" data-gal="e1827"></div>
+<p class="links">Per approfondire: <a data-w="Jean-Baptiste de Villèle">Wikipedia</a><a data-c="Barricades rue Saint-Denis 1827">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1830"><div class="wrap">
@@ -161,19 +188,21 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <p>Carlo X, fratello di Luigi XVI, governa con un ministero ultrarealista guidato da Polignac. Le elezioni del luglio 1830 ridanno la maggioranza all'opposizione liberale; il 25 luglio il re risponde con quattro ordinanze: sospensione della libertà di stampa, scioglimento della Camera appena eletta, una legge elettorale che toglie il voto a gran parte della borghesia commerciale. I giornalisti, Thiers in testa, firmano una protesta; le tipografie chiudono e migliaia di tipografi restano in strada.</p>
 <h3>Dinamica</h3>
 <p>Il governo non si aspettava nulla. Marmont, impopolare (per molti è il "traditore" del 1814), ha poche truppe, perché parte dell'esercito è appena sbarcata ad Algeri, e quasi niente viveri. Commette l'errore classico: disperdere i reparti in colonne dentro un labirinto medievale. Le barricate, quasi assenti nelle giornate della Rivoluzione e ricomparse in rue Saint-Denis nel novembre 1827, in tre giorni diventano l'arma simbolo della Parigi insorta: migliaia, fatte di selci, carri, alberi abbattuti. Non devono reggere un assedio, ma fermare e isolare le colonne mentre dalle finestre piovono fucilate e tegole. Dopo due giorni i soldati, affamati e senza ordini chiari, cedono o passano con la folla.</p>
-<p>La vittoria la raccoglie chi non ha combattuto. I deputati liberali (Thiers, Laffitte) e il vecchio Lafayette offrono la corona a Luigi Filippo d'Orléans, che si presenta all'Hôtel de Ville avvolto nel tricolore. I repubblicani delle barricate restano fuori.</p>
+<p>La vittoria la raccoglie chi non ha combattuto. Il banchiere Laffitte, deputato liberale, e il giornalista Thiers lanciano il nome di Luigi Filippo d'Orléans; i deputati lo nominano luogotenente generale del regno, e il 31 luglio all'Hôtel de Ville il vecchio Lafayette lo abbraccia davanti alla folla, tutti e due avvolti nel tricolore. I repubblicani delle barricate restano fuori.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1830"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1830"></div><ol class="key" data-key="m1830"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Delacroix La Liberté guidant le peuple">Delacroix, La Libertà che guida il popolo</a><a data-c="Lecomte Combat de la rue de Rohan 1830">Lecomte, Combattimento in rue de Rohan</a><a data-c="Schnetz Combat devant l'Hôtel de Ville 1830">Schnetz, Combattimento davanti all'Hôtel de Ville</a><a data-c="Marmont maréchal portrait">Marmont, ritratto</a><a data-w="Rivoluzione di luglio">Wikipedia</a></p>
+<div class="gal" data-gal="e1830"></div>
+<p class="links">Per approfondire: <a data-w="Rivoluzione di luglio">Wikipedia</a><a data-c="Delacroix La Liberté guidant le peuple">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1839"><div class="wrap">
 <p class="date">1832 – 1839</p>
 <h2>Le insurrezioni dei repubblicani: coraggio, ma niente massa</h2>
-<p>Con la monarchia di luglio la Guardia nazionale torna a essere la milizia dei proprietari, e il regime la usa insieme all'esercito. Giugno 1832: ai funerali del generale Lamarque, in piena epidemia di colera, i repubblicani alzano barricate nel centro; l'ultimo nucleo resiste nel chiostro di Saint-Merry e viene annientato (è la barricata dei <i>Miserabili</i>). Aprile 1834: dopo la seconda rivolta dei setaioli di Lione, a Parigi una breve insurrezione finisce con il massacro di rue Transnonain, dove i soldati uccidono gli abitanti di un palazzo da cui si era sparato.</p>
-<p>12 maggio 1839: la Société des Saisons di Blanqui e Barbès, società segreta organizzata in cellule, attacca di sorpresa con qualche centinaio di uomini, prende un posto di guardia al Palazzo di giustizia e per poco l'Hôtel de Ville. Il popolo non si muove e in un giorno è finita. È il modello del colpo di mano d'avanguardia, che Blanqui inseguirà per tutta la vita.</p>
-<p>La lezione tattica la mette per iscritto il maresciallo Bugeaud, veterano della guerra d'Algeria, nel trattato <i>La guerra delle strade e delle case</i> (1849): niente colonne nelle vie strette, barricate battute dall'artiglieria a distanza, fanteria che avanza dentro le case sfondando i muri divisori per prendere le barricate di fianco. È la dottrina che verrà applicata nel giugno 1848 e nel maggio 1871.</p>
+<p>Con la monarchia di luglio la Guardia nazionale torna a essere la milizia dei proprietari, e il regime la usa insieme all'esercito. Giugno 1832: ai funerali del generale Lamarque, in piena epidemia di colera, i repubblicani alzano barricate nel centro; l'ultimo nucleo resiste attorno al chiostro di Saint-Merry e viene annientato. Hugo se ne ispirerà per la barricata dei <i>Miserabili</i>, che però colloca poco lontano, in rue de la Chanvrerie. Aprile 1834: dopo la seconda rivolta dei setaioli di Lione, a Parigi una breve insurrezione finisce con il massacro di rue Transnonain, dove i soldati uccidono gli abitanti di un palazzo da cui si era sparato.</p>
+<p>12 maggio 1839: la Société des Saisons di Blanqui e Barbès, società segreta organizzata in cellule, attacca di sorpresa con qualche centinaio di uomini, assalta il posto di guardia del Palazzo di giustizia e occupa per poco l'Hôtel de Ville, dove Barbès legge un proclama. Il popolo non si muove e in un giorno è finita. È il modello del colpo di mano d'avanguardia, che Blanqui inseguirà per tutta la vita.</p>
+<p>La lezione tattica la mette per iscritto nel 1849 il maresciallo Bugeaud, veterano della guerra d'Algeria, in un manuale, <i>La guerra delle strade e delle case</i>, che resterà inedito fino al 1997: niente colonne nelle vie strette, barricate battute dall'artiglieria a distanza, fanteria che avanza dentro le case sfondando i muri divisori per prendere le barricate di fianco. Non è una dottrina scritta prima: codifica tecniche già usate nel giugno 1848, che l'esercito di Versailles applicherà in modo sistematico nel maggio 1871.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-diagram="1" viewBox="0 0 1000 360" role="img" aria-label="Schema tattico: colonna in una via stretta contro artiglieria e passaggio attraverso le case"></svg></div><p class="swipe">Su telefono lo schema scorre di lato.</p></div><div><div class="legend"><span style="--c:var(--ins)">Insorti</span><span style="--c:var(--gov)">Truppa</span></div><ol class="key" data-key="tact"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Daumier Rue Transnonain">Daumier, Rue Transnonain, 15 aprile 1834</a><a data-c="Auguste Blanqui portrait">Blanqui, ritratti</a><a data-c="Thomas Robert Bugeaud portrait">Bugeaud, ritratto</a><a data-w="Insurrezione di Parigi del 1832">Wikipedia</a></p>
+<div class="gal" data-gal="e1839"></div>
+<p class="links">Per approfondire: <a data-w="Insurrezione di Parigi del 1832">Wikipedia</a><a data-c="Daumier Rue Transnonain">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1848f"><div class="wrap">
@@ -183,9 +212,10 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <p>Crisi agricola nel 1846, industriale nel 1847, disoccupazione alta. Votano circa 240.000 elettori su 35 milioni di francesi, e Guizot rifiuta ogni allargamento del suffragio. L'opposizione aggira il divieto di riunione con la campagna dei banchetti; quello di Parigi, fissato per il 22 febbraio, viene vietato.</p>
 <h3>Dinamica</h3>
 <p>È il caso da manuale della piazza che basta, ma non senza sangue: c'è una fucilata decisiva e una notte di barricate. Il fattore vero è la Guardia nazionale, la borghesia armata: non vuole morire né per Guizot né per un re di cui è stanca. L'esercito c'è, circa 30.000 uomini, e Bugeaud sa come usarlo. Ma Luigi Filippo, vecchio, rifiuta un bagno di sangue contro la stessa borghesia che lo aveva incoronato.</p>
-<p>Il governo provvisorio nasce dalla piazza e ne dipende. Il 25 febbraio Lamartine convince la folla a rinunciare alla bandiera rossa, ma si proclamano il diritto al lavoro e gli Ateliers nationaux, e si apre la Commissione del Lussemburgo per i problemi operai.</p>
+<p>Il governo provvisorio nasce dalla piazza e ne dipende: acclamato alla Camera invasa il pomeriggio del 24, si completa all'Hôtel de Ville con gli uomini dei giornali e dei club, Louis Blanc, Flocon, Marrast e l'operaio Albert. Il 25 febbraio Lamartine convince la folla a rinunciare alla bandiera rossa, ma si proclamano il diritto al lavoro e gli Ateliers nationaux, e si apre la Commissione del Lussemburgo per i problemi operai.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1848f"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1848f"></div><ol class="key" data-key="m1848f"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Philippoteaux Lamartine drapeau rouge">Philippoteaux, Lamartine respinge la bandiera rossa</a><a data-c="Fusillade boulevard des Capucines 1848">La fucilata delle Capucines</a><a data-c="Trône Louis-Philippe brûlé place de la Bastille 1848">Il trono bruciato alla Bastiglia</a><a data-w="Rivoluzione francese del 1848">Wikipedia</a></p>
+<div class="gal" data-gal="e1848f"></div>
+<p class="links">Per approfondire: <a data-w="Rivoluzione francese del 1848">Wikipedia</a><a data-c="Philippoteaux Lamartine drapeau rouge">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1848g"><div class="wrap">
@@ -196,13 +226,14 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <h3>Dinamica</h3>
 <p>Non è un'insurrezione decisa da un partito, ma una rivolta di massa senza capi nazionali, organizzata quartiere per quartiere dagli uomini degli Ateliers e dalle legioni operaie della Guardia nazionale. Militarmente è la più seria dell'Ottocento: barricate a più piani, fuoco organizzato, decine di migliaia di combattenti.</p>
 <p>Dall'altra parte c'è per la prima volta un comando che ha studiato il problema. Cavaignac rinuncia a difendere ogni strada, concentra le forze, avanza in tre colonne con l'artiglieria in testa. Usa la Guardia mobile, giovani proletari arruolati a febbraio e pagati dallo Stato, che combattono con ferocia contro i vicini di quartiere. Arrivano anche guardie nazionali dalle province, in treno.</p>
-<p>Il bilancio: oltre mille morti tra le forze dell'ordine, tra cui diversi generali; tra gli insorti alcune migliaia, molti fucilati dopo la resa; circa 15.000 arresti e migliaia di deportati in Algeria. Marx la chiamerà la prima grande battaglia tra le due classi della società moderna.</p>
+<p>Il bilancio è incerto: tra le forze dell'ordine fino a circa 1.600 morti, tra cui diversi generali; tra gli insorti alcune migliaia (le stime più alte arrivano a 4.000), molti fucilati dopo la resa; da 11.000 a 15.000 arresti e migliaia di condanne senza processo alla «trasportazione» in Algeria, in gran parte poi commutate. Marx la chiamerà la prima grande battaglia tra le due classi della società moderna.</p>
 <p>Un anno dopo, il 13 giugno 1849, la Montagna di Ledru-Rollin chiama alla piazza contro la spedizione francese che abbatte la Repubblica romana. Il corteo è disarmato, e Changarnier lo disperde sui boulevard in un'ora; un gruppo di deputati prova invano a resistere al Conservatoire des Arts-et-Métiers. La sinistra legale aveva scelto l'insurrezione, ma senza armi e senza popolo.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1848g"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1848g"></div><ol class="key" data-key="m1848g"></ol></div></div>
 <h3>Dettaglio: l'ultimo ridotto, il Faubourg Saint-Antoine</h3>
 <p>La sera del 25 la rivolta è ormai chiusa nel sobborgo a est della Bastiglia, il quartiere dei falegnami e degli ebanisti che aveva fatto il 14 luglio e il 10 agosto. Qui la tecnica di Cavaignac si vede nella sua forma più netta: l'artiglieria piazzata sulla Bastiglia, la trattativa con un ultimatum, la minaccia di un attacco da due lati. La mattina del 26 il sobborgo si arrende.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="d1848"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="d1848"></div><ol class="key" data-key="d1848"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Thibault barricade rue Saint-Maur 1848">Thibault, dagherrotipi delle barricate di rue Saint-Maur</a><a data-c="Meissonier barricade rue de la Mortellerie">Meissonier, La barricata</a><a data-c="Vernet barricade rue Soufflot 1848">Vernet, Barricata in rue Soufflot</a><a data-c="Louis-Eugène Cavaignac portrait">Cavaignac, ritratto</a><a data-w="Giornate di giugno">Wikipedia</a></p>
+<div class="gal" data-gal="e1848g"></div>
+<p class="links">Per approfondire: <a data-w="Giornate di giugno">Wikipedia</a><a data-c="Thibault barricade rue Saint-Maur 1848">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1848x"><div class="wrap">
@@ -217,16 +248,18 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <div class="call"><b>La lezione comparata</b><p>Nelle tre capitali la piazza vince all'inizio perché il sovrano non vuole usare l'esercito fino in fondo, e perde quando qualcuno lo usa: a Parigi a giugno una repubblica con Cavaignac, a Vienna a ottobre l'esercito imperiale, a Berlino a novembre basta mostrarlo. Nessuna delle tre rivoluzioni aveva conquistato i soldati, e nessuna aveva una forza armata propria all'altezza: guardie nazionali, milizie civiche e legioni studentesche reggono contro una sortita, non contro un assedio.</p></div>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="mberlin"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="mberlin"></div><ol class="key" data-key="mberlin"></ol></div></div>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="mwien"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="mwien"></div><ol class="key" data-key="mwien"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Barrikade Berlin 18. März 1848">Berlino, le barricate del 18 marzo</a><a data-c="Märzgefallene Berlin 1848 Aufbahrung Gendarmenmarkt">I caduti di marzo sul Gendarmenmarkt</a><a data-c="Wiener Oktoberrevolution 1848">Vienna, ottobre 1848</a><a data-c="Ermordung Latour 1848">Il linciaggio di Latour</a><a data-w="Rivoluzioni del 1848 negli Stati tedeschi">Wikipedia</a></p>
+<div class="gal" data-gal="e1848x"></div>
+<p class="links">Per approfondire: <a data-w="Rivoluzioni del 1848 negli Stati tedeschi">Wikipedia</a><a data-c="Barrikade Berlin 18. März 1848">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1851"><div class="wrap">
 <p class="date">2–4 dicembre 1851, 1853–1870</p>
 <h2>Il colpo di Stato e Haussmann: Parigi ridisegnata contro le barricate?</h2>
-<p>Il 2 dicembre 1851 il presidente Luigi Napoleone Bonaparte scioglie l'Assemblea. L'esercito occupa i punti chiave prima dell'alba; i deputati repubblicani provano a sollevare i sobborghi ma non trovano le masse. Gli operai non vogliono battersi per l'Assemblea che li aveva fatti fucilare nel giugno 1848 e che nel 1850 aveva mutilato il suffragio universale, che Bonaparte ora promette di restituire.</p>
+<p>Il 2 dicembre 1851 il presidente Luigi Napoleone Bonaparte scioglie l'Assemblea. L'esercito occupa i punti chiave prima dell'alba; i deputati repubblicani provano a sollevare i sobborghi ma non trovano le masse. Gli operai non vogliono battersi per l'Assemblea che li aveva fatti fucilare nel giugno 1848 e che nel 1850 aveva mutilato il suffragio universale, che Bonaparte ora promette di restituire. Il 4 dicembre la truppa prende le poche barricate del centro e, sui boulevard Montmartre e Poissonnière, spara sulla folla e sulle facciate: da un centinaio a diverse centinaia di morti secondo le fonti, in gran parte passanti. Nelle province la resistenza è più ampia, e la repressione porta a oltre 26.000 arresti.</p>
 <p>Dal 1853 il prefetto Haussmann rifà Parigi. Le ragioni principali sono igiene, traffico, ferrovie e speculazione immobiliare, ma quella militare è esplicita: nelle sue memorie Haussmann descrive il boulevard de Sébastopol come lo sventramento della vecchia Parigi delle sommosse e delle barricate. I nuovi boulevard sono larghi e rettilinei, in parte selciati in macadam (niente pavé da divellere), e collegano caserme e stazioni. Eppure nel 1871 le barricate tornano: più grandi, costruite dai genieri della Comune con sacchi di terra e pezzi d'artiglieria.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1851"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1851"></div><ol class="key" data-key="m1851"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="Marville Paris rue">Marville, fotografie della Parigi prima di Haussmann</a><a data-c="Baudin barricade 1851">La morte di Baudin</a><a data-c="Georges-Eugène Haussmann portrait">Haussmann, ritratto</a><a data-w="Trasformazione di Parigi durante il Secondo Impero">Wikipedia</a></p>
+<div class="gal" data-gal="e1851"></div>
+<p class="links">Per approfondire: <a data-w="Trasformazione di Parigi durante il Secondo Impero">Wikipedia</a><a data-c="Marville Paris rue">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1871"><div class="wrap">
@@ -239,9 +272,10 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1871a"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1871a"></div><ol class="key" data-key="m1871a"></ol></div></div>
 <h3 style="margin-top:30px">La Comune in guerra</h3>
 <p>La Comune ha decine di migliaia di combattenti, centinaia di cannoni e la cinta fortificata. Le manca il resto: un comando unico (cambia più volte il delegato alla guerra: Cluseret, Rossel, Delescluze), la disciplina, e soprattutto l'offensiva su Versailles nelle prime settimane, quando l'esercito di Thiers era a pezzi. Thiers intanto ricostruisce un esercito di circa 120–130.000 uomini, anche con i prigionieri rilasciati dalla Germania, e da aprile assedia Parigi.</p>
-<p>Nella Settimana di sangue la difesa diventa di quartiere. Delescluze chiama a farla finita con il "militarismo" e a battersi ciascuno nella propria strada: è esattamente ciò che Blanqui, dalla prigione, aveva criticato nelle sue istruzioni per l'insurrezione, cioè barricate isolate, senza riserve né manovra, aggirate una a una. I morti vanno da circa 7.000 nelle stime recenti (Robert Tombs) a oltre 20.000 in quelle tradizionali; gli arresti superano i 40.000.</p>
+<p>Nella Settimana di sangue la difesa diventa di quartiere. Delescluze chiama a farla finita con il "militarismo" e a battersi ciascuno nella propria strada: è esattamente ciò che Blanqui aveva criticato nelle <i>Istruzioni per una presa d'armi</i> (1868), cioè barricate isolate, senza riserve né manovra, aggirate una a una. Blanqui stesso non c'è: arrestato il 17 marzo, passa la Comune in prigione. I morti vanno da circa 6.000–7.500 nel conteggio di Robert Tombs (2012) a 17.000–20.000 e oltre nelle stime tradizionali; gli arresti superano i 40.000.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1871b"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1871b"></div><ol class="key" data-key="m1871b"></ol></div></div>
-<p class="links">Immagini d'epoca: <a data-c="canons Montmartre 18 mars 1871">I cannoni di Montmartre</a><a data-c="Braquehais Commune 1871 barricade">Braquehais, fotografie della Comune</a><a data-c="Maximilien Luce Une rue de Paris en mai 1871">Luce, Una via di Parigi nel maggio 1871</a><a data-c="Tuileries ruines 1871">Le Tuileries in rovina</a><a data-c="Adolphe Thiers portrait Bonnat">Thiers, ritratto</a><a data-w="Comune di Parigi">Wikipedia</a></p>
+<div class="gal" data-gal="e1871"></div>
+<p class="links">Per approfondire: <a data-w="Comune di Parigi">Wikipedia</a><a data-c="canons Montmartre 18 mars 1871">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1934"><div class="wrap">
@@ -252,7 +286,8 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <h3>Dinamica</h3>
 <p>Non c'era un piano comune per prendere il potere: le leghe erano divise, e La Rocque tenne i Croix-de-Feu lontani dallo scontro decisivo. Ma la notte di sangue bastò. Daladier, pur avendo ottenuto la fiducia, si dimise il 7 febbraio e lasciò il posto a un governo di "unione nazionale" guidato da Doumergue e spostato a destra. A sinistra la paura del fascismo produce lo sciopero generale del 12 febbraio, con i cortei socialisti e comunisti che si fondono al cours de Vincennes: comincia la strada verso il Fronte popolare.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1934"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1934"></div><ol class="key" data-key="m1934"></ol></div></div>
-<p class="links">Immagini: <a data-c="6 février 1934 Concorde">6 febbraio 1934 alla Concorde</a><a data-c="François de La Rocque">La Rocque</a><a data-w="Crisi del 6 febbraio 1934">Wikipedia</a></p>
+<div class="gal" data-gal="e1934"></div>
+<p class="links">Per approfondire: <a data-w="Crisi del 6 febbraio 1934">Wikipedia</a><a data-c="6 février 1934 Concorde">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1944"><div class="wrap">
@@ -261,10 +296,11 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <h3>Contesto</h3>
 <p>Gli Alleati, sfondato il fronte in Normandia, vogliono aggirare Parigi per non dover combattere in città né sfamarla. Nella Resistenza ci sono due linee. I comunisti, con Rol-Tanguy al comando delle FFI dell'Île-de-France, vogliono che Parigi si liberi da sola, per legittimità e per peso politico nel dopoguerra. I gollisti (Chaban-Delmas, Parodi) temono una nuova Comune rossa e un massacro come quello in corso a Varsavia, insorta il 1° agosto. Dal 10 agosto scioperano i ferrovieri, dal 15 la polizia.</p>
 <h3>Dinamica</h3>
-<p>Qui la sinistra sceglie l'insurrezione per ragioni politiche, e i gollisti la seguono per non lasciarla ai comunisti. Le FFI non possono battere la guarnigione: possono paralizzarla, logorarla e soprattutto costringere gli Alleati a entrare. De Gaulle preme su Eisenhower, Leclerc manda avanti Dronne. Il fattore decisivo è ancora una volta un comandante che non fa ciò che potrebbe: Choltitz ha i mezzi per distruggere interi quartieri e non lo fa.</p>
-<p>De Gaulle poi neutralizza il doppio potere. Il 25 va prima al Ministero della guerra e solo dopo all'Hôtel de Ville; non proclama la Repubblica, perché per lui lo Stato non si era mai interrotto; in poche settimane scioglie le milizie patriottiche e assorbe le FFI nell'esercito. Il PCF, sulla linea dell'unità nazionale voluta da Mosca, non forza. Bilancio approssimativo: circa 1.500 morti francesi tra FFI e civili, circa 130 caduti della 2ª divisione corazzata, circa 3.000 tedeschi morti e oltre 12.000 prigionieri.</p>
+<p>Qui la sinistra sceglie l'insurrezione per ragioni politiche, e i gollisti la seguono per non lasciarla ai comunisti. Le FFI non possono battere la guarnigione: possono paralizzarla, logorarla e soprattutto costringere gli Alleati a entrare. De Gaulle preme su Eisenhower, Leclerc manda avanti Dronne. Pesa ancora una volta un comandante che non fa tutto ciò che gli è ordinato: Hitler vuole Parigi difesa e, se perduta, distrutta; Choltitz tratta, prende tempo e non fa saltare ponti e impianti. Quanto lo abbia deciso lui è discusso: aveva forze modeste, i tempi furono rapidissimi, e l'immagine del «salvatore di Parigi» viene in buona parte dalle sue memorie del dopoguerra.</p>
+<p>De Gaulle poi neutralizza il doppio potere. Il 25 va prima al Ministero della guerra e solo dopo all'Hôtel de Ville; non proclama la Repubblica, perché per lui lo Stato non si era mai interrotto; entro ottobre scioglie le milizie patriottiche e assorbe le FFI nell'esercito. Il PCF, sulla linea dell'unità nazionale voluta da Mosca, non forza. Bilancio approssimativo, con stime che variano soprattutto sui civili: circa 1.000 FFI e 600 civili morti, circa 130 caduti della 2ª divisione corazzata, oltre 3.000 tedeschi morti e circa 12.000 prigionieri.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="m1944"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="m1944"></div><ol class="key" data-key="m1944"></ol></div></div>
-<p class="links">Immagini: <a data-c="Liberation of Paris 1944 barricade">Barricate dell'agosto 1944</a><a data-c="Liberation of Paris Champs-Elysées 26 August 1944">De Gaulle sugli Champs-Élysées</a><a data-c="Henri Rol-Tanguy">Rol-Tanguy</a><a data-c="Dietrich von Choltitz">Choltitz</a><a data-w="Liberazione di Parigi">Wikipedia</a></p>
+<div class="gal" data-gal="e1944"></div>
+<p class="links">Per approfondire: <a data-w="Liberazione di Parigi">Wikipedia</a><a data-c="Liberation of Paris 1944 barricade">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <section class="band ep" id="e1968"><div class="wrap">
@@ -279,7 +315,8 @@ nav a:hover,nav a:focus-visible{color:var(--ins)}
 <h3>Dettaglio: la notte delle barricate, 10–11 maggio</h3>
 <p>La notte che cambia il maggio si combatte in poche centinaia di metri tra il Luxembourg e il Panthéon. È la prima grande notte di barricate del '68. La polizia assalta il quartiere trincerato con i gas e le granate, senza armi da fuoco, e all'alba non c'è un morto. Ma le cronache della notte, trasmesse in diretta dalle radio, pesano più dell'assalto: il 13 maggio i sindacati scioperano e sfilano con gli studenti.</p>
 <div class="fig"><div><div class="mapbox"><svg class="map" data-map="d1968"></svg></div><p class="swipe">La mappa scorre di lato; con due dita si ingrandisce.</p></div><div><div class="legend" data-legend="d1968"></div><ol class="key" data-key="d1968"></ol></div></div>
-<p class="links">Immagini: <a data-c="Mai 68 Paris barricades">Barricate del maggio 1968</a><a data-c="Mai 68 manifestation 13 mai">Il corteo del 13 maggio</a><a data-c="Daniel Cohn-Bendit 1968">Cohn-Bendit</a><a data-w="Maggio francese">Wikipedia</a></p>
+<div class="gal" data-gal="e1968"></div>
+<p class="links">Per approfondire: <a data-w="Maggio francese">Wikipedia</a><a data-c="Mai 68 Paris barricades">Altre immagini su Wikimedia Commons</a></p>
 </div></section>
 
 <style>
@@ -292,6 +329,12 @@ td:first-child{font-weight:600;white-space:nowrap}
 .y{color:var(--ins);font-weight:600}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
 footer{font-size:14px;color:var(--mute)}
+</style>
+<style>
+.fonti{border-top:1px solid var(--rule)}
+.fonti dl{margin:22px 0 0;max-width:80ch}
+.fonti dt{font:600 16px "IBM Plex Sans Condensed",sans-serif;color:var(--mute);margin-top:16px}
+.fonti dd{margin:4px 0 0;font-size:16px}
 </style>
 <section class="band syn" id="sintesi"><div class="wrap">
 <h2>Sintesi: tre regole che tornano</h2>
@@ -327,10 +370,38 @@ footer{font-size:14px;color:var(--mute)}
 <tr><td>Agosto 1944</td><td>FFI e 2ª divisione corazzata contro la guarnigione tedesca</td><td>Liberazione</td><td class="y">Sì, riuscita con l'aiuto esterno</td></tr>
 <tr><td>Maggio 1968</td><td>Polizia, con l'esercito in riserva</td><td>Il regime regge, vittoria elettorale gollista</td><td>La sinistra organizzata sceglie di non insorgere</td></tr>
 </tbody></table></div>
-<footer style="margin-top:28px"><p>Le cifre di morti e combattenti sono stime, spesso contestate; dove le fonti divergono molto ho indicato un intervallo. Le mappe sono disegnate sulla geografia reale dell'epoca; la posizione di colonne, barricate e scontri è ricostruita dalle fonti scritte e resta approssimata alla scala della via. Le immagini d'epoca restano su Wikimedia Commons, raggiungibili dai link sotto ogni sezione, perché la pagina non può caricarle da siti esterni.</p></footer>
+<footer style="margin-top:28px"><p>Le cifre di morti e combattenti sono stime, spesso contestate; dove le fonti divergono molto ho indicato un intervallo. Le mappe sono disegnate sulla geografia reale dell'epoca; la posizione di colonne, barricate e scontri è ricostruita dalle fonti scritte e resta approssimata alla scala della via. Le immagini d'epoca vengono da Wikimedia Commons e sono di pubblico dominio o con licenza libera: qui ce n'è una copia ridotta, con autore, data e licenza in didascalia e il link alla pagina originale.</p></footer>
+</div></section>
+
+<section class="band fonti" id="fonti"><div class="wrap">
+<h2>Fonti</h2>
+<p>Le date, le cifre e i nomi sono stati controllati su almeno una fonte solida; dove gli storici divergono, il testo dà un intervallo. Per i controlli puntuali sono servite anche le voci di Wikipedia in francese, inglese e tedesco e le schede delle collezioni (Musée Carnavalet, BnF/Gallica). Qui le opere di riferimento.</p>
+<dl>
+<dt>Barricate e insurrezioni in generale</dt>
+<dd>Mark Traugott, <i>The Insurgent Barricade</i>, University of California Press, 2010. Eric Hazan, <i>La Barricade. Histoire d'un objet révolutionnaire</i>, Autrement, 2013. Jill Harsin, <i>Barricades: The War of the Streets in Revolutionary Paris, 1830–1848</i>, Palgrave, 2002.</dd>
+<dt>1789–1795</dt>
+<dd>Jacques Godechot, <i>La Prise de la Bastille</i>, Gallimard, 1965. George Rudé, <i>The Crowd in the French Revolution</i>, Oxford University Press, 1959. Marcel Reinhard, <i>La Chute de la royauté. 10 août 1792</i>, Gallimard, 1969. Albert Soboul, <i>Les Sans-culottes parisiens en l'an II</i>, 1958. Richard Cobb, <i>Les Armées révolutionnaires</i>, Mouton, 1961–63. Kåre Tønnesson, <i>La Défaite des sans-culottes</i>, 1959. Henry Zivy, <i>Le Treize vendémiaire an IV</i>, 1898. Jean Tulard, Jean-François Fayard, Alfred Fierro, <i>Histoire et dictionnaire de la Révolution française</i>, Laffont, 1987.</dd>
+<dt>1827–1839</dt>
+<dd>David H. Pinkney, <i>The French Revolution of 1830</i>, Princeton University Press, 1972. Thomas Bouchet, <i>Le Roi et les barricades. Une histoire des 5 et 6 juin 1832</i>, Seuil, 2000. Thomas-Robert Bugeaud, <i>La Guerre des rues et des maisons</i>, a cura di Maïté Bouyssy, Jean-Paul Rocher, 1997.</dd>
+<dt>1848 a Parigi, Vienna e Berlino</dt>
+<dd>Maurice Agulhon, <i>1848 ou l'apprentissage de la République</i>, Seuil, 1973. Mark Traugott, <i>Armies of the Poor</i>, Princeton University Press, 1985. Louis Hincker, <i>Citoyens-combattants à Paris, 1848–1851</i>, Presses universitaires du Septentrion, 2008. Jonathan Sperber, <i>The European Revolutions, 1848–1851</i>, Cambridge University Press, 2005. Christopher Clark, <i>Revolutionary Spring</i>, Allen Lane, 2023. Wolfram Siemann, <i>Die deutsche Revolution von 1848/49</i>, Suhrkamp, 1985. Sulle trasportazioni in Algeria dopo giugno: la rivista <i>Criminocorpus</i>.</dd>
+<dt>1851 e Haussmann</dt>
+<dd>Ted W. Margadant, <i>French Peasants in Revolt: The Insurrection of 1851</i>, Princeton University Press, 1979. Georges-Eugène Haussmann, <i>Mémoires</i>, 1890–93. David Harvey, <i>Paris, Capital of Modernity</i>, Routledge, 2003.</dd>
+<dt>1870–1871</dt>
+<dd>Prosper-Olivier Lissagaray, <i>Histoire de la Commune de 1871</i>, 1876. Jacques Rougerie, <i>Paris libre 1871</i>, Seuil, 1971. Robert Tombs, <i>The War against Paris, 1871</i>, Cambridge University Press, 1981, e «How Bloody was la Semaine sanglante of 1871? A Revision», <i>The Historical Journal</i>, 55, 2012. Quentin Deluermoz, <i>Commune(s), 1870–1871</i>, Seuil, 2020.</dd>
+<dt>1934</dt>
+<dd>Serge Berstein, <i>Le 6 février 1934</i>, Gallimard-Julliard, 1975. Brian Jenkins e Chris Millington, <i>France and Fascism: February 1934 and the Dynamics of Political Crisis</i>, Routledge, 2015.</dd>
+<dt>1944</dt>
+<dd>Adrien Dansette, <i>Histoire de la libération de Paris</i>, Fayard, 1946. Christine Levisse-Touzé, <i>Paris libéré, Paris retrouvé</i>, Gallimard, 1994.</dd>
+<dt>1968</dt>
+<dd>Michelle Zancarini-Fournel, <i>Le Moment 68</i>, Seuil, 2008. Ludivine Bantigny, <i>1968. De grands soirs en petits matins</i>, Seuil, 2018. Kristin Ross, <i>May '68 and Its Afterlives</i>, University of Chicago Press, 2002.</dd>
+<dt>Cartografia e immagini</dt>
+<dd>Isolati, vie, acque e mura di Parigi tra 1789 e 1836: progetto ALPAGE (pianta di Verniquet e catasto Vasserot), licenza ODbL. Novecento, Senna fuori Parigi, Versailles, Berlino e Vienna: © OpenStreetMap contributors, ODbL. Controllo delle posizioni sul Plan IGN (Géoplateforme, Licence Ouverte). Immagini: Wikimedia Commons, con autore e licenza in ogni didascalia.</dd>
+</dl>
 </div></section>
 </main>
 
+<script src="js/images.js"></script>
 <script src="js/places.js"></script>
 <script src="js/routes.js"></script>
 <script src="js/maps.js"></script>

@@ -8,6 +8,7 @@
     uv run tools/shots.py prova.html --w 1280 --themes light --zoom 7
     uv run tools/shots.py debug.html --w 1400 --themes light   # fondo sopra il Plan IGN attuale
     uv run tools/shots.py --only m1792          # solo le figure che contengono quella tavola
+    uv run tools/shots.py --gal e1789 e1848g     # gallerie d'epoca e vista grande
 
 Serve site/ con un server locale che invia una CSP simile a quella di claude.ai, così risorse
 esterne non ammesse falliscono come nell'artifact. Scrive le immagini in shots/ e stampa:
@@ -75,6 +76,7 @@ def main():
     ap.add_argument("--full", action="store_true", help="screenshot dell'intera pagina")
     ap.add_argument("--zoom", type=int, default=None, help="dopo la vista intera, zoom sull'elemento n di ogni tavola")
     ap.add_argument("--view", default=None, help="zoom su una bbox lon/lat: ovest,sud,est,nord")
+    ap.add_argument("--gal", nargs="*", default=None, help="screenshot delle gallerie (tutte, o le sezioni indicate) e della vista grande")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
@@ -98,6 +100,27 @@ def main():
                 stem = Path(a.page).stem
                 if a.full:
                     pg.screenshot(path=str(OUT / f"{stem}-{w}-{th}-full.png"), full_page=True)
+                if a.gal is not None:
+                    gals = pg.locator(".gal")
+                    for i in range(gals.count()):
+                        g = gals.nth(i)
+                        sec = g.get_attribute("data-gal")
+                        if a.gal and sec not in a.gal:
+                            continue
+                        g.scroll_into_view_if_needed()
+                        pg.wait_for_timeout(400)
+                        g.screenshot(path=str(OUT / f"{stem}-gal-{sec}-{w}-{th}.png"))
+                        bad = pg.evaluate("g => [...g.querySelectorAll('img')].filter(i => i.complete && !i.naturalWidth).map(i => i.src)", g.element_handle())
+                        issues += [f"[{w}/{th}] immagine non caricata: {u}" for u in bad]
+                    if gals.count():
+                        gals.first.locator("button.gimg").first.click()
+                        pg.wait_for_timeout(700)
+                        pg.screenshot(path=str(OUT / f"{stem}-lightbox-{w}-{th}.png"))
+                        pg.keyboard.press("Escape")
+                    for l in logs:
+                        issues.append(f"[{w}/{th}] {l}")
+                    pg.close()
+                    continue
                 figs = pg.locator(".fig")
                 for i in range(figs.count()):
                     f = figs.nth(i)

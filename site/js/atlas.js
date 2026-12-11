@@ -57,7 +57,9 @@ function prepare(svg,m,B){
   return g});
  const labels=(m.lm||[]).map(key=>{const pl=PLACES[key];if(!pl){console.warn('luogo mancante',key);return null}
   return{q:P(pl),t:(m.lab&&m.lab[key])||pl[2],a:(m.anc&&m.anc[key])||pl[3]||'e',fixed:!!(m.anc&&m.anc[key])}}).filter(Boolean);
- return{id,m,B,P,uid,items,labels,full:B.v.slice(),v:B.v.slice(),hl:null};
+ /* fasi (per la wave 2): m.phases se c'è, altrimenti i valori di ph nell'ordine in cui compaiono */
+ const phases=m.phases||[...new Set(m.it.map(i=>i.ph).filter(x=>x!=null))];
+ return{id,m,B,P,uid,items,labels,phases,full:B.v.slice(),v:B.v.slice(),hl:null};
 }
 
 /* ------------------------------------------------------------ fondo (una volta) */
@@ -95,7 +97,7 @@ function overlay(svg,A){
  const nice=[20,50,100,200,250,500,1000,2000,5000],len=nice.find(x=>x>=v[2]*0.12)||5000,lt=len>=1000?len/1000+' km':len+' m';
  const sx=v[0]+24*k,sy=v[1]+v[3]-24*k,sw=len+12*k+textW(lt,14*k)+10*k;
  const occ=[[sx-6*k,sy-26*k,sx-6*k+sw,sy+12*k],[box[2]-62*k,box[1],box[2],box[1]+212*k]];
- const ph=i=>i.ph!=null?` data-ph="${esc(i.ph)}"`:'';
+ const ph=i=>i.ph!=null?` data-ph="${esc(i.ph)}" data-pi="${A.phases.indexOf(i.ph)}"`:'';
  for(const g of A.items){
   const i=g.i,sd=g.sd,c=COL[sd],dn=i.n?` data-n="${i.n}"`:'';
   let cands=null;
@@ -123,7 +125,7 @@ function overlay(svg,A){
  const best=(list,toBox)=>{let bq=null,bs=Infinity;for(const q of list){const sc=score(toBox(q));if(sc===0)return q;if(sc<bs){bs=sc;bq=q}}return bq};
  /* numeri: prima quelli fissati a mano, poi gli altri */
  const bd=[];
- const putBadge=(b,q)=>{occ.push([q[0]-r0-pad,q[1]-r0-pad,q[0]+r0+pad,q[1]+r0+pad]);bd.push(`<g class="bdg" data-n="${b.i.n}" tabindex="-1"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r0)}" style="fill:${COL[b.sd]};stroke:var(--land);stroke-width:${f1(2.5*k)}"/><text x="${f1(q[0])}" y="${f1(q[1]+5.6*k)}" text-anchor="middle" style="font:600 ${f1(16*k)}px ${FONT};fill:var(--land)">${b.i.n}</text></g>`)};
+ const putBadge=(b,q)=>{occ.push([q[0]-r0-pad,q[1]-r0-pad,q[0]+r0+pad,q[1]+r0+pad]);bd.push(`<g class="bdg" data-n="${b.i.n}"${ph(b.i)} tabindex="-1"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r0)}" style="fill:${COL[b.sd]};stroke:var(--land);stroke-width:${f1(2.5*k)}"/><text x="${f1(q[0])}" y="${f1(q[1]+5.6*k)}" text-anchor="middle" style="font:600 ${f1(16*k)}px ${FONT};fill:var(--land)">${b.i.n}</text></g>`)};
  badges.filter(b=>b.np).forEach(b=>putBadge(b,b.np));
  /* etichette dei luoghi: otto posizioni intorno al punto, la prima libera (anc è solo la preferita) */
  let lb='';
@@ -157,7 +159,7 @@ function furniture(svg,A){
  if(lg){const names={...NAME,...(m.names||{})};const sides=[...new Set(m.it.filter(i=>i.t!=='q'&&i.t!=='f').map(side))];lg.innerHTML=sides.map(sd=>`<span style="--c:${COL[sd]}">${esc(names[sd])}</span>`).join('')+(m.it.some(i=>i.t==='b')?`<span style="--c:var(--ink)">Trattini obliqui: barricate</span>`:'')}
  const ky=fig&&fig.querySelector('[data-key]');
  if(ky){
-  ky.innerHTML=m.it.filter(i=>i.n&&i.x).sort((a,b)=>a.n-b.n).map(i=>`<li data-n="${i.n}" tabindex="0" title="Mostra sulla mappa"><span class="nb" style="background:${COL[side(i)]}">${i.n}</span><span>${esc(i.x)}</span></li>`).join('');
+  ky.innerHTML=m.it.filter(i=>i.n&&i.x).sort((a,b)=>a.n-b.n).map(i=>`<li data-n="${i.n}"${i.ph!=null?` data-ph="${esc(i.ph)}" data-pi="${A.phases.indexOf(i.ph)}"`:''} tabindex="0" title="Mostra sulla mappa"><span class="nb" style="background:${COL[side(i)]}">${i.n}</span><span>${esc(i.x)}</span></li>`).join('');
   const go=e=>{const li=e.target.closest('li[data-n]');if(!li)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();focusItem(svg,A,+li.dataset.n)};
   ky.addEventListener('click',go);ky.addEventListener('keydown',go);
  }
@@ -276,5 +278,6 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('svg[data-map]').forEach(s=>io?io.observe(s):draw(s));
 self.ATLAS={draw,render,projector,focusItem:(svg,n)=>svg._A&&focusItem(svg,svg._A,n),
  zoom:(svg,v)=>svg._A&&apply(svg,svg._A,v),
+ phases:svg=>svg._A?svg._A.phases.slice():[],
  drawAll:()=>Promise.all([...document.querySelectorAll('svg[data-map]')].map(s=>{io&&io.unobserve(s);if(s._A){overlay(s,s._A);return 0}return draw(s)}))};
 }
