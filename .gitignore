@@ -1,0 +1,8 @@
+# dati grezzi scaricati (ALPAGE, Overpass, WMS): si rigenerano con tools/fetch_geo.py
+geo/raw/
+# screenshot di verifica
+shots/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
