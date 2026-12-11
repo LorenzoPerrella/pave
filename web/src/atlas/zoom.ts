@@ -3,6 +3,7 @@
 import { f1 } from './geom';
 import { overlay } from './overlay';
 import type { Atlas } from './prepare';
+import { updateRaster } from './raster';
 import type { View, XY } from './types';
 
 /** Ingrandimento massimo rispetto alla vista intera. */
@@ -53,6 +54,8 @@ export function apply(svg: SVGSVGElement, A: Atlas, v: View): void {
     A.ui.in.disabled = A.v[2] <= (A.full[2] / MAXZ) * 1.001;
   }
   overlay(svg, A);
+  updateRaster(svg, A, A.rast);
+  for (const h of A.hooks) h();
 }
 
 /** Passaggio animato alla vista to: scala interpolata in modo logaritmico, centro in modo lineare. */

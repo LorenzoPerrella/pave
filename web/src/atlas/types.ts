@@ -135,4 +135,6 @@ export interface BaseData {
   S?: { n: string; d: string }[];
   /** attribuzione */
   src: string;
+  /** pianta d'epoca: id, titolo, attribuzione, livelli (metri per pixel e tasselli «i_j» separati da spazi) */
+  R?: { id: string; t: string; a: string; z: { r: number; t: string }[] };
 }

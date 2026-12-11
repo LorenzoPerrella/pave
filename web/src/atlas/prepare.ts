@@ -2,6 +2,7 @@
 import { PLACES } from '../data/places';
 import ROUTES from '../data/routes.gen.json';
 import { type Projector, projector } from './project';
+import type { Raster } from './raster';
 import { side } from './sides';
 import type { Anchor, BaseData, Box, Item, LonLat, MapDef, Pt, Side, View, XY } from './types';
 
@@ -51,6 +52,10 @@ export interface Atlas {
   hl: { n: number; t: number } | null;
   raf: number;
   ui?: { in: HTMLButtonElement; out: HTMLButtonElement; home: HTMLButtonElement; big: HTMLButtonElement };
+  /** pianta d'epoca, se la tavola ne ha una */
+  rast?: Raster | null;
+  /** funzioni chiamate dopo ogni cambio di vista (pianta d'epoca, animazioni) */
+  hooks: (() => void)[];
 }
 
 const routes = ROUTES as unknown as Record<string, LonLat[]>;
@@ -141,5 +146,5 @@ export function prepare(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
   }
   // fasi: m.phases se c'è, altrimenti i valori di ph nell'ordine in cui compaiono
   const phases = m.phases ? [...m.phases] : [...new Set(m.it.map((i) => i.ph).filter((x) => x != null))];
-  return { id, m, B, P, uid, items, labels, phases, full: [...B.v], v: [...B.v], hl: null, raf: 0 };
+  return { id, m, B, P, uid, items, labels, phases, full: [...B.v], v: [...B.v], hl: null, raf: 0, hooks: [] };
 }
