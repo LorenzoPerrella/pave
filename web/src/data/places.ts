@@ -8,7 +8,7 @@ export const PLACES = {
  /* centro del potere */
  hdv:[2.35253,48.85643,'Hôtel de Ville','s'],
  greve:[2.35144,48.85650,'Place de Grève','w'],
- tuil:[2.33222,48.86180,'Tuileries','w'],          // palazzo (bruciato 1871, demolito 1883): tra i padiglioni di Flore e di Marsan
+ tuil:[2.33148,48.86217,'Tuileries','w'],          // palazzo (bruciato 1871, demolito 1883): padiglione dell'Orologio, dalla pianta di Verniquet
  carrousel:[2.33420,48.86160,'Carrousel','e'],
  tuilg:[2.32700,48.86350,'Giardino delle Tuileries','s'],
  manege:[2.32935,48.86480,'Manège','n'],           // Salle du Manège, lungo la terrazza dei Foglianti (oggi rue de Rivoli, angolo rue de Castiglione)
