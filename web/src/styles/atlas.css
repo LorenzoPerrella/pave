@@ -192,8 +192,14 @@ svg .h {
   z-index: 1000;
   background: var(--land);
 }
+.mapwrap.big {
+  display: flex;
+  flex-direction: column;
+}
 .mapwrap.big .mapbox {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+  height: auto;
   border: 0;
   border-radius: 0;
   overflow: hidden;
@@ -331,4 +337,165 @@ svg .bdg {
 }
 .plan > .mapsrc .plsrc {
   display: inline;
+}
+
+/* animazione delle fasi */
+svg.map.anim .ov .off {
+  visibility: hidden;
+}
+svg.map.anim .ov [data-pi] {
+  transition: opacity 0.25s;
+}
+svg.map.anim .ov g.now circle[style*="--fire"] {
+  animation: flick 0.5s ease-in-out infinite alternate;
+}
+@keyframes flick {
+  to {
+    opacity: 0.55;
+  }
+}
+svg.map .units {
+  pointer-events: none;
+}
+.key li.now {
+  background: var(--tint);
+  box-shadow:
+    -6px 0 0 var(--tint),
+    6px 0 0 var(--tint);
+  border-radius: 4px;
+}
+.key li.later {
+  opacity: 0.45;
+}
+.key li {
+  transition: opacity 0.25s;
+}
+
+/* player: sotto la tavola */
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 8px 0 0;
+  font:
+    13px / 1.3 "IBM Plex Sans Condensed",
+    system-ui,
+    sans-serif;
+  color: var(--mute);
+}
+.player button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--land);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.player button:hover:not(:disabled) {
+  border-color: var(--mute);
+}
+.player button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.player button:focus-visible,
+.player input:focus-visible {
+  outline: 2px solid var(--gov);
+  outline-offset: 1px;
+}
+.player button[hidden] {
+  display: none;
+}
+.player svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.player .ptrack {
+  position: relative;
+  flex: 1 1 160px;
+  min-width: 120px;
+}
+.player input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--ins);
+}
+.pticks {
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 4px;
+  pointer-events: none;
+}
+.pticks span {
+  position: absolute;
+  width: 1px;
+  height: 4px;
+  background: var(--mute);
+}
+.plab {
+  min-width: 11em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* scrollytelling: la tavola resta ferma, la chiave scorre a passi */
+.fig.scrolly > div:first-child {
+  position: sticky;
+  top: 52px;
+  z-index: 2;
+}
+.fig.scrolly .key li[data-pi] {
+  margin-bottom: 28vh;
+  padding: 8px 6px;
+}
+.fig.scrolly .key li[data-pi]:last-child {
+  margin-bottom: 30vh;
+}
+.fig.scrolly .key li.step {
+  opacity: 1;
+}
+.mapwrap.big .player {
+  margin: 0;
+  padding: 8px 12px;
+}
+@media (max-width: 900px) {
+  /* su telefono resta ferma solo la mappa con il player; pianta e fonte scorrono via */
+  .fig.scrolly > div:first-child {
+    display: contents;
+  }
+  .fig.scrolly .mapwrap {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fig.scrolly svg.map {
+    min-width: 0;
+    max-height: 46vh;
+  }
+  .fig.scrolly .swipe {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  svg.map.anim .ov [data-pi],
+  .key li {
+    transition: none;
+  }
+  svg.map.anim .ov g.now circle[style*="--fire"] {
+    animation: none;
+  }
 }

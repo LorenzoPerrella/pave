@@ -32,8 +32,23 @@ interface ItemBase {
   x?: string;
   /** posizione forzata del numero; se manca il renderer la sceglie evitando le collisioni */
   np?: LonLat;
-  /** fase (per l'animazione) */
+  /** fase in cui l'elemento compare (id di una fase di MapDef.phases) */
   ph?: string;
+  /** fase dopo la quale l'elemento si attenua (ritirate, reparti che passano di parte) */
+  to?: string;
+}
+
+/** Segno del reparto che si muove lungo una freccia: fanteria, cavalleria, artiglieria, corazzati, folla. */
+export type Unit = 'inf' | 'cav' | 'art' | 'arm' | 'fol';
+
+/** Fase dell'animazione. */
+export interface Phase {
+  /** valore di ph negli elementi */
+  id: string;
+  /** etichetta nel player (predefinita: id) */
+  t?: string;
+  /** inquadratura: [lon0, lat0, lon1, lat1]; se una fase ce l'ha, quelle senza tornano alla vista intera */
+  v?: readonly [lon0: number, lat0: number, lon1: number, lat1: number];
 }
 
 /** Freccia: punti p, oppure r = chiave di ROUTES (percorso lungo le vie dell'epoca). */
@@ -46,6 +61,8 @@ export interface Arrow extends ItemBase {
   dash?: Flag;
   /** taglia il percorso: [da, a] come in Array.slice */
   cut?: readonly [number, number?];
+  /** reparto che si muove lungo la freccia durante la sua fase */
+  u?: Unit;
 }
 /** Zona: ellisse e = [lon, lat, rx in m, ry in m, rotazione] oppure poligono morbido pg. */
 export interface Zone extends ItemBase {
@@ -114,7 +131,9 @@ export interface MapDef {
   /** corpo delle etichette, in unità di disegno (predefinito 20) */
   fs?: number;
   /** fasi in ordine; se mancano, i valori di ph nell'ordine in cui compaiono */
-  phases?: readonly string[];
+  phases?: readonly (string | Phase)[];
+  /** scrollytelling: la tavola resta ferma e scorrendo la chiave la porta alla fase di ogni voce */
+  scrolly?: Flag;
   it: readonly Item[];
 }
 

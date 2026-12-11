@@ -64,6 +64,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
       types.ts             MapDef, Item (unione su t), Side, Place, BaseData
       project.ts geom.ts   proiezione e geometria
       prepare.ts base.ts overlay.ts legend.ts zoom.ts load.ts index.ts
+    anim/                  timeline.ts (motore), player.ts, scrolly.ts
     page/                  theme.ts gallery.ts tactics.ts root.ts
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
@@ -144,7 +145,8 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
 - `names`: nomi in legenda per lato.
 - `sx`: scorrimento orizzontale iniziale su telefono, frazione 0–1 (predefinita 0,5).
 - `fs`: corpo delle etichette (predefinito 20).
-- `phases`: elenco delle fasi.
+- `phases`: le fasi in ordine, `{id, t, v}`: id (valore di `ph`), etichetta nel player, inquadratura `[lon0, lat0, lon1, lat1]`. Obbligatorio se gli elementi hanno `ph`.
+- `scrolly`: scrollytelling (la tavola resta ferma e la chiave diventa la sequenza dei passi); solo se la chiave segue l'ordine del tempo.
 - `it`: gli elementi.
 
 **Elementi (`t`).**
@@ -169,7 +171,8 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
 - `x`: testo della chiave.
 - `at`: chiave di `PLACES`.
 - `np`: posizione forzata del numero.
-- `ph`: fase.
+- `ph`: fase in cui compare; `to`: fase dopo la quale si attenua (fronti superati, difese cadute).
+- `u`: sulle frecce, reparto che si muove lungo il tracciato: `inf`, `cav`, `art`, `arm` (corazzati), `fol` (folla).
 
 Coordinate sempre in `[lon, lat]` WGS84 con 5 decimali (circa 1 m).
 
@@ -187,6 +190,17 @@ Prima di tutto viene riservato lo spazio della scala grafica (in basso a sinistr
 - `pave route`: percorso più breve sulle vie dell'epoca, attraverso punti dati. Si incolla in `geo/routes.json`, poi si lancia `pave route --all`.
 - `pave fmt-maps`: riformatta `geo/maps.json` nel formato compatto (un test lo controlla).
 - `pave check`: numeri e chiave, fasi, luoghi fuori tavola, distanza di luoghi (120 m), barricate (20 m) e vertici delle frecce (35 m) dalle vie dell'epoca, anacronismi (`SPAN` in `places.ts`, anni in cui il luogo esisteva). Le eccezioni verificate a mano vanno in `ALLOW` (`src/pave/qa/check.py`) con il motivo. Deve finire con 0 problemi aperti.
+
+## Animazioni
+
+`web/src/anim/`: `timeline.ts` (motore), `player.ts`, `scrolly.ts`.
+
+- Lo stato è una funzione pura del tempo t ∈ [0, N] con N fasi: la fase j occupa [j, j+1), t = N è lo stato finale e statico, quello mostrato al caricamento. Nella fase corrente gli elementi compaiono e le frecce si disegnano (`pathLength=1` e `stroke-dasharray`, punta alla fine); le fasi passate restano attenuate, quelle future nascoste; il reparto (`u`) segue la freccia con `getPointAtLength`.
+- Ogni elemento disegnato ha `data-i` (indice), `data-ph` e `data-pi`; lo stato si riapplica dopo ogni `overlay()` attraverso `A.hooks`, così zoom e animazione convivono.
+- Player dentro `.mapwrap` (resta nello schermo intero): play/pausa, fase precedente e successiva, cursore, 1×/2×, «Tutto», «Segui». Spazio e frecce sulla barra. La camera va all'inquadratura della fase (le fasi senza `v` tornano alla vista intera se almeno una ce l'ha) e smette di seguire se si zooma a mano.
+- Scrollytelling: con `scrolly` la colonna della mappa è sticky e ogni voce della chiave che attraversa il centro dello schermo porta la tavola alla sua fase; su telefono resta ferma solo la mappa con il player.
+- `prefers-reduced-motion`: niente transizioni, le fasi compaiono intere, la camera salta.
+- `ATLAS.anim(svg, t)` e `ATLAS.player(svg)` per gli strumenti; `pave shots --phases` (uno screenshot per fase) e `--video` (in `shots/video/`). I test nel browser sono in `tests/test_anim_e2e.py` e girano sulla build.
 
 ## Piante d'epoca
 
@@ -240,6 +254,7 @@ npm run build                          # dist/
 uv run pave shots [--file] [--compare] # home ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
 uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n] [--plan]
 uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
+uv run pave shots prova.html?m=ID --phases [--video]  # una foto per fase; video del player
 uv run pave check                      # controllo delle tavole; report in docs/verifica/auto.md
 uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest
 npm run check                          # tsc, biome, vitest, build
@@ -253,15 +268,7 @@ Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` 
 
 ## Wave 2 (in corso)
 
-Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (player e scrollytelling; CP2 dopo il prototipo sul 10 agosto 1792), `feat/immagini` (8–10 per episodio, zoom profondo), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
-
-**Animazioni.** Il modello dei dati è pronto:
-
-- ogni elemento, numero e voce della chiave ha `data-n`, `data-ph` (fase) e `data-pi` (indice della fase);
-- `ATLAS.phases(svg)` restituisce le fasi, `ATLAS.state(svg)` lo stato della tavola;
-- `ATLAS.zoom(svg, viewBox)` e `ATLAS.focusItem(svg, n)` muovono la vista.
-
-Metodo: lo stato è una funzione pura del tempo t ∈ [0, numero di fasi]; frecce con `pathLength=1` e `stroke-dashoffset`, reparti lungo la freccia con `getPointAtLength`, camera che interpola la viewBox; player (play/pausa, fasi, cursore, 1×/2×, «Tutto») e scrollytelling con IntersectionObserver; tutto spento con `prefers-reduced-motion`. Il livello dei simboli si ridisegna a ogni zoom: lo stato dell'animazione va riapplicato dopo `overlay()`.
+Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (fatto: player, camera e scrollytelling; CP2 sul 10 agosto 1792), `feat/immagini` (8–10 per episodio, zoom profondo), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
 
 ## Idee ancora aperte
 

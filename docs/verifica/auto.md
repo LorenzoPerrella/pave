@@ -55,9 +55,9 @@ Soglie: barricate a più di 20 m dalla via più vicina dell'epoca, vertici delle
 
 ## d1792
 
-- frecce (eccezione): elemento 8 (a, n. 4): vertice [2.33111, 48.8621] a 76 m dalla via più vicina (cour des Suisses). _attraverso il giardino delle Tuileries, dove non ci sono vie_
-- frecce (eccezione): elemento 8 (a, n. 4): vertice [2.33084, 48.86219] a 89 m dalla via più vicina (cour des Suisses). _attraverso il giardino delle Tuileries, dove non ci sono vie_
-- frecce (eccezione): elemento 8 (a, n. 4): vertice [2.33011, 48.86306] a 119 m dalla via più vicina (). _attraverso il giardino delle Tuileries, dove non ci sono vie_
+- frecce (eccezione): elemento 8 (a, n. 3): vertice [2.33111, 48.8621] a 76 m dalla via più vicina (cour des Suisses). _attraverso il giardino delle Tuileries, dove non ci sono vie_
+- frecce (eccezione): elemento 8 (a, n. 3): vertice [2.33084, 48.86219] a 89 m dalla via più vicina (cour des Suisses). _attraverso il giardino delle Tuileries, dove non ci sono vie_
+- frecce (eccezione): elemento 8 (a, n. 3): vertice [2.33011, 48.86306] a 119 m dalla via più vicina (). _attraverso il giardino delle Tuileries, dove non ci sono vie_
 - frecce (eccezione): elemento 9 (a, n. 5): vertice [2.33207, 48.86185] a 63 m dalla via più vicina (place Carrousel). _nelle corti chiuse delle Tuileries (cour Royale, cour des Suisses), che il fondo non conta come vie_
 - frecce (eccezione): elemento 13 (a, n. 7): vertice [2.33173, 48.86195] a 60 m dalla via più vicina (cour des Suisses). _nelle corti chiuse delle Tuileries (cour Royale, cour des Suisses), che il fondo non conta come vie_
 - frecce (eccezione): elemento 14 (a, n. 8): vertice [2.33135, 48.86212] a 61 m dalla via più vicina (cour des Suisses). _attraverso il giardino delle Tuileries, dove non ci sono vie_

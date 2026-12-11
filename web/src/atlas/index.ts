@@ -5,12 +5,14 @@
    Due strati: il fondo (disegnato una volta, si ingrandisce con la viewBox) e i simboli (ridisegnati
    a ogni livello di zoom). Ogni elemento, numero e voce della chiave ha data-n, data-ph e data-pi:
    la base per animare le fasi. */
+import { initPlayer, playerOf } from '../anim/player';
+import { initScrolly } from '../anim/scrolly';
+import { applyState } from '../anim/timeline';
 import { MAPS } from '../data/maps';
 import { PLACES } from '../data/places';
 import { drawBase } from './base';
 import { furniture } from './legend';
 import { loadBase } from './load';
-import { overlay } from './overlay';
 import { type Atlas, prepare } from './prepare';
 import { projector } from './project';
 import { initRaster } from './raster';
@@ -25,7 +27,7 @@ const ro =
     ? new ResizeObserver((es) => {
         for (const e of es) {
           const A = states.get(e.target as SVGSVGElement);
-          if (A) overlay(e.target as SVGSVGElement, A);
+          if (A) apply(e.target as SVGSVGElement, A, A.v);
         }
       })
     : null;
@@ -37,6 +39,8 @@ export function render(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
   drawBase(svg, A);
   A.rast = initRaster(svg, A);
   furniture(svg, A, (n) => focusItem(svg, A, n));
+  const P = initPlayer(svg, A);
+  if (P && m.scrolly) initScrolly(svg, P);
   apply(svg, A, A.full);
   // su schermo stretto la tavola scorre di lato: si parte dal centro (o da m.sx, frazione 0–1)
   const bx = svg.closest('.mapbox');
@@ -104,13 +108,22 @@ export const ATLAS = {
     if (A) apply(svg, A, v);
   },
   phases: (svg: SVGSVGElement) => states.get(svg)?.phases.slice() ?? [],
+  /** porta la tavola al tempo t dell'animazione (0–numero di fasi; il massimo è lo stato finale) */
+  anim: (svg: SVGSVGElement, t: number) => {
+    const A = states.get(svg);
+    if (!A) return;
+    const P = playerOf(svg);
+    if (P) P.seek(t);
+    else applyState(svg, A, t);
+  },
+  player: playerOf,
   drawAll: () =>
     Promise.all(
       maps().map((s) => {
         io?.unobserve(s);
         const A = states.get(s);
         if (A) {
-          overlay(s, A);
+          apply(s, A, A.v);
           return 0;
         }
         return draw(s);

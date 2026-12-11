@@ -168,12 +168,23 @@ def check_map(
         if i.get("x") and not i.get("n"):
             rep.add("chiave", f"testo senza numero: «{i['x'][:50]}…»")
 
-    # fasi
-    phases = m.get("phases")
+    # fasi: elenco di id o di oggetti {id, t, v}; ph e to devono essere fasi dichiarate
+    phases = [p if isinstance(p, str) else p["id"] for p in m.get("phases") or []]
     if phases:
+        if len(set(phases)) != len(phases):
+            rep.add("fasi", "fasi ripetute in phases")
         for i in items:
-            if i.get("ph") and i["ph"] not in phases:
-                rep.add("fasi", f"fase «{i['ph']}» non dichiarata in phases")
+            for key in ("ph", "to"):
+                if i.get(key) and i[key] not in phases:
+                    rep.add("fasi", f"fase «{i[key]}» ({key}) non dichiarata in phases")
+            if i.get("ph") and i.get("to") and phases.index(i["to"]) < phases.index(i["ph"]):
+                rep.add("fasi", f"«to» ({i['to']}) prima di «ph» ({i['ph']})")
+        for p in m.get("phases") or []:
+            v = None if isinstance(p, str) else p.get("v")
+            if v and not (inside(v[0], v[1]) and inside(v[2], v[3])):
+                rep.add("fasi", f"inquadratura della fase «{p['id']}» fuori dalla tavola")
+    elif any(i.get("ph") for i in items):
+        rep.add("fasi", "elementi con ph ma tavola senza phases: l'ordine delle fasi sarebbe quello di comparsa")
 
     # luoghi etichettati
     used: dict[str, list[dict[str, Any]]] = {}
