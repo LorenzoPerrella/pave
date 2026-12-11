@@ -181,7 +181,8 @@ def era_osm(year):
         blocks = [b for b in getattr(blocks, "geoms", [blocks]) if b.area > 150]
         return {"blocks": blocks, "water": water, "streets": names, "roads": unary_union(major).difference(inside),
                 "green": unary_union(green), "bridges": unary_union(bridges).intersection(water.buffer(30)),
-                "wallt": inside.exterior}
+                # la cinta di Thiers è demolita nel 1919–29: dopo non si disegna più
+                "wallt": inside.exterior if year < 1920 else None}
     return build
 
 
