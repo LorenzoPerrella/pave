@@ -5,11 +5,13 @@ from __future__ import annotations
 import json
 import math
 import tomllib
+from pathlib import Path
 
 import numpy as np
 import pytest
 
 from pave.geo import georef as gr
+from pave.geo.proj import BERLIN
 from pave.geo.tiles import T, levels, res_key, tile_box, tiles_for
 from pave.paths import GEO
 
@@ -59,6 +61,33 @@ def test_robust_fit_drops_outliers() -> None:
     assert gr.residuals_m(poly, xy[keep], uv[keep]).max() < 6
 
 
+def test_robust_fit_keeps_fixed_points() -> None:
+    rng = np.random.default_rng(3)
+    xy = rng.uniform(-2000, 2000, (60, 2))
+    uv = xy * 1.1 + 100 + rng.normal(0, 1, (60, 2))
+    # un punto fisso lontano dagli altri di 30 m: resta, e con il peso tira il polinomio verso di sé
+    xy = np.vstack([xy, [[0.0, 0.0]]])
+    uv = np.vstack([uv, [[130.0, 100.0]]])
+    fixed = np.zeros(61, bool)
+    fixed[-1] = True
+    _, keep = gr.robust_fit(xy, uv, 1, 6.0, None, None)
+    assert not keep[-1]
+    w = np.where(fixed, 20.0, 1.0)
+    poly, keep = gr.robust_fit(xy, uv, 1, 6.0, w, fixed)
+    assert keep[-1]
+    u, _ = poly(np.array([0.0]), np.array([0.0]))
+    assert 100 < u[0] < 130
+
+
+def test_load_anchors(tmp_path: Path) -> None:
+    f = tmp_path / "p.toml"
+    f.write_text('points = []\nanchors = [["arena", 5.0, 6.0, 13.4050, 52.5200]]\n')
+    ((name, x, y, u, v),) = gr.load_anchors(f, BERLIN)
+    assert name == "arena" and (u, v) == (5.0, 6.0)
+    assert abs(x) < 0.01 and abs(y) < 0.01
+    assert gr.load_anchors(GEO / "gcp" / "verniquet.toml") == []
+
+
 def test_phase_corr_sign() -> None:
     """a(p + d) ≈ b(p): lo spostamento restituito è quello di a rispetto a b."""
     rng = np.random.default_rng(3)
@@ -101,11 +130,34 @@ def test_plans_config_and_models() -> None:
     maps = json.loads((GEO / "maps.json").read_text())["maps"]
     used = {m["plan"] for m in maps.values() if "plan" in m}
     assert used <= set(plans), used - set(plans)
-    limits = {"verniquet": 4, "goujon1830": 20, "logerot1871": 25}
+    for mid, m in maps.items():  # i tasselli sono nella proiezione della città: pianta e tavola nella stessa
+        if "plan" in m:
+            assert plans[m["plan"]].get("city", "paris") == m.get("city", "paris"), mid
+    # errore medio massimo (m) e punti minimi; berlin1846 senza raffinamento: errore lasciando fuori un punto
+    limits = {
+        "verniquet": (4, 150),
+        "goujon1830": (20, 150),
+        "logerot1871": (25, 150),
+        "wien1832": (16, 100),
+        "milano1832": (14, 50),
+        "berlin1846": (25, 10),
+    }
     for pid, cfg in plans.items():
         assert cfg["title"] and cfg["credit"]
         if cfg.get("kind", "scan") == "scan":
             d = json.loads((GEO / "gcp" / f"{pid}.json").read_text())
-            assert d["rms_m"] < limits[pid], (pid, d["rms_m"])
-            assert d["n"] >= 150
+            rms, n = limits[pid]
+            assert d["rms_m"] < rms, (pid, d["rms_m"])
+            assert d["n"] >= n, (pid, d["n"])
+            assert d.get("refine", True) == cfg.get("refine", True), pid
             gr.model_from_json(json.dumps(d))
+
+
+def test_gcp_in_city_projection(tmp_path: Path) -> None:
+    f = tmp_path / "p.toml"
+    f.write_text('points = [["centro", 10.0, 20.0, 13.4050, 52.5200], ["est", 30.0, 20.0, 13.4197, 52.5200]]\n')
+    xy, uv, names, _, _ = gr.load_gcp(f, BERLIN)
+    assert names == ["centro", "est"]
+    assert abs(xy[0][0]) < 0.01 and abs(xy[0][1]) < 0.01
+    assert 990 < xy[1][0] < 1010  # 0,0147° di longitudine a 52,52° N: circa un chilometro
+    assert uv[1].tolist() == [30.0, 20.0]

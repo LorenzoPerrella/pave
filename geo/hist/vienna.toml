@@ -1,0 +1,12 @@
+# Vienna 1848: aree ricalcate a mano sulla pianta di Guldenstein (1832) raddrizzata (pave plans preview wien1832).
+# kind: glacis (spalti, verde), aperto (spazio libero senza isolati, non verde), acqua.
+# pg: poligono [lon, lat]; oppure ln (linea) e w (larghezza in metri).
+
+[[area]]
+kind = "aperto"
+nome = "Holzstätte (Rossau)"
+nota = "deposito di legname sugli spalti verso il Donaukanal: spazio libero, non acquerellato di verde"
+pg = [
+  [16.3611, 48.2158], [16.3640, 48.2189], [16.3681, 48.2191], [16.3700, 48.2184], [16.3713, 48.2170],
+  [16.3728, 48.2151], [16.3739, 48.2137], [16.3713, 48.2137], [16.3648, 48.2146], [16.3625, 48.2139],
+]

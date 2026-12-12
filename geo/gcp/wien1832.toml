@@ -1,0 +1,20 @@
+# Pianta di Guldenstein (1832), ricavata dal catasto: punti di partenza per la georeferenziazione, su chiese e
+# palazzi che esistono ancora nello stesso posto. La scansione è di un esemplare telato in 32 pezzi (8 x 4):
+# le giunture tolgono qualche pixel, che il raffinamento sugli isolati assorbe.
+# [nome, x, y in pixel della scansione, lon, lat] (lon e lat: OpenStreetMap, centro dell'edificio)
+points = [
+  ["Stephansdom", 1807, 1845, 16.37313, 48.20849],
+  ["Peterskirche", 1662, 1787, 16.37001, 48.20944],
+  ["Oberes Belvedere", 2150, 3012, 16.38089, 48.19154],
+  ["Karlskirche", 1747, 2543, 16.37190, 48.19828],
+  ["Schottenkirche", 1440, 1615, 16.36498, 48.21204],
+  ["Maria Treu", 723, 1710, 16.34923, 48.21059],
+  ["Mariahilfer Kirche", 900, 2505, 16.35318, 48.19891],
+  ["Servitenkirche", 1377, 1023, 16.36364, 48.22068],
+  ["Karmeliterkirche (Leopoldstadt)", 2117, 1340, 16.38017, 48.21604],
+]
+# cartiglio del titolo e legenda, in pixel: non si mostrano
+masks = [
+  [[104, 104], [703, 104], [703, 521], [104, 521]],
+  [[4635, 2825], [4961, 2825], [4961, 3698], [4635, 3698]],
+]

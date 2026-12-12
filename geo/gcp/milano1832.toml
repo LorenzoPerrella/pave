@@ -1,0 +1,31 @@
+# Pianta di Milano della SDUK (W. B. Clarke, 1832): punti di partenza per la georeferenziazione, su chiese e
+# porte che esistono ancora nello stesso posto; il raffinamento sugli isolati fa il resto.
+# [nome, x, y in pixel della scansione, lon, lat] (lon e lat: OpenStreetMap, centro dell'edificio)
+points = [
+  ["Duomo", 5528, 4108, 9.19161, 45.46417],
+  ["San Lorenzo Maggiore", 4063, 5391, 9.18201, 45.45808],
+  ["Santa Maria delle Grazie", 2460, 3688, 9.17113, 45.46598],
+  ["Sant'Eustorgio", 3988, 6361, 9.18147, 45.45397],
+  ["Santa Maria della Passione", 7365, 3895, 9.20376, 45.46525],
+  ["Porta Ticinese (arco del Cagnola)", 3767, 6666, 9.18021, 45.45249],
+  ["Porta Orientale (caselli del Vantini)", 7581, 1943, 9.20502, 45.47439],
+  ["Porta Nuova (arco dello Zanoia)", 5714, 742, 9.19269, 45.47986],
+]
+# punti fissi: valgono in ogni passata del raffinamento, dove gli isolati di oggi non aiutano (la piazza d'armi
+# è il parco Sempione, il Lazzaretto è stato demolito tra il 1882 e il 1890). La Rotonda della Besana no: nella
+# pianta è disegnata una settantina di metri più a ovest rispetto alle mura e alle vie intorno.
+anchors = [
+  ["Arena (centro dell'ellisse)", 3697, 1670, 9.17915, 45.47586],
+  ["Arco della Pace (in costruzione)", 2657, 1663, 9.17243, 45.47569],
+  ["San Carlo al Lazzaretto (cappella al centro)", 7535, 1357, 9.20454, 45.47725],
+]
+# in pixel, non si mostrano: titolo e scale, note, rosa dei venti, striscia dei prospetti in basso, cornice
+masks = [
+  [[200, 300], [2050, 300], [2050, 1380], [200, 1380]],
+  [[8450, 940], [9300, 940], [9300, 1900], [8450, 1900]],
+  [[8900, 2000], [9300, 2000], [9300, 2400], [8900, 2400]],
+  [[0, 7440], [9611, 7440], [9611, 7929], [0, 7929]],
+  [[0, 0], [9611, 0], [9611, 200], [0, 200]],
+  [[0, 0], [200, 0], [200, 7929], [0, 7929]],
+  [[9400, 0], [9611, 0], [9611, 7929], [9400, 7929]],
+]

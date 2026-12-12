@@ -16,7 +16,9 @@ arrivo, a cominciare da Napoli 1943.
 
 La home mette le città sulla carta d'Europa e le giornate su una corsia del tempo per città; il
 volume di Parigi ha una cronologia con i regimi che si succedono. Le tavole sono disegnate sulla
-geografia di ogni epoca: isolati del 1791 e del 1830, piante d'epoca georeferenziate commutabili.
+geografia di ogni epoca: isolati del 1791 e del 1830, Berlino ricalcata dalla pianta del 1846, i bastioni e
+gli spalti di Vienna, la piazza d'armi e la piazza del Duomo di Milano prima delle demolizioni; sotto ogni tavola
+si accende la pianta d'epoca georeferenziata (Parigi 1789–1871, Berlino 1846, Vienna e Milano 1832).
 Si possono ingrandire e si animano fase per fase.
 
 ## Aprire il sito
@@ -65,7 +67,7 @@ passo è un comando di `pave` (`uv run pave --help` li elenca tutti):
 
 ```sh
 uv sync                        # venv e dipendenze (una volta)
-uv run pave fetch-geo          # ALPAGE, estratti OSM ed estratto Overpass di Milano in geo/raw/ (circa 1 GB)
+uv run pave fetch-geo          # ALPAGE, estratti OSM, Overpass di Milano, bastioni di Vienna in geo/raw/ (circa 1 GB)
 uv run pave osm paris          # e berlin, vienna, milano
 uv run pave build              # fondi in web/public/data/base/ (o solo alcune tavole: m1792 d1968)
 uv run pave route --all        # percorsi di geo/routes.json
@@ -73,6 +75,7 @@ uv run pave images fetch       # immagini, crediti e piramidi dello zoom profond
 uv run pave plans fetch        # scansioni delle piante d'epoca
 uv run pave plans georef ID    # georeferenziazione di una pianta
 uv run pave plans tiles        # tasselli (poi di nuovo pave build)
+uv run pave hist vienna berlin milano  # fondi d'epoca dalle piante (poi di nuovo pave build)
 ```
 
 Le rigenerazioni sono deterministiche: dopo `pave build` e `pave route --all` non deve cambiare

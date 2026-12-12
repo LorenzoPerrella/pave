@@ -33,7 +33,7 @@ from typing import Any, NotRequired, TypedDict, TypeVar
 import requests
 import shapely
 from shapely.geometry import LineString, Polygon, shape
-from shapely.ops import linemerge, unary_union
+from shapely.ops import linemerge, nearest_points, unary_union
 
 from pave.geo.gpkg import read_gpkg
 from pave.geo.proj import BERLIN, CITIES, EUROPA, MILANO, PARIS, VIENNA, Proj
@@ -78,14 +78,16 @@ ATTR = {
     "osm": "isolati ricavati da © OpenStreetMap contributors, ODbL, togliendo le vie aperte dopo la data",
     "region": "Parigi: isolati e acque 1791, ALPAGE (ODbL); Senna, boschi e Versailles: © OpenStreetMap contributors "
     "(ODbL), dati attuali semplificati",
-    "berlin": "isolati ricavati da © OpenStreetMap contributors (ODbL): sono quelli di oggi, e nel centro storico "
-    "il tessuto del 1848 è stato in gran parte cancellato da guerra e ricostruzione",
-    "vienna": "isolati ricavati da © OpenStreetMap contributors (ODbL); spalti e bastioni ricostruiti dal Ring, "
-    "Linienwall lungo il Gürtel: tracciati indicativi",
+    "berlin": "isolati ricavati dalla pianta di J. C. Selter (1846, pubblico dominio) georeferenziata; acque e nomi "
+    "delle vie: © OpenStreetMap contributors (ODbL)",
+    "vienna": "isolati ricavati da © OpenStreetMap contributors (ODbL); bastioni e rivellini: Stadt Wien, "
+    "data.wien.gv.at (CC BY 4.0), con il fronte della Burg del 1817–24; spalti dalla pianta di Guldenstein (1832); "
+    "Linienwall lungo il Gürtel: tracciato indicativo",
 }
 ATTR["milano"] = (
     "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie aperte dopo il 1848; mura spagnole "
-    "ricostruite dai viali dei Bastioni, Naviglio interno dalle vie che lo ricalcano: tracciati indicativi"
+    "dai viali dei Bastioni e, a nord-ovest, dalla pianta della SDUK (1832), con la piazza d'armi; Naviglio interno "
+    "dalle vie che lo ricalcano, controllato sulla stessa pianta"
 )
 ATTR["europa"] = "coste, laghi e fiumi: Natural Earth (pubblico dominio)"
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
@@ -420,22 +422,32 @@ def era_region() -> Era:
     }
 
 
+def berlin_water(p: Props) -> bool:
+    """Acque di Berlino che c'erano nel 1848 (il Landwehrkanal si scava nel 1845–50, i porti dopo)."""
+    return bool(
+        p["water"] in ("river", "canal", "riverbank", "")
+        and (p["name"] or "") not in ("Landwehrkanal", "Engelbecken", "Urbanhafen", "Humboldthafen")
+    )
+
+
+def hist_layers(city: str, proj: Proj) -> dict[str, Geom]:
+    """Strati di geo/hist/<città>.geojson (pave hist), uniti per tipo e proiettati."""
+    out: dict[str, list[Geom]] = {}
+    for f in json.loads((GEO / "hist" / f"{city}.geojson").read_text())["features"]:
+        out.setdefault(f["properties"]["kind"], []).append(proj.geom(shape(f["geometry"])).buffer(0))
+    return {k: unary_union(v) for k, v in out.items()}
+
+
 def era_berlin() -> Era:
+    """Berlino 1848: isolati della pianta di Selter (1846) dove c'è (pave hist berlin), OSM fuori; acque e nomi OSM."""
     box = (13.355, 52.492, 13.445, 52.538)
     bb = BERLIN.box(box)
-    water = osm_water(
-        "berlin",
-        BERLIN,
-        box,
-        lambda p: (
-            p["water"] in ("river", "canal", "riverbank", "")
-            and (p["name"] or "") not in ("Landwehrkanal", "Engelbecken", "Urbanhafen", "Humboldthafen")
-        ),
-        3000,
-    )
-    # vie aperte dopo il 1848 che tagliano isolati di allora
+    hist = hist_layers("berlin", BERLIN)
+    water = unary_union([osm_water("berlin", BERLIN, box, berlin_water, 3000), hist.get("acqua")])
+    # vie aperte dopo il 1848 che tagliano isolati di allora (conta solo fuori dalla pianta)
     st, names, br = osm_streets("berlin", BERLIN, box, excl=[r"^Karl-Liebknecht-Straße$", r"^Grunerstraße$"])
-    blocks = bb.difference(st).difference(water)
+    cover = hist["copertura"]
+    blocks = unary_union([hist["isolati"].difference(water), bb.difference(st).difference(water).difference(cover)])
     green = osm_green(
         "berlin",
         BERLIN,
@@ -453,21 +465,85 @@ def era_berlin() -> Era:
     }
 
 
+# Vienna 1848 ---------------------------------------------------------------
+WIEN_OGD = RAW / "wien" / "stadtbefestigung.json"
+"""Fortificazione del XVI–XIX secolo (Stadt Wien, data.wien.gv.at, CC BY 4.0): bastioni, cortine, rivellini."""
+WIEN_HIST = GEO / "hist" / "vienna.geojson"
+"""Spalti e Holzstätte ricavati dalla pianta di Guldenstein (1832) georeferenziata (pianta wien1832)."""
+WIEN_BURGTOR = (16.36270, 48.20565)
+"""Il Burgtor del 1824 (OSM): la cortina del fronte della Burg rifatto nel 1817–24 passa di qui."""
+WIEN_GONE = ("Burgbastion",)
+"""Bastioni del livello comunale che nel 1848 non c'erano più (quello della Burg salta con i francesi nel 1809)."""
+
+
+def wien_cinta(box: BBox) -> tuple[Geom, list[Geom]]:
+    """Cinta bastionata del 1848 e rivellini.
+
+    Bastioni e cortine vengono dal livello comunale, che però è un insieme di epoche: davanti alla Burg disegna il
+    bastione del Seicento, fatto saltare nel 1809. Nel 1817–24 al suo posto si costruisce un fronte più avanzato,
+    con due opere che chiudono il Volksgarten e il Kaisergarten (oggi Burggarten) e la cortina del nuovo Burgtor:
+    lo si ricava dai contorni OSM dei due giardini, che lo ricalcano, e dal Burgtor. Le cortine che fiancheggiavano il
+    vecchio bastione restano dentro il nuovo fronte e si tolgono.
+    """
+    feats = [
+        (f["properties"], VIENNA.geom(shape(f["geometry"])).buffer(0))
+        for f in json.loads(WIEN_OGD.read_text())["features"]
+    ]
+    garden = osm_green("vienna", VIENNA, box, lambda p, g: p["name"] in ("Volksgarten", "Burggarten"))
+    gardens = sorted(geoms(garden), key=lambda g: -g.area)[:2]  # i due giardini (il Volksgarten è il più grande)
+    burg = unary_union([g for p, g in feats if p["OBJEKT"] in WIEN_GONE])
+    front0 = unary_union([*gardens, burg])
+    # cortina del Burgtor: dallo spigolo del Volksgarten a quello del Burggarten più vicini alla porta, verso la Burg
+    tor = shapely.Point(VIENNA.fwd(*WIEN_BURGTOR))
+    a, b = (nearest_points(largest(g).exterior, tor)[0] for g in gardens)
+    dx, dy = b.x - a.x, b.y - a.y
+    nx, ny = dy / (dx * dx + dy * dy) ** 0.5, -dx / (dx * dx + dy * dy) ** 0.5
+    if (burg.centroid.x - a.x) * nx + (burg.centroid.y - a.y) * ny < 0:
+        nx, ny = -nx, -ny
+    strip = Polygon([(a.x, a.y), (b.x, b.y), (b.x + 60 * nx, b.y + 60 * ny), (a.x + 60 * nx, a.y + 60 * ny)])
+    front = unary_union([front0, strip]).buffer(55, join_style="mitre").buffer(-55, join_style="mitre")
+    near = front0.buffer(30)
+    parts_ = [
+        g
+        for p, g in feats
+        if (p["ANSPRACHE"] == "Bastion" and p["OBJEKT"] not in WIEN_GONE)
+        or (
+            p["ANSPRACHE"] == "Kurtine"
+            and p["FLAECHENTYP"] == "Umrissfläche"
+            and g.intersection(near).area < 0.5 * g.area
+        )
+    ]
+    cinta = unary_union([g.buffer(1.5, join_style="mitre") for g in parts_] + [front]).buffer(-1.5, join_style="mitre")
+    cinta = largest(cinta)
+    ravelins = [
+        g
+        for p, g in feats
+        if p["ANSPRACHE"] == "Ravelin" and p["FLAECHENTYP"] == "Umrissfläche" and not g.centroid.within(front)
+    ]
+    print(f"  Vienna: cinta {cinta.area / 1e4:.1f} ha, {len(ravelins)} rivellini")
+    return cinta, ravelins
+
+
+def wien_hist(kind: str) -> Geom:
+    """Le aree di un tipo (glacis, aperto) di geo/hist/vienna.geojson, proiettate."""
+    feats = json.loads(WIEN_HIST.read_text())["features"]
+    return unary_union([VIENNA.geom(shape(f["geometry"])).buffer(0) for f in feats if f["properties"]["kind"] == kind])
+
+
 def era_vienna() -> Era:
     box = (16.320, 48.178, 16.430, 48.238)
     bb = VIENNA.box(box)
     water = osm_water("vienna", VIENNA, box, lambda p: (p["name"] or "") in ("Wien", "Donaukanal"), 3000)
     st, names, br = osm_streets("vienna", VIENNA, box)
-    rx = re.compile(
-        r"^(Universitätsring|Schottenring|Burgring|Opernring|Kärntner Ring|Schubertring|Parkring|"
-        r"Stubenring|Julius-Raab-Platz|Franz-Josefs-Kai)$"
-    )
-    rl = unary_union([g for n, g in names if rx.match(n)]).buffer(150, quad_segs=4)
-    ring = Polygon(largest(rl).exterior).buffer(-150, quad_segs=4)
-    inner = largest(ring.buffer(-25))
-    print(f"  Vienna: città interna {inner.area / 1e6:.2f} km²")
-    glacis = largest(ring.buffer(400).difference(inner).difference(water.buffer(10)))
-    blocks = bb.difference(st).difference(water).difference(glacis)
+    cinta, ravelins = wien_cinta(box)
+    town = Polygon(cinta.exterior)  # la città dentro l'escarpa, bastioni compresi
+    inner = town.difference(cinta)  # la città senza bastioni e cortine
+    # fossato, strada coperta e riva del Donaukanal: tutto ciò che sta entro 150 m dall'escarpa, dal lato della città
+    band = [g for g in geoms(town.buffer(150).difference(town).difference(water)) if g.distance(town) < 1]
+    glacis = wien_hist("glacis")
+    opened = unary_union([*band, glacis, wien_hist("aperto")]).difference(water)
+    blocks = bb.difference(st).difference(water)
+    blocks = unary_union([blocks.intersection(inner), blocks.difference(town).difference(opened)])
     parks = osm_green(
         "vienna",
         VIENNA,
@@ -478,13 +554,14 @@ def era_vienna() -> Era:
         ),
     )
     gurtel = unary_union([g for n, g in names if n.endswith(("gürtel", "Gürtel"))])
+    wall = unary_union([cinta.exterior.buffer(3), *(largest(r).exterior.buffer(2) for r in ravelins)])
     return {
         "blocks": parts(blocks),
         "water": water,
-        "green": unary_union([glacis, parks]),
+        "green": unary_union([glacis.difference(water), parks]),
         "streets": names,
         "bridges": br.intersection(water.buffer(15)),
-        "wallf": inner.exterior.buffer(5),
+        "wallf": wall,
         "wallt": gurtel,
     }
 
@@ -497,8 +574,27 @@ MI_WALLS = (
     r"Viale di Porta Vercellina|Viale Elvezia|Viale Montello|Bastioni di Porta Volta|Viale Francesco Crispi|"
     r"Bastioni di Porta Nuova|Viale Monte Santo|Bastioni di Porta Venezia)$"
 )
-# da viale Elvezia all'Arco della Pace (porta Sempione) e a porta Vercellina nessuna via ricalca le mura: spezzata
-MI_NW = ((9.17700, 45.47680), (9.17243, 45.47569), (9.16655, 45.46770))
+# da porta Tenaglia a porta Vercellina nessuna via ricalca le mura: il muro della piazza d'armi ricalcato sulla
+# pianta della SDUK (1832) georeferenziata, con il dente vicino all'Arena, il varco dell'Arco della Pace e la rientranza
+# del Portello; fuori restava una fascia di orti e canali, dentro la spianata
+MI_NW = (
+    (9.18039, 45.47781),
+    (9.17809, 45.47732),
+    (9.17681, 45.47682),
+    (9.17572, 45.47758),
+    (9.17303, 45.47570),
+    (9.17232, 45.47534),
+    (9.16963, 45.47336),
+    (9.17207, 45.47143),
+    (9.17425, 45.46869),
+    (9.16951, 45.46797),
+    (9.16880, 45.46775),
+    (9.16874, 45.46748),
+    (9.16643, 45.46698),
+    (9.16547, 45.46689),
+    (9.16547, 45.46618),
+    (9.16586, 45.46604),
+)
 # Naviglio interno (coperto nel 1929–30) e Naviglio di San Gerolamo lungo via Carducci (coperto nel 1892)
 MI_NAV = (
     r"^(Via San Marco|Via Fatebenefratelli|Via Senato|Via San Damiano|Via Visconti di Modrone|Via Francesco Sforza|"
@@ -557,7 +653,12 @@ def era_milano() -> Era:
     nw = MILANO.geom(LineString(MI_NW))
     rl = unary_union([g for n, g in names if rx.match(n)] + [nw]).buffer(160, quad_segs=4)
     ring = Polygon(largest(rl).exterior).buffer(-160, quad_segs=4)
-    inner = largest(ring)
+    # a nord-ovest il muro segue esattamente il ricalco: si toglie quello che sta fuori e si aggiunge quello dentro
+    x0, y0 = nw.coords[0]
+    x1, y1 = nw.coords[-1]
+    out = Polygon([*nw.coords, (x1 - 400, y1), (x1 - 400, y0 - 400), (x0 - 50, y0 - 400)])
+    into = Polygon([*nw.coords, (x1 + 200, y1 + 50), (x1 + 900, y1 - 100), (x0 + 50, y0 + 100)])
+    inner = largest(ring.difference(out).union(into).buffer(0))
     print(f"  Milano: città dentro le mura {inner.area / 1e6:.2f} km²")
     nav = re.compile(MI_NAV)
     canals = [g.buffer(6) for n, g in names if nav.match(n)]
@@ -575,7 +676,10 @@ def era_milano() -> Era:
     armi = osm_green("milano", MILANO, box, lambda p, g: p["name"] == "Parco Sempione")
     green = osm_green("milano", MILANO, box, lambda p, g: re.match(MI_GREEN, p["name"] or ""))
     castello = MILANO.geom(Polygon(MI_CASTELLO))
+    # dalla pianta della SDUK (pave hist milano): spianata della piazza d'armi e Foro, isolati di piazza del Duomo
+    hist = hist_layers("milano", MILANO)
     blocks = inner.difference(st).difference(water).difference(armi.buffer(10)).difference(green)
+    blocks = blocks.difference(hist.get("aperto", Polygon())).union(hist.get("isolato", Polygon()))
     rr = re.compile(MI_ROADS)
     roads = unary_union([g.buffer(7) for n, g in names if rr.match(n)]).difference(inner.buffer(20))
     return {
@@ -679,8 +783,9 @@ def street_label_path(streets: list[Named], rx: str, box: BBox) -> Geom | None:
     return shapely.LineString(c)
 
 
-def raster_index(plan: str, box: BBox) -> dict[str, Any] | None:
-    """Pianta d'epoca della tavola: titolo, attribuzione e, per livello, i tasselli che toccano la tavola."""
+def raster_index(plan: str, box: BBox, city: str = "paris") -> dict[str, Any] | None:
+    """Pianta d'epoca della tavola: titolo, attribuzione e, per livello, i tasselli che toccano la tavola.
+    I tasselli sono nella proiezione della città della pianta, che deve essere quella della tavola."""
     import tomllib
 
     from pave.geo.tiles import existing, tiles_for
@@ -688,6 +793,9 @@ def raster_index(plan: str, box: BBox) -> dict[str, Any] | None:
     cfg = tomllib.loads((GEO / "plans.toml").read_text()).get(plan)
     if not cfg:
         print(f"  ! pianta sconosciuta: {plan}")
+        return None
+    if cfg.get("city", "paris") != city:
+        print(f"  ! la pianta {plan} è di {cfg.get('city', 'paris')}, la tavola di {city}")
         return None
     have = existing(plan)
     levels = []
@@ -750,7 +858,7 @@ def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
         "S": labels,
         "src": src[0].upper() + src[1:],
     }
-    if "plan" in cfg and (r := raster_index(cfg["plan"], box)):
+    if "plan" in cfg and (r := raster_index(cfg["plan"], box, cfg.get("city", "paris"))):
         out["R"] = r
     BASES.mkdir(parents=True, exist_ok=True)
     f = BASES / f"{mid}.json"

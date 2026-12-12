@@ -1,6 +1,6 @@
 """Tasselli delle piante d'epoca: web/public/tiles/<pianta>/<res>/<i>_<j>.webp
 
-Griglia comune a tutte le tavole, nella proiezione di Parigi (pave.geo.proj.PARIS, metri):
+Griglia comune a tutte le tavole di una città, nella sua proiezione (pave.geo.proj.CITIES, metri):
 il tassello (i, j) al livello res (metri per pixel) copre x in [i·T·res, (i+1)·T·res) e
 y in [j·T·res, (j+1)·T·res), con T = 512 pixel. I livelli vanno da `finest` (in plans.toml)
 raddoppiando. Si generano solo i tasselli che toccano le tavole della pianta (campo plan in
@@ -29,7 +29,7 @@ import shapely
 from PIL import Image
 
 from pave.geo.georef import Model, Pyramid, grid, model_from_json
-from pave.geo.proj import PARIS
+from pave.geo.proj import PARIS, Proj
 from pave.geo.types import Geom
 from pave.paths import GEO, PUBLIC, RAW, UA
 
@@ -64,9 +64,9 @@ def tiles_for(box: tuple[float, float, float, float], res: float) -> Iterator[tu
             yield i, j
 
 
-def map_box(bbox: list[float]) -> tuple[float, float, float, float]:
-    x0, y0 = PARIS.fwd(bbox[0], bbox[3])
-    x1, y1 = PARIS.fwd(bbox[2], bbox[1])
+def map_box(bbox: list[float], proj: Proj = PARIS) -> tuple[float, float, float, float]:
+    x0, y0 = proj.fwd(bbox[0], bbox[3])
+    x1, y1 = proj.fwd(bbox[2], bbox[1])
     return (x0, y0, x1, y1)
 
 
@@ -88,14 +88,14 @@ def render_scan(pyr: Pyramid, model: Model, i: int, j: int, res: float, clip: Ge
 
 
 def render_wms(
-    plan: str, cfg: dict[str, Any], i: int, j: int, res: float, session: requests.Session
+    plan: str, cfg: dict[str, Any], i: int, j: int, res: float, session: requests.Session, proj: Proj = PARIS
 ) -> Image.Image | None:
     """Tassello dal WMS dell'IGN (EPSG:4326, ordine lat,lon), dalla cache se c'è."""
     cache = RAW / "wms" / plan / res_key(res) / f"{i}_{j}.png"
     if not cache.exists():
         x0, y0, x1, y1 = tile_box(i, j, res)
-        west, north = PARIS.inv(x0, y0)
-        east, south = PARIS.inv(x1, y1)
+        west, north = proj.inv(x0, y0)
+        east, south = proj.inv(x1, y1)
         params = {
             "SERVICE": "WMS",
             "VERSION": "1.3.0",
@@ -149,9 +149,13 @@ def existing(plan: str) -> dict[float, set[tuple[int, int]]]:
 
 
 def build_tiles(
-    plan: str, cfg: dict[str, Any], boxes: list[tuple[float, float, float, float]], clip: Geom | None = None
+    plan: str,
+    cfg: dict[str, Any],
+    boxes: list[tuple[float, float, float, float]],
+    clip: Geom | None = None,
+    proj: Proj = PARIS,
 ) -> None:
-    """Scrive i tasselli della pianta per le tavole che la usano (boxes in metri)."""
+    """Scrive i tasselli della pianta per le tavole che la usano (boxes in metri, nella proiezione proj)."""
     widest = max(b[2] - b[0] for b in boxes)
     lv = levels(float(cfg.get("finest", 1)), widest)
     quality = int(cfg.get("quality", 72))
@@ -174,7 +178,7 @@ def build_tiles(
             if pyr is not None and model is not None:
                 tile = render_scan(pyr, model, i, j, res, clip)
             else:
-                tile = render_wms(plan, cfg, i, j, res, session)
+                tile = render_wms(plan, cfg, i, j, res, session, proj)
             if tile is None:
                 f.unlink(missing_ok=True)
                 continue

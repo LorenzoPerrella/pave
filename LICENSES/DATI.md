@@ -10,13 +10,22 @@ semplificati da `pave build` (`src/pave/geo/build.py`). Sono quindi rilasciati c
 la **Open Database License 1.0** (https://opendatacommons.org/licenses/odbl/1-0/), e il loro
 contenuto con la Database Contents License 1.0.
 
-| Strato                                                                                                        | Fonte                                          | Licenza  | Attribuzione                                                |
-| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------------------------------------------------------- |
-| Isolati, vie e acque del 1791 (da Verniquet), Bastiglia, mura dei Fermiers généraux                           | ALPAGE, «Données SIG»                          | ODbL 1.0 | © ALPAGE: P. Rouet, L. Hermenault; mura: A.-L. Bethe et al. |
-| Isolati e acque del catasto Vasserot (1810–1836), vie del 1830                                                | ALPAGE, Vasserot 1 e 2                         | ODbL 1.0 | © ALPAGE: P. Rouet; A.-L. Bethe                             |
-| Isolati, acque, parchi, ferrovie e vie di Parigi (1871–1968), Senna fuori Parigi, Versailles, Berlino, Vienna | OpenStreetMap, estratti BBBike                 | ODbL 1.0 | © OpenStreetMap contributors                                |
-| Cinta di Thiers                                                                                               | ricostruita dai boulevards des Maréchaux (OSM) | ODbL 1.0 | © OpenStreetMap contributors                                |
-| Milano 1848: isolati, vie, acque; mura spagnole e Naviglio interno ricostruiti dalle vie                      | OpenStreetMap, estratto Overpass               | ODbL 1.0 | © OpenStreetMap contributors                                |
+| Strato                                                                                                        | Fonte                                          | Licenza   | Attribuzione                                                |
+| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | --------- | ----------------------------------------------------------- |
+| Isolati, vie e acque del 1791 (da Verniquet), Bastiglia, mura dei Fermiers généraux                           | ALPAGE, «Données SIG»                          | ODbL 1.0  | © ALPAGE: P. Rouet, L. Hermenault; mura: A.-L. Bethe et al. |
+| Isolati e acque del catasto Vasserot (1810–1836), vie del 1830                                                | ALPAGE, Vasserot 1 e 2                         | ODbL 1.0  | © ALPAGE: P. Rouet; A.-L. Bethe                             |
+| Isolati, acque, parchi, ferrovie e vie di Parigi (1871–1968), Senna fuori Parigi, Versailles, Berlino, Vienna | OpenStreetMap, estratti BBBike                 | ODbL 1.0  | © OpenStreetMap contributors                                |
+| Cinta di Thiers                                                                                               | ricostruita dai boulevards des Maréchaux (OSM) | ODbL 1.0  | © OpenStreetMap contributors                                |
+| Milano 1848: isolati, vie, acque; mura spagnole e Naviglio interno ricostruiti dalle vie                      | OpenStreetMap, estratto Overpass               | ODbL 1.0  | © OpenStreetMap contributors                                |
+| Vienna 1848: bastioni, cortine e rivellini                                                                    | Stadt Wien, «Stadtbefestigung 16.–19. Jh.»     | CC BY 4.0 | Stadt Wien – data.wien.gv.at                                |
+
+Alcuni strati vengono dalle piante d'epoca georeferenziate (qui sotto), ricalcati da `pave hist`
+(`src/pave/geo/hist.py`) in `geo/hist/<città>.geojson`: gli isolati di Berlino dalla pianta di Selter (1846), gli
+spalti di Vienna dalla pianta di Guldenstein (1832), la piazza d'armi e la piazza del Duomo di Milano dalla pianta
+della SDUK (1832). Le piante sono in pubblico dominio; le aree tracciate a mano, con il motivo, stanno in
+`geo/hist/<città>.toml`. Il livello delle fortificazioni di Vienna (WFS `ogdwien:STADTBEFESTIGOGD`) è dell'Open
+Government Data della città di Vienna, con licenza Creative Commons Attribuzione 4.0
+(https://creativecommons.org/licenses/by/4.0/): l'attribuzione è nella tavola.
 
 La tavola d'Europa della home (`meuropa`) non viene da OSM: coste, laghi e grandi fiumi sono di
 **Natural Earth** (https://www.naturalearthdata.com/, scala 1:10m: `ne_10m_land`, `ne_10m_lakes`,
@@ -48,6 +57,9 @@ quando si accende «pianta d'epoca». Le scansioni sono state georeferenziate da
 | A. Logerot e Ch. Smith, _Nouveau plan de Paris divisé en 20 arrondissements_ (1871)                     | University of Wisconsin–Milwaukee Libraries, via Wikimedia Commons  | pubblico dominio           | 1870–71                                  |
 | Ortofotografie storiche 1950–1965 (`ORTHOIMAGERY.ORTHOPHOTOS.1950-1965`)                                | IGN, Géoplateforme (WMS `data.geopf.fr`)                            | Licence Ouverte Etalab 2.0 | 1934, 1944, 1968                         |
 | Carta di Cassini, «exemplaire du roi» (`AN-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI`)                       | IGN e Archives nationales, Géoplateforme                            | Licence Ouverte Etalab 2.0 | 5–6 ottobre 1789 (Parigi–Versailles)     |
+| J. C. Selter, _Grundriss von Berlin_ (1846)                                                             | Zentral- und Landesbibliothek Berlin, via Wikimedia Commons         | pubblico dominio           | Berlino 1848                             |
+| A. von Guldenstein, _Grundriss der Haupt- u. Residenz-Stadt Wien_ (1832), dal catasto                   | esemplare del Dorotheum, via Wikimedia Commons                      | pubblico dominio           | Vienna 1848                              |
+| W. B. Clarke, _Milan (Milano)_, Society for the Diffusion of Useful Knowledge (1832)                    | esemplare di Raremaps.com, via Wikimedia Commons                    | pubblico dominio           | Milano 1848 (le due tavole)              |
 
 Le riproduzioni fotografiche fedeli di opere bidimensionali in pubblico dominio restano in pubblico
 dominio (è anche la posizione di Wikimedia Commons). Le attribuzioni complete sono in `geo/plans.toml`

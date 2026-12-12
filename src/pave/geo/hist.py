@@ -1,0 +1,263 @@
+"""Fondi d'epoca ricavati dalle piante georeferenziate: geo/hist/<città>.geojson (versionate, lette da pave build).
+
+    pave hist vienna    spalti di Vienna: il verde della pianta di Guldenstein (1832)
+    pave hist berlin    isolati di Berlino: la pianta di Selter (1846)
+    pave hist milano    piazza d'armi di Milano: solo aree a mano sulla pianta della SDUK (1832)
+
+La scansione si raddrizza a passo fisso (il modello è quello di pave plans georef) e i pixel si classificano per
+colore. Vienna: gli spalti sono acquerellati in verde, e basta una soglia. Berlino: Selter tinge gli isolati per
+quartiere e lascia le vie, le piazze e l'acqua del colore della carta; le grandi aree di carta collegate tra loro sono
+vie e piazze, i cortili chiusi e piccoli tornano all'isolato. I campi, tinti anche loro, si riconoscono perché dentro
+non hanno quasi tratti scuri né colore pieno (le case): si scartano. L'acqua (OSM e i canali scomparsi) si toglie.
+
+Le aree tracciate a mano (depositi di legname, canali interrati dopo il 1848) stanno in geo/hist/<città>.toml, con il
+motivo, e passano nella GeoJSON così come sono. Con la stessa pianta e le stesse soglie l'uscita non cambia.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import tomllib
+from collections.abc import Callable
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+import shapely
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+from shapely.geometry import LineString, Polygon, mapping
+from shapely.ops import unary_union
+
+from pave.geo import georef as gr
+from pave.geo.build import berlin_water, osm_green, osm_water
+from pave.geo.plans import plans, proj_of
+from pave.geo.proj import Proj
+from pave.geo.types import Geom
+from pave.paths import GEO, RAW
+
+HIST = GEO / "hist"
+Mask = npt.NDArray[np.bool_]
+F32 = npt.NDArray[np.float32]
+
+
+def disk(r: int) -> Mask:
+    a = np.arange(-r, r + 1) ** 2
+    out: Mask = np.add.outer(a, a) <= r * r
+    return out
+
+
+def rectified(pid: str, bbox: list[float], res: float) -> tuple[F32, Mask, Proj, tuple[float, float]]:
+    """Pianta raddrizzata (RGB 0–1) sulla bbox lon/lat a passo res metri, validità e origine in metri."""
+    cfg = plans()[pid]
+    proj = proj_of(cfg)
+    model = gr.model_from_json((GEO / "gcp" / f"{pid}.json").read_text())
+    Image.MAX_IMAGE_PIXELS = None
+    pyr = gr.Pyramid(Image.open(RAW / "plans" / cfg["file"]).convert("RGB"))
+    x0, y0 = proj.fwd(bbox[0], bbox[3])
+    x1, y1 = proj.fwd(bbox[2], bbox[1])
+    rgb, ok = gr.warp(pyr, model, (x0, y0, x1, y1), res)
+    return (rgb / 255).astype(np.float32), ok, proj, (x0, y0)
+
+
+def lab(rgb: F32) -> F32:
+    """sRGB (0–1) -> CIE Lab (D65)."""
+    c = np.where(rgb > 0.04045, ((rgb + 0.055) / 1.055) ** 2.4, rgb / 12.92)
+    m = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    xyz = c @ m.T / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    out: F32 = np.stack(
+        [116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1
+    ).astype(np.float32)
+    return out
+
+
+def vectorize(mask: Mask, origin: tuple[float, float], res: float) -> Geom:
+    """Maschera -> poligoni in metri (righe di pixel unite), senza scalini da mezzo pixel."""
+    x0, y0 = origin
+    boxes = []
+    for i, row in enumerate(mask):
+        d = np.diff(np.concatenate([[0], row.astype(np.int8), [0]]))
+        for a, b in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1), strict=True):
+            boxes.append(shapely.box(x0 + a * res, y0 + i * res, x0 + b * res, y0 + (i + 1) * res))
+    return unary_union(boxes).buffer(0.5 * res, join_style="mitre").buffer(-0.5 * res, join_style="mitre")
+
+
+def rasterize(g: Geom, shape: tuple[int, int], origin: tuple[float, float], res: float) -> Mask:
+    """Poligoni in metri -> maschera sulla griglia."""
+    x0, y0 = origin
+    im = Image.new("1", (shape[1], shape[0]), 0)
+    draw = ImageDraw.Draw(im)
+
+    def px(ring: Any) -> list[tuple[float, float]]:
+        return [((x - x0) / res, (y - y0) / res) for x, y in ring.coords]
+
+    for poly in getattr(g, "geoms", [g]):
+        if poly.geom_type != "Polygon" or poly.is_empty:
+            continue
+        draw.polygon(px(poly.exterior), fill=1)
+        for h in poly.interiors:
+            draw.polygon(px(h), fill=0)
+    out: Mask = np.array(im, dtype=bool)
+    return out
+
+
+def to_lonlat(g: Geom, proj: Proj) -> Geom:
+    return shapely.transform(g, lambda c: np.array([proj.inv(x, y) for x, y in c]).reshape(-1, 2))
+
+
+def rounded(g: Geom) -> dict[str, Any]:
+    """GeoJSON con 5 decimali (circa 1 m)."""
+    g = shapely.set_precision(g, 1e-5)
+    m: dict[str, Any] = mapping(g)
+
+    def r(c: Any) -> Any:
+        return [r(x) for x in c] if isinstance(c[0], list | tuple) else [round(c[0], 5), round(c[1], 5)]
+
+    m["coordinates"] = r(m["coordinates"])
+    return m
+
+
+def hand(city: str, proj: Proj) -> list[tuple[dict[str, Any], Geom]]:
+    """Aree di geo/hist/<città>.toml: poligoni (pg) o linee con larghezza (ln, w), in metri."""
+    f = HIST / f"{city}.toml"
+    if not f.exists():
+        return []
+    out = []
+    for a in tomllib.loads(f.read_text()).get("area", []):
+        if "pg" in a:
+            g = Polygon([proj.fwd(*c) for c in a["pg"]])
+        else:
+            g = LineString([proj.fwd(*c) for c in a["ln"]]).buffer(a["w"] / 2, cap_style="flat")
+        props = {k: v for k, v in a.items() if k not in ("pg", "ln")}
+        out.append((props, g))
+    return out
+
+
+# ------------------------------------------------------------------ Vienna
+def vienna() -> list[tuple[dict[str, Any], Geom]]:
+    """Spalti: il verde acquerellato della pianta di Guldenstein."""
+    res = 2.0
+    rgb, ok, proj, origin = rectified("wien1832", [16.340, 48.192, 16.395, 48.224], res)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    sat = (mx - mn) / np.maximum(mx, 1e-6)
+    green = (sat > 0.2) & (b < g - 0.10) & (g > r - 0.12) & ok
+    m = ndi.binary_closing(green, structure=disk(7))  # viali alberati fino a circa 25 m
+    m = ndi.binary_opening(m, structure=disk(3))  # via le righe sottili (sponde della Wien)
+    lab_, n = ndi.label(m)
+    sizes = ndi.sum(m, lab_, range(1, n + 1)) * res * res
+    m = np.isin(lab_, 1 + np.flatnonzero(sizes > 16000))
+    poly = vectorize(m, origin, res).simplify(2.5)
+    # radure e chioschi chiusi; restano i buchi grandi
+    poly = unary_union(
+        [
+            Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area > 20000])
+            for p in getattr(poly, "geoms", [poly])
+        ]
+    )
+    fonte = "wien1832: verde degli spalti estratto dalla pianta di Guldenstein raddrizzata"
+    return [({"kind": "glacis", "fonte": fonte}, poly), *hand("vienna", proj)]
+
+
+# ------------------------------------------------------------------ Berlino
+BERLIN_BOX = [13.366, 52.498, 13.450, 52.534]
+"""Dove si ricavano gli isolati del 1846 (un po' più della tavola mberlin)."""
+
+
+def berlin() -> list[tuple[dict[str, Any], Geom]]:
+    """Isolati del 1846 dalla pianta di Selter."""
+    res = 1.5
+    rgb, ok, proj, origin = rectified("berlin1846", BERLIN_BOX, res)
+    lum, a, b = np.moveaxis(lab(rgb), -1, 0)
+    paper = ((np.hypot(a + 1, b - 3) < 9) & (lum > 70)) | ~ok
+    paper = ndi.binary_closing(paper, structure=disk(1))  # le lettere dei nomi nelle vie
+    lab_, n = ndi.label(paper)
+    sizes = ndi.sum(paper, lab_, range(1, n + 1)) * res * res
+    big = sizes >= 3000  # vie, piazze, acqua, campi: le aree di carta grandi; i cortili piccoli restano all'isolato
+    edge = np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1]]))
+    big[edge[edge > 0] - 1] = True
+    blocks = ~np.isin(lab_, 1 + np.flatnonzero(big)) & ok
+    # acqua (OSM e canali scomparsi) e Tiergarten: non sono isolati anche se la pianta li disegna fitti
+    box = (BERLIN_BOX[0], BERLIN_BOX[1], BERLIN_BOX[2], BERLIN_BOX[3])
+    water = osm_water("berlin", proj, box, berlin_water, 3000)
+    extra = hand("berlin", proj)
+    water = unary_union([water, *(g for p, g in extra if p["kind"] == "acqua")]).buffer(2)
+    park = osm_green("berlin", proj, box, lambda p, g: p["name"] in ("Großer Tiergarten", "Tiergarten"))
+    shape = (blocks.shape[0], blocks.shape[1])
+    blocks &= ~rasterize(unary_union([water, park]), shape, origin, res)
+    blocks = ndi.binary_opening(blocks, structure=disk(2))  # righe dei confini e delle pieghe nelle vie
+    # campi e orti: tinti come gli isolati, ma con poche case (colore pieno o tratteggio scuro, non le righe sottili)
+    built = ndi.binary_opening((lum < 50) | (np.hypot(a, b) > 32), structure=disk(1))
+    lab2, n2 = ndi.label(blocks)
+    idx = range(1, n2 + 1)
+    area = ndi.sum(blocks, lab2, idx) * res * res
+    dens = ndi.mean(built, lab2, idx)
+    field = (area >= 25000) & (dens <= 0.25)  # i campi sono grandi; un isolato vero sotto i 2,5 ha resta intero
+    town = np.isin(lab2, 1 + np.flatnonzero((area > 150) & ~field))
+    # nei campi restano solo le case, con il loro cortile
+    houses = ndi.binary_closing(ndi.binary_dilation(built, structure=disk(2)), structure=disk(3))
+    rural = np.isin(lab2, 1 + np.flatnonzero(field)) & houses
+    blocks = town | rural
+    blocks = fill_small_holes(blocks, 6000 / (res * res))
+    poly = vectorize(blocks, origin, res).buffer(-1.5, join_style="mitre").buffer(1.5, join_style="mitre").simplify(2.5)
+    # via le righe rimaste (cornice, pieghe della carta): poligoni più sottili di 8 m o più piccoli di 150 m²
+    poly = unary_union([p for p in getattr(poly, "geoms", [poly]) if p.area > 150 and 2 * p.area / p.length > 8])
+    print(f"  Berlino: {len(getattr(poly, 'geoms', [poly]))} isolati, {poly.area / 1e4:.0f} ha")
+    fonte = "berlin1846: isolati ricavati dalla pianta di Selter raddrizzata"
+    return [
+        ({"kind": "isolati", "fonte": fonte}, poly),
+        ({"kind": "copertura", "fonte": "berlin1846: riquadro in cui gli isolati vengono dalla pianta"}, proj.box(box)),
+        *extra,
+    ]
+
+
+def fill_small_holes(m: Mask, max_px: float) -> Mask:
+    """Riempie i buchi chiusi più piccoli di max_px pixel."""
+    holes = ndi.binary_fill_holes(m) & ~m
+    lab_, n = ndi.label(holes)
+    if n == 0:
+        return m
+    sizes = ndi.sum(holes, lab_, range(1, n + 1))
+    out: Mask = m | np.isin(lab_, 1 + np.flatnonzero(sizes < max_px))
+    return out
+
+
+def milano() -> list[tuple[dict[str, Any], Geom]]:
+    """Solo le aree a mano: la pianta della SDUK è incisa a tratteggio, senza colori da classificare."""
+    return hand("milano", proj_of({"city": "milano"}))
+
+
+CITIES: dict[str, Callable[[], list[tuple[dict[str, Any], Geom]]]] = {
+    "vienna": vienna,
+    "berlin": berlin,
+    "milano": milano,
+}
+
+
+def write(city: str) -> None:
+    feats = CITIES[city]()
+    proj = proj_of({"city": city})
+    lines = [
+        json.dumps(
+            {"type": "Feature", "properties": p, "geometry": rounded(to_lonlat(g, proj))},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        for p, g in feats
+    ]
+    f = HIST / f"{city}.geojson"
+    f.write_text('{"type":"FeatureCollection","features":[\n' + ",\n".join(lines) + "\n]}\n")
+    print(f, f"{f.stat().st_size // 1024} KB")
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="pave hist", description=__doc__.split("\n\n")[0])
+    ap.add_argument("city", nargs="+", choices=sorted(CITIES))
+    for c in ap.parse_args(argv).city:
+        write(c)
+
+
+if __name__ == "__main__":
+    main()

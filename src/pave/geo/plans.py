@@ -8,7 +8,8 @@
                                        (shots/plans/ID.jpg): per controllare l'allineamento a occhio
 
 Le piante sono descritte in geo/plans.toml; le tavole scelgono la pianta con il campo plan di
-geo/maps.json. Dopo i tasselli va rilanciato `pave build`, che elenca i tasselli nei fondi.
+geo/maps.json, e pianta e tavola devono stare nella stessa città (campo city, predefinito paris): i tasselli
+sono nella proiezione della città. Dopo i tasselli va rilanciato `pave build`, che elenca i tasselli nei fondi.
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ from shapely.ops import unary_union
 
 from pave.geo import georef as gr
 from pave.geo.build import cached, era, fg_wall, load_maps, thiers
-from pave.geo.proj import PARIS
+from pave.geo.proj import CITIES, Proj
 from pave.geo.tiles import build_tiles, map_box
 from pave.geo.types import Geom
 from pave.images.commons import imageinfo
@@ -49,11 +50,17 @@ def plans() -> dict[str, dict[str, Any]]:
     return {k: v.raw for k, v in gr.load_plans(PLANS).items()}
 
 
+def proj_of(cfg: dict[str, Any]) -> Proj:
+    """Proiezione della città della pianta."""
+    return CITIES[str(cfg.get("city", "paris"))]
+
+
 def ref_blocks(cfg: dict[str, Any]) -> tuple[list[Geom], gr.Box]:
     e, year = cfg["ref"]
     west, south, east, north = cfg["area"]
-    x0, y0 = PARIS.fwd(west, north)
-    x1, y1 = PARIS.fwd(east, south)
+    proj = proj_of(cfg)
+    x0, y0 = proj.fwd(west, north)
+    x1, y1 = proj.fwd(east, south)
     box = (x0, y0, x1, y1)
     inb = shapely.box(*box)
     return [b for b in era(str(e), int(year))["blocks"] if b.intersects(inb)], box
@@ -83,24 +90,52 @@ def georef(pid: str) -> None:
     t = time.time()
     im = Image.open(RAW / "plans" / cfg["file"]).convert("RGB")
     pyr = gr.Pyramid(im)
-    xy, uv, names, sheets, masks = gr.load_gcp(GEO / "gcp" / f"{pid}.toml")
+    xy, uv, names, sheets, masks = gr.load_gcp(GEO / "gcp" / f"{pid}.toml", proj_of(cfg))
     # con almeno 4 punti un'affine; con meno una similitudine, corretta poi dall'allineamento globale
     start = gr.similarity(xy, uv) if len(xy) < 4 else gr.fit_poly(xy, uv, 1)
     for n, r in zip(names, gr.residuals_m(start, xy, uv), strict=True):
         print(f"  punto di partenza {n}: {r:.0f} m")
     rects = sheets or [(0.0, 0.0, float(im.size[0]), float(im.size[1]))]
     model = gr.Model([gr.Sheet(r, start) for r in rects], im.size, masks)
+    if cfg.get("refine", True) is False:
+        # scansione già raddrizzata, o città troppo cambiata per confrontarla con gli isolati di oggi: vale il
+        # polinomio dai punti scelti a mano (grado deg, predefinito 1), che restano i punti del modello
+        deg = int(cfg.get("deg", 1))
+        poly = gr.fit_poly(xy, uv, deg)
+        r = gr.residuals_m(poly, xy, uv)
+        loo = gr.loo_residuals_m(xy, uv, poly.deg)
+        for n, a, b in zip(names, r, loo, strict=True):
+            print(f"  {n}: {a:.1f} m (lasciandolo fuori {b:.1f} m)")
+        model = gr.Model([gr.Sheet(rc, poly) for rc in rects], im.size, masks)
+        kept0 = [gr.Match(float(a), float(b), float(c), float(d), 0.0) for (a, b), (c, d) in zip(xy, uv, strict=True)]
+        rms0 = math.sqrt(float(np.mean(r**2)))
+        rms_loo = math.sqrt(float(np.mean(loo**2)))
+        print(
+            f"{pid}: {len(xy)} punti scelti a mano, grado {poly.deg}, RMS {rms0:.1f} m, "
+            f"lasciandone fuori uno {rms_loo:.1f} m"
+        )
+        extra = {"plan": pid, "refine": False, "loo_rms_m": round(rms_loo, 2)}
+        (GEO / "gcp" / f"{pid}.json").write_text(gr.model_to_json(model, kept0, loo.tolist(), extra))
+        return
     blocks, box = ref_blocks(cfg)
     if len(xy) < 4:
         model, sharp = gr.global_align(pyr, model, blocks, box)
         print(f"allineamento globale: nettezza {sharp:.2f}")
     kept: list[gr.Match] = []
     res: list[float] = []
+    # deg in plans.toml limita il grado: con poche finestre fuori città un cubico si piega ai margini
+    top = int(cfg.get("deg", 3))
+    anchors = gr.load_anchors(GEO / "gcp" / f"{pid}.toml", proj_of(cfg))
+    fixed = [gr.Match(x, y, u, v, 0.0, fixed=True) for _, x, y, u, v in anchors]
     for r, win, step, deg, min_sharp, floor_m, max_shift in PASSES:
         ref = gr.ref_raster(blocks, box, r)
         matches = gr.window_matches(pyr, model, ref, box, r, win, step, min_sharp, max_shift)
-        print(f"passata a {r:g} m/px: {len(matches)} finestre")
-        model, kept, res = gr.refit(model, matches, deg, floor_m)
+        print(f"passata a {r:g} m/px: {len(matches)} finestre" + (f" e {len(fixed)} punti fissi" if fixed else ""))
+        model, kept, res = gr.refit(model, matches + fixed, min(deg, top), floor_m)
+    for n, x, y, u, v in anchors:
+        pu, pv, _ = model(np.array([x]), np.array([y]))
+        k = model.sheets[0].poly.scale(x, y)
+        print(f"  punto fisso {n}: {math.hypot(float(pu[0]) - u, float(pv[0]) - v) / k:.1f} m")
     rms = math.sqrt(float(np.mean(np.array(res) ** 2)))
     print(f"{pid}: {len(kept)} punti, RMS {rms:.1f} m ({time.time() - t:.0f} s)")
     (GEO / "gcp" / f"{pid}.json").write_text(gr.model_to_json(model, kept, res, {"plan": pid}))
@@ -129,9 +164,12 @@ def preview(pid: str, bbox: list[float] | None) -> None:
 
 def clip_area(cfg: dict[str, Any]) -> Geom | None:
     """Area utile della pianta in metri (clip in plans.toml): «fg» = dentro il muro dei Fermiers généraux,
-    «thiers» = dentro la cinta di Thiers, più una fascia di buffer metri; fuori restano cartigli, tabelle
-    e campagna disegnata a grandi linee."""
+    «thiers» = dentro la cinta di Thiers, «area» = dentro il riquadro area, più una fascia di buffer metri;
+    fuori restano cartigli, tabelle e campagna disegnata a grandi linee."""
     clip = cfg.get("clip")
+    if clip == "area":
+        west, south, east, north = cfg["area"]
+        return proj_of(cfg).box((west, south, east, north)).buffer(float(cfg.get("buffer", 0)), join_style="mitre")
     if clip == "thiers":
         return cached("thiers", thiers).buffer(float(cfg.get("buffer", 1000)))
     if clip != "fg":
@@ -148,11 +186,17 @@ def tiles(ids: list[str]) -> None:
     cfg = plans()
     maps = load_maps()
     for pid in ids or list(cfg):
-        boxes = [map_box(m["bbox"]) for m in maps.values() if m.get("plan") == pid]
+        city = str(cfg[pid].get("city", "paris"))
+        proj = CITIES[city]
+        use = {k: m for k, m in maps.items() if m.get("plan") == pid}
+        for k, m in use.items():
+            if m.get("city", "paris") != city:
+                raise SystemExit(f"{k}: tavola di {m.get('city', 'paris')}, pianta {pid} di {city}")
+        boxes = [map_box(m["bbox"], proj) for m in use.values()]
         if not boxes:
             print(f"{pid}: nessuna tavola la usa")
             continue
-        build_tiles(pid, cfg[pid], boxes, clip_area(cfg[pid]))
+        build_tiles(pid, cfg[pid], boxes, clip_area(cfg[pid]), proj)
 
 
 def main(argv: list[str] | None = None) -> None:
