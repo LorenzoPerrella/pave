@@ -171,4 +171,13 @@ export const EPISODES: Episode[] = [
     city: 'milano',
     maps: ['mmilano', 'dmilano'],
   },
+  {
+    id: 'e1943n',
+    file: 'napoli-1943',
+    nav: 'Napoli 1943',
+    date: '27–30 settembre 1943',
+    title: "Le Quattro giornate: una città disarmata tratta con l'esercito che se ne va",
+    city: 'napoli',
+    maps: ['mnapoli', 'dnapoli'],
+  },
 ];

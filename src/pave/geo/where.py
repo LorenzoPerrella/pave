@@ -25,7 +25,7 @@ from shapely.ops import linemerge, nearest_points, unary_union
 
 from pave.geo.build import geoms, norm
 from pave.geo.gpkg import read_gpkg
-from pave.geo.proj import PARIS
+from pave.geo.proj import CITIES
 from pave.geo.types import Named
 from pave.paths import ALPAGE, OSM
 
@@ -77,7 +77,7 @@ def cmd_street(pattern: str, era: str, city: str) -> None:
         for p in geoms(linemerge(u) if u.geom_type == "MultiLineString" else u):
             c = list(p.coords)
             mid = p.interpolate(0.5, normalized=True).coords[0]
-            length = round(shapely.length(PARIS.geom(p)))
+            length = round(shapely.length(CITIES[city].geom(p)))
             print(f"{n}: {fmt(*c[0])} -> {fmt(*c[-1])}  mid {fmt(*mid)}  ~{length} m")
 
 
@@ -93,7 +93,7 @@ def cmd_cross(p1: str, p2: str, era: str, city: str) -> None:
     inter = a.intersection(b)
     if inter.is_empty:  # vie che non si toccano per pochi metri
         pa, pb = nearest_points(a, b)
-        d = shapely.distance(PARIS.geom(pa), PARIS.geom(pb))
+        d = shapely.distance(CITIES[city].geom(pa), CITIES[city].geom(pb))
         print(f"nessun incrocio; punti più vicini {fmt(pa.x, pa.y)} {fmt(pb.x, pb.y)} a {d:.0f} m")
         return
     for p in geoms(inter):
@@ -107,7 +107,8 @@ def cmd_barricades(pattern: str, fractions: list[float], era: str, city: str, bo
     u = unary_union([g for n, g in streets(era, city) if rx.search(n)])
     if box:
         u = shapely.clip_by_rect(u, *[float(v) for v in box.split(",")])
-    um = PARIS.geom(u)
+    proj = CITIES[city]
+    um = proj.geom(u)
     # nei dati storici i tratti spesso non si toccano: si ordinano tutti i vertici lungo l'asse principale
     xy = np.array([c for p in geoms(um) for c in p.coords])
     ctr = xy.mean(0)
@@ -119,16 +120,17 @@ def cmd_barricades(pattern: str, fractions: list[float], era: str, city: str, bo
         p1 = axis.interpolate(min(1, t + 0.02), normalized=True)
         ang = math.degrees(math.atan2(p1.y - p0.y, p1.x - p0.x)) + 90
         ang = (ang + 90) % 180 - 90
-        q = PARIS.inv(*axis.interpolate(t, normalized=True).coords[0])
+        q = proj.inv(*axis.interpolate(t, normalized=True).coords[0])
         out.append(f"[{q[0]:.5f},{q[1]:.5f},{round(ang)}]")
     print(",".join(out), f"  # {round(axis.length)} m")
 
 
 def cmd_near(x: float, y: float, radius: float, era: str, city: str) -> None:
-    pt = PARIS.geom(shapely.Point(x, y))
+    proj = CITIES[city]
+    pt = proj.geom(shapely.Point(x, y))
     seen = set()
     for n, g in streets(era, city):
-        d = shapely.distance(PARIS.geom(g), pt)
+        d = shapely.distance(proj.geom(g), pt)
         if d <= radius and n not in seen:
             seen.add(n)
             print(f"{d:5.0f} m  {n}")

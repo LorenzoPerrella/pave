@@ -3,12 +3,15 @@
     pave hist vienna    spalti di Vienna: il verde della pianta di Guldenstein (1832)
     pave hist berlin    isolati di Berlino: la pianta di Selter (1846)
     pave hist milano    piazza d'armi di Milano: solo aree a mano sulla pianta della SDUK (1832)
+    pave hist napoli    edifici e mare di Napoli: la pianta del War Office (1943)
 
 La scansione si raddrizza a passo fisso (il modello è quello di pave plans georef) e i pixel si classificano per
 colore. Vienna: gli spalti sono acquerellati in verde, e basta una soglia. Berlino: Selter tinge gli isolati per
 quartiere e lascia le vie, le piazze e l'acqua del colore della carta; le grandi aree di carta collegate tra loro sono
 vie e piazze, i cortili chiusi e piccoli tornano all'isolato. I campi, tinti anche loro, si riconoscono perché dentro
 non hanno quasi tratti scuri né colore pieno (le case): si scartano. L'acqua (OSM e i canali scomparsi) si toglie.
+Napoli: la pianta del 1943 stampa gli edifici in nero pieno e il mare in celeste; un'apertura morfologica toglie
+scritte, curve di livello e alberi, che sono tratti sottili.
 
 Le aree tracciate a mano (depositi di legname, canali interrati dopo il 1848) stanno in geo/hist/<città>.toml, con il
 motivo, e passano nella GeoJSON così come sono. Con la stessa pianta e le stesse soglie l'uscita non cambia.
@@ -31,7 +34,7 @@ from shapely.geometry import LineString, Polygon, mapping
 from shapely.ops import unary_union
 
 from pave.geo import georef as gr
-from pave.geo.build import berlin_water, osm_green, osm_water
+from pave.geo.build import berlin_water, osm_green, osm_streets, osm_water
 from pave.geo.plans import plans, proj_of
 from pave.geo.proj import Proj
 from pave.geo.types import Geom
@@ -224,6 +227,73 @@ def fill_small_holes(m: Mask, max_px: float) -> Mask:
     return out
 
 
+NAPOLI_BOX = [14.200, 40.822, 14.295, 40.878]
+"""Dove si ricavano edifici e mare del 1943 (tutta la pianta del War Office, cornice esclusa)."""
+
+
+def napoli() -> list[tuple[dict[str, Any], Geom]]:
+    """Edifici e mare del 1943 dalla pianta del War Office: edifici in nero pieno, mare in celeste."""
+    res = 1.5
+    rgb, ok, proj, origin = rectified("napoli1943", NAPOLI_BOX, res)
+    lum, a, _ = np.moveaxis(lab(rgb), -1, 0)
+    # mare: celeste (a* intorno a -15, la carta sta sopra +1); le scritte e il reticolo dentro si chiudono
+    sea = ok & (a < -8) & (lum > 50)
+    sea = ndi.binary_closing(sea, structure=disk(5))
+    sea = fill_small_holes(sea, 3000 / (res * res))
+    sea = ndi.binary_opening(sea, structure=disk(3))
+    lab_, n = ndi.label(sea)
+    sizes = ndi.sum(sea, lab_, range(1, n + 1)) * res * res
+    sea = np.isin(lab_, 1 + np.flatnonzero(sizes > 20000))
+    # edifici: nero pieno; l'apertura toglie i tratti più sottili (binari, reticolo, curve di livello)
+    dark = ok & (lum < 52) & ~sea
+    blocks = ndi.binary_opening(dark, structure=disk(2))
+    blocks = fill_small_holes(blocks, 30 / (res * res))
+    # i nomi delle vie sono stampati dentro le vie: via le macchie piccole che stanno quasi tutte nelle vie di oggi
+    box = (NAPOLI_BOX[0], NAPOLI_BOX[1], NAPOLI_BOX[2], NAPOLI_BOX[3])
+    streets = rasterize(osm_streets("napoli", proj, box)[0], blocks.shape, origin, res)
+    lab2, n2 = ndi.label(blocks)
+    idx = range(1, n2 + 1)
+    area = ndi.sum(blocks, lab2, idx) * res * res
+    inst = ndi.mean(streets, lab2, idx)
+    blocks = np.isin(lab2, 1 + np.flatnonzero((area > 400) | (inst < 0.6)))
+    # le scritte, i tratteggi delle colline e i simboli degli alberi sono larghi quanto una casa piccola. Fuori
+    # dalla città fitta (quota di nuclei larghi almeno 10 m in un intorno di circa 180 m) restano solo le macchie
+    # con un nucleo così, piene e quasi rettangolari: le case di campagna e le ville sulla pianta lo sono
+    core = ndi.binary_opening(blocks, structure=disk(3))
+    lab3, _ = ndi.label(blocks)
+    cored = np.isin(lab3, np.setdiff1d(np.unique(lab3[core]), [0]))
+    urban = ndi.uniform_filter(core.astype(np.float32), size=121) > 0.2
+    blocks &= urban | cored
+    # a mano: le scritte rimaste e i contorni degli edifici che si rimettono interi (geo/hist/napoli.toml)
+    extra = hand("napoli", proj)
+    clear = [g for p, g in extra if p["kind"] == "scritta"] + [g.buffer(12) for p, g in extra if p["kind"] == "isolato"]
+    blocks &= ~rasterize(unary_union(clear), blocks.shape, origin, res)
+    poly = vectorize(blocks, origin, res).simplify(1.0)
+    x0, y0 = origin
+    keep = []
+    for p in getattr(poly, "geoms", [poly]):
+        a_, t = p.area, 2 * p.area / p.length
+        rect = a_ / max(p.minimum_rotated_rectangle.area, 1.0)
+        c = p.representative_point()
+        i, j = int((c.y - y0) / res), int((c.x - x0) / res)
+        town = bool(urban[min(i, urban.shape[0] - 1), min(j, urban.shape[1] - 1)])
+        small = town and a_ > 40 and t > 2.5
+        if small or (a_ > 150 and t > 6 and rect > 0.75) or (a_ > 1500 and t > 8 and rect > 0.45):
+            keep.append(p)
+    poly = unary_union(keep)
+    water = vectorize(sea, origin, res).buffer(-1.5).buffer(1.5).simplify(2.0)
+    n = len(getattr(poly, "geoms", [poly]))
+    print(f"  Napoli: {n} edifici, {poly.area / 1e4:.0f} ha; mare {water.area / 1e6:.2f} km²")
+    valid = vectorize(ok, origin, res).buffer(-3).simplify(2.0)
+    fonte = "napoli1943: ricavati dalla pianta del War Office raddrizzata"
+    return [
+        ({"kind": "isolati", "fonte": f"edifici {fonte}"}, poly),
+        ({"kind": "acqua", "fonte": f"mare e porto {fonte}"}, water),
+        ({"kind": "copertura", "fonte": "napoli1943: area coperta dalla pianta"}, valid),
+        *extra,
+    ]
+
+
 def milano() -> list[tuple[dict[str, Any], Geom]]:
     """Solo le aree a mano: la pianta della SDUK è incisa a tratteggio, senza colori da classificare."""
     return hand("milano", proj_of({"city": "milano"}))
@@ -233,6 +303,7 @@ CITIES: dict[str, Callable[[], list[tuple[dict[str, Any], Geom]]]] = {
     "vienna": vienna,
     "berlin": berlin,
     "milano": milano,
+    "napoli": napoli,
 }
 
 

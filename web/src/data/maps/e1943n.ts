@@ -1,0 +1,58 @@
+/* Napoli, Quattro giornate (27–30 settembre 1943), dall'occupazione tedesca all'arrivo degli Alleati. */
+import type { MapDef } from '../../atlas/types';
+
+export const maps = {
+mnapoli:{lm:['navomero','naelmo','namaterdei','nasanita','namazzini','naportacapuana','nauniv','namunicipio','natrieste','nacapodimonte','namuseo','nagaribaldi','nastadio'],
+ anc:{namunicipio:'s',nauniv:'n',namuseo:'e'},
+ names:{ins:'Insorti napoletani',gov:'Truppe tedesche (col. Scholl)',all:'Alleati (5ª Armata)'},
+ scrolly:1,
+ phases:[
+  {id:'settembre',t:'12–26 settembre: l’occupazione'},
+  {id:'27 settembre',v:[14.21800,40.83600,14.25400,40.85700]},
+  {id:'28 settembre',v:[14.23400,40.83300,14.27200,40.86400]},
+  {id:'29 settembre'},
+  {id:'30 settembre'},
+  {id:'1° ottobre',v:[14.24400,40.83400,14.27500,40.85600]},
+ ],
+ it:[
+ {t:'q',s:'neu',np:[14.27000,40.83500],n:1,x:`La Napoli del 1943. Edifici e mare vengono dalla pianta del War Office britannico (G.S.G.S. 4380, seconda edizione, luglio 1943, scala 1:10.000), rilevata anche da fotografie aeree: la si può accendere sotto la tavola. È la città prima della ricostruzione e del «sacco» degli anni Cinquanta: il Vomero è ancora un quartiere di villini e di poche strade nuove, la collina di Capodimonte è campagna.`},
+ {t:'x',s:'gov',at:'nauniv',n:2,ph:'settembre',x:`12 settembre. Il colonnello Walter Scholl assume il comando della città: stato d’assedio, coprifuoco dalle 20 alle 6, consegna delle armi, fucilazione per chi ne viene trovato in possesso. Lo stesso giorno i tedeschi incendiano in parte l’Università e sulle sue scale fucilano un marinaio disarmato, davanti a migliaia di persone radunate a forza.`},
+ {t:'p',s:'gov',at:'namunicipio',ph:'settembre',to:'30 settembre',n:3,x:`La pianta britannica, chiusa nel luglio 1943 per lo sbarco in Italia, segna in piazza Municipio un «German H.Q.», un comando tedesco. Dove fosse il comando di Scholl a settembre la pianta non lo dice: la ricostruzione più diffusa lo mette sul corso Vittorio Emanuele.`},
+ {t:'z',s:'gov',pg:[[14.27477,40.84762],[14.27249,40.84753],[14.27097,40.84688],[14.26911,40.84743],[14.26402,40.84731],[14.26022,40.84609],[14.25636,40.84345],[14.25402,40.84077],[14.24930,40.83804],[14.24828,40.83514],[14.24842,40.83382],[14.24771,40.83259],[14.24662,40.83262],[14.24526,40.83350],[14.24343,40.83403],[14.23147,40.83484],[14.22535,40.83366],[14.22147,40.83200],[14.25131,40.83200],[14.25202,40.83359],[14.25180,40.83470],[14.25219,40.83647],[14.25646,40.83876],[14.25900,40.84165],[14.26114,40.84319],[14.26241,40.84397],[14.26366,40.84415],[14.26464,40.84466],[14.26881,40.84475],[14.26980,40.84421],[14.27095,40.84402],[14.27238,40.84427],[14.27354,40.84496],[14.27500,40.84469]],n:4,ph:'settembre',to:'27 settembre',x:`23 settembre: ordine di sgomberare la fascia costiera, la «zona militare di sicurezza» intorno al porto. Più di 200.000 persone lasciano la casa in poche ore. La fascia è disegnata larga 300 metri, come nella ricostruzione più diffusa; i tedeschi intanto preparano la distruzione del porto.`},
+ {t:'q',s:'gov',np:[14.27000,40.86300],n:5,ph:'settembre',x:`Un manifesto chiama al servizio di lavoro obbligatorio tutti gli uomini tra i 18 e i 33 anni: di fatto, la deportazione in Germania. Ne sono attesi circa 30.000, se ne presentano 150. Scholl manda le pattuglie a rastrellare: ne prendono circa 8.000. Dal 26 settembre una folla, in gran parte di donne, affronta i rastrellamenti e libera molti dei giovani destinati ai treni.`},
+ {t:'x',s:'ins',at:'napagliarone',n:6,ph:'27 settembre',x:`27 settembre: i primi colpi al Vomero. Alla masseria Pagliarone un gruppo armato ferma un’automobile tedesca e uccide il maresciallo che la guida. Nella giornata gli insorti assaltano i depositi d’armi al Vomero, a Capodimonte, alla Sanità e nel centro: la sera cade l’armeria di Castel Sant’Elmo (vedi la tavola del Vomero).`},
+ {t:'p',s:'ins',at:'naelmo',ph:'27 settembre'},
+ {t:'b',s:'ins',p:[[14.24840,40.85619,0]],n:7,ph:'28 settembre',x:`28 settembre: la città si chiude. In via Santa Teresa degli Scalzi, la strada che dal Museo sale verso Capodimonte, gli insorti rovesciano un tram e lo coprono di selci divelti: lo mostra una fotografia di quel giorno (nella galleria).`},
+ {t:'x',s:'ins',at:'namaterdei',n:8,ph:'28 settembre',x:`A Materdei una pattuglia tedesca si asserraglia e viene assediata per ore, finché arrivano i rinforzi. Tra chi combatte c’è Maddalena Cerasuolo, che va a contare i soldati e si offre di trattare con gli ufficiali; avrà la medaglia di bronzo al valor militare.`},
+ {t:'p',s:'ins',at:'nasanita',n:9,ph:'28 settembre',x:`Il ponte della Sanità porta la strada di Capodimonte sopra il vallone della Sanità. Qui Maddalena Cerasuolo combatte con gli insorti di Materdei e della Stella; oggi il ponte porta il suo nome.`},
+ {t:'x',s:'ins',at:'naportacapuana',n:10,ph:'28 settembre',x:`A Porta Capuana un gruppo di insorti tiene un posto di blocco con fucili e mitragliatrici; si combatte il 28 e ancora il 30. Non solo contro i tedeschi: dalla torre della porta, secondo lo storico Francesco Soverina, sparano cecchini fascisti.`},
+ {t:'x',s:'ins',at:'natrieste',n:11,ph:'28 settembre',x:`In piazza Trieste e Trento muore Filippo Illuminato, 13 anni, mentre attacca un’autoblindo tedesca. Il più giovane dei caduti decorati, Gennaro Capuozzo, ha 11 o 12 anni (le fonti non concordano): muore tra il 28 e il 29 in uno scontro con i carri armati, lanciando bombe a mano.`},
+ {t:'x',s:'gov',at:'namazzini',n:12,ph:'28 settembre',x:`In piazza Mazzini, intorno al Vincenzo Cuoco, si combatte duramente: i tedeschi attaccano in forze e con loro ci sono i fascisti, pochi ma armati. Una cinquantina di insorti tiene la posizione e conta, secondo una ricostruzione, 12 morti.`},
+ {t:'q',s:'ins',np:[14.27250,40.85900],n:13,ph:'29 settembre',x:`Fuori tavola, a est, si combatte nei quartieri operai: a Ponticelli, cannoneggiata e poi colpita da eccidi casa per casa, e a San Giovanni a Teduccio, dove combattono in prima linea anche i «femminielli». Nessun comando unico tiene insieme i gruppi: ogni quartiere ha i suoi capi, che spesso non sanno degli altri.`},
+ {t:'q',s:'ins',np:[14.23400,40.83800],n:14,ph:'29 settembre',x:`Al quartier generale tedesco sul corso Vittorio Emanuele il colonnello Scholl tratta con Enzo Stimolo, il capo degli insorti del Vomero: libera uscita dalla città per le sue truppe, in cambio degli ostaggi chiusi nel campo sportivo del Littorio (vedi la tavola del Vomero).`},
+ {t:'k',s:'gov',p:[[14.25035,40.86640],[14.25300,40.86560]],n:15,ph:'30 settembre',x:`30 settembre. Dalle alture di Capodimonte i cannoni tedeschi tirano sulla città, tra Port’Alba e Materdei; continueranno per qualche giorno anche dopo l’arrivo degli Alleati.`},
+ {t:'a',s:'gov',p:[[14.25115,40.85361],[14.24939,40.85356],[14.24841,40.85896],[14.24842,40.86167],[14.24843,40.86526],[14.24850,40.86950]],dash:1,u:'arm',n:16,ph:'30 settembre',x:`Tra la sera del 30 e l’alba del 1° ottobre le truppe tedesche lasciano la città verso nord, sulla linea del Volturno, che Kesselring vuole tenere almeno fino al 15 ottobre. Le vie esatte dell’uscita non sono documentate nelle fonti lette: le frecce indicano solo le direzioni. Prima di andarsene distruggono il porto: più di cento navi affondate nei bacini, una sola gru in piedi su settantatré, i serbatoi del carburante distrutti, i depositi di carbone in fiamme.`},
+ {t:'a',s:'gov',p:[[14.25544,40.85528],[14.26121,40.85873],[14.26565,40.86239],[14.26820,40.86841],[14.26840,40.87008]],dash:1,u:'inf',ph:'30 settembre'},
+ {t:'a',s:'all',p:[[14.27480,40.84640],[14.26912,40.84638],[14.26258,40.84576],[14.25746,40.84226],[14.25400,40.84050]],u:'arm',n:17,ph:'1° ottobre',x:`1° ottobre, mattina: entrano gli Alleati della 5ª Armata, le autoblindo britanniche del King’s Dragoon Guards e la 82ª divisione aviotrasportata americana, arrivate da Salerno lungo la costa. Trovano una città già libera e devastata; secondo la storia ufficiale dell’esercito americano metà degli 800.000 abitanti è sfollata nelle campagne.`},
+ ]},
+
+dnapoli:{lm:['naelmo','nastadio','nafloridiana','nasannazaro','napagliarone'],anc:{nafloridiana:'s',nasannazaro:'e'},
+ names:{ins:'Insorti del Vomero',gov:'Truppe tedesche'},
+ phases:[
+  {id:'27 settembre'},
+  {id:'28 settembre'},
+  {id:'29 settembre',t:'28–29 settembre, notte'},
+  {id:'30 settembre'},
+ ],
+ it:[
+ {t:'q',s:'neu',np:[14.24250,40.83830],n:1,x:`Il Vomero nel 1943: il quartiere nuovo sulla collina, con le vie a scacchiera intorno a piazza Vanvitelli e i villini, tra il Castel Sant’Elmo e i campi verso l’Arenella. Edifici dalla pianta del War Office (luglio 1943); il campo sportivo del Littorio, inaugurato nel 1929, è oggi lo stadio Arturo Collana, in piazza Quattro Giornate.`},
+ {t:'x',s:'ins',at:'napagliarone',n:2,ph:'27 settembre',x:`27 settembre: alla masseria Pagliarone un gruppo armato ferma un’automobile tedesca e uccide il maresciallo alla guida. Sono tra i primi colpi delle Quattro giornate. La lapide in via Belvedere (la posizione è indicativa) li data al 28: anche le pietre non concordano sulle date.`},
+ {t:'x',s:'ins',at:'naelmo',n:3,ph:'27 settembre',x:`Gli uomini di Enzo Stimolo assaltano l’armeria di Castel Sant’Elmo: cade solo in serata, dopo un combattimento con morti. Con le armi del castello e quelle dei depositi presi nella giornata il Vomero si arma.`},
+ {t:'p',s:'gov',at:'nafloridiana',ph:'27 settembre',to:'29 settembre',n:4,x:`I tedeschi tengono la Villa Floridiana e il campo sportivo del Littorio, i due spazi aperti più grandi del Vomero.`},
+ {t:'z',s:'gov',e:[14.22410,40.84640,110,90,0],n:5,ph:'28 settembre',to:'29 settembre',x:`28 settembre: nuovi rastrellamenti al Vomero. I tedeschi chiudono gli uomini presi nel campo sportivo del Littorio, 47 secondo una ricostruzione recente, destinati al lavoro obbligatorio.`},
+ {t:'a',s:'ins',p:[[14.22866,40.84363],[14.22833,40.84650],[14.22700,40.84660],[14.22530,40.84650]],u:'fol',n:6,ph:'28 settembre',x:`Gli uomini di Stimolo circondano il campo e lo attaccano; i tedeschi rispondono al fuoco.`},
+ {t:'a',s:'ins',p:[[14.22605,40.84245],[14.22560,40.84400],[14.22500,40.84540]],u:'fol',ph:'28 settembre'},
+ {t:'x',s:'ins',at:'nastadio',n:7,ph:'29 settembre',x:`Gli ostaggi tornano liberi: nella notte tra il 28 e il 29 secondo la ricostruzione del Comune, il 29 secondo altre. È il frutto della trattativa tra Stimolo e il colonnello Scholl: libera uscita per i tedeschi in cambio degli ostaggi. Per la prima volta, si è scritto, un comando tedesco tratta da pari a pari con degli insorti.`},
+ {t:'p',s:'ins',at:'nasannazaro',n:8,ph:'30 settembre',x:`30 settembre: al liceo Sannazaro il professore Antonio Tarsia in Curia si proclama capo degli insorti, con pieni poteri civili e militari, e detta perfino gli orari dei negozi. Tra i giovani che combattono c’è uno studente del Sannazaro, Adolfo Pansini, che muore negli scontri: oggi porta il suo nome il liceo di piazza Quattro Giornate.`},
+ ]},
+} satisfies Record<string, MapDef>;

@@ -1,0 +1,17 @@
+# Pianta di Napoli del War Office (G.S.G.S. 4380, 1943): punti di partenza per la georeferenziazione, sui castelli
+# e sul museo, che sono ancora al loro posto; l'allineamento globale e il raffinamento sugli isolati fanno il resto.
+# [nome, x, y in pixel della scansione, lon, lat] (lon e lat: OpenStreetMap, centro dell'edificio)
+points = [
+  ["Museo archeologico", 4846, 3203, 14.25115, 40.85361],
+  ["Castel Sant'Elmo (centro della stella)", 3392, 4980, 14.23925, 40.84371],
+  ["Castel Nuovo", 5211, 5940, 14.25373, 40.83832],
+]
+# in pixel, non si mostrano: titolo e scale, legenda, cornice con le coordinate del reticolo
+masks = [
+  [[5050, 7250], [7950, 7250], [7950, 8923], [5050, 8923]],
+  [[7900, 7500], [9250, 7500], [9250, 8923], [7900, 8923]],
+  [[0, 0], [12234, 0], [12234, 380], [0, 380]],
+  [[0, 8500], [12234, 8500], [12234, 8923], [0, 8923]],
+  [[0, 0], [320, 0], [320, 8923], [0, 8923]],
+  [[11960, 0], [12234, 0], [12234, 8923], [11960, 8923]],
+]

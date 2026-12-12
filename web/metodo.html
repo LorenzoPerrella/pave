@@ -38,10 +38,11 @@
 <tr><td data-l="Era">Berlino 1846</td><td data-l="Fonte">Isolati ricalcati per colore dalla pianta di Selter; fuori dalla pianta, OpenStreetMap</td><td data-l="Tavole">Berlino 1848</td></tr>
 <tr><td data-l="Era">Vienna 1832</td><td data-l="Fonte">Bastioni e rivellini dal livello «Stadtbefestigung» della città di Vienna; spalti dal verde della pianta di Guldenstein; isolati OpenStreetMap fuori dagli spalti</td><td data-l="Tavole">Vienna 1848</td></tr>
 <tr><td data-l="Era">Milano 1848</td><td data-l="Fonte">OpenStreetMap senza le vie aperte dopo il 1848; mura spagnole, Naviglio, piazza d'armi e vecchia piazza del Duomo ricostruiti e controllati sulla pianta del 1832</td><td data-l="Tavole">Milano 1848</td></tr>
+<tr><td data-l="Era">Napoli 1943</td><td data-l="Fonte">Edifici e mare ricalcati dalla pianta del War Office del 1943, georeferenziata; il campo sportivo e il Castel Sant'Elmo, che la pianta disegna solo a contorno, da OpenStreetMap; parchi e nomi delle vie da OpenStreetMap</td><td data-l="Tavole">Napoli 1943</td></tr>
 <tr><td data-l="Era">Europa</td><td data-l="Fonte">Coste, laghi e fiumi di Natural Earth, senza confini politici</td><td data-l="Tavole">Home</td></tr>
 </tbody>
 </table></div>
-<p>La proiezione è la più semplice possibile: un piano in metri centrato su ogni città (Parigi, Berlino, Vienna, Milano: il centro storico), con il nord in alto. Lo scarto dalla forma vera è di circa un metro per chilometro a cinque chilometri dal centro: a scala di città non si vede. La tavola d'Europa usa la stessa proiezione centrata su 12° E e 50° N; a scala di continente allunga il nord e schiaccia il sud, di circa un quinto agli estremi. Per una carta che serve a dire dove sono le città basta.</p>
+<p>La proiezione è la più semplice possibile: un piano in metri centrato su ogni città (Parigi, Berlino, Vienna, Milano, Napoli: il centro storico), con il nord in alto. Lo scarto dalla forma vera è di circa un metro per chilometro a cinque chilometri dal centro: a scala di città non si vede. La tavola d'Europa usa la stessa proiezione centrata su 12° E e 50° N; a scala di continente allunga il nord e schiaccia il sud, di circa un quinto agli estremi. Per una carta che serve a dire dove sono le città basta.</p>
 
 <h3 id="piante">Le piante d'epoca</h3>
 <p>Sotto ogni tavola c'è il pulsante della pianta d'epoca: si accende una carta stampata a quel tempo, raddrizzata in modo che coincida con il fondo. Serve a controllare il disegno e a vedere la città come la vedevano i contemporanei.</p>
@@ -56,6 +57,7 @@
 <tr><td data-l="Pianta">J. C. Selter, <i>Grundriss von Berlin</i>, 1846</td><td data-l="Tavole">Berlino 1848</td><td data-l="Errore" style="text-align:right">circa 21 m</td></tr>
 <tr><td data-l="Pianta">A. von Guldenstein, <i>Grundriss der Haupt- u. Residenz-Stadt Wien</i>, 1832</td><td data-l="Tavole">Vienna 1848</td><td data-l="Errore" style="text-align:right">circa 14 m</td></tr>
 <tr><td data-l="Pianta">W. B. Clarke, <i>Milan</i>, Society for the Diffusion of Useful Knowledge, 1832</td><td data-l="Tavole">Milano 1848</td><td data-l="Errore" style="text-align:right">circa 12 m</td></tr>
+<tr><td data-l="Pianta">War Office, <i>Naples</i> (G.S.G.S. 4380), 2ª edizione, 1:10.000, 1943</td><td data-l="Tavole">Napoli 1943</td><td data-l="Errore" style="text-align:right">circa 13 m</td></tr>
 </tbody>
 </table></div>
 <p>Come si raddrizza una pianta. Si parte da due a cinque punti riconoscibili scelti a mano (una chiesa, un ponte, l'angolo di una piazza) e se ne ricava una prima trasformazione. Poi la scansione si confronta con gli isolati di riferimento (ALPAGE per Parigi prima di Haussmann, OpenStreetMap altrove) a finestre sempre più piccole: in ogni finestra lo spostamento che fa coincidere meglio i contorni, calcolato per correlazione di fase, diventa un nuovo punto di controllo. Con tutti i punti si calcola un polinomio per ogni foglio della pianta (il Verniquet è stampato in sei fogli), scartando i punti anomali. Dove gli isolati di oggi non aiutano, perché la città è cambiata troppo, valgono punti fissi scelti a mano su edifici di posizione certa: a Milano l'Arena, l'Arco della Pace, il Lazzaretto.</p>
@@ -69,7 +71,7 @@
 <p>Tre livelli, registrati per esteso nei <a href="verifica.html">registri di verifica</a>.</p>
 <ol>
 <li><b>Controllo automatico.</b> Un programma rilegge tutte le tavole: numeri della chiave consecutivi e ognuno con il suo testo, fasi dichiarate, elementi dentro la tavola; barricate a più di 20 m dalla via più vicina dell'epoca, vertici delle frecce disegnate a mano a più di 35 m, luoghi a più di 120 m; anacronismi, cioè luoghi usati in anni in cui non esistevano ancora o non più. Ogni eccezione accettata ha un motivo scritto. Il controllo deve finire con zero problemi aperti.</li>
-<li><b>Controllo visivo.</b> Ogni tavola fotografata con la pianta d'epoca accesa; per Berlino, Vienna e Milano un ingrandimento per ogni numero della chiave, messo in un foglio unico e guardato uno per uno.</li>
+<li><b>Controllo visivo.</b> Ogni tavola fotografata con la pianta d'epoca accesa; per Berlino, Vienna, Milano e Napoli un ingrandimento per ogni numero della chiave, messo in un foglio unico e guardato uno per uno.</li>
 <li><b>Revisione storica.</b> Per ogni episodio le affermazioni che reggono il ragionamento (chi aveva la forza, chi non sparò) e tutte le cifre: dove si trovano nella pagina, su quali fonti, con quale esito (confermato, intervallo, corretto). Ogni dato nuovo è controllato su due fonti.</li>
 </ol>
 

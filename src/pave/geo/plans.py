@@ -69,13 +69,14 @@ def ref_blocks(cfg: dict[str, Any]) -> tuple[list[Geom], gr.Box]:
 def fetch(ids: list[str]) -> None:
     cfg = plans()
     scans = {k: v for k, v in cfg.items() if v.get("kind", "scan") == "scan" and (not ids or k in ids)}
-    info = imageinfo([v["commons"] for v in scans.values()])
+    info = imageinfo([v["commons"] for v in scans.values() if "commons" in v])
     for k, v in scans.items():
         dest = RAW / "plans" / v["file"]
         if dest.exists():
             print(f"{k}: già presente")
             continue
-        page = info.get(v["commons"])
+        # le scansioni che non sono su Commons hanno l'indirizzo diretto (url)
+        page = info.get(v["commons"]) if "commons" in v else {"imageinfo": [{"url": v["url"]}]}
         if not page:
             print(f"{k}: file non trovato su Commons: {v['commons']}")
             continue

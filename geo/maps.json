@@ -1,5 +1,5 @@
 {
-  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
+  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), napoli (edifici e mare dalla pianta del War Office del 1943, city: napoli), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
   "maps": {
     "meuropa": {
       "city": "europa", "era": "europa", "year": 1900,
@@ -209,6 +209,27 @@
         ["^Corso Magenta$", "corso di Porta Vercellina"],
         ["^Corso Giuseppe Garibaldi$", "corso di Porta Comasina"],
         ["^Corso di Porta Ticinese$", "corso di Porta Ticinese"]
+      ]
+    },
+    "mnapoli": {
+      "city": "napoli", "era": "napoli", "year": 1943, "plan": "napoli1943",
+      "bbox": [14.2180, 40.8320, 14.2750, 40.8700],
+      "sl": [
+        ["^Via Toledo$", "via Roma"],
+        ["^Corso Vittorio Emanuele$", "corso Vittorio Emanuele"],
+        ["^Via Foria$", "via Foria"],
+        ["^Corso Umberto Primo$", "corso Umberto I"],
+        ["^Via Salvator Rosa$", "via Salvator Rosa"]
+      ]
+    },
+    "dnapoli": {
+      "city": "napoli", "era": "napoli", "year": 1943, "plan": "napoli1943",
+      "bbox": [14.2185, 40.8370, 14.2440, 40.8500],
+      "sl": [
+        ["^Via Alessandro Scarlatti$", "via Scarlatti"],
+        ["^Via Luca Giordano$", "via Luca Giordano"],
+        ["^Via Domenico Cimarosa$", "via Cimarosa"],
+        ["^Corso Vittorio Emanuele$", "corso Vittorio Emanuele"]
       ]
     },
     "dmilano": {
