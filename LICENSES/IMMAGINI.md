@@ -76,16 +76,25 @@ riporta la descrizione completa, la collezione e lo stato dei diritti.
 | `1848-meissonier.jpg` | e1848g | Ernest Meissonier | circa 1850 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Meissonier_Barricade.jpg) |
 | `1848-cavaignac.jpg` | e1848g | François-Gabriel-Guillaume Lépaulle | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Cavaignac_par_Guillaume_L%C3%A9paule_1848.jpg) |
 | `1849-13juin.jpg` | e1848g | da Victor Duruy, «Histoire populaire contemporaine de la France» | 1865 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_du_13_juin_1849.JPG) |
-| `1848-berlin-plan.jpg` | e1848x | Wilhelm Hermes (editore) | dopo il 1848 | CC BY-SA 3.0 | [pagina](https://commons.wikimedia.org/wiki/File:Plan_von_Berlin_mit_Bezeichnung_der_Barricaden_am_18_u._19ten_Maerz_1848.jpg) |
-| `1848-kronen.jpg` | e1848x | anonimo | 1848 | CC BY-SA 4.0 | [pagina](https://commons.wikimedia.org/wiki/File:Die_Barrikade_an_der_Kronen-_und_Friedrichstra%C3%9Fe_in_Berlin_am_18._M%C3%A4rz_1848.jpg) |
-| `1848-berlin-alex.jpg` | e1848x | A. Klaus | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Barrikadenkampf_Alexanderplatz_1848.jpg) |
-| `1848-menzel.jpg` | e1848x | Adolph Menzel | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Aufbahrung_der_M%C3%A4rzgefallenen_(1848)_Adolf_Friedrich_Erdmann_von_Menzel_(Hamburger_Kunsthalle).jpg) |
-| `1848-taborbruecke.jpg` | e1848x | Bonaventura Emler | 1849 | CC BY-SA 3.0 | [pagina](https://commons.wikimedia.org/wiki/File:Der_Kampf_an_der_Taborbr%C3%BCcke_in_der_Leopoldstadt_Bonaventura_Emler.jpg) |
-| `1848-latour.jpg` | e1848x | anonimo, dall'album «Wien im October 1848» | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Wien_im_October_1848_p041_Tod_des_Kriegsministers_Latour_am_6._Oktober_1848.jpg) |
-| `1848-jaegerzeile.jpg` | e1848x | anonimo | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Wien_im_October_1848_p043_Grosse_Barricade_in_der_J%C3%A4gerzeile.jpg) |
-| `1848-wien-plan.jpg` | e1848x | anonimo | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Wien_im_October_1848_p048_Plan_von_Wien.jpg) |
-| `1848-wien-truppen.jpg` | e1848x | anonimo | dopo il 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Kaiserliche_Truppen_vor_den_Stadtmauern_Wiens_1848.jpg) |
-| `1848-windischgraetz.jpg` | e1848x | Adolf Dauthage da Josef Kriehuber | circa 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Alfred_I._zu_Windisch-Graetz_Litho.jpg) |
+| `1848-berlin-plan.jpg` | e1848b | Wilhelm Hermes (editore) | dopo il 1848 | CC BY-SA 3.0 | [pagina](https://commons.wikimedia.org/wiki/File:Plan_von_Berlin_mit_Bezeichnung_der_Barricaden_am_18_u._19ten_Maerz_1848.jpg) |
+| `1848-kronen.jpg` | e1848b | anonimo | 1848 | CC BY-SA 4.0 | [pagina](https://commons.wikimedia.org/wiki/File:Die_Barrikade_an_der_Kronen-_und_Friedrichstra%C3%9Fe_in_Berlin_am_18._M%C3%A4rz_1848.jpg) |
+| `1848-berlin-breite.jpg` | e1848b | anonimo | circa 1848–1850 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Erinnerung_an_den_Befreiungskampf_(M%C3%A4rzrevolution)_1848.png) |
+| `1848-berlin-rathaus.jpg` | e1848b | Illustrirte Zeitung, Lipsia | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:1848_Barrikadenkampf_vor_dem_k%C3%B6llnischen_Rathause_zu_Berlin.jpg) |
+| `1848-berlin-alex.jpg` | e1848b | A. Klaus | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Barrikadenkampf_Alexanderplatz_1848.jpg) |
+| `1848-berlin-proclama.jpg` | e1848b | Federico Guglielmo IV | 18–19 marzo 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:An_meine_lieben_Berliner!_-_KONB16-574115862_-_Prent_1_van_1.jpg) |
+| `1848-menzel.jpg` | e1848b | Adolph Menzel | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Aufbahrung_der_M%C3%A4rzgefallenen_(1848)_Adolf_Friedrich_Erdmann_von_Menzel_(Hamburger_Kunsthalle).jpg) |
+| `1848-berlin-zeughaus.jpg` | e1848b | Neuruppiner Bilderbogen | 1848 | CC BY-SA 3.0 | [pagina](https://commons.wikimedia.org/wiki/File:Bilderrevolution0164.jpg) |
+| `1848-wien-plan.jpg` | e1848v | anonimo | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Wien_im_October_1848_p048_Plan_von_Wien.jpg) |
+| `1848-wien-landhaus.jpg` | e1848v | da H. Reschauer e M. Smets, «Das Jahr 1848» | 1872 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:RS(1872)_p1.0191_Zug_der_Studierenden_zum_Wiener_Landhaus,_13.03.188.jpg) |
+| `1848-wien-linie.jpg` | e1848v | da H. Reschauer e M. Smets, «Das Jahr 1848» | 1872 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:RS(1872)_p1.0305_Zerst%C3%B6rung_der_Mariahilfer_Linie.jpg) |
+| `1848-wien-universita.jpg` | e1848v | F. Werner (litografo) | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Barricade_bei_der_Universit%C3%A4t_am_26ten_Mai_1848_in_Wien.jpg) |
+| `1848-wien-prater.jpg` | e1848v | da M. Bach, «Geschichte der Wiener Revolution im Jahre 1848» | 1898 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:BACH(1898)_p583_Die_Praterschlacht._Nationalgardisten_bedr%C3%A4ngen_die_demonstrierenden_Arbeiter_am_Anfang_des_Prater,_23.08.1848.jpg) |
+| `1848-taborbruecke.jpg` | e1848v | Bonaventura Emler | 1849 | CC BY-SA 3.0 | [pagina](https://commons.wikimedia.org/wiki/File:Der_Kampf_an_der_Taborbr%C3%BCcke_in_der_Leopoldstadt_Bonaventura_Emler.jpg) |
+| `1848-latour.jpg` | e1848v | anonimo, dall'album «Wien im October 1848» | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Wien_im_October_1848_p041_Tod_des_Kriegsministers_Latour_am_6._Oktober_1848.jpg) |
+| `1848-windischgraetz.jpg` | e1848v | Adolf Dauthage da Josef Kriehuber | circa 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Alfred_I._zu_Windisch-Graetz_Litho.jpg) |
+| `1848-jaegerzeile.jpg` | e1848v | anonimo | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Wien_im_October_1848_p043_Grosse_Barricade_in_der_J%C3%A4gerzeile.jpg) |
+| `1848-wien-truppen.jpg` | e1848v | anonimo | dopo il 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Kaiserliche_Truppen_vor_den_Stadtmauern_Wiens_1848.jpg) |
+| `1848-wien-blum.jpg` | e1848v | Carl Steffeck | 1848–1849 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:1848_Steffeck_Robert_Blums_Ende_anagoria.JPG) |
 | `1848-mi-pianta.jpg` | e1848m | Artaria (editore) | 1833 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Pianta_della_citt%C3%A0_di_Milano._1-8.000._Anto_Tua_Ptel_%3F_archo_geogo_dis_-_btv1b8446002v.jpg) |
 | `1848-mi-sigari.jpg` | e1848m | anonimo | 1872 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:RS(1872)_p1.0089_Der_ZIGARRENTUMULT_in_Meiland_am_03.03.1848.jpg) |
 | `1848-mi-radetzky.jpg` | e1848m | August Strixner | 1850 circa | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Josef_Graf_Radetzky_Lithographie.jpg) |

@@ -23,7 +23,7 @@ Soglie: barricate a più di 20 m dalla via più vicina dell'epoca, vertici delle
 | m1848g | 12 | 8 | 0 | 0 |
 | d1848 | 7 | 6 | 0 | 1 |
 | mberlin | 10 | 7 | 0 | 0 |
-| mwien | 13 | 9 | 0 | 0 |
+| mwien | 16 | 11 | 0 | 0 |
 | mmilano | 17 | 13 | 0 | 0 |
 | dmilano | 8 | 6 | 0 | 0 |
 | m1851 | 9 | 8 | 0 | 1 |
