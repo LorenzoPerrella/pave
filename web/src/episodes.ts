@@ -160,7 +160,7 @@ export const EPISODES: Episode[] = [
     date: '13 marzo – 31 ottobre 1848',
     title: "Vienna: la città che resiste all'assedio, e lo perde",
     city: 'vienna',
-    maps: ['mwien'],
+    maps: ['mwien', 'dwien'],
   },
   {
     id: 'e1848m',

@@ -42,7 +42,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 | `e1848f`  | febbraio 1848                                    | `m1848f`                                                   |
 | `e1848g`  | giugno 1848, 13 giugno 1849                      | `m1848g`, `d1848` (dettaglio: Faubourg Saint-Antoine)      |
 | `e1848b`  | Berlino 1848                                     | `mberlin`                                                  |
-| `e1848v`  | Vienna 1848                                      | `mwien`                                                    |
+| `e1848v`  | Vienna 1848                                      | `mwien`, `dwien` (dettaglio: la città interna)             |
 | `e1848m`  | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)     |
 | `e1851`   | colpo di Stato, Haussmann                        | `m1851`                                                    |
 | `e1871`   | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                         |
@@ -301,7 +301,7 @@ Obiettivo: un atlante bello da esplorare, che dia stimolo intellettuale, soddisf
 Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche (CP = checkpoint con l'utente):
 
 1. Ordine e struttura: `chore/ordine`, `feat/berlino-vienna` (due pagine distinte), `feat/home-cronologia` (home generica con l'Europa e le corsie per città, pagina del volume Parigi con la cronologia verticale; CP1).
-2. Rigore: `fix/geografia` (piante d'epoca per città, fondi di Berlino, Vienna e Milano corretti, verifica elemento per elemento), `feat/apparato` (note a margine con le fonti, pagina sul metodo, registri di verifica nel sito, dati scaricabili, link diretti a fase e inquadratura).
+2. Rigore: `fix/geografia` (piante d'epoca per città, fondi di Berlino, Vienna e Milano corretti, verifica elemento per elemento), `feat/berlino-vienna-dettaglio` (nuove giornate di Berlino, tavola della città interna di Vienna, immagini), `feat/apparato` (note a margine con le fonti, pagina sul metodo, registri di verifica nel sito, dati scaricabili, link diretti a fase e inquadratura).
 3. Nuovi episodi: `feat/napoli-1943` (CP2), `feat/pietrogrado-1917`, `feat/barcellona-1936`, `feat/varsavia-1944`, `feat/dublino-berlino` (Dublino 1916, Berlino 1919).
 4. Idee e analisi: `feat/voci`, `feat/idee` (Blanqui, Bugeaud, Engels, Lenin, Trotsky, Gramsci contro le tavole; glossario; «Chi è chi»), `feat/analisi` (matrice comparata, larghezza delle vie), `feat/rilievo`, `feat/epilogo` (dopo il '68), `feat/esplorazione` (ora delle fasi, percorso guidato, confronto, ricerca).
 5. Qualità e pubblicazione: `chore/qualita` (accessibilità, stampa, hook), `chore/pubblicazione` (workflow di GitHub Pages; repository e push solo con il via esplicito dell'utente).

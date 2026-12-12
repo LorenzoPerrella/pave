@@ -188,6 +188,17 @@
         ["^Landstraßer Hauptstraße$", "Landstraßer Hauptstraße"]
       ]
     },
+    "dwien": {
+      "city": "vienna", "era": "vienna", "year": 1848, "plan": "wien1832",
+      "bbox": [16.3570, 48.2025, 16.3810, 48.2150],
+      "sl": [
+        ["^Herrengasse$", "Herrengasse"],
+        ["^Graben$", "Graben"],
+        ["^Kärntner Straße$", "Kärntner Straße"],
+        ["^Wollzeile$", "Wollzeile"],
+        ["^Renngasse$", "Renngasse"]
+      ]
+    },
     "mmilano": {
       "city": "milano", "era": "milano", "year": 1848, "plan": "milano1832",
       "bbox": [9.1590, 45.4470, 9.2230, 45.4845],

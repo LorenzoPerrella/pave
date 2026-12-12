@@ -103,6 +103,7 @@ export const PLACES = {
  bschloss:[13.40123,52.51703,'Castello','n'],
  bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],
  bzeughaus:[13.39696,52.51810,'Zeughaus','n'],
+ bsing:[13.39520,52.51895,'Sing-Akademie','w'],
  balex:[13.41300,52.52160,'Alexanderplatz','e'],
  bgendarmen:[13.39271,52.51273,'Gendarmenmarkt','s'],
  bbrtor:[13.37770,52.51628,'Brandenburger Tor','e'],
@@ -112,7 +113,8 @@ export const PLACES = {
  /* Vienna */
  wstephan:[16.37313,48.20849,'Santo Stefano','e'],
  whof:[16.36766,48.21111,'Am Hof (ministero della Guerra)','n'],
- wzeughaus:[16.36700,48.21260,'Zeughaus','n'],
+ wzeughaus:[16.36680,48.21300,'Zeughaus','n'],
+ wreit:[16.36700,48.20712,'Winterreitschule','e'],
  wlandhaus:[16.36575,48.20950,'Landhaus (Herrengasse)','w'],
  wburgtor:[16.36270,48.20565,'Burgtor','w'],
  whofburg:[16.36530,48.20660,'Hofburg','s'],
@@ -122,7 +124,7 @@ export const PLACES = {
  wwieden:[16.36700,48.19300,'Wieden','e'],
  wlandstrasse:[16.39200,48.20150,'Landstraße','e'],
  wleopoldstadt:[16.38000,48.21900,'Leopoldstadt','w'],
- wuni:[16.37733,48.20868,'Università','e'],          // Alte Universität, oggi Dr.-Ignaz-Seipel-Platz: sede dell'università fino al 1884
+ wuni:[16.37715,48.20895,'Università','e'],          // Alte Universität, oggi Dr.-Ignaz-Seipel-Platz: sede dell'università fino al 1884
  wprater:[16.39580,48.21524,'Prater','e'],         // inizio della Hauptallee, oltre il Praterstern
  /* Milano */
  miduomo:[9.19161,45.46417,'Duomo','s'],
