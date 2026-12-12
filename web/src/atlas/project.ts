@@ -13,3 +13,10 @@ export function projector(c: readonly [number, number]): Projector {
   const ky = R * DEG;
   return (q) => [(q[0] - c[0]) * kx, -(q[1] - c[1]) * ky];
 }
+
+/** Inversa di projector: dai metri della tavola a [lon, lat]. */
+export function unprojector(c: readonly [number, number]): (q: XY) => XY {
+  const kx = R * DEG * Math.cos(c[1] * DEG);
+  const ky = R * DEG;
+  return (q) => [q[0] / kx + c[0], c[1] - q[1] / ky];
+}

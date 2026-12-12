@@ -67,6 +67,15 @@ async function draw(svg: SVGSVGElement): Promise<void> {
   }
 }
 
+/** La tavola già disegnata, o disegnata subito (link diretti). */
+export async function ensure(svg: SVGSVGElement): Promise<Atlas | undefined> {
+  const A = states.get(svg);
+  if (A) return A;
+  io?.unobserve(svg);
+  await draw(svg);
+  return states.get(svg);
+}
+
 const io =
   'IntersectionObserver' in window
     ? new IntersectionObserver(

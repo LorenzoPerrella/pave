@@ -1,11 +1,11 @@
 # Verifica delle tavole e dei testi
 
-Registro della revisione fatta nella wave 2 (branch `fix/verifica`, dicembre 2026). Tre livelli:
+Il registro di come sono stati controllati tavole e testi. Tre livelli:
 
 1. **Controllo automatico** (`uv run pave check`, report in [auto.md](auto.md)): numeri e chiave, fasi, luoghi
    fuori dalla tavola o lontani dalle vie dell'epoca, barricate e frecce disegnate a mano lontane dalle vie,
    anacronismi dei luoghi (`SPAN` in `web/src/data/places.ts`). Ogni eccezione accettata ha un motivo scritto in
-   `src/pave/qa/check.py` (`ALLOW`). Stato: 25 tavole, 0 problemi aperti.
+   `src/pave/qa/check.py` (`ALLOW`). Lo stato aggiornato è in testa al report.
 2. **Controllo visivo** sopra le piante d'epoca georeferenziate: [tavole.md](tavole.md).
 3. **Revisione storica** per episodio: un file per sezione, con le affermazioni chiave del testo e della chiave delle
    tavole, dove si trovano, le fonti, l'esito e l'eventuale correzione.
@@ -41,7 +41,7 @@ Registro della revisione fatta nella wave 2 (branch `fix/verifica`, dicembre 202
   **corretto** (il testo è stato cambiato in questa revisione).
 - Le cifre di morti e combattenti restano stime. Dove le fonti divergono molto il testo dà un intervallo e non sceglie.
 
-## Correzioni di questa revisione
+## Correzioni della revisione di dicembre 2026
 
 | Dove                         | Prima                                                | Dopo                                                                                               |
 | ---------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |

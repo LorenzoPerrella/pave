@@ -507,3 +507,6 @@ svg.map .units {
     animation: none;
   }
 }
+.plbar .plink {
+  margin-left: auto;
+}

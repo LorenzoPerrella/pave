@@ -40,7 +40,7 @@ fa uno zoom su ogni numero della chiave sopra la pianta e li mette in un foglio 
 
 ## Le Tuileries
 
-Il palazzo, bruciato nel 1871 e demolito nel 1883, era stato ricostruito nella wave 1 dai padiglioni superstiti e
+Il palazzo, bruciato nel 1871 e demolito nel 1883, era stato ricostruito nella prima versione dell'atlante dai padiglioni superstiti e
 dall'asse del giardino. Sopra la pianta di Verniquet risultava spostato di circa 60 m verso est e un po' più corto.
 Una similitudine (scala 1,073, rotazione −0,22°) che porta i padiglioni di Flore e di Marsan sulla pianta ha
 spostato insieme il tracciato `TUIL` (`web/src/data/tracks.ts`), i muri dei cortili, la zona degli svizzeri, i

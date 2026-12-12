@@ -567,6 +567,224 @@ footer {
   margin: 4px 0 0;
   font-size: 16px;
 }
+/* note con le fonti: numeri nel testo, ✓ nella chiave, scheda a comparsa, elenco in fondo */
+sup.sn {
+  font:
+    600 11px / 0 "IBM Plex Sans Condensed",
+    sans-serif;
+  margin-left: 1px;
+}
+sup.sn a {
+  color: var(--ins);
+  text-decoration: none;
+  padding: 0 2px;
+}
+sup.sn a:hover,
+sup.sn a:focus-visible,
+sup.sn a[aria-describedby] {
+  text-decoration: underline;
+}
+.snk {
+  border: 0;
+  background: none;
+  padding: 0 3px;
+  font:
+    600 12px / 1 "IBM Plex Sans Condensed",
+    sans-serif;
+  color: var(--mute);
+  cursor: help;
+  vertical-align: 1px;
+}
+.snk:hover,
+.snk:focus-visible,
+.snk[aria-describedby] {
+  color: var(--ins);
+}
+.snpop {
+  position: absolute;
+  z-index: 60;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ins);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  padding: 10px 12px;
+  font:
+    14px / 1.45 "IBM Plex Sans Condensed",
+    sans-serif;
+}
+.snpop[hidden] {
+  display: none;
+}
+.snc {
+  display: block;
+  color: var(--mute);
+  font-style: italic;
+  margin-bottom: 2px;
+}
+.snpop b,
+.notes li b {
+  font-weight: 600;
+}
+.snr {
+  white-space: nowrap;
+}
+.notes {
+  margin-top: 30px;
+  border-top: 1px solid var(--rule);
+  max-width: 76ch;
+  font:
+    14px / 1.45 "IBM Plex Sans Condensed",
+    sans-serif;
+}
+.notes ol {
+  padding-left: 1.8em;
+  margin: 0;
+}
+.notes li {
+  margin-bottom: 9px;
+  padding: 2px 4px;
+}
+.notes li:target {
+  background: var(--tint);
+}
+.snb {
+  text-decoration: none;
+}
+.bib {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bib li {
+  margin-bottom: 4px;
+  padding: 1px 4px;
+  text-indent: -1em;
+  padding-left: calc(1em + 4px);
+}
+.bib li:target {
+  background: var(--tint);
+}
+.bibnote {
+  font-size: 15px;
+  color: var(--mute);
+  margin: 6px 0 0;
+}
+@media print {
+  .snpop,
+  .snk {
+    display: none;
+  }
+}
+/* apparato: fonti, metodo, registri di verifica */
+.apnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 15px;
+  margin: 0 0 22px;
+}
+.apnav a {
+  color: var(--mute);
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+.apnav a:hover,
+.apnav a:focus-visible {
+  color: var(--ink);
+}
+.apnav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--ins);
+}
+.doc {
+  border-top: 1px solid var(--rule);
+}
+.doc h3 {
+  font:
+    600 20px / 1.3 "IBM Plex Sans Condensed",
+    sans-serif;
+  margin: 36px 0 8px;
+}
+.doc ol,
+.doc ul {
+  max-width: 68ch;
+  padding-left: 1.3em;
+}
+.doc li {
+  margin-bottom: 6px;
+}
+.doctoc ol {
+  columns: 2 16em;
+  font:
+    15px / 1.6 "IBM Plex Sans Condensed",
+    sans-serif;
+  margin: 22px 0 0;
+}
+.tw {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+.doc td:first-child {
+  white-space: normal;
+}
+.doc p.code {
+  font-size: 18px;
+}
+table.dati td:last-child a {
+  margin-right: 12px;
+}
+.reg {
+  margin-top: 44px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+.reg.intro {
+  margin-top: 26px;
+  border: 0;
+}
+.reg h2 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  max-width: none;
+  margin: 16px 0 14px;
+}
+.reg h3 {
+  font-size: 18px;
+  margin-top: 26px;
+}
+.reg table {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.reg th,
+.reg td {
+  padding: 7px 8px;
+}
+.reg td {
+  overflow-wrap: anywhere;
+}
+.reg td:first-child {
+  font-weight: 400;
+  min-width: 16em;
+}
+.reg td:last-child {
+  min-width: 10em;
+}
+@media (max-width: 600px) {
+  .reg td:first-child,
+  .reg td:last-child {
+    min-width: 0;
+  }
+  .reg .stack td {
+    padding: 3px 0;
+    padding-inline-start: 8em;
+  }
+  .reg .stack td:first-child {
+    font-weight: 600;
+  }
+}
 /* precedente e successivo, piede, indice della home */
 .pager .wrap {
   display: grid;

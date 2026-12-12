@@ -7,7 +7,10 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { fill } from './web/src/chrome';
+import { fill as fillChrome } from './web/src/chrome';
+import { dataFiles } from './web/src/data/export';
+import { keyNotes, textNotes } from './web/src/notes';
+import { verifica } from './web/src/verifica';
 
 const WEB = resolve(import.meta.dirname, 'web');
 const OUT = resolve(import.meta.dirname, 'dist');
@@ -17,17 +20,58 @@ const PAGES = [
   'index.html',
   'parigi.html',
   'fonti.html',
+  'metodo.html',
+  'verifica.html',
   'prova.html',
   ...readdirSync(join(WEB, 'episodi'))
     .filter((f) => f.endsWith('.html'))
     .map((f) => `episodi/${f}`),
 ];
 
-/** In sviluppo: segnaposto <!--pave:...--> riempiti a ogni richiesta. */
+const DOCS = resolve(import.meta.dirname, 'docs', 'verifica');
+
+/** I registri di verifica: nome del file senza .md → testo. Si rileggono a ogni richiesta. */
+function registers(): Record<string, string> {
+  return Object.fromEntries(
+    readdirSync(DOCS)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => [f.slice(0, -3), readFileSync(join(DOCS, f), 'utf8')]),
+  );
+}
+
+/** Segnaposto comuni (chrome.ts), note con le fonti nel testo e registri di verifica (notes.ts, verifica.ts). */
+function fill(html: string): string {
+  const reg = registers();
+  return textNotes(fillChrome(html), reg).replace('<!--pave:verifica-->', () => verifica(reg));
+}
+
+/** Le note della chiave delle tavole, dai registri: import NOTES from 'virtual:pave-notes'. */
+const notesModule: Plugin = {
+  name: 'pave-notes',
+  resolveId: (id) => (id === 'virtual:pave-notes' ? '\0pave-notes' : undefined),
+  load: (id) => (id === '\0pave-notes' ? `export default ${JSON.stringify(keyNotes(registers()))};` : undefined),
+};
+
+/** In sviluppo: segnaposto <!--pave:...--> riempiti a ogni richiesta; dati scaricabili generati al volo. */
 const devPages: Plugin = {
   name: 'pave-pages-dev',
   apply: 'serve',
   transformIndexHtml: { order: 'pre', handler: (html) => fill(html) },
+  configureServer(server) {
+    server.middlewares.use('/dati/', (req, res, next) => {
+      const f = dataFiles()[decodeURIComponent((req.url ?? '').replace(/^\//, '').split('?')[0] ?? '')];
+      if (f == null) return next();
+      res.setHeader('Content-Type', MIME[(req.url ?? '').split('.').pop() ?? ''] ?? 'text/plain; charset=utf-8');
+      res.end(f);
+    });
+  },
+};
+
+const MIME: Record<string, string> = {
+  json: 'application/json; charset=utf-8',
+  geojson: 'application/geo+json; charset=utf-8',
+  csv: 'text/csv; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
 };
 
 /** Nella build: pagine statiche con il bundle classico e fondi come script. */
@@ -43,6 +87,11 @@ const buildPages: Plugin = {
       mkdirSync(dirname(join(OUT, p)), { recursive: true });
       writeFileSync(join(OUT, p), html.replace(ENTRY, tags));
     }
+    // dati scaricabili: giornate, luoghi, elementi delle tavole
+    for (const [f, text] of Object.entries(dataFiles())) {
+      mkdirSync(dirname(join(OUT, 'dati', f)), { recursive: true });
+      writeFileSync(join(OUT, 'dati', f), text);
+    }
     const base = join(OUT, 'data', 'base');
     for (const f of readdirSync(base).filter((x) => x.endsWith('.json'))) {
       const id = f.slice(0, -5);
@@ -56,7 +105,7 @@ const buildPages: Plugin = {
 export default defineConfig({
   root: WEB,
   publicDir: 'public',
-  plugins: [devPages, buildPages],
+  plugins: [notesModule, devPages, buildPages],
   build: {
     outDir: OUT,
     emptyOutDir: true,

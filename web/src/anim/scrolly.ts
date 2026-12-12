@@ -15,7 +15,8 @@ export function initScrolly(svg: SVGSVGElement, P: Player): void {
       for (const e of es) {
         if (!e.isIntersecting) continue;
         const li = e.target as HTMLElement;
-        if (li === cur || window.PAVE_STATIC) continue;
+        // link diretto appena seguito: la tavola resta alla fase del link finché il lettore non scorre
+        if (li === cur || window.PAVE_STATIC || document.documentElement.dataset.deep) continue;
         cur = li;
         for (const x of items) x.classList.toggle('step', x === li);
         P.goTo(Number(li.dataset.pi), true);

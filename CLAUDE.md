@@ -22,35 +22,37 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 
 - `web/index.html`, la home: le tre domande, la tavola d'Europa con le città, le corsie del tempo (una per città), le regole generali e la tabella di sintesi di tutte le città;
 - `web/parigi.html`, il volume di Parigi: pianta d'insieme, cronologia verticale con i regimi, indice degli episodi, regole e sintesi di Parigi;
-- `web/fonti.html`, le fonti.
+- l'apparato, con una sotto-navigazione comune: `web/fonti.html` (bibliografia generata da `data/sources.ts`, cartografia, licenze), `web/metodo.html` («Come è fatto»: fondi, piante, simboli, controlli, limiti dichiarati, dati scaricabili, link diretti), `web/verifica.html` (i registri di `docs/verifica/` convertiti in build).
 
 **Le giornate** (`web/src/data/events.ts`) sono la fonte unica di corsie, cronologia, striscia «sei qui» e tabelle di sintesi: una voce per giornata con data, città, episodio, tipo (`folla|battaglia|colpo|repressione`: la forma del simbolo), chi vince (`ins|gov|mix`: il colore), `chosen` (insurrezione per scelta: l'anello) e, se va in tabella, la riga `syn`. Nello stesso file `CITIES`, `REGIMES` (i regimi francesi) e `CONTEXT` (guerre e svolte in grigio). `web/src/chronology.ts` genera l'HTML statico, inserito in build come le parti di `chrome.ts` (segnaposto `<!--pave:lanes-->`, `<!--pave:chrono-->`, `<!--pave:syn-->`, `<!--pave:syn:parigi-->`, `<!--pave:cities-->`). Nuova giornata o nuovo episodio: prima `events.ts`; i test di `chronology.test.ts` controllano che ogni episodio abbia almeno una giornata della sua città.
 
 **Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home.
 
-| Sezione   | Episodio                                         | Tavole                                                     |
-| --------- | ------------------------------------------------ | ---------------------------------------------------------- |
-| (home)    | le città d'Europa                                | `meuropa`                                                  |
-| (Parigi)  | pianta d'insieme (parigi.html)                   | `m0`                                                       |
-| `e1789`   | 14 luglio; 5–6 ottobre                           | `m1789`, `m1789o` (regionale Parigi–Versailles)            |
-| `e1792`   | 1791, 20 giugno, 10 agosto                       | `m1792`, `d1792` (dettaglio: Tuileries e Carrousel)        |
-| `e1793`   | 31 maggio–2 giugno; 4–5 settembre                | `m1793`, `m1793s`                                          |
-| `e1795`   | termidoro, pratile, vendemmiaio                  | `m1794`, `m1795`                                           |
-| `e1827`   | rue Saint-Denis, novembre 1827                   | `m1827`                                                    |
-| `e1830`   | Tre Gloriose                                     | `m1830`                                                    |
-| `e1839`   | 1832, 1834, 1839, Bugeaud                        | schema tattico (`tactics()`)                               |
-| `e1848f`  | febbraio 1848                                    | `m1848f`                                                   |
-| `e1848g`  | giugno 1848, 13 giugno 1849                      | `m1848g`, `d1848` (dettaglio: Faubourg Saint-Antoine)      |
-| `e1848b`  | Berlino 1848                                     | `mberlin`                                                  |
-| `e1848v`  | Vienna 1848                                      | `mwien`, `dwien` (dettaglio: la città interna)             |
-| `e1848m`  | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)     |
-| `e1851`   | colpo di Stato, Haussmann                        | `m1851`                                                    |
-| `e1871`   | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                         |
-| `e1934`   | 6 febbraio                                       | `m1934`                                                    |
-| `e1944`   | Liberazione                                      | `m1944`                                                    |
-| `e1968`   | maggio                                           | `m1968`, `d1968` (dettaglio: rue Gay-Lussac, 10–11 maggio) |
-| `sintesi` | regole e tabelle (home e parigi.html)            |                                                            |
-| `fonti`   | bibliografia, cartografia e crediti (fonti.html) |                                                            |
+| Sezione    | Episodio                                         | Tavole                                                     |
+| ---------- | ------------------------------------------------ | ---------------------------------------------------------- |
+| (home)     | le città d'Europa                                | `meuropa`                                                  |
+| (Parigi)   | pianta d'insieme (parigi.html)                   | `m0`                                                       |
+| `e1789`    | 14 luglio; 5–6 ottobre                           | `m1789`, `m1789o` (regionale Parigi–Versailles)            |
+| `e1792`    | 1791, 20 giugno, 10 agosto                       | `m1792`, `d1792` (dettaglio: Tuileries e Carrousel)        |
+| `e1793`    | 31 maggio–2 giugno; 4–5 settembre                | `m1793`, `m1793s`                                          |
+| `e1795`    | termidoro, pratile, vendemmiaio                  | `m1794`, `m1795`                                           |
+| `e1827`    | rue Saint-Denis, novembre 1827                   | `m1827`                                                    |
+| `e1830`    | Tre Gloriose                                     | `m1830`                                                    |
+| `e1839`    | 1832, 1834, 1839, Bugeaud                        | schema tattico (`tactics()`)                               |
+| `e1848f`   | febbraio 1848                                    | `m1848f`                                                   |
+| `e1848g`   | giugno 1848, 13 giugno 1849                      | `m1848g`, `d1848` (dettaglio: Faubourg Saint-Antoine)      |
+| `e1848b`   | Berlino 1848                                     | `mberlin`                                                  |
+| `e1848v`   | Vienna 1848                                      | `mwien`, `dwien` (dettaglio: la città interna)             |
+| `e1848m`   | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)     |
+| `e1851`    | colpo di Stato, Haussmann                        | `m1851`                                                    |
+| `e1871`    | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                         |
+| `e1934`    | 6 febbraio                                       | `m1934`                                                    |
+| `e1944`    | Liberazione                                      | `m1944`                                                    |
+| `e1968`    | maggio                                           | `m1968`, `d1968` (dettaglio: rue Gay-Lussac, 10–11 maggio) |
+| `sintesi`  | regole e tabelle (home e parigi.html)            |                                                            |
+| `fonti`    | bibliografia, cartografia e crediti (fonti.html) |                                                            |
+| (metodo)   | come è fatto, dati, link diretti (metodo.html)   |                                                            |
+| (verifica) | registri di verifica (verifica.html)             |                                                            |
 
 Precisazioni storiche già inserite in riquadri `.call`:
 
@@ -66,25 +68,32 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   index.html               home: domande, tavola d'Europa, corsie del tempo, regole, sintesi di tutte le città
   parigi.html              volume I: pianta d'insieme, cronologia con i regimi, indice, sintesi di Parigi
   episodi/<file>.html      una pagina per episodio
-  fonti.html               bibliografia, cartografia, licenze
+  fonti.html               bibliografia (da data/sources.ts), cartografia, licenze
+  metodo.html              come è fatto: fondi, piante, controlli, limiti, dati scaricabili, link diretti
+  verifica.html            registri di docs/verifica/ convertiti in build
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
   debug.html               fondo e luoghi sopra il Plan IGN (solo npm run dev; raster in web/debug/)
   src/
-    main.ts                ingresso unico: tema, schema tattico, gallerie, tavole
+    main.ts                ingresso unico: tema, schema tattico, gallerie, tavole, link diretti, note
     episodes.ts            elenco ordinato degli episodi
     chrome.ts              testa, barra, precedente/successivo, piede, indice: HTML statico inserito in build
     chronology.ts          corsie, cronologia verticale, striscia «sei qui», sintesi: HTML statico da data/events.ts
+    md.ts verifica.ts      Markdown minimo e pagina dei registri di verifica
+    notes.ts               note con le fonti dai registri: nel testo (build) e nella chiave (virtual:pave-notes)
     atlas/                 renderer delle tavole
       types.ts             MapDef, Item (unione su t), Side, Place, BaseData
       project.ts geom.ts   proiezione e geometria
       prepare.ts base.ts overlay.ts legend.ts zoom.ts load.ts index.ts
     anim/                  timeline.ts (motore), player.ts, scrolly.ts
-    page/                  theme.ts gallery.ts tactics.ts root.ts
+    page/                  theme.ts gallery.ts tactics.ts root.ts notes.ts (scheda delle note)
+                           deeplink.ts hash.ts (link diretti #ID/fase/vista)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
       maps/<episodio>.ts   le tavole di ogni episodio (satisfies Record<string, MapDef>); europa.ts e parigi.ts per home e volume
       events.ts            giornate, città, regimi e contesto: fonte di corsie, cronologia e sintesi
+      sources.ts           bibliografia con id e nomi usati dai registri (k)
+      export.ts            dati scaricabili: giornate (JSON, CSV), luoghi ed elementi delle tavole (GeoJSON)
       routes.gen.json      percorsi (generato da pave route --all)
       images.gen.json      immagini con crediti (generato da pave images fetch)
     styles/                base.css atlas.css page.css
@@ -93,7 +102,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     img/                   <id>.jpg (1600 px), <id>-t.jpg (520 px di altezza), credits.json
     dz/<id>/               piramidi DZI delle immagini a zoom profondo (generate da pave images fetch)
     tiles/<pianta>/<r>/    tasselli WebP delle piante d'epoca (generati da pave plans tiles)
-dist/                      build (npm run build, ignorata da git): si apre con doppio clic
+dist/                      build (npm run build, ignorata da git): si apre con doppio clic; dist/dati/ i dati scaricabili
 src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
   cli.py paths.py          comandi e percorsi del repo
   geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans hist
@@ -244,6 +253,16 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 - Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a zoom massimo si vedono scarti di qualche decina di metri. Il fondo vettoriale resta il riferimento per i simboli.
 - `pave plans preview ID [bbox]` scrive in `shots/plans/` la pianta raddrizzata con sopra gli isolati di riferimento in rosso: è il controllo a occhio da fare dopo ogni georeferenziazione.
 
+## Apparato: note, registri, dati, link diretti
+
+- **Registri di verifica** (`docs/verifica/`): `README.md`, `tavole.md`, un file per episodio (`<id>.md`), `auto.md` (generato da `pave check`). Le tabelle con le colonne Affermazione | Dove | Fonti | Esito sono la fonte delle note. `verifica.html` li mostra tutti, in build (`md.ts`: titoli, paragrafi, elenchi, tabelle, grassetto, corsivo, codice, link; i link a `*.md` diventano ancore della pagina); ogni riga di affermazione ha l'ancora `v-<episodio>-<n>`. Sono pubblici: niente gergo di lavoro (branch, wave).
+- **Note nel testo.** `<sup class="sn" data-v="Inizio dell'affermazione"></sup>` subito dopo la frase, prima della punteggiatura; più righe con `|`. In build diventano numeri, con l'elenco «Note: fonti e verifica» al segnaposto `<!--pave:note-->` in fondo a ogni episodio; senza JavaScript il numero porta all'elenco. I test controllano che ogni rimando trovi una riga sola e che ogni riga il cui «Dove» dice testo, contesto, pagina, riquadro o dinamica abbia la sua nota: una riga nuova di quel tipo vuole la sua nota.
+- **Note nella chiave.** Nessun lavoro a mano: «m1830 n. 8», «m1848g n. 8, d1848 n. 3, 4», «mwien n. 5–7» nella colonna «Dove» mettono il ✓ sulla voce (le note arrivano al bundle da `virtual:pave-notes`, in `vite.config.ts`); un test controlla che le voci esistano.
+- **Scheda.** `page/notes.ts`: al passaggio del mouse, al clic, al tocco, con Invio; Esc o un clic fuori la chiudono. Il ✓ non porta la tavola sulla voce.
+- **Fonti.** Nella colonna «Fonti» i nomi di `k` in `data/sources.ts` (il più lungo vince: «Tombs 2012», «Traugott, _Armies of the Poor_») diventano link alla voce di `fonti.html` (`#f-<id>`). Un'opera nuova va prima in `sources.ts`, poi nel registro. «Traugott» senza titolo resta senza link: le opere sono due.
+- **Dati scaricabili** (`data/export.ts`; la build li scrive in `dist/dati/`, in sviluppo sono serviti al volo): `eventi.json`, `eventi.csv`, `luoghi.geojson`, `tavole/<id>.geojson`, `LEGGIMI.txt`. CC BY-SA 4.0; i fondi non sono inclusi.
+- **Link diretti** (`page/hash.ts`, `page/deeplink.ts`): `pagina.html#ID`, `#ID/FASE` (da 1; `0` o `tutto` = stato finale), `#ID/FASE/O,S,E,N`. La pagina disegna le tavole che precedono, scorre alla tavola, va alla fase e allarga la vista quanto serve a contenere il rettangolo; lo scrollytelling resta fermo finché il lettore non tocca, scorre o preme un tasto. Il pulsante «Link» sotto ogni tavola copia l'indirizzo dello stato corrente.
+
 ## Immagini
 
 - `config/images.json` elenca le immagini, una per riga, nell'ordine della galleria: id, sezione, file Commons, didascalia, autore, data e, se serve, `dz`.
@@ -279,7 +298,7 @@ uv run pave hist vienna berlin milano   # geo/hist/<città>.geojson dalle piante
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
-uv run pave shots [--file] [--compare] # home, Parigi, fonti ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
+uv run pave shots [--file] [--compare] # home, Parigi, apparato ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
 uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n] [--plan]
 uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
 uv run pave shots prova.html?m=ID --phases [--video]  # una foto per fase; video del player

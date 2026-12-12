@@ -71,7 +71,8 @@ export function tween(svg: SVGSVGElement, A: Atlas, target: View, ms = 480): voi
   const c0 = [fr[0] + fr[2] / 2, fr[1] + fr[3] / 2] as XY;
   const c1 = [to[0] + to[2] / 2, to[1] + to[3] / 2] as XY;
   const step = (t: number) => {
-    let u = Math.min(1, (t - t0) / ms);
+    // il tempo del fotogramma può precedere t0: la frazione resta tra 0 e 1
+    let u = Math.min(1, Math.max(0, (t - t0) / ms));
     u = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
     const w = Math.exp(Math.log(fr[2]) + (Math.log(to[2]) - Math.log(fr[2])) * u);
     const h = (w * fr[3]) / fr[2];
