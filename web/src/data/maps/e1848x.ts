@@ -38,7 +38,7 @@ mwien:{lm:['wstephan','whofburg','wburgtor','whof','wzeughaus','wlandhaus','wtab
   {id:'31 ottobre'},
  ],
  it:[
- {t:'p',s:'ins',at:'wlandhaus',n:1,ph:'13 marzo',x:`13 marzo 1848: studenti e cittadini davanti al Landhaus, in Herrengasse, dove si riuniscono gli Stati della Bassa Austria. La truppa spara; ci sono morti in città e nei sobborghi operai, dove si incendiano fabbriche e uffici daziari. In serata Metternich si dimette e fugge.`},
+ {t:'p',s:'ins',at:'wlandhaus',n:1,np:[16.36700,48.20960],ph:'13 marzo',x:`13 marzo 1848: studenti e cittadini davanti al Landhaus, in Herrengasse, dove si riuniscono gli Stati della Bassa Austria. La truppa spara; ci sono morti in città e nei sobborghi operai, dove si incendiano fabbriche e uffici daziari. In serata Metternich si dimette e fugge.`},
  {t:'q',s:'neu',np:[16.35560,48.20650],n:2,x:`La Vienna del 1848: la città interna dentro i bastioni (linea continua), poi gli spalti, una fascia libera larga diverse centinaia di metri (in verde), poi i sobborghi fino al Linienwall (tratteggio, lungo l'attuale Gürtel). Dopo il 1857 al posto di bastioni e spalti nascerà il Ring.`},
  {t:'x',s:'ins',at:'wtabor',n:3,ph:'6 ottobre',x:`6 ottobre: un battaglione di granatieri deve partire contro l'Ungheria in rivolta. Studenti della Legione accademica, guardie nazionali e operai lo fermano al ponte del Tabor e parte dei soldati passa con loro. Il generale Bredy viene ucciso.`},
  {t:'x',s:'ins',at:'whof',n:4,ph:'6 ottobre',x:`Lo stesso giorno la folla entra nel ministero della Guerra, Am Hof, e lincia il ministro Latour, che aveva ordinato la partenza: il corpo viene appeso a un lampione.`},
