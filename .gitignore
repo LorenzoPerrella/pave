@@ -11,3 +11,7 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+# cache degli strumenti Python
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

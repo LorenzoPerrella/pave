@@ -8,7 +8,7 @@ import { reduceMotion, tween } from '../atlas/zoom';
 import { applyState, endOf, phaseAt, phaseView } from './timeline';
 
 /** Durata di una fase a velocità 1×, in millisecondi. */
-export const PHASE_MS = 2600;
+const PHASE_MS = 2600;
 /** Durata del passaggio animato a una fase (fase successiva o scrollytelling). */
 const GOTO_MS = 1500;
 const CAMERA_MS = 1100;

@@ -162,5 +162,3 @@ export const EPISODES: Episode[] = [
     maps: ['mmilano', 'dmilano'],
   },
 ];
-
-export const byId = (id: string): Episode | undefined => EPISODES.find((e) => e.id === id);

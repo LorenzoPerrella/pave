@@ -7,12 +7,12 @@ import { COL, esc, side } from './sides';
 import type { Anchor, Box, Item, Side, XY } from './types';
 
 /** 1 unità di disegno = 0,72 px sullo schermo (testo delle etichette: 20 unità = 14,4 px). */
-export const PXK = 0.72;
-export const FONT = "'IBM Plex Sans Condensed',sans-serif";
+const PXK = 0.72;
+const FONT = "'IBM Plex Sans Condensed',sans-serif";
 
 let ctx: CanvasRenderingContext2D | null = null;
 /** Larghezza di un testo in px, con il carattere delle mappe. */
-export function textW(t: string, px: number, wt = 400): number {
+function textW(t: string, px: number, wt = 400): number {
   ctx ??= document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D;
   ctx.font = `${wt} ${px}px "IBM Plex Sans Condensed", sans-serif`;
   return ctx.measureText(t).width;

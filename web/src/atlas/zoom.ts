@@ -7,10 +7,10 @@ import { updateRaster } from './raster';
 import type { View, XY } from './types';
 
 /** Ingrandimento massimo rispetto alla vista intera. */
-export const MAXZ = 8;
+const MAXZ = 8;
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-export function clampV(A: Atlas, v: View): View {
+function clampV(A: Atlas, v: View): View {
   const F = A.full;
   const w = Math.min(F[2], Math.max(F[2] / MAXZ, v[2]));
   const h = (w * F[3]) / F[2];
@@ -23,7 +23,7 @@ export function clampV(A: Atlas, v: View): View {
   return [x, y, w, h];
 }
 
-export function zoomAt(A: Atlas, p: XY, f: number): View {
+function zoomAt(A: Atlas, p: XY, f: number): View {
   const v = A.v;
   return [p[0] - (p[0] - v[0]) / f, p[1] - (p[1] - v[1]) / f, v[2] / f, v[3] / f];
 }
