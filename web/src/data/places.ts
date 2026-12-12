@@ -117,6 +117,8 @@ export const PLACES = {
  wwieden:[16.36700,48.19300,'Wieden','e'],
  wlandstrasse:[16.39200,48.20150,'Landstraße','e'],
  wleopoldstadt:[16.38000,48.21900,'Leopoldstadt','w'],
+ wuni:[16.37733,48.20868,'Università','e'],          // Alte Universität, oggi Dr.-Ignaz-Seipel-Platz: sede dell'università fino al 1884
+ wprater:[16.39580,48.21524,'Prater','e'],         // inizio della Hauptallee, oltre il Praterstern
  /* Milano */
  miduomo:[9.19161,45.46417,'Duomo','s'],
  micastello:[9.17950,45.47035,'Castello','w'],

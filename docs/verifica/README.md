@@ -21,7 +21,8 @@ Registro della revisione fatta nella wave 2 (branch `fix/verifica`, dicembre 202
 | 1832–1839 e Bugeaud                        | [e1839.md](e1839.md)   |
 | Febbraio 1848                              | [e1848f.md](e1848f.md) |
 | Giugno 1848 e 13 giugno 1849               | [e1848g.md](e1848g.md) |
-| Berlino e Vienna 1848                      | [e1848x.md](e1848x.md) |
+| Berlino 1848                               | [e1848b.md](e1848b.md) |
+| Vienna 1848                                | [e1848v.md](e1848v.md) |
 | Milano 1848: Cinque giornate               | [e1848m.md](e1848m.md) |
 | 1851 e Haussmann                           | [e1851.md](e1851.md)   |
 | 1870–1871                                  | [e1871.md](e1871.md)   |
