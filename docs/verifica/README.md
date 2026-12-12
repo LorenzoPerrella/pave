@@ -5,7 +5,7 @@ Registro della revisione fatta nella wave 2 (branch `fix/verifica`, dicembre 202
 1. **Controllo automatico** (`uv run pave check`, report in [auto.md](auto.md)): numeri e chiave, fasi, luoghi
    fuori dalla tavola o lontani dalle vie dell'epoca, barricate e frecce disegnate a mano lontane dalle vie,
    anacronismi dei luoghi (`SPAN` in `web/src/data/places.ts`). Ogni eccezione accettata ha un motivo scritto in
-   `src/pave/qa/check.py` (`ALLOW`). Stato: 23 tavole, 0 problemi aperti.
+   `src/pave/qa/check.py` (`ALLOW`). Stato: 25 tavole, 0 problemi aperti.
 2. **Controllo visivo** sopra le piante d'epoca georeferenziate: [tavole.md](tavole.md).
 3. **Revisione storica** per episodio: un file per sezione, con le affermazioni chiave del testo e della chiave delle
    tavole, dove si trovano, le fonti, l'esito e l'eventuale correzione.
@@ -22,6 +22,7 @@ Registro della revisione fatta nella wave 2 (branch `fix/verifica`, dicembre 202
 | Febbraio 1848                              | [e1848f.md](e1848f.md) |
 | Giugno 1848 e 13 giugno 1849               | [e1848g.md](e1848g.md) |
 | Berlino e Vienna 1848                      | [e1848x.md](e1848x.md) |
+| Milano 1848: Cinque giornate               | [e1848m.md](e1848m.md) |
 | 1851 e Haussmann                           | [e1851.md](e1851.md)   |
 | 1870–1871                                  | [e1871.md](e1871.md)   |
 | 6 febbraio 1934                            | [e1934.md](e1934.md)   |

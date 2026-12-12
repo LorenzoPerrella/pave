@@ -52,7 +52,7 @@ export function pager(page: string, root: string): string {
 
 /** Piede comune. */
 export function foot(root: string): string {
-  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: Parigi in armi, 1789–1968, con Berlino e Vienna nel 1848. <a href="${root}fonti.html">Fonti, cartografia e licenze</a>.</p></div></footer>`;
+  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: Parigi in armi, 1789–1968, con Berlino, Vienna e Milano nel 1848. <a href="${root}fonti.html">Fonti, cartografia e licenze</a>.</p></div></footer>`;
 }
 
 /** Indice degli episodi per la home. */
