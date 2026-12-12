@@ -86,6 +86,17 @@ riporta la descrizione completa, la collezione e lo stato dei diritti.
 | `1848-wien-plan.jpg` | e1848x | anonimo | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Wien_im_October_1848_p048_Plan_von_Wien.jpg) |
 | `1848-wien-truppen.jpg` | e1848x | anonimo | dopo il 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Kaiserliche_Truppen_vor_den_Stadtmauern_Wiens_1848.jpg) |
 | `1848-windischgraetz.jpg` | e1848x | Adolf Dauthage da Josef Kriehuber | circa 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Alfred_I._zu_Windisch-Graetz_Litho.jpg) |
+| `1848-mi-pianta.jpg` | e1848m | Artaria (editore) | 1833 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Pianta_della_citt%C3%A0_di_Milano._1-8.000._Anto_Tua_Ptel_%3F_archo_geogo_dis_-_btv1b8446002v.jpg) |
+| `1848-mi-sigari.jpg` | e1848m | anonimo | 1872 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:RS(1872)_p1.0089_Der_ZIGARRENTUMULT_in_Meiland_am_03.03.1848.jpg) |
+| `1848-mi-radetzky.jpg` | e1848m | August Strixner | 1850 circa | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Josef_Graf_Radetzky_Lithographie.jpg) |
+| `1848-mi-tirolesi.jpg` | e1848m | Franz ed Eugen Adam | 1850 circa | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Adam_lith._-_Cacciatori_tirolesi_in_azione_in_Milano_-_litografia_-_ca._1850.jpg) |
+| `1848-mi-armeria.jpg` | e1848m | Carlo Bossoli | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Carlo_Bossoli_-_L%27armeria_del_nobiluomo_Ubaldo.jpeg) |
+| `1848-mi-contradanuova.jpg` | e1848m | Gabriele Castagnola | 1864 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:La_barricata_di_contrada_nuova_a_Milano.jpg) |
+| `1848-mi-donghi.jpg` | e1848m | Felice Donghi | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Donghi_5_giornate_1848.jpg) |
+| `1848-mi-gioventu.jpg` | e1848m | Comitato di difesa | 20 marzo 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Alla_gioventu_milanese.jpg) |
+| `1848-mi-verazzi.jpg` | e1848m | Baldassare Verazzi | prima del 1886 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Episodio_delle_cinque_giornate_(Baldassare_Verazzi).jpg) |
+| `1848-mi-portatosa.jpg` | e1848m | Carlo Bossoli | 1848 circa | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Austriaci_in_ritirata_da_Milano_attraverso_Porta_Tosa,_data_alle_fiamme,_notte_del_22_marzo_1848_(di_Carlo_Bossoli).jpg) |
+| `1848-mi-duomo.jpg` | e1848m | Carlo Bossoli | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:The_commemoration_of_the_fallen_in_the_Five_Days_held_in_Piazza_del_Duomo_on_April_6,_1848_(1848),_by_Carlo_Bossoli.jpg) |
 | `1851-decret.jpg` | e1851 | Imprimerie nationale | 2 dicembre 1851 | CC0 | [pagina](https://commons.wikimedia.org/wiki/File:AU_NOM_DU_PEUPLE_FRANCAIS._LE_PRESIDENT_DE_LA_REPUBLIQUE_DECRETE_Art._1._L%27Assembl%C3%A9e_nationale_est_dissoute._AFF3532.jpg) |
 | `1851-cavalerie.jpg` | e1851 | anonimo | dicembre 1851 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Cavalerie_rues_paris_(1851).jpg) |
 | `1851-berryer.jpg` | e1851 | anonimo | XIX secolo | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Pierre-Antoine_Berryer_%C3%A0_la_fen%C3%AAtre_de_la_mairie_du_10e_arrondissement_de_Paris_le_2_d%C3%A9cembre_1851.jpg) |
