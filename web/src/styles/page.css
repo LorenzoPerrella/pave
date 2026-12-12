@@ -289,11 +289,29 @@ figcaption {
   cursor: zoom-in;
   overflow: hidden;
 }
+.gimg {
+  position: relative;
+}
 .gimg img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+}
+/* segno dello zoom profondo sulla miniatura */
+.dzb {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.62);
+  color: #fff;
+  font:
+    600 17px / 22px "IBM Plex Sans Condensed",
+    sans-serif;
+  text-align: center;
 }
 .gimg:focus-visible {
   outline: 2px solid var(--gov);
@@ -319,6 +337,60 @@ figcaption {
   gap: 8px;
   justify-content: flex-end;
   margin-top: 4px;
+}
+.gnav .gall {
+  width: auto;
+  padding: 0 12px;
+  margin-right: auto;
+  font-size: 15px;
+}
+/* «Tutte»: le immagini della sezione in una griglia che va a capo */
+.gal.grid {
+  --gh: 190px;
+}
+.gal.grid .gtrack {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 22px;
+}
+.gal.grid figure {
+  width: clamp(180px, calc(var(--gh) * var(--r)), min(420px, 92vw));
+}
+.gal.grid figcaption {
+  font-size: 13px;
+}
+.gal.grid .gnav button[data-d] {
+  display: none;
+}
+.gal,
+.fig {
+  clear: both;
+}
+/* figure nel testo: nel margine destro su schermi larghi, a tutta colonna su quelli stretti */
+figure.inl {
+  float: right;
+  clear: right;
+  width: min(340px, 40%);
+  margin: 6px 0 18px 28px;
+}
+figure.inl .gimg {
+  height: auto;
+  aspect-ratio: var(--r);
+}
+figure.inl figcaption {
+  font:
+    13px / 1.4 "IBM Plex Sans Condensed",
+    "Arial Narrow",
+    sans-serif;
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  figure.inl {
+    float: none;
+    width: auto;
+    max-width: 520px;
+    margin: 18px 0;
+  }
 }
 .gnav button,
 .lbbar button {
@@ -353,6 +425,24 @@ dialog.lb {
 }
 dialog.lb::backdrop {
   background: rgb(0 0 0 / 0.78);
+}
+.lbdz {
+  display: none;
+  width: min(1372px, calc(96vw - 30px));
+  height: calc(96vh - 170px);
+  background: var(--tint);
+}
+dialog.lb.deep .lbdz {
+  display: block;
+}
+dialog.lb.deep .lbin img,
+dialog.lb:not(.deep) .lbz {
+  display: none;
+}
+.lbz {
+  display: flex;
+  gap: 8px;
+  margin-right: 18px;
 }
 .lbin img {
   display: block;

@@ -66,3 +66,37 @@ def test_write_licenses(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     assert md[0] == "# Immagini d'epoca"
     assert "| `a.jpg` | e1789 | X \\| Y | 1789 | PD | [pagina](https://c/a) |" in md
     assert "| `b.jpg` | e1830 |  | 1830 circa | CC BY 4.0 | [pagina](https://c/b) |" in md
+
+
+def test_deepzoom_levels_and_tiles(tmp_path: Path) -> None:
+    from PIL import Image
+
+    from pave.images import deepzoom
+
+    assert deepzoom.max_level(1, 1) == 0
+    assert deepzoom.max_level(1000, 300) == 10
+    assert deepzoom.level_size(1000, 300, 9, 10) == (500, 150)
+    assert deepzoom.level_size(1000, 300, 0, 10) == (1, 1)
+    # bordo solo verso i vicini, tagliato al margine del livello
+    assert deepzoom.tile_box(0, 0, 1000, 300, 510, 1) == (0, 0, 511, 300)
+    assert deepzoom.tile_box(1, 0, 1000, 300, 510, 1) == (509, 0, 1000, 300)
+    d = deepzoom.build(Image.new("RGB", (1000, 300), "white"), tmp_path / "x", ts=510, ov=1)
+    assert d == {"w": 1000, "h": 300, "ts": 510, "ov": 1}
+    top = tmp_path / "x" / "10"
+    assert sorted(f.name for f in top.iterdir()) == ["0_0.jpg", "1_0.jpg"]
+    with Image.open(top / "1_0.jpg") as t:
+        assert t.size == (491, 300)
+    assert [f.name for f in (tmp_path / "x" / "0").iterdir()] == ["0_0.jpg"]
+    assert len(list((tmp_path / "x").iterdir())) == 11
+
+
+def test_original_url_prefers_light_originals() -> None:
+    jpg = {
+        "url": "https://u/a.jpg",
+        "thumburl": "https://u/thumb/a.jpg/3840px-a.jpg",
+        "size": 9e6,
+        "mime": "image/jpeg",
+    }
+    assert fetch.original_url(jpg) == "https://u/a.jpg"
+    assert fetch.original_url({**jpg, "size": 2e8}) == "https://u/thumb/a.jpg/3840px-a.jpg"
+    assert fetch.original_url({**jpg, "mime": "image/tiff"}) == "https://u/thumb/a.jpg/3840px-a.jpg"

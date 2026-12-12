@@ -76,12 +76,13 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   public/
     data/base/<id>.json    fondi già proiettati (generati da pave build)
     img/                   <id>.jpg (1600 px), <id>-t.jpg (520 px di altezza), credits.json
+    dz/<id>/               piramidi DZI delle immagini a zoom profondo (generate da pave images fetch)
     tiles/<pianta>/<r>/    tasselli WebP delle piante d'epoca (generati da pave plans tiles)
 dist/                      build (npm run build, ignorata da git): si apre con doppio clic
 src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
   cli.py paths.py          comandi e percorsi del repo
   geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans
-  images/                  commons search fetch
+  images/                  commons search fetch deepzoom
   qa/                      shots check
 scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
 tests/                     pytest
@@ -221,11 +222,13 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 
 ## Immagini
 
-- `config/images.json` elenca le immagini: id, sezione, file Commons, didascalia, autore, data.
+- `config/images.json` elenca le immagini, una per riga, nell'ordine della galleria: id, sezione, file Commons, didascalia, autore, data e, se serve, `dz`.
 - `pave images search` aiuta a trovare i candidati.
-- `pave images fetch` legge licenza e metadati dall'API di Commons e accetta solo PD, CC0, CC BY e CC BY-SA. Scarica con curl: `upload.wikimedia.org` risponde 429 a Python `requests`, e gli originali hanno limiti più stretti, perciò usa le miniature standard da 1920 o 1280 px. Poi scrive le copie ridotte in `web/public/img/`, `credits.json`, `web/src/data/images.gen.json` e `LICENSES/IMMAGINI.md`.
-- In pagina ogni sezione ha `<div class="gal" data-gal="SEZIONE">`: una striscia con scroll-snap e la vista grande in un `<dialog>` (frecce, Esc).
-- Didascalie e autori sono in italiano. Prima di aggiungere un'immagine, guardala: deve corrispondere alla didascalia.
+- `pave images fetch` legge licenza e metadati dall'API di Commons e accetta solo PD, CC0, CC BY e CC BY-SA. Scarica con curl: `upload.wikimedia.org` risponde 429 a Python `requests`, e gli originali hanno limiti più stretti, perciò usa le miniature standard da 1920 o 1280 px. Poi scrive le copie ridotte in `web/public/img/`, `credits.json`, `web/src/data/images.gen.json` e `LICENSES/IMMAGINI.md`, e cancella le copie delle immagini tolte dall'elenco.
+- **Zoom profondo.** Con `"dz": true` (o `"dz": N`, lato lungo in px, per le piante) scarica anche l'originale (sopra i 120 MB, o se non è JPEG o PNG, la miniatura da 3840 px) in `geo/raw/img/` e scrive una piramide DZI (`src/pave/images/deepzoom.py`: tasselli 510 + 1 px di sovrapposizione, JPEG q80) in `web/public/dz/<id>/<livello>/<c>_<r>.jpg`. Il lato lungo predefinito è 5000 px. Conviene solo su originali da 3500 px in su, dove il dettaglio conta: piante, stampe affollate, foto grandi.
+- In pagina ogni sezione ha `<div class="gal" data-gal="SEZIONE">`: una striscia con scroll-snap, il pulsante «Tutte» per la griglia e la vista grande in un `<dialog>` (frecce, Esc). Per le immagini `dz` la vista grande è OpenSeadragon (`drawer: 'canvas'`, sorgente DZI passata come oggetto: funziona anche da file://), con rotella, pizzico, doppio clic e i pulsanti − ⌂ +.
+- `<figure class="inl" data-img="ID"></figure>` mette un'immagine della sezione nel testo, a destra del paragrafo che segue; il clic apre la vista grande della galleria.
+- Didascalie e autori sono in italiano. Prima di aggiungere un'immagine, guardala: deve corrispondere alla didascalia. Niente manifesti dell'Atelier populaire del '68 (non sono liberi).
 
 ## Vincoli e scelte
 
@@ -248,7 +251,7 @@ uv run pave route --all                # web/src/data/routes.gen.json
 uv run pave plans fetch                # scansioni delle piante d'epoca in geo/raw/plans/
 uv run pave plans georef ID            # geo/gcp/ID.json (pochi minuti per pianta)
 uv run pave plans tiles [ID ...]       # web/public/tiles/; poi di nuovo pave build
-uv run pave images fetch               # immagini e crediti
+uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
 uv run pave shots [--file] [--compare] # home ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
@@ -268,7 +271,7 @@ Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` 
 
 ## Wave 2 (in corso)
 
-Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (fatto: player, camera e scrollytelling; CP2 sul 10 agosto 1792), `feat/immagini` (8–10 per episodio, zoom profondo), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
+Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (fatto: player, camera e scrollytelling; CP2 sul 10 agosto 1792), `feat/immagini` (fatto: 127 immagini, una figura nel testo per episodio, zoom profondo con OpenSeadragon), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
 
 ## Idee ancora aperte
 
