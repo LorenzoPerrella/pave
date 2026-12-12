@@ -30,11 +30,11 @@ from typing import Any, NotRequired, TypedDict, TypeVar
 
 import requests
 import shapely
-from shapely.geometry import Polygon, shape
+from shapely.geometry import LineString, Polygon, shape
 from shapely.ops import linemerge, unary_union
 
 from pave.geo.gpkg import read_gpkg
-from pave.geo.proj import BERLIN, CITIES, PARIS, VIENNA, Proj
+from pave.geo.proj import BERLIN, CITIES, MILANO, PARIS, VIENNA, Proj
 from pave.geo.svg import svg_path
 from pave.geo.types import BBox, Feature, Geom, Named, Props
 from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, UA
@@ -80,6 +80,10 @@ ATTR = {
     "vienna": "isolati ricavati da © OpenStreetMap contributors (ODbL); spalti e bastioni ricostruiti dal Ring, "
     "Linienwall lungo il Gürtel: tracciati indicativi",
 }
+ATTR["milano"] = (
+    "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie aperte dopo il 1848; mura spagnole "
+    "ricostruite dai viali dei Bastioni, Naviglio interno dalle vie che lo ricalcano: tracciati indicativi"
+)
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
 
 # fmt: off
@@ -481,8 +485,108 @@ def era_vienna() -> Era:
     }
 
 
+# Milano 1848 ---------------------------------------------------------------
+# viali sul tracciato delle mura spagnole, dal lato della città dove ce ne sono due
+MI_WALLS = (
+    r"^(Viale Luigi Majno|Viale Bianca Maria|Viale Regina Margherita|Viale Monte Nero|Viale Emilio Caldara|"
+    r"Viale Angelo Filippetti|Viale Beatrice d'Este|Viale Gian Galeazzo|Viale Gabriele d'Annunzio|Viale Papiniano|"
+    r"Viale di Porta Vercellina|Viale Elvezia|Viale Montello|Bastioni di Porta Volta|Viale Francesco Crispi|"
+    r"Bastioni di Porta Nuova|Viale Monte Santo|Bastioni di Porta Venezia)$"
+)
+# da viale Elvezia all'Arco della Pace (porta Sempione) e a porta Vercellina nessuna via ricalca le mura: spezzata
+MI_NW = ((9.17700, 45.47680), (9.17243, 45.47569), (9.16655, 45.46770))
+# Naviglio interno (coperto nel 1929–30) e Naviglio di San Gerolamo lungo via Carducci (coperto nel 1892)
+MI_NAV = (
+    r"^(Via San Marco|Via Fatebenefratelli|Via Senato|Via San Damiano|Via Visconti di Modrone|Via Francesco Sforza|"
+    r"Via Santa Sofia|Via Molino delle Armi|Via Edmondo De Amicis|Via Giosuè Carducci|Via Conca del Naviglio)$"
+)
+# vie aperte dopo il 1848 nella città dentro le mura
+MI_EXCL = [
+    r"^Via Dante$",  # 1886–90
+    r"^Galleria Vittorio Emanuele II$",  # 1865–67, con le vie intorno
+    r"^Via Ugo Foscolo$",
+    r"^Via Silvio Pellico$",
+    r"^Via Mengoni$",
+    r"^Piazza della Scala$",  # 1858
+    r"^Via Cordusio$",  # 1889
+    r"^Piazza Cordusio$",
+    r"^Foro Buonaparte$",  # quartiere del Castello, anni 1880
+    r"^Via Luca Beltrami$",
+    r"^Largo Cairoli$",
+    r"^Corso Giacomo Matteotti$",  # 1926–34
+    r"^Corso Europa$",  # anni 1950
+    r"^Piazza Armando Diaz$",  # anni 1930
+    r"^Via Agostino Albricci$",
+    r"^Via Paolo da Cannobio$",
+]
+# strade fuori dalle mura, verso le porte (i corsi di oggi ricalcano le strade postali)
+MI_ROADS = (
+    r"^(Corso Buenos Aires|Corso Sempione|Corso Vercelli|Corso San Gottardo|Corso Lodi|Corso Ventidue Marzo|Corso Como|"
+    r"Via Melchiorre Gioia|Alzaia Naviglio Grande|Ripa di Porta Ticinese|Alzaia Naviglio Pavese|Viale Monza)$"
+)
+# il Castello Sforzesco (contorno OSM semplificato): nel parco Sempione, che si toglie come piazza d'armi
+MI_CASTELLO = (
+    (9.17778, 45.47035),
+    (9.17938, 45.46918),
+    (9.17935, 45.46909),
+    (9.17947, 45.46903),
+    (9.17958, 45.46908),
+    (9.17956, 45.46918),
+    (9.18111, 45.47019),
+    (9.18125, 45.47017),
+    (9.18134, 45.47025),
+    (9.18126, 45.47034),
+    (9.18112, 45.47033),
+    (9.17980, 45.47134),
+    (9.18002, 45.47148),
+    (9.17993, 45.47155),
+    (9.17973, 45.47143),
+    (9.17960, 45.47153),
+)
+MI_GREEN = r"^(Giardini pubblici Indro Montanelli|Giardino della Guastalla)$"
+
+
+def era_milano() -> Era:
+    box = (9.140, 45.440, 9.235, 45.490)
+    st, names, br = osm_streets("milano", MILANO, box, excl=MI_EXCL)
+    rx = re.compile(MI_WALLS)
+    nw = MILANO.geom(LineString(MI_NW))
+    rl = unary_union([g for n, g in names if rx.match(n)] + [nw]).buffer(160, quad_segs=4)
+    ring = Polygon(largest(rl).exterior).buffer(-160, quad_segs=4)
+    inner = largest(ring)
+    print(f"  Milano: città dentro le mura {inner.area / 1e6:.2f} km²")
+    nav = re.compile(MI_NAV)
+    canals = [g.buffer(6) for n, g in names if nav.match(n)]
+    for p, g in osm_iter("waterways", "milano"):
+        name = p["name"] or ""
+        if name in ("Naviglio Grande", "Naviglio Pavese", "Naviglio Martesana", "Darsena"):
+            canals.append(MILANO.geom(g).buffer(9))
+    water = unary_union(
+        [
+            osm_water("milano", MILANO, box, lambda p: (p["name"] or "") in ("Darsena", "Conca di Viarenna"), 500),
+            *canals,
+        ]
+    )
+    # il Castello e la piazza d'armi (oggi parco Sempione): nel 1848 spianata militare, senza isolati
+    armi = osm_green("milano", MILANO, box, lambda p, g: p["name"] == "Parco Sempione")
+    green = osm_green("milano", MILANO, box, lambda p, g: re.match(MI_GREEN, p["name"] or ""))
+    castello = MILANO.geom(Polygon(MI_CASTELLO))
+    blocks = inner.difference(st).difference(water).difference(armi.buffer(10)).difference(green)
+    rr = re.compile(MI_ROADS)
+    roads = unary_union([g.buffer(7) for n, g in names if rr.match(n)]).difference(inner.buffer(20))
+    return {
+        "blocks": [*parts(blocks), castello],
+        "water": water,
+        "green": green,
+        "roads": roads,
+        "streets": names,
+        "bridges": br.intersection(water.buffer(15)),
+        "wallf": inner.exterior.buffer(6),
+    }
+
+
 def era(e: str, year: int) -> Era:
-    """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna) per l'anno dato, dalla cache se già calcolati."""
+    """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano) per l'anno dato, dalla cache."""
     if e == "1791":
         return cached("era1791", era_1791)
     if e == "1830":
@@ -499,6 +603,8 @@ def era(e: str, year: int) -> Era:
         return cached("berlin1848", era_berlin)
     if e == "vienna":
         return cached("vienna1848", era_vienna)
+    if e == "milano":
+        return cached("milano1848", era_milano)
     raise ValueError(e)
 
 

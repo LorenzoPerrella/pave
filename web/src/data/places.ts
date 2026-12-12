@@ -117,6 +117,24 @@ export const PLACES = {
  wwieden:[16.36700,48.19300,'Wieden','e'],
  wlandstrasse:[16.39200,48.20150,'Landstraße','e'],
  wleopoldstadt:[16.38000,48.21900,'Leopoldstadt','w'],
+ /* Milano */
+ miduomo:[9.19161,45.46417,'Duomo','s'],
+ micastello:[9.17950,45.47035,'Castello','w'],
+ migoverno:[9.20207,45.46759,'Palazzo del Governo','n'],   // borgo Monforte (corso Monforte 31, oggi prefettura)
+ mibroletto:[9.18486,45.46667,'Broletto (municipio)','w'],  // palazzo Carmagnola, via Rovello: sede del municipio fino al 1861
+ mitaverna:[9.19350,45.46873,'Casa Taverna','n'],           // contrada dei Bigli: posizione indicativa a metà della via
+ migenio:[9.18991,45.46888,'Genio militare','n'],          // via Monte di Pietà, demolito nel 1868 per la Ca' de Sass
+ micomando:[9.18728,45.47085,'Comando militare','n'],       // palazzo Cusani, via Brera
+ misanbabila:[9.19838,45.46697,'San Babila','s'],
+ mimartinitt:[9.20330,45.46275,'Martinitt','n'],            // orfanotrofio nell'ex convento di San Pietro in Gessate (1772–1932)
+ misanpietro:[9.20151,45.46310,'San Pietro in Gessate','n'],
+ miptosa:[9.20715,45.46226,'Porta Tosa','e'],               // poi Porta Vittoria; oggi piazza Cinque Giornate
+ miporientale:[9.20502,45.47439,'Porta Orientale','e'],     // caselli del 1827–33, oggi Porta Venezia
+ mipnuova:[9.19269,45.47986,'Porta Nuova','n'],
+ mipcomasina:[9.18697,45.48076,'Porta Comasina','n'],       // arco del 1826–28, oggi Porta Garibaldi
+ miptenaglia:[9.18091,45.47760,'Porta Tenaglia','w'],
+ mipticinese:[9.18021,45.45249,'Porta Ticinese','s'],
+ mipromana:[9.20206,45.45224,'Porta Romana','s'],
 } satisfies Record<string, Place>;
 
 /* Anni in cui il luogo esisteva (o portava quel nome), per il controllo degli anacronismi di pave check.
@@ -153,4 +171,8 @@ export const SPAN: Partial<Record<keyof typeof PLACES, readonly [since: number, 
  grandcerf:[1825,2100],
  bfriedhof:[1848,2100],
  wnordbahn:[1838,2100],
+ migenio:[1700,1868],      // palazzo del Genio militare, demolito per la Ca' de Sass
+ mimartinitt:[1772,1932],  // i Martinitt a San Pietro in Gessate
+ miporientale:[1827,2100],
+ mipcomasina:[1826,2100],
 };

@@ -1,6 +1,6 @@
 # Pavé, atlante delle insurrezioni urbane
 
-Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino e Vienna nel 1848, poi Milano). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro forse su GitHub Pages. È nato come artifact di claude.ai (https://claude.ai/artifact/DoZvPPmY9r2brvwFf5RwxE), fermo alla versione della wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano.
+Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro forse su GitHub Pages. È nato come artifact di claude.ai (https://claude.ai/artifact/DoZvPPmY9r2brvwFf5RwxE), fermo alla versione della wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano.
 
 ## Le domande di partenza
 
@@ -33,6 +33,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 | `e1848f`  | febbraio 1848                                    | `m1848f`                                                   |
 | `e1848g`  | giugno 1848, 13 giugno 1849                      | `m1848g`, `d1848` (dettaglio: Faubourg Saint-Antoine)      |
 | `e1848x`  | Berlino e Vienna 1848                            | `mberlin`, `mwien`                                         |
+| `e1848m`  | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)     |
 | `e1851`   | colpo di Stato, Haussmann                        | `m1851`                                                    |
 | `e1871`   | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                         |
 | `e1934`   | 6 febbraio                                       | `m1934`                                                    |
@@ -45,7 +46,8 @@ Precisazioni storiche già inserite in riquadri `.call`:
 
 - il 10 agosto 1792 non porta al potere i giacobini come partito: all'inizio la Convenzione è guidata dai girondini, la Montagna arriva il 2 giugno 1793;
 - il maximum: quello sul grano è del 4 maggio 1793, il maximum generale del 29 settembre 1793, dopo la giornata del 4–5 settembre; non c'entra il 2 giugno;
-- la lezione comparata di Berlino e Vienna: decide l'esercito.
+- la lezione comparata di Berlino e Vienna: decide l'esercito;
+- Milano, Berlino, Vienna: Radetzky lascia la città per salvare l'esercito e ad agosto, dopo Custoza, rientra.
 
 ## Struttura
 
@@ -123,7 +125,8 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
   - `1830`: ALPAGE, catasto Vasserot 1810–36;
   - `osm`: isolati ricavati togliendo le vie OSM, senza le vie aperte dopo `year`;
   - `region`: Parigi 1791, Senna, boschi e Versailles da OSM;
-  - `berlin` e `vienna`.
+  - `berlin` e `vienna`;
+  - `milano`: isolati OSM senza le vie aperte dopo il 1848 (`MI_EXCL`), mura spagnole ricostruite dai viali dei Bastioni, cerchia del Naviglio dalle vie che la ricalcano (tracciati indicativi). Proiezione con centro sul Duomo; le tavole scelgono la città con `city` in `geo/maps.json`.
 - Mura: Fermiers généraux fino al 1860, cinta di Thiers dal 1844.
 
 **Simboli.** Il fondo si ingrandisce con la viewBox. I simboli invece si ridisegnano a ogni livello di zoom, con dimensione costante sullo schermo: `k = PXK/scala`, con `PXK = 0.72`.
@@ -244,8 +247,8 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 ```sh
 uv sync                                # Python: venv .venv e dipendenze
 npm install                            # Node (LTS, ≥ 24): Vite, TypeScript, Biome, Vitest
-uv run pave fetch-geo                  # ALPAGE + estratti OSM BBBike in geo/raw/
-uv run pave osm paris                  # e berlin, vienna
+uv run pave fetch-geo                  # ALPAGE + estratti OSM BBBike + Overpass (Milano) in geo/raw/
+uv run pave osm paris                  # e berlin, vienna, milano (Milano: estratto Overpass, BBBike non ce l'ha)
 uv run pave build [ID ...]             # fondi in web/public/data/base/; --debug scarica il Plan IGN in web/debug/
 uv run pave route --all                # web/src/data/routes.gen.json
 uv run pave plans fetch                # scansioni delle piante d'epoca in geo/raw/plans/
@@ -271,12 +274,12 @@ Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` 
 
 ## Wave 2 (in corso)
 
-Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (fatto: player, camera e scrollytelling; CP2 sul 10 agosto 1792), `feat/immagini` (fatto: 127 immagini, una figura nel testo per episodio, zoom profondo con OpenSeadragon), `feat/milano-1848`. A fine wave la cartella `paris` diventa `pave`.
+Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (fatto: player, camera e scrollytelling; CP2 sul 10 agosto 1792), `feat/immagini` (fatto: 127 immagini, una figura nel testo per episodio, zoom profondo con OpenSeadragon), `feat/milano-1848` (fatto: fondo `milano`, tavole `mmilano` e `dmilano`, 11 immagini). A fine wave la cartella `paris` diventa `pave`.
 
 ## Idee ancora aperte
 
 - Tavole regionali per il 1870–71 (assedio prussiano, forti) e per il 1944 (avanzata della 2ª DB da Rambouillet).
 - Fondi più fedeli per il 1871: oggi sono isolati OSM con le vie posteriori tolte, non una pianta del 1871 (la pianta di Logerot, commutabile, aiuta a vedere le differenze).
-- Piante d'epoca per Berlino e Vienna (per esempio le piante di Berlino e Vienna degli anni 1840 su Commons).
+- Piante d'epoca per Berlino, Vienna e Milano (per Milano la pianta Artaria del 1833, già in galleria con lo zoom profondo, o quella di Brenna del 1860).
 - Scelta di una licenza per testi e codice.
 - Pubblicazione su GitHub Pages (`dist/` va già bene così com'è).

@@ -1,0 +1,55 @@
+/* Milano, Cinque giornate (18–22 marzo 1848). */
+import type { MapDef } from '../../atlas/types';
+
+export const maps = {
+mmilano:{lm:['miduomo','micastello','migoverno','mibroletto','mitaverna','migenio','micomando','misanbabila','miptosa','miporientale','mipnuova','mipcomasina','miptenaglia','mipticinese','mipromana'],
+ anc:{mibroletto:'w',micomando:'e',migenio:'n',mitaverna:'w'},
+ names:{ins:'Insorti milanesi',gov:'Esercito austriaco (Radetzky)'},
+ scrolly:1,
+ phases:[
+  {id:'18 marzo',t:'18 marzo, pomeriggio',v:[9.18300,45.46000,9.21000,45.47400]},
+  {id:'18 marzo, sera',v:[9.17200,45.46000,9.20200,45.47500]},
+  {id:'19 marzo',t:'19 marzo: le barricate'},
+  {id:'20 marzo'},
+  {id:'21 marzo',v:[9.17600,45.46200,9.20200,45.47600]},
+  {id:'22 marzo',v:[9.18600,45.45600,9.21600,45.47000]},
+  {id:'22–23 marzo',t:'22–23 marzo, notte'},
+ ],
+ it:[
+ {t:'q',s:'neu',np:[9.16600,45.45250],n:1,x:`La Milano del 1848: la città dentro le mura spagnole, i bastioni (linea continua), con le porte; dentro, la cerchia del Naviglio (in azzurro), coperta nel 1929–30. Gli isolati sono ricavati dalla città di oggi togliendo le vie aperte dopo il 1848 (via Dante, piazza Cordusio, il Foro Buonaparte); piazza del Duomo appare però con la forma di oggi, più grande di quella del 1848, e mura e Naviglio sono tracciati indicativi.`},
+ {t:'a',s:'ins',p:[[9.19771,45.46637],[9.19811,45.46680],[9.20000,45.46705],[9.20170,45.46728]],u:'fol',n:2,ph:'18 marzo',x:`18 marzo. Il 17 è arrivata la notizia della caduta di Metternich. Verso l'una del pomeriggio una folla di migliaia di persone (circa 10.000 secondo alcune fonti), quasi tutte disarmate, parte da San Babila e risale il borgo Monforte fino al palazzo del Governo; con la folla arriva la deputazione del municipio, guidata dal podestà Gabrio Casati.`},
+ {t:'x',s:'ins',at:'migoverno',n:3,ph:'18 marzo',x:`La guardia spara, poi viene sopraffatta e la folla invade il palazzo. Il vicepresidente del governo, il conte O'Donell, firma sotto costrizione i decreti che sciolgono la polizia e affidano al municipio una Guardia civica.`},
+ {t:'p',s:'ins',at:'mitaverna',n:4,np:[9.19350,45.46680],ph:'18 marzo',x:`Il municipio vuole portare O'Donell, come ostaggio, al Broletto, ma nella via del Monte una pattuglia spara sul corteo. Si ripara in casa Vidiserti, al Monte Napoleone, e poi nella vicina casa del conte Carlo Taverna, in contrada dei Bigli: lì restano il municipio, poi il Governo provvisorio, per tutta la lotta.`},
+ {t:'p',s:'gov',at:'micomando',ph:'18 marzo',to:'21 marzo'},
+ {t:'z',s:'gov',e:[9.17950,45.47035,330,300,0],n:5,ph:'18 marzo',x:`Radetzky, sorpreso per strada dal tumulto, ripara nel Castello. Ha in città tra 12.000 e 14.000 uomini secondo le fonti, sparsi in una cinquantina di posti: il Castello, una dozzina di caserme, le undici porte, il Broletto, il Palazzo Reale, il Duomo, il palazzo del Governo. Il piano è tenere Castello, bastioni e porte, e spazzare le vie con le colonne.`},
+ {t:'x',s:'gov',at:'mibroletto',n:6,ph:'18 marzo, sera',x:`La sera Radetzky, che non riconosce i decreti firmati sotto costrizione e crede O'Donell prigioniero al Broletto, fa attaccare la sede del municipio. I difensori hanno una cinquantina di fucili e resistono circa due ore; poi il palazzo cade e molti vengono portati prigionieri in Castello.`},
+ {t:'b',s:'ins',p:[[9.19272,45.45807,-38],[9.19778,45.45491,-47],[9.20271,45.47219,35],[9.19955,45.46906,31],[9.18095,45.45768,5],[9.18488,45.46116,46],[9.17615,45.46594,79],[9.19484,45.47205,52],[9.18420,45.47590,44],[9.18765,45.47178,-8],[9.18892,45.46644,32],[9.18185,45.46575,84],[9.19198,45.47710,7],[9.18765,45.45799,6],[9.20000,45.46226,89]],n:7,ph:'19 marzo',x:`19 marzo: la città si chiude dietro le barricate, tra 1.600 e 1.700 secondo le fonti, fatte con il selciato, carrozze, mobili, botti. I fucili sono pochi: dai tetti e dalle finestre piovono tegole e sassi. Le colonne austriache non riescono più a muoversi nelle vie strette, e i ragazzi dei Martinitt fanno da staffette tra una barricata e l'altra.`},
+ {t:'p',s:'gov',at:'miduomo',n:8,ph:'19 marzo',to:'19 marzo',x:`Dal tetto del Duomo i cacciatori tirolesi tengono sotto tiro la piazza e le vie intorno.`},
+ {t:'a',s:'gov',p:[[9.18950,45.46400],[9.18777,45.46415],[9.18658,45.46490],[9.18605,45.46667],[9.18536,45.46892],[9.18306,45.46860],[9.18050,45.46930]],u:'inf',n:9,ph:'20 marzo',x:`20 marzo: Radetzky richiama nel Castello e sui bastioni i reparti del centro; il Duomo e la Polizia vengono abbandonati. Luigi Torelli e Scipione Bagaggia salgono sulla guglia maggiore del Duomo e vi legano il tricolore, sotto la Madonnina.`},
+ {t:'q',s:'ins',np:[9.19560,45.46800],n:10,ph:'20 marzo',x:`Il quartier generale dei combattenti è in casa Vidiserti, che dà sia sul Monte Napoleone sia sulla via dei Bigli. Il 20 nasce il Consiglio di guerra: Carlo Cattaneo, Enrico Cernuschi, Giorgio Clerici, Giulio Terzaghi. Radetzky offre, attraverso i consoli stranieri, una sospensione delle ostilità; viene respinta, perché darebbe tempo ai rinforzi. Palloni con i proclami volano oltre le mura a chiamare la campagna.`},
+ {t:'x',s:'ins',at:'migenio',n:11,np:[9.19161,45.46989],ph:'21 marzo',x:`21 marzo: assalto al palazzo del Genio militare, in via Monte di Pietà. Il calzolaio Pasquale Sottocorno, che cammina con le grucce, porta il fuoco fino al portone; il palazzo viene preso, ma Augusto Anfossi, il capo dei combattenti, è ucciso. Nella notte gli austriaci lasciano anche il Comando militare di palazzo Cusani.`},
+ {t:'a',s:'ins',p:[[9.19912,45.46226],[9.20215,45.46237],[9.20437,45.46235],[9.20640,45.46230]],u:'fol',n:12,ph:'22 marzo',x:`22 marzo: l'attacco si sposta sulle porte, per aprire la città alle bande armate che arrivano dalla campagna. A Porta Tosa, difesa da sei cannoni, gli insorti avanzano lungo il corso dietro barricate mobili; nel pomeriggio, al terzo assalto, Luciano Manara prende e incendia la porta, che da allora si chiamerà Porta Vittoria (vedi la tavola di dettaglio).`},
+ {t:'x',s:'ins',at:'miptosa',ph:'22 marzo'},
+ {t:'a',s:'gov',p:[[9.20577,45.46767],[9.20616,45.46427],[9.20633,45.46328],[9.20660,45.46225],[9.20954,45.46225],[9.22000,45.46216]],u:'art',n:13,ph:'22–23 marzo',x:`Notte tra il 22 e il 23: dopo le 21 Radetzky lascia la città con le truppe e i carri, uscendo da Porta Nuova, Porta Orientale e Porta Tosa. Porta Tosa, che apre la strada più diretta per Lodi, viene ripresa a cannonate e tenuta finché non è passato il grosso. Gli austriaci ripiegano verso il Quadrilatero; il 23 il Piemonte dichiara guerra all'Austria. Tra i milanesi i morti sono circa 400–425, i feriti circa 600; le perdite austriache, alcune centinaia tra morti, feriti e prigionieri, hanno cifre molto diverse secondo le fonti.`},
+ {t:'a',s:'gov',p:[[9.20087,45.47599],[9.20433,45.47442],[9.20569,45.47509],[9.20826,45.47762]],u:'inf',ph:'22–23 marzo'},
+ {t:'a',s:'gov',p:[[9.17963,45.47255],[9.18091,45.47760],[9.18697,45.48076],[9.18971,45.48007],[9.19051,45.48071],[9.19144,45.48140]],u:'inf',ph:'22–23 marzo'},
+ ]},
+
+dmilano:{lm:['miptosa','mimartinitt','misanpietro'],anc:{miptosa:'ne'},
+ names:{ins:'Insorti milanesi',gov:'Esercito austriaco'},
+ phases:[
+  {id:'mattina',t:'22 marzo, mattina'},
+  {id:'pomeriggio',t:'22 marzo, pomeriggio'},
+  {id:'notte',t:'22–23 marzo, notte'},
+ ],
+ it:[
+ {t:'k',s:'gov',p:[[9.20640,45.46262],[9.20660,45.46190],[9.20690,45.46300]],n:1,ph:'mattina',to:'mattina',x:`Porta Tosa, una delle undici porte nelle mura spagnole, apre la strada più diretta verso Lodi. La difendono la fanteria e sei cannoni sul bastione, che tirano lungo il corso.`},
+ {t:'b',s:'ins',p:[[9.20020,45.46229,89],[9.20120,45.46233,89],[9.20210,45.46233,89],[9.20290,45.46234,89]],n:2,ph:'mattina',x:`Il corso di Porta Tosa è troppo largo per una barricata da una parte all'altra. Gli insorti usano barricate mobili: grandi fascine larghe due o tre metri e spesse più di un metro, che si fanno rotolare e si spingono avanti. Torelli attribuisce l'idea a un pittore; la stessa tecnica si usa a Porta Ticinese.`},
+ {t:'p',s:'ins',at:'mimartinitt',n:3,ph:'mattina',x:`Le barricate mobili arrivano fino al portone della legnaia dei Martinitt, l'orfanotrofio nell'ex convento di San Pietro in Gessate: è l'ultimo grande edificio prima del bastione, oltre ci sono solo orti. Dal bastione gli austriaci lo prendono a mitraglia, ma è ferraglia, e non spezza nemmeno le inferriate delle finestre (Torelli).`},
+ {t:'a',s:'ins',p:[[9.20290,45.46234],[9.20437,45.46235],[9.20550,45.46232],[9.20650,45.46228]],u:'fol',n:4,ph:'pomeriggio',x:`Nel pomeriggio, al terzo assalto, la colonna guidata da Luciano Manara prende la porta e le dà fuoco. Da allora si chiamerà Porta Vittoria.`},
+ {t:'x',s:'ins',at:'miptosa',ph:'pomeriggio',to:'pomeriggio'},
+ {t:'a',s:'gov',p:[[9.20577,45.46767],[9.20591,45.46596],[9.20616,45.46427],[9.20633,45.46328],[9.20660,45.46225],[9.20954,45.46225],[9.21500,45.46222]],u:'art',n:5,ph:'notte',x:`Dopo le 21 gli austriaci tornano con i cannoni, riprendono la porta e la tengono mentre il grosso delle truppe esce sulla strada di Lodi, tirando lungo il corso sulle barricate mobili. Dalle ultime barricate, presso i Martinitt, si risponde al fuoco, ma da troppo lontano.`},
+ {t:'k',s:'gov',p:[[9.20680,45.46250],[9.20690,45.46200]],ph:'notte'},
+ {t:'f',p:[[9.20580,45.46255]],n:6,ph:'notte',x:`Una delle ultime case del corso, vicino alla porta, brucia: l'incendio illumina il bastione e la porta mentre passano le truppe e le campane della città suonano a stormo (Torelli).`},
+ ]},
+} satisfies Record<string, MapDef>;

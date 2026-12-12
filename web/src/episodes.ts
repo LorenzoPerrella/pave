@@ -152,6 +152,15 @@ export const EPISODES: Episode[] = [
     group: 'citta',
     maps: ['mberlin', 'mwien'],
   },
+  {
+    id: 'e1848m',
+    file: 'milano-1848',
+    nav: 'Milano 1848',
+    date: '18–22 marzo 1848',
+    title: 'Le Cinque giornate: una città senza esercito batte una guarnigione',
+    group: 'citta',
+    maps: ['mmilano', 'dmilano'],
+  },
 ];
 
 export const byId = (id: string): Episode | undefined => EPISODES.find((e) => e.id === id);
