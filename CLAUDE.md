@@ -96,7 +96,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
 dist/                      build (npm run build, ignorata da git): si apre con doppio clic
 src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
   cli.py paths.py          comandi e percorsi del repo
-  geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans
+  geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans hist
   images/                  commons search fetch deepzoom
   qa/                      shots check
 scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
@@ -104,7 +104,8 @@ tests/                     pytest (test_assets: nessun file orfano in web/public
 config/images.json         elenco delle immagini
 geo/maps.json              per ogni tavola: era del fondo, anno, pianta d'epoca (plan), bbox, etichette delle vie (sl), bastille
 geo/plans.toml             piante d'epoca: titolo, attribuzione, sorgente (scansione o WMS IGN), livelli
-geo/gcp/<pianta>.toml      punti di partenza scelti a mano; <pianta>.json: modello e punti della georeferenziazione
+geo/gcp/<pianta>.toml      punti di partenza e punti fissi scelti a mano; <pianta>.json: modello e punti della georeferenziazione
+geo/hist/<città>.toml      aree ricalcate a mano sulle piante d'epoca; <città>.geojson: fondo d'epoca (generato da pave hist)
 geo/routes.json            punti di passaggio dei percorsi
 geo/raw/                   dati grezzi (ignorata da git)
 docs/verifica/             registro della verifica: auto.md (generato da pave check), tavole.md, un file per episodio
@@ -139,8 +140,9 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
   - `1830`: ALPAGE, catasto Vasserot 1810–36;
   - `osm`: isolati ricavati togliendo le vie OSM, senza le vie aperte dopo `year`;
   - `region`: Parigi 1791, Senna, boschi e Versailles da OSM;
-  - `berlin` e `vienna`;
-  - `milano`: isolati OSM senza le vie aperte dopo il 1848 (`MI_EXCL`), mura spagnole ricostruite dai viali dei Bastioni, cerchia del Naviglio dalle vie che la ricalcano (tracciati indicativi). Proiezione con centro sul Duomo; le tavole scelgono la città con `city` in `geo/maps.json`.
+  - `berlin`: isolati ricalcati per colore dalla pianta di Selter del 1846 (`pave hist berlin`; i campi, tinti anch'essi, tengono solo le case), OSM fuori dalla pianta; acque e nomi da OSM. Mancano i canali interrati (Königsgraben, Grüner Graben) e il muro daziario.
+  - `vienna`: cinta bastionata e rivellini dal livello comunale «Stadtbefestigung» (OGD, CC BY 4.0, scaricato da `fetch-geo`), con il fronte della Burg rifatto nel 1817–24 e senza la Burgbastei saltata nel 1809; spalti dal verde della pianta di Guldenstein del 1832 (`pave hist vienna`) più le aree a mano; isolati OSM fuori dagli spalti. Il Linienwall segue il Gürtel (indicativo).
+  - `milano`: isolati OSM senza le vie aperte dopo il 1848 (`MI_EXCL`), mura spagnole dai viali dei Bastioni e, a nord-ovest, dal muro della piazza d'armi ricalcato sulla pianta della SDUK (`MI_NW`); cerchia del Naviglio dalle vie che la ricalcano, controllata sulla pianta; piazza d'armi, Foro e piazza del Duomo del 1848 dalle aree a mano di `geo/hist/milano.toml`. Proiezione con centro sul Duomo; le tavole scelgono la città con `city` in `geo/maps.json`.
   - `europa`: tavola della home; coste, laghi (scalerank ≤ 6) e fiumi (≤ 8) di Natural Earth 1:10m in `geo/raw/ne/`, senza confini politici. Proiezione centrata su 12° E, 50° N: a scala di continente allunga il nord e schiaccia il sud (circa ±20% agli estremi). Il renderer scrive i testi oltre 4000 unità con una `transform`, perché i browser limitano il corpo del testo.
 - Mura: Fermiers généraux fino al 1860, cinta di Thiers dal 1844.
 
@@ -232,9 +234,13 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 | `logerot1871` | Logerot e Smith 1871 (UWM, Commons)                      | 1870–71                           | circa 18 m   |
 | `ortho1950`   | IGN, ortofoto 1950–65 (WMS)                              | 1934, 1944, 1968                  | –            |
 | `cassini`     | Cassini, «exemplaire du roi» (IGN e Archives nationales) | 5–6 ottobre 1789                  | –            |
+| `berlin1846`  | Selter 1846, già raddrizzata (ZLB, Commons)              | Berlino 1848                      | circa 21 m   |
+| `wien1832`    | Guldenstein 1832, dal catasto (Dorotheum, Commons)       | Vienna 1848                       | circa 14 m   |
+| `milano1832`  | Clarke per la SDUK 1832 (Raremaps, Commons)              | Milano 1848 (le due tavole)       | circa 12 m   |
 
-- **Griglia comune.** I tasselli sono 512 px nella proiezione di Parigi: il tassello `(i, j)` al livello `r` (m/px) copre `x ∈ [i·512·r, (i+1)·512·r)`. Livelli da `finest` raddoppiando. Il fondo di ogni tavola (`R` nel JSON) elenca i tasselli che la toccano; il renderer sceglie il livello dai pixel dello schermo.
-- **Georeferenziazione** (`pave plans georef`): da 2–5 punti scelti a mano (`geo/gcp/<pianta>.toml`) a un polinomio per foglio (il Verniquet ha 3×2 fogli con strisce bianche in mezzo), raffinato confrontando a finestre la scansione con gli isolati di riferimento (ALPAGE 1791, Vasserot, OSM) per correlazione di fase. Le maschere in pixel tolgono tabelle e cartigli; `clip` in `plans.toml` taglia fuori la campagna oltre il muro o la cinta.
+- **Griglia comune.** I tasselli sono 512 px nella proiezione della città (`city` in `plans.toml`, come in `geo/maps.json`): il tassello `(i, j)` al livello `r` (m/px) copre `x ∈ [i·512·r, (i+1)·512·r)`. Livelli da `finest` raddoppiando. Il fondo di ogni tavola (`R` nel JSON) elenca i tasselli che la toccano; il renderer sceglie il livello dai pixel dello schermo.
+- **Georeferenziazione** (`pave plans georef`): da 2–5 punti scelti a mano (`geo/gcp/<pianta>.toml`) a un polinomio per foglio (il Verniquet ha 3×2 fogli con strisce bianche in mezzo), raffinato confrontando a finestre la scansione con gli isolati di riferimento (ALPAGE 1791, Vasserot, OSM) per correlazione di fase. Le maschere in pixel tolgono tabelle e cartigli; `clip` in `plans.toml` taglia fuori la campagna oltre il muro o la cinta. `deg` limita il grado del polinomio (Milano: 2, perché fuori dalle mura non ci sono finestre e un cubico si piega ai margini). I punti fissi (`anchors` nel `.toml`) entrano in ogni passata con peso 5 dove gli isolati di oggi non aiutano (a Milano Arena, Arco della Pace, Lazzaretto). Con `refine = false` (Berlino: la città è troppo cambiata per confrontarla con gli isolati di oggi) vale il polinomio dei soli punti a mano, e l'errore dichiarato è quello lasciandone fuori uno.
+- **Fondi d'epoca** (`pave hist <città>`): dalla pianta raddrizzata a `geo/hist/<città>.geojson` (spalti di Vienna, isolati di Berlino), più le aree a mano di `geo/hist/<città>.toml` con il motivo (`kind`: `glacis`, `aperto`, `isolato`, `acqua`); `pave build` la legge. Rigenerare dopo ogni nuova georeferenziazione della pianta.
 - Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a zoom massimo si vedono scarti di qualche decina di metri. Il fondo vettoriale resta il riferimento per i simboli.
 - `pave plans preview ID [bbox]` scrive in `shots/plans/` la pianta raddrizzata con sopra gli isolati di riferimento in rosso: è il controllo a occhio da fare dopo ogni georeferenziazione.
 
@@ -262,13 +268,14 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 ```sh
 uv sync                                # Python: venv .venv e dipendenze
 npm install                            # Node (LTS, ≥ 24): Vite, TypeScript, Biome, Vitest
-uv run pave fetch-geo                  # ALPAGE, estratti OSM BBBike, Overpass (Milano), Natural Earth in geo/raw/
+uv run pave fetch-geo                  # ALPAGE, estratti OSM BBBike, Overpass (Milano), Natural Earth, bastioni di Vienna in geo/raw/
 uv run pave osm paris                  # e berlin, vienna, milano (Milano: estratto Overpass, BBBike non ce l'ha)
 uv run pave build [ID ...]             # fondi in web/public/data/base/; --debug scarica il Plan IGN in web/debug/
 uv run pave route --all                # web/src/data/routes.gen.json
 uv run pave plans fetch                # scansioni delle piante d'epoca in geo/raw/plans/
 uv run pave plans georef ID            # geo/gcp/ID.json (pochi minuti per pianta)
 uv run pave plans tiles [ID ...]       # web/public/tiles/; poi di nuovo pave build
+uv run pave hist vienna berlin milano   # geo/hist/<città>.geojson dalle piante raddrizzate; poi pave build
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/

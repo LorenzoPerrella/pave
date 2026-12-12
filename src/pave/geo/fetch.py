@@ -8,6 +8,8 @@
   geo/raw/osm/*.osm.pbf  estratti OpenStreetMap di BBBike per Parigi, Berlino e Vienna (ODbL)
   geo/raw/osm/Milano.osm centro di Milano da Overpass (BBBike non ha Milano), solo gli oggetti che servono
   geo/raw/ne/*.geojson   Natural Earth 1:10 milioni (pubblico dominio): terre, laghi e fiumi per la tavola d'Europa
+  geo/raw/wien/stadtbefestigung.json  fortificazione di Vienna del XVI–XIX secolo (Stadt Wien, data.wien.gv.at,
+                         CC BY 4.0): bastioni, cortine, rivellini e controscarpa per la tavola del 1848
 
 Dopo: pave osm paris berlin vienna milano, poi pave build.
 Gli indirizzi degli archivi ALPAGE sono quelli della pagina «Données SIG» del sito ALPAGE:
@@ -47,6 +49,11 @@ OVERPASS = "https://overpass-api.de/api/interpreter"
 # Natural Earth in GeoJSON (repository ufficiale su GitHub): la tavola d'Europa della home
 NE_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 NE_FILES = ["ne_10m_land.geojson", "ne_10m_lakes.geojson", "ne_10m_rivers_lake_centerlines.geojson"]
+# Vienna: «Stadtbefestigung 16.-19. Jahrhundert» dal WFS dei dati aperti del Comune (CC BY 4.0), in WGS84
+WIEN_WFS = (
+    "https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0"
+    "&typeName=ogdwien:STADTBEFESTIGOGD&srsName=EPSG:4326&outputFormat=json"
+)
 # Milano: vie, ferrovie, acque, verde e luoghi con nome nel riquadro del centro (sud, ovest, nord, est)
 MILANO_QUERY = """[out:xml][timeout:300][bbox:45.430,9.130,45.505,9.250];
 (
@@ -118,6 +125,7 @@ def main(argv: list[str] | None = None) -> None:
     extract()
     for f in NE_FILES:
         get(NE_BASE + f, RAW / "ne" / f)
+    get(WIEN_WFS, RAW / "wien" / "stadtbefestigung.json")
     if not a.no_osm:
         for city, f in OSM_PBF.items():
             get(f"https://download.bbbike.org/osm/bbbike/{city}/{city}.osm.pbf", RAW / "osm" / f)

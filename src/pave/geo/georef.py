@@ -1,8 +1,9 @@
 """Georeferenziazione delle piante d'epoca scansionate.
 
-Il modello va dai metri della proiezione delle tavole (pave.geo.proj.PARIS: x verso est, y verso sud)
-ai pixel della scansione: un polinomio per foglio. Le piante in più fogli (il Verniquet è riprodotto
-in 3×2 fogli, montati con strisce bianche in mezzo) hanno un polinomio per ogni foglio.
+Il modello va dai metri della proiezione della città della pianta (pave.geo.proj.CITIES, campo city di
+geo/plans.toml: x verso est, y verso sud) ai pixel della scansione: un polinomio per foglio. Le piante in
+più fogli (il Verniquet è riprodotto in 3×2 fogli, montati con strisce bianche in mezzo) hanno un polinomio
+per ogni foglio.
 
 1. Punti di partenza scelti a mano in geo/gcp/<pianta>.toml: bastano 2–5 luoghi riconoscibili.
 2. Allineamento globale: la scansione, raddrizzata col modello di partenza, si confronta a bassa
@@ -31,7 +32,7 @@ import numpy.typing as npt
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-from pave.geo.proj import PARIS
+from pave.geo.proj import PARIS, Proj
 from pave.geo.types import Geom
 
 F64 = npt.NDArray[np.float64]
@@ -80,8 +81,8 @@ class Poly:
         return Poly(int(d["deg"]), (n[0], n[1], n[2]), np.array(d["u"], np.float64), np.array(d["v"], np.float64))
 
 
-def fit_poly(xy: F64, uv: F64, deg: int) -> Poly:
-    """Minimi quadrati; il grado scende se i punti non bastano."""
+def fit_poly(xy: F64, uv: F64, deg: int, w: F64 | None = None) -> Poly:
+    """Minimi quadrati, pesati con w se c'è; il grado scende se i punti non bastano."""
     need = {1: 3, 2: 8, 3: 14}
     while deg > 1 and len(xy) < need[deg]:
         deg -= 1
@@ -90,8 +91,9 @@ def fit_poly(xy: F64, uv: F64, deg: int) -> Poly:
     cx, cy = (float(c) for c in xy.mean(axis=0))
     s = max(float(xy.std(axis=0).max()), 1.0)
     m = monomials((xy[:, 0] - cx) / s, (xy[:, 1] - cy) / s, deg)
-    cu = np.linalg.lstsq(m, uv[:, 0], rcond=None)[0]
-    cv = np.linalg.lstsq(m, uv[:, 1], rcond=None)[0]
+    sw = np.ones(len(xy)) if w is None else np.sqrt(w)
+    cu = np.linalg.lstsq(m * sw[:, None], uv[:, 0] * sw, rcond=None)[0]
+    cv = np.linalg.lstsq(m * sw[:, None], uv[:, 1] * sw, rcond=None)[0]
     return Poly(deg, (cx, cy, s), cu, cv)
 
 
@@ -114,15 +116,31 @@ def residuals_m(poly: Poly, xy: F64, uv: F64) -> F64:
     return np.asarray(np.hypot(u - uv[:, 0], v - uv[:, 1]) / k, np.float64)
 
 
-def robust_fit(xy: F64, uv: F64, deg: int, floor_m: float = 6.0) -> tuple[Poly, npt.NDArray[np.bool_]]:
-    """Fit con scarto iterativo dei punti oltre max(3 × deviazione robusta, floor_m) metri."""
-    keep = np.ones(len(xy), bool)
-    poly = fit_poly(xy, uv, deg)
-    for _ in range(12):
+def loo_residuals_m(xy: F64, uv: F64, deg: int) -> F64:
+    """Errore di ogni punto previsto dal polinomio calcolato senza di lui (leave-one-out): misura onesta della
+    precisione quando i punti sono pochi e il polinomio potrebbe adattarsi troppo."""
+    out = np.zeros(len(xy))
+    for i in range(len(xy)):
+        keep = np.arange(len(xy)) != i
         poly = fit_poly(xy[keep], uv[keep], deg)
+        out[i] = residuals_m(poly, xy[i : i + 1], uv[i : i + 1])[0]
+    return out
+
+
+def robust_fit(
+    xy: F64, uv: F64, deg: int, floor_m: float = 6.0, w: F64 | None = None, fixed: npt.NDArray[np.bool_] | None = None
+) -> tuple[Poly, npt.NDArray[np.bool_]]:
+    """Fit con scarto iterativo dei punti oltre max(3 × deviazione robusta, floor_m) metri; i punti fixed (con
+    peso w) restano sempre."""
+    keep = np.ones(len(xy), bool)
+    ww = np.ones(len(xy)) if w is None else w
+    fx = np.zeros(len(xy), bool) if fixed is None else fixed
+    poly = fit_poly(xy, uv, deg, ww)
+    for _ in range(12):
+        poly = fit_poly(xy[keep], uv[keep], deg, ww[keep])
         r = residuals_m(poly, xy, uv)
-        lim = max(3 * 1.4826 * float(np.median(r[keep])), floor_m)
-        new = r <= lim
+        lim = max(3 * 1.4826 * float(np.median(r[keep & ~fx] if (keep & ~fx).any() else r[keep])), floor_m)
+        new = (r <= lim) | fx
         if new.sum() < 3 or (new == keep).all():
             break
         keep = new
@@ -369,6 +387,11 @@ class Match:
     u: float
     v: float
     sharp: float
+    fixed: bool = False
+
+
+ANCHOR_W = 5.0
+"""Peso di un punto fisso (anchors in geo/gcp/<pianta>.toml) rispetto a una finestra."""
 
 
 def window_matches(
@@ -413,6 +436,8 @@ def refit(model: Model, matches: list[Match], deg: int, floor_m: float) -> tuple
     """Ricalcola il polinomio di ogni foglio dai punti che vi cadono; restituisce i punti tenuti e i residui."""
     xy = np.array([[m.x, m.y] for m in matches], np.float64)
     uv = np.array([[m.u, m.v] for m in matches], np.float64)
+    fixed = np.array([m.fixed for m in matches], bool)
+    w = np.where(fixed, ANCHOR_W, 1.0)
     which = model.sheet_of(uv[:, 0], uv[:, 1])
     sheets: list[Sheet] = []
     kept: list[Match] = []
@@ -423,7 +448,7 @@ def refit(model: Model, matches: list[Match], deg: int, floor_m: float) -> tuple
             print(f"  foglio {i}: {len(sel)} punti, tengo il modello precedente")
             sheets.append(sh)
             continue
-        poly, keep = robust_fit(xy[sel], uv[sel], deg, floor_m)
+        poly, keep = robust_fit(xy[sel], uv[sel], deg, floor_m, w[sel], fixed[sel])
         r = residuals_m(poly, xy[sel][keep], uv[sel][keep])
         print(
             f"  foglio {i}: {keep.sum()}/{len(sel)} punti, grado {poly.deg}, "
@@ -487,21 +512,25 @@ class PlanCfg:
     def kind(self) -> str:
         return str(self.raw.get("kind", "scan"))
 
+    @property
+    def city(self) -> str:
+        return str(self.raw.get("city", "paris"))
+
 
 def load_plans(path: Path) -> dict[str, PlanCfg]:
     d = tomllib.loads(path.read_text())
     return {k: PlanCfg(k, v) for k, v in d.items() if isinstance(v, dict)}
 
 
-def load_gcp(path: Path) -> tuple[F64, F64, list[str], list[Rect], list[list[tuple[float, float]]]]:
-    """Punti di partenza (metri, pixel, nomi), fogli e maschere da geo/gcp/<pianta>.toml."""
+def load_gcp(path: Path, proj: Proj = PARIS) -> tuple[F64, F64, list[str], list[Rect], list[list[tuple[float, float]]]]:
+    """Punti di partenza (metri nella proiezione proj, pixel, nomi), fogli e maschere da geo/gcp/<pianta>.toml."""
     d = tomllib.loads(path.read_text())
     names: list[str] = []
     xy: list[tuple[float, float]] = []
     uv: list[tuple[float, float]] = []
     for name, u, v, lon, lat in d["points"]:
         names.append(str(name))
-        xy.append(PARIS.fwd(float(lon), float(lat)))
+        xy.append(proj.fwd(float(lon), float(lat)))
         uv.append((float(u), float(v)))
     sheets = [tuple(float(c) for c in r) for r in d.get("sheets", [])]
     masks = [[(float(p[0]), float(p[1])) for p in poly] for poly in d.get("masks", [])]
@@ -512,6 +541,17 @@ def load_gcp(path: Path) -> tuple[F64, F64, list[str], list[Rect], list[list[tup
         [(r[0], r[1], r[2], r[3]) for r in sheets],
         masks,
     )
+
+
+def load_anchors(path: Path, proj: Proj = PARIS) -> list[tuple[str, float, float, float, float]]:
+    """Punti fissi di geo/gcp/<pianta>.toml (anchors: [nome, x, y, lon, lat]), in metri e pixel: entrano in ogni
+    passata del raffinamento con peso ANCHOR_W, dove gli isolati di oggi non servono (spianate, parchi)."""
+    d = tomllib.loads(path.read_text())
+    out: list[tuple[str, float, float, float, float]] = []
+    for name, u, v, lon, lat in d.get("anchors", []):
+        x, y = proj.fwd(float(lon), float(lat))
+        out.append((str(name), x, y, float(u), float(v)))
+    return out
 
 
 def model_to_json(model: Model, matches: list[Match], residuals: list[float], extra: dict[str, Any]) -> str:

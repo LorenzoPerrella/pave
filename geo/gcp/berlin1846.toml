@@ -1,0 +1,23 @@
+# Pianta di Selter (1846), già raddrizzata su Commons: punti per la georeferenziazione, su edifici e piazze
+# che esistono ancora nello stesso posto. Il centro di Berlino è stato ricostruito dopo il 1945, quindi il
+# confronto con gli isolati di oggi falserebbe la pianta: si usa solo l'affine da questi punti (refine = false).
+# [nome, x, y in pixel della scansione, lon, lat] (lon e lat: OpenStreetMap, centro dell'edificio o della piazza)
+points = [
+  ["Brandenburger Tor", 1033, 3213, 13.37770, 52.51628],
+  ["Schauspielhaus (Konzerthaus)", 2632, 3705, 13.39194, 52.51361],
+  ["Belle-Alliance-Platz (Mehringplatz)", 2606, 6357, 13.39178, 52.49890],
+  ["Zeughaus", 3216, 2905, 13.39696, 52.51810],
+  ["St. Hedwig", 2959, 3322, 13.39485, 52.51575],
+  ["Marienkirche", 4318, 2447, 13.40718, 52.52055],
+  ["Nikolaikirche", 4396, 3129, 13.40751, 52.51682],
+  ["Leipziger Platz", 1113, 4457, 13.37841, 52.50971],
+  # ai margini: porte della cinta daziaria e il ponte dell'Oberbaum (a est la tavola arriva fin qui), meno precisi
+  ["Oberbaumbrücke (centro del ponte)", 8650, 5850, 13.44573, 52.50173],
+  ["Kottbusser Tor", 5575, 6365, 13.41790, 52.49905],
+  ["Rosenthaler Tor (Rosenthaler Platz)", 3690, 760, 13.40124, 52.52978],
+]
+# cartiglio del titolo e scala grafica, in pixel: non si mostrano
+masks = [
+  [[7150, 560], [9380, 560], [9380, 1660], [7150, 1660]],
+  [[700, 5900], [2300, 5900], [2300, 6200], [700, 6200]],
+]

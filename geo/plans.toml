@@ -1,13 +1,18 @@
 # Piante d'epoca commutabili sotto le tavole (pave plans). Una sezione per pianta.
 #   kind     scan (scansione georeferenziata, geo/gcp/<id>.toml e .json) | wms (IGN, data.geopf.fr)
+#   city     città (pave.geo.proj.CITIES, predefinita paris): i tasselli sono nella sua proiezione e la pianta
+#            serve solo le tavole della stessa città
 #   title    nome breve, nel pulsante e nella didascalia della tavola
 #   credit   attribuzione completa (didascalia e LICENSES/DATI.md)
 #   file     scansione in geo/raw/plans/ (scaricata da `pave plans fetch` da commons)
 #   ref      [era, anno] del fondo vettoriale con cui si confronta (pave.geo.build.era)
 #   area     bbox lon/lat su cui si cercano le corrispondenze
 #   finest   livello più fine dei tasselli, in metri per pixel
-#   clip     "fg" | "thiers": si mostra solo l'interno del muro dei Fermiers généraux o della cinta
-#            di Thiers, più buffer metri (fuori: cartigli, tabelle, campagna)
+#   refine   false: niente raffinamento sugli isolati di riferimento, vale il polinomio di grado deg
+#            (predefinito 1, l'affine) dai punti scelti a mano
+#            (scansioni già raddrizzate, città ricostruite dopo l'epoca della pianta)
+#   clip     "fg" | "thiers" | "area": si mostra solo l'interno del muro dei Fermiers généraux, della cinta
+#            di Thiers o del riquadro area, più buffer metri (fuori: cartigli, tabelle, campagna)
 # Le tavole che la usano si scelgono in geo/maps.json (campo plan).
 
 [verniquet]
@@ -63,3 +68,44 @@ layer = "AN-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI"
 format = "image/png"
 finest = 4
 quality = 72
+
+[berlin1846]
+kind = "scan"
+city = "berlin"
+title = "Pianta di Selter (1846)"
+credit = "J. C. Selter, Grundriss von Berlin, rilevato con l'approvazione della Reale Accademia delle Scienze (Berlino, Simon Schropp & Co., 1846), scala 1:5800; Zentral- und Landesbibliothek Berlin, raddrizzata da Alexrk2, via Wikimedia Commons; pubblico dominio"
+file = "berlin1846.jpg"
+commons = "File:Selter Grundriss von Berlin 1846 (georeferenced).jpg"
+ref = ["berlin", 1848]
+area = [13.355, 52.495, 13.455, 52.540]
+refine = false
+finest = 1
+clip = "area"
+buffer = 0
+
+[wien1832]
+kind = "scan"
+city = "vienna"
+title = "Pianta di Guldenstein (1832)"
+credit = "Anton von Guldenstein, Grundriss der Haupt- u. Residenz-Stadt Wien mit sämmtlichen Vorstädten nach der Aufnahme für das allgemeine Kataster (Vienna, 1832), litografia in 32 segmenti, scala 1:5760; esemplare del Dorotheum, via Wikimedia Commons; pubblico dominio"
+file = "wien1832.jpg"
+commons = "File:Wien Grundrissplan 1832.jpg"
+ref = ["vienna", 1848]
+area = [16.325, 48.180, 16.420, 48.232]
+finest = 1
+clip = "area"
+buffer = 0
+
+[milano1832]
+kind = "scan"
+city = "milano"
+title = "Pianta della SDUK (1832)"
+credit = "W. B. Clarke, Milan (Milano), Society for the Diffusion of Useful Knowledge (Londra, Baldwin & Cradock, 1832); esemplare di Raremaps.com, via Wikimedia Commons; pubblico dominio"
+file = "milano1832.jpg"
+commons = "File:1832 map of Milan.jpg"
+ref = ["milano", 1848]
+area = [9.155, 45.4485, 9.219, 45.4835]
+finest = 1
+deg = 2
+clip = "area"
+buffer = 0

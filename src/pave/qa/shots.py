@@ -4,6 +4,7 @@
     pave shots --file                         # stesse pagine aperte da file:// (doppio clic)
     pave shots episodi/1792.html --w 1280 --themes light
     pave shots prova.html?m=m1792 --zoom 7    # una tavola, poi zoom sull'elemento 7
+    pave shots prova.html?m=mwien --items --plan  # zoom su ogni numero, sopra la pianta; foglio items-…
     pave shots prova.html?m=d1792 --phases    # uno screenshot per fase dell'animazione
     pave shots prova.html?m=d1792 --video     # video del player in shots/video/
     pave shots --only m1792                   # solo le figure con quella tavola
@@ -27,7 +28,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 from playwright.sync_api import Browser, Page, sync_playwright
 
 from pave.paths import DIST
@@ -184,6 +185,8 @@ def shoot_figures(pg: Page, tag: str, a: argparse.Namespace, check: bool) -> lis
             if a.plan:
                 pg.wait_for_load_state("networkidle")
             f.screenshot(path=str(OUT / f"fig-{mid}-{tag}-view.png"))
+        if a.items and has_map:
+            items_sheet(pg, f, svg, mid, tag, a.plan)
         if a.phases and has_map:
             n = pg.evaluate(f"ATLAS.phases({svg}).length")
             for j in range(n if n > 1 else 0):
@@ -202,6 +205,40 @@ def shoot_figures(pg: Page, tag: str, a: argparse.Namespace, check: bool) -> lis
     if check:
         issues += pg.evaluate(OVERLAP_JS)
     return issues
+
+
+def items_sheet(pg: Page, f: Any, svg: str, mid: str, tag: str, plan: bool) -> None:
+    """Uno screenshot ingrandito per ogni numero della chiave (fig-…-iN.png) e un foglio che li mette insieme
+    (items-<tavola>-<tag>.jpg): il controllo elemento per elemento, meglio se sopra la pianta d'epoca."""
+    ns: list[int] = pg.evaluate(
+        f"[...new Set(ATLAS.state({svg}).items.map(g => g.i.n).filter(n => n != null))].sort((x, y) => x - y)"
+    )
+    shots: list[tuple[int, Path]] = []
+    for n in ns:
+        pg.evaluate(f"ATLAS.focusItem({svg}, {n})")
+        pg.wait_for_timeout(900)
+        if plan:
+            pg.wait_for_load_state("networkidle")
+        path = OUT / f"fig-{mid}-{tag}-i{n}.png"
+        f.locator("svg[data-map]").first.screenshot(path=str(path))
+        shots.append((n, path))
+    pg.evaluate(f"ATLAS.zoom({svg}, [-1e9,-1e9,1e12,1e12])")
+    if not shots:
+        return
+    cw, cols = 560, 3
+    cells = []
+    for n, path in shots:
+        with Image.open(path) as im0:
+            im = im0.convert("RGB")
+        im = im.resize((cw, round(im.height * cw / im.width)))
+        ImageDraw.Draw(im).text((6, 4), str(n), fill=(0, 0, 0))
+        cells.append(im)
+    ch = max(c.height for c in cells)
+    rows = (len(cells) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * (cw + 6), rows * (ch + 6)), "white")
+    for k, c in enumerate(cells):
+        sheet.paste(c, ((k % cols) * (cw + 6), (k // cols) * (ch + 6)))
+    sheet.save(OUT / f"items-{mid}-{tag}.jpg", quality=85)
 
 
 def pages(arg: str | None) -> list[str]:
@@ -249,6 +286,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--file", action="store_true", help="apre le pagine da file:// invece che in HTTP")
     ap.add_argument("--compare", action="store_true", help="confronto in pixel con shots/ref/")
     ap.add_argument("--plan", action="store_true", help="con la pianta d'epoca accesa (file con suffisso -plan)")
+    ap.add_argument("--items", action="store_true", help="zoom su ogni numero della chiave (-iN) e foglio items-…")
     ap.add_argument("--phases", action="store_true", help="uno screenshot per fase (file -pN)")
     ap.add_argument("--phases-at", type=float, default=0.6, help="punto della fase per --phases (0–0,999)")
     ap.add_argument("--video", action="store_true", help="registra in shots/video/ il player di ogni tavola")

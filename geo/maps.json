@@ -171,7 +171,7 @@
       ]
     },
     "mberlin": {
-      "city": "berlin", "era": "berlin", "year": 1848,
+      "city": "berlin", "era": "berlin", "year": 1848, "plan": "berlin1846",
       "bbox": [13.3720, 52.5030, 13.4420, 52.5300],
       "sl": [
         ["^Unter den Linden$", "Unter den Linden"],
@@ -180,7 +180,7 @@
       ]
     },
     "mwien": {
-      "city": "vienna", "era": "vienna", "year": 1848,
+      "city": "vienna", "era": "vienna", "year": 1848, "plan": "wien1832",
       "bbox": [16.3300, 48.1860, 16.4150, 48.2280],
       "sl": [
         ["^Mariahilfer Straße$", "Mariahilfer Straße"],
@@ -189,7 +189,7 @@
       ]
     },
     "mmilano": {
-      "city": "milano", "era": "milano", "year": 1848,
+      "city": "milano", "era": "milano", "year": 1848, "plan": "milano1832",
       "bbox": [9.1590, 45.4470, 9.2230, 45.4845],
       "sl": [
         ["^Corso Venezia$", "corso di Porta Orientale"],
@@ -201,7 +201,7 @@
       ]
     },
     "dmilano": {
-      "city": "milano", "era": "milano", "year": 1848,
+      "city": "milano", "era": "milano", "year": 1848, "plan": "milano1832",
       "bbox": [9.1975, 45.4572, 9.2165, 45.4672],
       "sl": [
         ["^Corso di Porta Vittoria$", "corso di Porta Tosa"],

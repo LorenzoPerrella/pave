@@ -2,6 +2,7 @@
 
     pave fetch-geo          scarica ALPAGE e gli estratti OSM in geo/raw/
     pave osm paris          estrae gli strati OSM (paris, berlin, vienna)
+    pave hist berlin        fondi d'epoca ricavati dalle piante georeferenziate (geo/hist/)
     pave build [ID ...]     fondi delle tavole in web/public/data/base/
     pave route ...          percorsi lungo le vie dell'epoca (--all: web/src/data/routes.gen.json)
     pave where ...          coordinate di luoghi, vie, incroci
@@ -27,6 +28,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "images search": ("pave.images.search", "cerca immagini su Commons"),
     "images fetch": ("pave.images.fetch", "scarica le immagini e scrive i crediti"),
     "plans": ("pave.geo.plans", "piante d'epoca: scarica, georeferenzia, tasselli, controllo"),
+    "hist": ("pave.geo.hist", "fondi d'epoca ricavati dalle piante (geo/hist/<città>.geojson)"),
     "fmt-maps": ("pave.geo.mapsfmt", "riformatta geo/maps.json nel formato compatto"),
     "shots": ("pave.qa.shots", "screenshot e controlli delle tavole"),
     "check": ("pave.qa.check", "controlli automatici sui dati delle tavole (docs/verifica/auto.md)"),
