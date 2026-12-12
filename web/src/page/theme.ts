@@ -1,6 +1,6 @@
 /* Tema: automatico (prefers-color-scheme), chiaro o scuro. La scelta resta in localStorage;
    uno script in <head> la applica prima del disegno, per evitare il lampo del tema sbagliato. */
-export const THEME_KEY = 'pave-theme';
+const THEME_KEY = 'pave-theme';
 type Theme = 'auto' | 'light' | 'dark';
 const NEXT: Record<Theme, Theme> = { auto: 'light', light: 'dark', dark: 'auto' };
 const LABEL: Record<Theme, string> = { auto: 'Tema: automatico', light: 'Tema: chiaro', dark: 'Tema: scuro' };

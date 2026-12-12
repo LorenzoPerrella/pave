@@ -18,7 +18,6 @@ type Feature = tuple[Props, Geom]
 type Named = tuple[str, Geom]
 """Via con nome e geometria proiettata."""
 
-type LonLat = tuple[float, float]
 type XY = tuple[float, float]
 type BBox = tuple[float, float, float, float]
 """(ovest, sud, est, nord) in gradi, oppure (minx, miny, maxx, maxy) in metri."""

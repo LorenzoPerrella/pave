@@ -1,6 +1,6 @@
 # Pavé, atlante delle insurrezioni urbane
 
-Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro forse su GitHub Pages. È nato come artifact di claude.ai (https://claude.ai/artifact/DoZvPPmY9r2brvwFf5RwxE), fermo alla versione della wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano.
+Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro su GitHub Pages. È nato come artifact di claude.ai, fermo alla wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano. Licenze: testi e tavole CC BY-SA 4.0 (le tavole con dati ALPAGE CC BY-SA 2.0), codice MIT (`LICENSE`, `LICENSES/`).
 
 ## Le domande di partenza
 
@@ -87,7 +87,7 @@ src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, u
   images/                  commons search fetch deepzoom
   qa/                      shots check
 scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
-tests/                     pytest
+tests/                     pytest (test_assets: nessun file orfano in web/public)
 config/images.json         elenco delle immagini
 geo/maps.json              per ogni tavola: era del fondo, anno, pianta d'epoca (plan), bbox, etichette delle vie (sl), bastille
 geo/plans.toml             piante d'epoca: titolo, attribuzione, sorgente (scansione o WMS IGN), livelli
@@ -95,7 +95,8 @@ geo/gcp/<pianta>.toml      punti di partenza scelti a mano; <pianta>.json: model
 geo/routes.json            punti di passaggio dei percorsi
 geo/raw/                   dati grezzi (ignorata da git)
 docs/verifica/             registro della verifica: auto.md (generato da pave check), tavole.md, un file per episodio
-LICENSES/                  DATI.md (fonti e licenze), IMMAGINI.md (generato)
+LICENSE                    MIT (codice)
+LICENSES/                  TESTI.md (CC BY-SA 4.0), DATI.md (fonti e licenze), IMMAGINI.md (generato)
 package.json tsconfig.json vite.config.ts biome.json
 ```
 
@@ -239,7 +240,7 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 - **Asset pesanti in git.** Tasselli delle piante d'epoca e immagini a zoom profondo (fino a 100–250 MB) si versionano.
 - **Cifre.** Morti e combattenti sono stime: dove le fonti divergono molto, la pagina dà un intervallo. Non presentare come certe cifre contestate. Ogni dato nuovo va controllato su una fonte solida e, se è il caso, aggiunto alla sezione `fonti`.
 - **Telefono.** Su telefono le tavole hanno `min-width: 680px` e scorrono di lato dentro `.mapbox`, partendo dal centro (`sx`).
-- **Licenze.** Fondi ODbL; tavole con dati ALPAGE CC BY-SA 2.0 con «© ALPAGE: autori»; attribuzione in ogni tavola (`ATTR` in `src/pave/geo/build.py`). Vedi `LICENSES/DATI.md`.
+- **Licenze.** Testi e tavole CC BY-SA 4.0, codice MIT. Fondi ODbL; tavole con dati ALPAGE CC BY-SA 2.0 con «© ALPAGE: autori»; attribuzione in ogni tavola (`ATTR` in `src/pave/geo/build.py`). Vedi `LICENSES/DATI.md`.
 - **Privacy.** Non mettere dati personali negli User-Agent o nelle richieste a servizi esterni: gli script usano un nome di client generico.
 
 ## Rigenerare e verificare
@@ -272,14 +273,21 @@ Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` 
 
 **Node e certificati.** Il Node di Homebrew cerca le CA nel `cert.pem` di openssl@3, che su questa macchina manca: se npm dà `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, usare `NODE_OPTIONS=--use-bundled-ca npm install` (oppure `brew postinstall ca-certificates openssl@3`).
 
-## Wave 2 (in corso)
+## Wave 3 (in corso)
 
-Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche: `chore/python` (fatto), `feat/web-ts` (fatto: TypeScript, Vite, una pagina per episodio; CP1), `feat/piante-epoca` (fatto: piante d'epoca georeferenziate e commutabili), `fix/verifica` (fatto: `pave check` e revisione storica in `docs/verifica/`), `feat/animazioni` (fatto: player, camera e scrollytelling; CP2 sul 10 agosto 1792), `feat/immagini` (fatto: 127 immagini, una figura nel testo per episodio, zoom profondo con OpenSeadragon), `feat/milano-1848` (fatto: fondo `milano`, tavole `mmilano` e `dmilano`, 11 immagini). A fine wave la cartella `paris` diventa `pave`.
+Obiettivo: un atlante bello da esplorare, che dia stimolo intellettuale, soddisfazione nerd sull'approfondimento e un po' di fervore politico. Tono «appassionato ma rigoroso»: voci degli insorti, posta in gioco, ma l'analisi resta onesta anche quando smentisce. Ogni dato nuovo su due fonti.
+
+Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche (CP = checkpoint con l'utente):
+
+1. Ordine e struttura: `chore/ordine`, `feat/berlino-vienna` (due pagine distinte), `feat/home-cronologia` (home generica con l'Europa e le corsie per città, pagina del volume Parigi con la cronologia verticale; CP1).
+2. Rigore: `fix/geografia` (piante d'epoca per città, fondi di Berlino, Vienna e Milano corretti, verifica elemento per elemento), `feat/apparato` (note a margine con le fonti, pagina sul metodo, registri di verifica nel sito, dati scaricabili, link diretti a fase e inquadratura).
+3. Nuovi episodi: `feat/napoli-1943` (CP2), `feat/pietrogrado-1917`, `feat/barcellona-1936`, `feat/varsavia-1944`, `feat/dublino-berlino` (Dublino 1916, Berlino 1919).
+4. Idee e analisi: `feat/voci`, `feat/idee` (Blanqui, Bugeaud, Engels, Lenin, Trotsky, Gramsci contro le tavole; glossario; «Chi è chi»), `feat/analisi` (matrice comparata, larghezza delle vie), `feat/rilievo`, `feat/epilogo` (dopo il '68), `feat/esplorazione` (ora delle fasi, percorso guidato, confronto, ricerca).
+5. Qualità e pubblicazione: `chore/qualita` (accessibilità, stampa, hook), `chore/pubblicazione` (workflow di GitHub Pages; repository e push solo con il via esplicito dell'utente).
+
+A fine wave la cartella `paris` diventa `pave`.
 
 ## Idee ancora aperte
 
 - Tavole regionali per il 1870–71 (assedio prussiano, forti) e per il 1944 (avanzata della 2ª DB da Rambouillet).
-- Fondi più fedeli per il 1871: oggi sono isolati OSM con le vie posteriori tolte, non una pianta del 1871 (la pianta di Logerot, commutabile, aiuta a vedere le differenze).
-- Piante d'epoca per Berlino, Vienna e Milano (per Milano la pianta Artaria del 1833, già in galleria con lo zoom profondo, o quella di Brenna del 1860).
-- Scelta di una licenza per testi e codice.
-- Pubblicazione su GitHub Pages (`dist/` va già bene così com'è).
+- Fondi più fedeli per il 1871: oggi sono isolati OSM con le vie posteriori tolte (la pianta di Logerot, commutabile, aiuta a vedere le differenze).

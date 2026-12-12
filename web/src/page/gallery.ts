@@ -42,7 +42,7 @@ const thumb = (i: Img, j: number) =>
 const caption = (i: Img) => `${esc(i.cap)} <span class="cr">${credit(i)}</span>`;
 
 /** Sorgente DZI per OpenSeadragon, descritta come oggetto (configureFromObject). */
-export function dziSource(i: Img & { dz: Dzi }, base = root()): object {
+function dziSource(i: Img & { dz: Dzi }, base = root()): object {
   return {
     Image: {
       xmlns: 'http://schemas.microsoft.com/deepzoom/2008',

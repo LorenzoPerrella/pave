@@ -3,8 +3,8 @@
    sia in sviluppo sia nella build, così la navigazione c'è anche senza JavaScript. */
 import { EPISODES, type Episode } from './episodes';
 
-export const SITE = 'Pavé';
-export const SITE_LONG = 'Pavé, atlante delle insurrezioni urbane';
+const SITE = 'Pavé';
+const SITE_LONG = 'Pavé, atlante delle insurrezioni urbane';
 const FONTS =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap';
 
@@ -12,7 +12,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const href = (root: string, e: Episode) => `${root}episodi/${e.file}.html`;
 
 /** Font e tema salvato, applicato prima del disegno. */
-export function head(): string {
+function head(): string {
   return [
     '<link rel="preconnect" href="https://fonts.googleapis.com">',
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
@@ -51,12 +51,12 @@ export function pager(page: string, root: string): string {
 }
 
 /** Piede comune. */
-export function foot(root: string): string {
+function foot(root: string): string {
   return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: Parigi in armi, 1789–1968, con Berlino, Vienna e Milano nel 1848. <a href="${root}fonti.html">Fonti, cartografia e licenze</a>.</p></div></footer>`;
 }
 
 /** Indice degli episodi per la home. */
-export function index(root: string): string {
+function index(root: string): string {
   const cards = (g: Episode['group']) =>
     EPISODES.filter((e) => e.group === g)
       .map(

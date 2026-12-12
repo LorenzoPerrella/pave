@@ -58,11 +58,14 @@ e compaiono sotto ogni tavola quando la pianta è accesa.
 ## Immagini d'epoca (`web/public/img/`)
 
 Sono copie ridotte di file di Wikimedia Commons, scelte solo tra pubblico dominio, CC0, CC BY e
-CC BY-SA (`pave images fetch` rifiuta il resto). Oggi sono 30 in pubblico dominio e 16 CC0.
+CC BY-SA (`pave images fetch` rifiuta il resto e un test lo ricontrolla).
 Autore, data, licenza e pagina Commons di ogni immagine sono in `web/public/img/credits.json`, in
 [IMMAGINI.md](IMMAGINI.md) e nella didascalia in pagina.
 
 ## Testi e codice
 
-Non è stata ancora scelta una licenza per i testi della pagina e per il codice (`web/`,
-`src/pave/`). Finché non la si sceglie, valgono i diritti d'autore ordinari.
+- **Testi e tavole** (pagine in `web/`, simboli e chiavi delle tavole, registri in `docs/`):
+  Creative Commons Attribuzione–Condividi allo stesso modo 4.0 ([TESTI.md](TESTI.md)). Le tavole
+  costruite con i dati ALPAGE restano CC BY-SA 2.0, come chiede il consorzio.
+- **Codice** (`web/src/`, `src/pave/`, `scripts/`, `tests/`, configurazione): MIT
+  ([LICENSE](../LICENSE)).

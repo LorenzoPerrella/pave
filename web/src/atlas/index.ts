@@ -20,7 +20,7 @@ import type { BaseData, MapDef, View } from './types';
 import { apply, focusItem, interact } from './zoom';
 
 const states = new WeakMap<SVGSVGElement, Atlas>();
-export const stateOf = (svg: SVGSVGElement): Atlas | undefined => states.get(svg);
+const stateOf = (svg: SVGSVGElement): Atlas | undefined => states.get(svg);
 
 const ro =
   'ResizeObserver' in window
@@ -32,7 +32,7 @@ const ro =
       })
     : null;
 
-export function render(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
+function render(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
   const A = prepare(svg, m, B);
   states.set(svg, A);
   interact(svg, A);
@@ -49,7 +49,7 @@ export function render(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
   return A;
 }
 
-export async function draw(svg: SVGSVGElement): Promise<void> {
+async function draw(svg: SVGSVGElement): Promise<void> {
   const id = svg.dataset.map as string;
   const m = MAPS[id];
   if (!m) {
