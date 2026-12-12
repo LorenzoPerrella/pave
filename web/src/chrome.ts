@@ -1,6 +1,8 @@
-/* Parti comuni delle pagine (testa, barra, precedente e successivo, piede, indice della home).
+/* Parti comuni delle pagine (testa, barra, precedente e successivo, piede, indici, cronologie).
    Sono stringhe HTML statiche: le inserisce vite.config.ts al posto dei segnaposto <!--pave:...-->,
    sia in sviluppo sia nella build, così la navigazione c'è anche senza JavaScript. */
+import { chrono, lanes, strip, synthesis } from './chronology';
+import { CITIES, type CityId } from './data/events';
 import { EPISODES, type Episode } from './episodes';
 
 const SITE = 'Pavé';
@@ -21,58 +23,81 @@ function head(): string {
   ].join('\n');
 }
 
-/** Barra in alto: nome del sito, episodi, altre città, sintesi e fonti, tema. */
+/** Barra in alto: nome del sito, Parigi e i suoi episodi, altre città, sintesi e fonti, tema.
+    Sotto la barra, negli episodi di Parigi, la striscia «sei qui» con tutte le giornate della città. */
 export function top(page: string, root: string): string {
-  const link = (e: Episode) =>
-    `<a href="${href(root, e)}"${e.id === page ? ' aria-current="page"' : ''}>${esc(e.nav)}</a>`;
-  const paris = EPISODES.filter((e) => e.group === 'parigi')
+  const me = EPISODES.find((e) => e.id === page);
+  const cur = (on: boolean) => (on ? ' aria-current="page"' : '');
+  const link = (e: Episode) => `<a href="${href(root, e)}"${cur(e.id === page)}>${esc(e.nav)}</a>`;
+  // nelle pagine di Parigi la barra elenca gli episodi del volume; altrove le città
+  const inParis = page === 'parigi' || me?.city === 'parigi';
+  const paris = EPISODES.filter((e) => e.city === 'parigi')
     .map(link)
     .join('');
-  const cities = EPISODES.filter((e) => e.group === 'citta')
-    .map(link)
+  const cities = CITIES.filter((c) => c.id !== 'parigi')
+    .map((c) => {
+      const first = EPISODES.find((e) => e.city === c.id);
+      return first ? `<a href="${href(root, first)}"${cur(me?.city === c.id)}>${esc(c.name)}</a>` : '';
+    })
     .join('');
-  const cur = (p: string) => (p === page ? ' aria-current="page"' : '');
-  return `<header class="top"><div class="topin">
-<a class="brand" href="${root}index.html"${cur('home')}>${SITE}<span class="tag"> · atlante delle insurrezioni urbane</span></a>
-<nav class="eps" aria-label="Episodi"><span class="grp">Parigi</span>${paris}<span class="grp">Altre città</span>${cities}<a href="${root}index.html#sintesi">Sintesi</a><a href="${root}fonti.html"${cur('fonti')}>Fonti</a></nav>
+  const nav = inParis
+    ? `<a class="grp" href="${root}parigi.html"${cur(page === 'parigi')}>Parigi</a>${paris}<a class="grp" href="${root}index.html#citta">Altre città</a>`
+    : `<a href="${root}parigi.html">Parigi</a>${cities}<a href="${root}index.html#sintesi">Sintesi</a>`;
+  return `<header class="top${inParis ? ' long' : ''}"><div class="topin">
+<a class="brand" href="${root}index.html"${cur(page === 'home')}>${SITE}<span class="tag"> · atlante delle insurrezioni urbane</span></a>
+<nav class="eps" aria-label="${inParis ? 'Episodi di Parigi' : 'Città'}">${nav}<a href="${root}fonti.html"${cur(page === 'fonti')}>Fonti</a></nav>
 <button type="button" class="theme" data-theme-toggle aria-label="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
-</div></header>`;
+</div></header>${strip(page, root)}`;
 }
 
-/** Episodio precedente e successivo, nell'ordine di EPISODES. */
+/** Episodio precedente e successivo: a Parigi nell'ordine del volume, altrove tra le altre città.
+    Ai due capi si torna al volume di Parigi o alla home. */
 export function pager(page: string, root: string): string {
-  const i = EPISODES.findIndex((e) => e.id === page);
-  if (i < 0) return '';
+  const me = EPISODES.find((e) => e.id === page);
+  if (!me) return '';
+  const paris = me.city === 'parigi';
+  const list = EPISODES.filter((e) => (e.city === 'parigi') === paris);
+  const i = list.indexOf(me);
+  const home = paris
+    ? `<a class="CLS" href="${root}parigi.html"><small>WHAT</small>Parigi in armi: cronologia e indice</a>`
+    : `<a class="CLS" href="${root}index.html#citta"><small>WHAT</small>Tutte le città</a>`;
   const card = (e: Episode | undefined, cls: string, what: string) =>
     e
       ? `<a class="${cls}" href="${href(root, e)}"><small>${what}</small><span class="date">${esc(e.date)}</span>${esc(e.title)}</a>`
-      : `<a class="${cls}" href="${root}index.html"><small>${what}</small>Indice degli episodi</a>`;
-  return `<nav class="pager band" aria-label="Altri episodi"><div class="wrap">${card(EPISODES[i - 1], 'prev', 'Precedente')}${card(EPISODES[i + 1], 'next', 'Successivo')}</div></nav>`;
+      : home.replace('CLS', cls).replace('WHAT', what);
+  return `<nav class="pager band" aria-label="Altri episodi"><div class="wrap">${card(list[i - 1], 'prev', 'Precedente')}${card(list[i + 1], 'next', 'Successivo')}</div></nav>`;
 }
 
 /** Piede comune. */
 function foot(root: string): string {
-  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: Parigi in armi, 1789–1968, con Berlino, Vienna e Milano nel 1848. <a href="${root}fonti.html">Fonti, cartografia e licenze</a>.</p></div></footer>`;
+  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848. <a href="${root}fonti.html">Fonti, cartografia e licenze</a>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
 }
 
-/** Indice degli episodi per la home. */
+const card = (root: string, e: Episode) =>
+  `<li><a href="${href(root, e)}"><span class="date">${esc(e.date)}</span><b>${esc(e.title)}</b></a></li>`;
+
+/** Indice degli episodi di Parigi (pagina del volume). */
 function index(root: string): string {
-  const cards = (g: Episode['group']) =>
-    EPISODES.filter((e) => e.group === g)
-      .map(
-        (e) => `<li><a href="${href(root, e)}"><span class="date">${esc(e.date)}</span><b>${esc(e.title)}</b></a></li>`,
-      )
-      .join('\n');
+  const cards = EPISODES.filter((e) => e.city === 'parigi')
+    .map((e) => card(root, e))
+    .join('\n');
   return `<section class="band idx" id="episodi"><div class="wrap">
 <h2>Gli episodi</h2>
 <ol class="cards">
-${cards('parigi')}
-</ol>
-<h3 class="grp">Altre città</h3>
-<ol class="cards">
-${cards('citta')}
+${cards}
 </ol>
 </div></section>`;
+}
+
+/** Le città dell'atlante (home): Parigi con il suo volume, le altre con i loro episodi. */
+function cities(root: string): string {
+  const n = EPISODES.filter((e) => e.city === 'parigi').length;
+  const parigi = `<li class="vol"><a href="${root}parigi.html"><span class="date">1789–1968 · ${n} episodi</span><b>Parigi in armi</b><span class="sub">Volume I: due secoli di insurrezioni nella stessa città, dalla Bastiglia al maggio '68.</span></a></li>`;
+  const others = CITIES.filter((c) => c.id !== 'parigi')
+    .flatMap((c) => EPISODES.filter((e) => e.city === (c.id as CityId)))
+    .map((e) => card(root, e))
+    .join('\n');
+  return `<ol class="cards cities">\n${parigi}\n${others}\n</ol>`;
 }
 
 /** Sostituisce i segnaposto di una pagina; page e root vengono da <body data-page> e <html data-root>. */
@@ -84,5 +109,10 @@ export function fill(html: string): string {
     .replace('<!--pave:top-->', top(page, root))
     .replace('<!--pave:pager-->', pager(page, root))
     .replace('<!--pave:index-->', index(root))
+    .replace('<!--pave:cities-->', cities(root))
+    .replace('<!--pave:lanes-->', lanes(root))
+    .replace('<!--pave:chrono-->', chrono(root))
+    .replace('<!--pave:syn:parigi-->', synthesis('parigi'))
+    .replace('<!--pave:syn-->', synthesis())
     .replace('<!--pave:foot-->', foot(root));
 }

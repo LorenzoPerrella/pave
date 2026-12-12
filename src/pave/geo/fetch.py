@@ -7,6 +7,7 @@
   geo/raw/alpage/x/      i geopackage usati da pave build, estratti senza cartelle
   geo/raw/osm/*.osm.pbf  estratti OpenStreetMap di BBBike per Parigi, Berlino e Vienna (ODbL)
   geo/raw/osm/Milano.osm centro di Milano da Overpass (BBBike non ha Milano), solo gli oggetti che servono
+  geo/raw/ne/*.geojson   Natural Earth 1:10 milioni (pubblico dominio): terre, laghi e fiumi per la tavola d'Europa
 
 Dopo: pave osm paris berlin vienna milano, poi pave build.
 Gli indirizzi degli archivi ALPAGE sono quelli della pagina «Données SIG» del sito ALPAGE:
@@ -43,6 +44,9 @@ GPKG = [
 ]
 OSM_PBF = {"Paris": "Paris.osm.pbf", "Berlin": "Berlin.osm.pbf", "Wien": "Wien.osm.pbf"}
 OVERPASS = "https://overpass-api.de/api/interpreter"
+# Natural Earth in GeoJSON (repository ufficiale su GitHub): la tavola d'Europa della home
+NE_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+NE_FILES = ["ne_10m_land.geojson", "ne_10m_lakes.geojson", "ne_10m_rivers_lake_centerlines.geojson"]
 # Milano: vie, ferrovie, acque, verde e luoghi con nome nel riquadro del centro (sud, ovest, nord, est)
 MILANO_QUERY = """[out:xml][timeout:300][bbox:45.430,9.130,45.505,9.250];
 (
@@ -112,6 +116,8 @@ def main(argv: list[str] | None = None) -> None:
     for z in ALPAGE_ZIPS:
         get(ALPAGE_BASE + z, RAW / "alpage" / z)
     extract()
+    for f in NE_FILES:
+        get(NE_BASE + f, RAW / "ne" / f)
     if not a.no_osm:
         for city, f in OSM_PBF.items():
             get(f"https://download.bbbike.org/osm/bbbike/{city}/{city}.osm.pbf", RAW / "osm" / f)

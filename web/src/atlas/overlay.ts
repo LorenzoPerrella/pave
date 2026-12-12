@@ -10,6 +10,15 @@ import type { Anchor, Box, Item, Side, XY } from './types';
 const PXK = 0.72;
 const FONT = "'IBM Plex Sans Condensed',sans-serif";
 
+/* I browser limitano il corpo del testo (Chrome a 10000 unità). A scala di continente un'unità della tavola è un
+   metro e il corpo supera il limite: oltre TMAX il testo si scrive a corpo 100 e si ingrandisce con transform. */
+const TMAX = 4000;
+function txt(x: number, y: number, size: number, attrs: string, style: (d: number) => string, body: string): string {
+  const d = size > TMAX ? Math.round(size / 100) : 1;
+  const pos = d === 1 ? `x="${f1(x)}" y="${f1(y)}"` : `transform="translate(${f1(x)} ${f1(y)}) scale(${d})"`;
+  return `<text ${pos}${attrs} style="${style(d)}">${body}</text>`;
+}
+
 let ctx: CanvasRenderingContext2D | null = null;
 /** Larghezza di un testo in px, con il carattere delle mappe. */
 function textW(t: string, px: number, wt = 400): number {
@@ -82,8 +91,8 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
   const pts: string[] = [];
   const badges: Badge[] = [];
   // scala grafica (in basso a sinistra) e pulsanti dello zoom (in alto a destra): zone da lasciare libere
-  const nice = [20, 50, 100, 200, 250, 500, 1000, 2000, 5000];
-  const len = nice.find((x) => x >= v[2] * 0.12) || 5000;
+  const nice = [20, 50, 100, 200, 250, 500, 1000, 2000, 5000, 1e4, 2e4, 5e4, 1e5, 2e5, 2.5e5, 5e5];
+  const len = nice.find((x) => x >= v[2] * 0.12) || 5e5;
   const lt = len >= 1000 ? `${len / 1000} km` : `${len} m`;
   const sx = v[0] + 24 * k;
   const sy = v[1] + v[3] - 24 * k;
@@ -138,7 +147,14 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
       if (i.lab && g.lp) {
         const q = g.lp;
         ln.push(
-          `<text x="${f1(q[0])}" y="${f1(q[1])}" text-anchor="middle" class="h"${dn}${ph(i)} style="font:600 ${f1(fs)}px ${FONT};fill:${c};stroke-width:${f1(4 * k)}px">${esc(i.lab)}</text>`,
+          txt(
+            q[0],
+            q[1],
+            fs,
+            ` text-anchor="middle" class="h"${dn}${ph(i)}`,
+            (d) => `font:600 ${f1(fs / d)}px ${FONT};fill:${c};stroke-width:${f1((4 * k) / d)}px`,
+            esc(i.lab),
+          ),
         );
         occ.push([q[0] - 12 * k, q[1] - fs, q[0] + 12 * k, q[1] + 4 * k]);
       }
@@ -249,7 +265,7 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
   const putBadge = (b: Badge, q: XY) => {
     occ.push(around(q, r0 + pad, r0 + pad));
     bd.push(
-      `<g class="bdg" data-n="${b.i.n}"${phaseAttr(A, b.i, b.idx)} tabindex="-1"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r0)}" style="fill:${COL[b.sd]};stroke:var(--land);stroke-width:${f1(2.5 * k)}"/><text x="${f1(q[0])}" y="${f1(q[1] + 5.6 * k)}" text-anchor="middle" style="font:600 ${f1(16 * k)}px ${FONT};fill:var(--land)">${b.i.n}</text></g>`,
+      `<g class="bdg" data-n="${b.i.n}"${phaseAttr(A, b.i, b.idx)} tabindex="-1"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r0)}" style="fill:${COL[b.sd]};stroke:var(--land);stroke-width:${f1(2.5 * k)}"/>${txt(q[0], q[1] + 5.6 * k, 16 * k, ' text-anchor="middle"', (d) => `font:600 ${f1((16 * k) / d)}px ${FONT};fill:var(--land)`, String(b.i.n))}</g>`,
     );
   };
   for (const b of badges) if (b.np) putBadge(b, b.np);
@@ -280,7 +296,7 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
     const ch = opts[best(order, (o) => bb(opts[o]))];
     occ.push(bb(ch));
     occ.push(around(q, 4 * k, 4 * k));
-    lb += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(3.6 * k)}" style="fill:var(--ink)"/><text x="${f1(ch[0])}" y="${f1(ch[1])}" text-anchor="${ch[2]}" class="h" style="font:400 ${f1(fs)}px ${FONT};fill:var(--ink);stroke-width:${f1(4 * k)}px">${esc(L.t)}</text>`;
+    lb += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(3.6 * k)}" style="fill:var(--ink)"/>${txt(ch[0], ch[1], fs, ` text-anchor="${ch[2]}" class="h"`, (d) => `font:400 ${f1(fs / d)}px ${FONT};fill:var(--ink);stroke-width:${f1((4 * k) / d)}px`, esc(L.t))}`;
   }
 
   const ring8: [number, number][] = [
@@ -311,7 +327,7 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
   }
 
   // scala grafica e nord, nell'angolo della vista corrente
-  const sb = `<g class="scale"><rect x="${f1(sx - 6 * k)}" y="${f1(sy - 26 * k)}" width="${f1(sw)}" height="${f1(36 * k)}" rx="${f1(3 * k)}" style="fill:var(--land);fill-opacity:.82"/><path d="M${f1(sx)},${f1(sy - 6 * k)} V${f1(sy)} H${f1(sx + len)} V${f1(sy - 6 * k)} M${f1(sx + len / 2)},${f1(sy - 3.5 * k)} V${f1(sy)}" style="fill:none;stroke:var(--ink);stroke-width:${f1(1.6 * k)}"/><text x="${f1(sx + len + 6 * k)}" y="${f1(sy)}" style="font:400 ${f1(14 * k)}px ${FONT};fill:var(--ink)">${lt}</text><path d="M${f1(sx + 6 * k)},${f1(sy - 22 * k)} l${f1(4 * k)},${f1(10 * k)} l${f1(-4 * k)},${f1(-3 * k)} l${f1(-4 * k)},${f1(3 * k)}z" style="fill:var(--ink)"/><text x="${f1(sx + 16 * k)}" y="${f1(sy - 12 * k)}" style="font:600 ${f1(12 * k)}px ${FONT};fill:var(--ink)">N</text></g>`;
+  const sb = `<g class="scale"><rect x="${f1(sx - 6 * k)}" y="${f1(sy - 26 * k)}" width="${f1(sw)}" height="${f1(36 * k)}" rx="${f1(3 * k)}" style="fill:var(--land);fill-opacity:.82"/><path d="M${f1(sx)},${f1(sy - 6 * k)} V${f1(sy)} H${f1(sx + len)} V${f1(sy - 6 * k)} M${f1(sx + len / 2)},${f1(sy - 3.5 * k)} V${f1(sy)}" style="fill:none;stroke:var(--ink);stroke-width:${f1(1.6 * k)}"/>${txt(sx + len + 6 * k, sy, 14 * k, '', (d) => `font:400 ${f1((14 * k) / d)}px ${FONT};fill:var(--ink)`, lt)}<path d="M${f1(sx + 6 * k)},${f1(sy - 22 * k)} l${f1(4 * k)},${f1(10 * k)} l${f1(-4 * k)},${f1(-3 * k)} l${f1(-4 * k)},${f1(3 * k)}z" style="fill:var(--ink)"/>${txt(sx + 16 * k, sy - 12 * k, 12 * k, '', (d) => `font:600 ${f1((12 * k) / d)}px ${FONT};fill:var(--ink)`, 'N')}</g>`;
   const layer = svg.querySelector('g.ov');
   if (layer)
     layer.innerHTML = `<g clip-path="url(#cp-${uid})">${sl}${z.join('')}${ln.join('')}${ar.join('')}${mk.join('')}${pts.join('')}</g>${lb}${bd.join('')}${sb}`;

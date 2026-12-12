@@ -2,12 +2,13 @@
 
 Generato da `uv run pave check` (`src/pave/qa/check.py`): non modificare a mano.
 
-Tavole: 25. Problemi aperti: 0. Eccezioni motivate: 53.
+Tavole: 26. Problemi aperti: 0. Eccezioni motivate: 53.
 
 Soglie: barricate a più di 20 m dalla via più vicina dell'epoca, vertici delle frecce disegnate a mano a più di 35 m, luoghi a più di 120 m. Le vie sono quelle del fondo della tavola (ALPAGE 1791, Vasserot 1810–36, OSM con le vie posteriori tolte).
 
 | Tavola | Elementi | Numeri | Problemi | Eccezioni |
 | --- | ---: | ---: | ---: | ---: |
+| meuropa | 5 | 5 | 0 | 0 |
 | m0 | 6 | 6 | 0 | 6 |
 | m1789 | 8 | 8 | 0 | 4 |
 | m1789o | 7 | 7 | 0 | 0 |

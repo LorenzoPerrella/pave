@@ -94,6 +94,11 @@ export const PLACES = {
  saintleu:[2.35005,48.86345,'Saint-Leu','e'],
  grandcerf:[2.34960,48.86480,'Passage du Grand-Cerf','w'],
  rostand:[2.34030,48.84690,'Place Edmond-Rostand','w'],
+ /* città, sulla tavola d'Europa della home */
+ cparigi:[2.35220,48.85660,'Parigi','w'],
+ cmilano:[9.19000,45.46420,'Milano','w'],
+ cberlino:[13.40500,52.52000,'Berlino','n'],
+ cvienna:[16.37250,48.20830,'Vienna','e'],
  /* Berlino */
  bschloss:[13.40123,52.51703,'Castello','n'],
  bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],

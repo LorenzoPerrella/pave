@@ -15,6 +15,7 @@ const ENTRY = '<script type="module" src="/src/main.ts"></script>';
 /** Pagine della build (debug.html resta solo in sviluppo: usa i raster di web/debug/). */
 const PAGES = [
   'index.html',
+  'parigi.html',
   'fonti.html',
   'prova.html',
   ...readdirSync(join(WEB, 'episodi'))

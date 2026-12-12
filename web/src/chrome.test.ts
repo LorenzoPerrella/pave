@@ -11,12 +11,34 @@ describe('parti comuni delle pagine', () => {
     expect(t).not.toMatch(/href="\//);
   });
 
-  it('precedente e successivo seguono EPISODES', () => {
-    const first = EPISODES[0]?.id as string;
-    const p = pager(first, '../');
-    expect(p).toContain('Indice degli episodi');
-    expect(p).toContain(`href="../episodi/${EPISODES[1]?.file}.html"`);
+  it('precedente e successivo restano nella città: Parigi nel volume, le altre tra loro', () => {
+    const paris = EPISODES.filter((e) => e.city === 'parigi');
+    const p = pager(paris[0]?.id as string, '../');
+    expect(p).toContain('href="../parigi.html"');
+    expect(p).toContain(`href="../episodi/${paris[1]?.file}.html"`);
+    const last = pager(paris.at(-1)?.id as string, '../');
+    expect(last).not.toMatch(/berlino|vienna|milano/);
+    const others = EPISODES.filter((e) => e.city !== 'parigi');
+    const o = pager(others[0]?.id as string, '../');
+    expect(o).toContain('href="../index.html#citta"');
+    expect(o).toContain(`href="../episodi/${others[1]?.file}.html"`);
     expect(pager('home', './')).toBe('');
+  });
+
+  it('barra: episodi del volume nelle pagine di Parigi, città altrove', () => {
+    const ep = top('e1830', '../');
+    expect(ep).toContain('href="../episodi/1789.html"');
+    expect(ep).not.toContain('>Milano<');
+    const home = top('home', './');
+    expect(home).not.toContain('href="./episodi/1789.html"');
+    for (const c of ['Milano', 'Berlino', 'Vienna']) expect(home).toContain(`>${c}<`);
+    expect(top('e1848b', '../')).toContain('href="../episodi/berlino-1848.html" aria-current="page"');
+  });
+
+  it('striscia «sei qui» solo negli episodi di Parigi', () => {
+    expect(top('e1830', '../')).toContain('class="here band"');
+    expect(top('e1848m', '../')).not.toContain('class="here band"');
+    expect(top('home', './')).not.toContain('class="here band"');
   });
 
   it('riempie i segnaposto usando data-page e data-root', () => {
@@ -24,7 +46,7 @@ describe('parti comuni delle pagine', () => {
       '<html data-root="./"><head><!--pave:head--></head><body data-page="home"><!--pave:top--><!--pave:index--><!--pave:foot--></body></html>',
     );
     expect(html).not.toContain('<!--pave:');
-    expect(html).toContain('href="./episodi/1789.html"');
+    expect(html).toContain('href="./parigi.html"');
     expect(html).toContain('fonts.googleapis.com');
   });
 });

@@ -138,7 +138,17 @@ export interface MapDef {
 }
 
 /** Strati del fondo, già proiettati: attributo d dei path SVG. */
-export type Layer = 'roads' | 'water' | 'bridges' | 'blocks' | 'green' | 'rail' | 'wallt' | 'wallf' | 'bastille';
+export type Layer =
+  | 'roads'
+  | 'water'
+  | 'rivers'
+  | 'bridges'
+  | 'blocks'
+  | 'green'
+  | 'rail'
+  | 'wallt'
+  | 'wallf'
+  | 'bastille';
 
 /** Fondo di una tavola (generato da pave build). */
 export interface BaseData {
