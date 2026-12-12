@@ -37,6 +37,8 @@ fa uno zoom su ogni numero della chiave sopra la pianta e li mette in un foglio 
 | dwien   | Guldenstein 1832 | Nuova (città interna). Allineati Landhaus, Am Hof, Santo Stefano e Hofburg; spostati dentro gli edifici della pianta lo Zeughaus imperiale (circa 45 m a nord), la Winterreitschule (sull'ala tra Michaelerplatz e Josefsplatz) e l'Aula (sul corpo giallo dell'università, accanto alla chiesa dei Gesuiti).                                                                 |
 | mmilano | SDUK 1832        | **Corretta** (vedi sotto). Allineati Duomo, San Babila, Palazzo del Governo, Broletto, casa Taverna, Genio e Comando militare, porte; le frecce seguono le vie della pianta.                                                                                                                                                                                                  |
 | dmilano | SDUK 1832        | Allineata: Porta Tosa, San Pietro in Gessate (Martinitt), borgo della Fontana, bastione.                                                                                                                                                                                                                                                                                      |
+| mnapoli | War Office 1943  | **Nuova**, fondo ricalcato dalla stessa pianta (vedi sotto). Ingranditi uno per uno tutti i numeri: Università, piazza Municipio, Santa Teresa degli Scalzi, Materdei, ponte della Sanità, Porta Capuana, piazza Mazzini, piazza Trieste e Trento, Capodimonte; le frecce della ritirata tedesca sono solo direzioni.                                                         |
+| dnapoli | War Office 1943  | **Nuova** (il Vomero). Allineati Castel Sant'Elmo, Villa Floridiana, campo sportivo del Littorio, liceo Sannazaro; la masseria Pagliarone è indicativa (lapide in via Belvedere).                                                                                                                                                                                             |
 
 ## Le Tuileries
 
@@ -84,3 +86,13 @@ Buonaparte (dopo il 1880) sono tolti. Piazza del Duomo, che OSM tratta come area
 isolato unico, ha ora la forma di prima di Mengoni: un quarto di quella di oggi, chiusa dal Coperto dei Figini, dal
 Rebecchino e dagli isolati verso la Dogana e la corsia del Duomo (`geo/hist/milano.toml`). Nella pianta la Rotonda
 della Besana (il Foppone) è disegnata una settantina di metri più a ovest rispetto alle mura: non è usata come punto.
+
+## Napoli 1943
+
+La pianta del War Office (G.S.G.S. 4380, 2ª edizione, 1943, 1:10.000) è della Princeton University Library. Raddrizzata
+da tre punti a mano (Museo archeologico, centro della stella di Sant'Elmo, Castel Nuovo) e poi dal confronto con gli
+isolati di oggi: 76 punti, errore medio 13 m. Nel rione Carità, sventrato e ricostruito negli anni
+Trenta, la pianta e gli isolati di oggi non coincidono: le tavole seguono la pianta. Gli edifici sono ricalcati per colore (nero pieno),
+il mare per il celeste; via le scritte delle vie, i tratteggi delle colline e cinque scritte grandi tolte a mano
+(`geo/hist/napoli.toml`). Il Castel Sant'Elmo e il campo sportivo, disegnati sulla pianta solo a contorno, vengono da
+OpenStreetMap: la stella del forte e il campo non sono cambiati.

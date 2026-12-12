@@ -6,12 +6,13 @@
   geo/raw/alpage/*.zip   archivi ALPAGE (alpage.huma-num.fr, licenza ODbL)
   geo/raw/alpage/x/      i geopackage usati da pave build, estratti senza cartelle
   geo/raw/osm/*.osm.pbf  estratti OpenStreetMap di BBBike per Parigi, Berlino e Vienna (ODbL)
-  geo/raw/osm/Milano.osm centro di Milano da Overpass (BBBike non ha Milano), solo gli oggetti che servono
+  geo/raw/osm/Milano.osm centro di Milano da Overpass (BBBike non ha Milano), solo gli oggetti che servono;
+  geo/raw/osm/Napoli.osm lo stesso per Napoli
   geo/raw/ne/*.geojson   Natural Earth 1:10 milioni (pubblico dominio): terre, laghi e fiumi per la tavola d'Europa
   geo/raw/wien/stadtbefestigung.json  fortificazione di Vienna del XVI–XIX secolo (Stadt Wien, data.wien.gv.at,
                          CC BY 4.0): bastioni, cortine, rivellini e controscarpa per la tavola del 1848
 
-Dopo: pave osm paris berlin vienna milano, poi pave build.
+Dopo: pave osm paris berlin vienna milano napoli, poi pave build.
 Gli indirizzi degli archivi ALPAGE sono quelli della pagina «Données SIG» del sito ALPAGE:
 se cambiano, aggiornare ALPAGE_ZIPS.
 """
@@ -70,6 +71,8 @@ MILANO_QUERY = """[out:xml][timeout:300][bbox:45.430,9.130,45.505,9.250];
 );
 (._;>;);
 out body;"""
+# Napoli: la stessa interrogazione sul riquadro della città del 1943, dal Vomero alla stazione
+NAPOLI_QUERY = MILANO_QUERY.replace("[bbox:45.430,9.130,45.505,9.250]", "[bbox:40.815,14.195,40.885,14.300]")
 
 
 def get(url: str, dest: Path) -> None:
@@ -130,6 +133,7 @@ def main(argv: list[str] | None = None) -> None:
         for city, f in OSM_PBF.items():
             get(f"https://download.bbbike.org/osm/bbbike/{city}/{city}.osm.pbf", RAW / "osm" / f)
         overpass(MILANO_QUERY, RAW / "osm" / "Milano.osm")
+        overpass(NAPOLI_QUERY, RAW / "osm" / "Napoli.osm")
 
 
 if __name__ == "__main__":

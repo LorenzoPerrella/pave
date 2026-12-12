@@ -114,6 +114,15 @@ riporta la descrizione completa, la collezione e lo stato dei diritti.
 | `1848-mi-verazzi.jpg` | e1848m | Baldassare Verazzi | prima del 1886 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Episodio_delle_cinque_giornate_(Baldassare_Verazzi).jpg) |
 | `1848-mi-portatosa.jpg` | e1848m | Carlo Bossoli | 1848 circa | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Austriaci_in_ritirata_da_Milano_attraverso_Porta_Tosa,_data_alle_fiamme,_notte_del_22_marzo_1848_(di_Carlo_Bossoli).jpg) |
 | `1848-mi-duomo.jpg` | e1848m | Carlo Bossoli | 1848 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:The_commemoration_of_the_fallen_in_the_Five_Days_held_in_Piazza_del_Duomo_on_April_6,_1848_(1848),_by_Carlo_Bossoli.jpg) |
+| `1943-na-cerasuolo.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Maddalena_Cerasuolo_and_Antonio_Amoretti_armed_in_the_Four_days_of_Naples.jpg) |
+| `1943-na-scalzi.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Napoli,_Quattro_Giornate,_1.jpg) |
+| `1943-na-camion.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Quattrogiornate.jpg) |
+| `1943-na-pagliarone.jpg` | e1943n | Il Demiurgo | 2008 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Iscrizione_Quattro_giornate_di_Napoli.jpg) |
+| `1943-na-alleati.jpg` | e1943n | sergente Gladstone, Army Film and Photographic Unit britannica | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Napoli_1943,_entrata_degli_alleati_(1).jpg) |
+| `1943-na-porto.jpg` | e1943n | U.S. Navy | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:80-G-54365_(27354732133).jpg) |
+| `1943-na-raf.jpg` | e1943n | B. J. Daventry, Royal Air Force | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:The_Campaign_in_Italy,_September-december_1943-_the_Allied_Advance_To_the_Gustav_Line_CNA1714.jpg) |
+| `1943-na-posta.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Napoli_1943,_Posta_Centrale.jpg) |
+| `1943-na-ardizzone.jpg` | e1943n | Edward Ardizzone | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:The_Entry_into_Naples,_October_1943-_Women_in_a_Doorway_Art.IWMARTLD3617.jpg) |
 | `1851-decret.jpg` | e1851 | Imprimerie nationale | 2 dicembre 1851 | CC0 | [pagina](https://commons.wikimedia.org/wiki/File:AU_NOM_DU_PEUPLE_FRANCAIS._LE_PRESIDENT_DE_LA_REPUBLIQUE_DECRETE_Art._1._L%27Assembl%C3%A9e_nationale_est_dissoute._AFF3532.jpg) |
 | `1851-cavalerie.jpg` | e1851 | anonimo | dicembre 1851 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Cavalerie_rues_paris_(1851).jpg) |
 | `1851-berryer.jpg` | e1851 | anonimo | XIX secolo | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Pierre-Antoine_Berryer_%C3%A0_la_fen%C3%AAtre_de_la_mairie_du_10e_arrondissement_de_Paris_le_2_d%C3%A9cembre_1851.jpg) |

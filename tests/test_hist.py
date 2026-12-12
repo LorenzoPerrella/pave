@@ -11,9 +11,14 @@ from shapely.geometry import shape
 from pave.geo import hist
 from pave.paths import GEO
 
-KINDS = {"glacis", "aperto", "acqua", "isolati", "isolato", "copertura"}
+KINDS = {"glacis", "aperto", "acqua", "isolati", "isolato", "copertura", "campo", "scritta"}
 # gli strati che pave build legge, città per città
-NEEDED = {"vienna": {"glacis"}, "berlin": {"isolati", "copertura"}, "milano": {"aperto", "isolato"}}
+NEEDED = {
+    "vienna": {"glacis"},
+    "berlin": {"isolati", "copertura"},
+    "milano": {"aperto", "isolato"},
+    "napoli": {"isolati", "acqua", "copertura"},
+}
 
 
 @pytest.mark.parametrize("city", sorted(hist.CITIES))

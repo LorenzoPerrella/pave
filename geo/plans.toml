@@ -4,7 +4,7 @@
 #            serve solo le tavole della stessa città
 #   title    nome breve, nel pulsante e nella didascalia della tavola
 #   credit   attribuzione completa (didascalia e LICENSES/DATI.md)
-#   file     scansione in geo/raw/plans/ (scaricata da `pave plans fetch` da commons)
+#   file     scansione in geo/raw/plans/ (scaricata da `pave plans fetch` da commons, o da url se non è su Commons)
 #   ref      [era, anno] del fondo vettoriale con cui si confronta (pave.geo.build.era)
 #   area     bbox lon/lat su cui si cercano le corrispondenze
 #   finest   livello più fine dei tasselli, in metri per pixel
@@ -12,7 +12,8 @@
 #            (predefinito 1, l'affine) dai punti scelti a mano
 #            (scansioni già raddrizzate, città ricostruite dopo l'epoca della pianta)
 #   clip     "fg" | "thiers" | "area": si mostra solo l'interno del muro dei Fermiers généraux, della cinta
-#            di Thiers o del riquadro area, più buffer metri (fuori: cartigli, tabelle, campagna)
+#            di Thiers o del riquadro area, più buffer metri (fuori: cartigli, tabelle, campagna); senza clip
+#            tutta la pianta, tranne le maschere di geo/gcp/<id>.toml
 # Le tavole che la usano si scelgono in geo/maps.json (campo plan).
 
 [verniquet]
@@ -109,3 +110,14 @@ finest = 1
 deg = 2
 clip = "area"
 buffer = 0
+
+[napoli1943]
+kind = "scan"
+city = "napoli"
+title = "Pianta del War Office (1943)"
+credit = "Geographical Section, General Staff, Town plan of Naples, G.S.G.S. 4380, 2ª edizione (Londra, War Office, 1943), scala 1:10.000, rilevata anche da fotografie aeree; Princeton University Library; Crown copyright scaduto, pubblico dominio"
+file = "napoli1943/napoli1943.tif"
+url = "https://figgy.princeton.edu/downloads/cd84b47a-f245-4375-8486-7a24205ceb91/file/d1f78d3b-9f65-4fdb-9056-c0d55b4f29bb"
+ref = ["napoli_oggi", 2025]
+area = [14.215, 40.832, 14.275, 40.868]
+finest = 1

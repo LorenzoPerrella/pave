@@ -141,6 +141,7 @@ def test_plans_config_and_models() -> None:
         "wien1832": (16, 100),
         "milano1832": (14, 50),
         "berlin1846": (25, 10),
+        "napoli1943": (16, 50),
     }
     for pid, cfg in plans.items():
         assert cfg["title"] and cfg["credit"]

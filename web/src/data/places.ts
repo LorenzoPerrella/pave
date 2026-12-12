@@ -99,6 +99,7 @@ export const PLACES = {
  cmilano:[9.19000,45.46420,'Milano','w'],
  cberlino:[13.40500,52.52000,'Berlino','n'],
  cvienna:[16.37250,48.20830,'Vienna','e'],
+ cnapoli:[14.25000,40.84500,'Napoli','s'],
  /* Berlino */
  bschloss:[13.40123,52.51703,'Castello','n'],
  bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],
@@ -144,6 +145,27 @@ export const PLACES = {
  miptenaglia:[9.18091,45.47760,'Porta Tenaglia','w'],
  mipticinese:[9.18021,45.45249,'Porta Ticinese','s'],
  mipromana:[9.20206,45.45224,'Porta Romana','s'],
+ /* Napoli (sulla pianta del War Office del 1943) */
+ navomero:[14.23100,40.84560,'Vomero','n'],
+ naelmo:[14.23925,40.84371,"Castel Sant'Elmo",'n'],
+ nastadio:[14.22410,40.84640,'Campo del Littorio','w'],      // campo sportivo inaugurato nel 1929, oggi stadio Arturo Collana
+ nafloridiana:[14.23024,40.83948,'Villa Floridiana','s'],
+ nasannazaro:[14.23456,40.84152,'Liceo Sannazaro','s'],      // via Puccini, dove sta la lapide delle Quattro giornate
+ napagliarone:[14.22434,40.84231,'Pagliarone','s'],          // masseria in via Belvedere (lapide): posizione indicativa
+ namaterdei:[14.24380,40.85480,'Materdei','w'],
+ nasanita:[14.24842,40.85950,'Ponte della Sanità','e'],      // il ponte del 1809 sulla via della Sanità
+ nascalzi:[14.24839,40.85614,'Via S. Teresa degli Scalzi','e'],
+ namazzini:[14.24277,40.85139,'Piazza Mazzini','w'],
+ naportacapuana:[14.26539,40.85445,'Porta Capuana','e'],
+ nauniv:[14.25795,40.84556,'Università','s'],                // sede centrale sul Rettifilo (corso Umberto I)
+ naborsa:[14.25514,40.84424,'Piazza Bovio','s'],
+ namunicipio:[14.25277,40.83961,'Piazza Municipio','n'],
+ nacastelnuovo:[14.25373,40.83832,'Maschio Angioino','e'],
+ natrieste:[14.24893,40.83714,'Piazza Trieste e Trento','w'],
+ naplebiscito:[14.24857,40.83586,'Piazza del Plebiscito','s'],
+ nacapodimonte:[14.25035,40.86740,'Capodimonte','n'],         // la reggia
+ namuseo:[14.25115,40.85361,'Museo','n'],
+ nagaribaldi:[14.26881,40.85197,'Piazza Garibaldi','e'],
 } satisfies Record<string, Place>;
 
 /* Anni in cui il luogo esisteva (o portava quel nome), per il controllo degli anacronismi di pave check.
@@ -184,4 +206,5 @@ export const SPAN: Partial<Record<keyof typeof PLACES, readonly [since: number, 
  mimartinitt:[1772,1932],  // i Martinitt a San Pietro in Gessate
  miporientale:[1827,2100],
  mipcomasina:[1826,2100],
+ nastadio:[1929,2100],     // campo sportivo del Littorio, poi stadio Collana
 };

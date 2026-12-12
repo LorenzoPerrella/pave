@@ -11,14 +11,15 @@ Parte da tre domande:
 3. Chi ha scelto deliberatamente l'insurrezione per andare al potere, e con quale esito?
 
 Il volume I, **Parigi in armi, 1789–1968**, segue Parigi dalla Bastiglia al maggio '68. Sotto
-«Altre città» ci sono i confronti: Berlino, Vienna e Milano nel 1848. Altre città sono in
-arrivo, a cominciare da Napoli 1943.
+«Altre città» ci sono i confronti: Berlino, Vienna e Milano nel 1848, Napoli nel 1943. Altre città sono in
+arrivo: Pietrogrado, Barcellona, Varsavia, Dublino.
 
 La home mette le città sulla carta d'Europa e le giornate su una corsia del tempo per città; il
 volume di Parigi ha una cronologia con i regimi che si succedono. Le tavole sono disegnate sulla
 geografia di ogni epoca: isolati del 1791 e del 1830, Berlino ricalcata dalla pianta del 1846, i bastioni e
-gli spalti di Vienna, la piazza d'armi e la piazza del Duomo di Milano prima delle demolizioni; sotto ogni tavola
-si accende la pianta d'epoca georeferenziata (Parigi 1789–1871, Berlino 1846, Vienna e Milano 1832).
+gli spalti di Vienna, la piazza d'armi e la piazza del Duomo di Milano prima delle demolizioni, la Napoli del 1943
+ricalcata dalla pianta del War Office; sotto ogni tavola si accende la pianta d'epoca georeferenziata (Parigi
+1789–1871, Berlino 1846, Vienna e Milano 1832, Napoli 1943).
 Si possono ingrandire e si animano fase per fase; ogni tavola, a una fase e con un'inquadratura, ha il suo link diretto.
 
 Ogni cifra e ogni affermazione che regge il ragionamento ha una nota con le fonti e l'esito della verifica,

@@ -18,11 +18,12 @@ contenuto con la Database Contents License 1.0.
 | Cinta di Thiers                                                                                               | ricostruita dai boulevards des Maréchaux (OSM) | ODbL 1.0  | © OpenStreetMap contributors                                |
 | Milano 1848: isolati, vie, acque; mura spagnole e Naviglio interno ricostruiti dalle vie                      | OpenStreetMap, estratto Overpass               | ODbL 1.0  | © OpenStreetMap contributors                                |
 | Vienna 1848: bastioni, cortine e rivellini                                                                    | Stadt Wien, «Stadtbefestigung 16.–19. Jh.»     | CC BY 4.0 | Stadt Wien – data.wien.gv.at                                |
+| Napoli 1943: parchi, nomi delle vie; contorni del Castel Sant'Elmo e del campo sportivo                       | OpenStreetMap, estratto Overpass               | ODbL 1.0  | © OpenStreetMap contributors                                |
 
 Alcuni strati vengono dalle piante d'epoca georeferenziate (qui sotto), ricalcati da `pave hist`
 (`src/pave/geo/hist.py`) in `geo/hist/<città>.geojson`: gli isolati di Berlino dalla pianta di Selter (1846), gli
 spalti di Vienna dalla pianta di Guldenstein (1832), la piazza d'armi e la piazza del Duomo di Milano dalla pianta
-della SDUK (1832). Le piante sono in pubblico dominio; le aree tracciate a mano, con il motivo, stanno in
+della SDUK (1832), gli edifici e il mare di Napoli dalla pianta del War Office (1943). Le piante sono in pubblico dominio; le aree tracciate a mano, con il motivo, stanno in
 `geo/hist/<città>.toml`. Il livello delle fortificazioni di Vienna (WFS `ogdwien:STADTBEFESTIGOGD`) è dell'Open
 Government Data della città di Vienna, con licenza Creative Commons Attribuzione 4.0
 (https://creativecommons.org/licenses/by/4.0/): l'attribuzione è nella tavola.
@@ -50,16 +51,17 @@ Tasselli WebP generati da `pave plans tiles` (`src/pave/geo/tiles.py`) e mostrat
 quando si accende «pianta d'epoca». Le scansioni sono state georeferenziate da `pave plans georef`
 (`src/pave/geo/georef.py`): i punti e i coefficienti sono in `geo/gcp/<pianta>.json`.
 
-| Pianta                                                                                                  | Fonte                                                               | Licenza                    | Tavole                                   |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------- | ---------------------------------------- |
-| E. Verniquet, _Plan de la ville de Paris_ (1789–1798), fac-simile dell'_Atlas des anciens plans_ (1880) | Bibliothèque historique de la Ville de Paris, via Wikimedia Commons | pubblico dominio           | 1789 (città), 1792, 1793, 1794–95        |
-| X. Girard, _Plan de la ville de Paris_, ed. Goujon e Andriveau (1820, riveduta 1830)                    | Bibliothèque nationale de France (Gallica), via Wikimedia Commons   | pubblico dominio           | pianta d'insieme, 1827, 1830, 1848, 1851 |
-| A. Logerot e Ch. Smith, _Nouveau plan de Paris divisé en 20 arrondissements_ (1871)                     | University of Wisconsin–Milwaukee Libraries, via Wikimedia Commons  | pubblico dominio           | 1870–71                                  |
-| Ortofotografie storiche 1950–1965 (`ORTHOIMAGERY.ORTHOPHOTOS.1950-1965`)                                | IGN, Géoplateforme (WMS `data.geopf.fr`)                            | Licence Ouverte Etalab 2.0 | 1934, 1944, 1968                         |
-| Carta di Cassini, «exemplaire du roi» (`AN-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI`)                       | IGN e Archives nationales, Géoplateforme                            | Licence Ouverte Etalab 2.0 | 5–6 ottobre 1789 (Parigi–Versailles)     |
-| J. C. Selter, _Grundriss von Berlin_ (1846)                                                             | Zentral- und Landesbibliothek Berlin, via Wikimedia Commons         | pubblico dominio           | Berlino 1848                             |
-| A. von Guldenstein, _Grundriss der Haupt- u. Residenz-Stadt Wien_ (1832), dal catasto                   | esemplare del Dorotheum, via Wikimedia Commons                      | pubblico dominio           | Vienna 1848                              |
-| W. B. Clarke, _Milan (Milano)_, Society for the Diffusion of Useful Knowledge (1832)                    | esemplare di Raremaps.com, via Wikimedia Commons                    | pubblico dominio           | Milano 1848 (le due tavole)              |
+| Pianta                                                                                                  | Fonte                                                               | Licenza                                    | Tavole                                   |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------- |
+| E. Verniquet, _Plan de la ville de Paris_ (1789–1798), fac-simile dell'_Atlas des anciens plans_ (1880) | Bibliothèque historique de la Ville de Paris, via Wikimedia Commons | pubblico dominio                           | 1789 (città), 1792, 1793, 1794–95        |
+| X. Girard, _Plan de la ville de Paris_, ed. Goujon e Andriveau (1820, riveduta 1830)                    | Bibliothèque nationale de France (Gallica), via Wikimedia Commons   | pubblico dominio                           | pianta d'insieme, 1827, 1830, 1848, 1851 |
+| A. Logerot e Ch. Smith, _Nouveau plan de Paris divisé en 20 arrondissements_ (1871)                     | University of Wisconsin–Milwaukee Libraries, via Wikimedia Commons  | pubblico dominio                           | 1870–71                                  |
+| Ortofotografie storiche 1950–1965 (`ORTHOIMAGERY.ORTHOPHOTOS.1950-1965`)                                | IGN, Géoplateforme (WMS `data.geopf.fr`)                            | Licence Ouverte Etalab 2.0                 | 1934, 1944, 1968                         |
+| Carta di Cassini, «exemplaire du roi» (`AN-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI`)                       | IGN e Archives nationales, Géoplateforme                            | Licence Ouverte Etalab 2.0                 | 5–6 ottobre 1789 (Parigi–Versailles)     |
+| J. C. Selter, _Grundriss von Berlin_ (1846)                                                             | Zentral- und Landesbibliothek Berlin, via Wikimedia Commons         | pubblico dominio                           | Berlino 1848                             |
+| A. von Guldenstein, _Grundriss der Haupt- u. Residenz-Stadt Wien_ (1832), dal catasto                   | esemplare del Dorotheum, via Wikimedia Commons                      | pubblico dominio                           | Vienna 1848                              |
+| W. B. Clarke, _Milan (Milano)_, Society for the Diffusion of Useful Knowledge (1832)                    | esemplare di Raremaps.com, via Wikimedia Commons                    | pubblico dominio                           | Milano 1848 (le due tavole)              |
+| Geographical Section, General Staff, _Naples_ (G.S.G.S. 4380), 2ª edizione (War Office, 1943)           | Princeton University Library                                        | pubblico dominio (Crown copyright scaduto) | Napoli 1943 (le due tavole)              |
 
 Le riproduzioni fotografiche fedeli di opere bidimensionali in pubblico dominio restano in pubblico
 dominio (è anche la posizione di Wikimedia Commons). Le attribuzioni complete sono in `geo/plans.toml`

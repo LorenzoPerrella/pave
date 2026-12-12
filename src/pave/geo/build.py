@@ -36,7 +36,7 @@ from shapely.geometry import LineString, Polygon, shape
 from shapely.ops import linemerge, nearest_points, unary_union
 
 from pave.geo.gpkg import read_gpkg
-from pave.geo.proj import BERLIN, CITIES, EUROPA, MILANO, PARIS, VIENNA, Proj
+from pave.geo.proj import BERLIN, CITIES, EUROPA, MILANO, NAPOLI, PARIS, VIENNA, Proj
 from pave.geo.svg import svg_path
 from pave.geo.types import BBox, Feature, Geom, Named, Props
 from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, RAW, UA
@@ -90,6 +90,10 @@ ATTR["milano"] = (
     "dalle vie che lo ricalcano, controllato sulla stessa pianta"
 )
 ATTR["europa"] = "coste, laghi e fiumi: Natural Earth (pubblico dominio)"
+ATTR["napoli"] = (
+    "edifici e mare ricavati dalla pianta del War Office (G.S.G.S. 4380, 1943, pubblico dominio) georeferenziata; "
+    "parchi e nomi delle vie: © OpenStreetMap contributors (ODbL)"
+)
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
 
 # fmt: off
@@ -693,6 +697,40 @@ def era_milano() -> Era:
     }
 
 
+NA_BOX = (14.200, 40.822, 14.295, 40.878)
+"""Napoli: dal Vomero e da Mergellina alla stazione e al porto (un po' più largo delle tavole)."""
+
+
+def era_napoli_oggi() -> Era:
+    """Isolati di oggi (OSM: il riquadro meno le vie): riferimento per georeferenziare la pianta del 1943."""
+    st, names, br = osm_streets("napoli", NAPOLI, NA_BOX)
+    water = osm_water("napoli", NAPOLI, NA_BOX, lambda p: True, 500)
+    blocks = NAPOLI.box(NA_BOX).difference(st).difference(water)
+    return {"blocks": parts(blocks), "water": water, "streets": names, "bridges": br}
+
+
+# parchi e giardini che c'erano già nel 1943 (OpenStreetMap)
+NA_GREEN = (
+    r"^(Villa Comunale|Parco Villa Floridiana|Real Bosco di Capodimonte|Orto Botanico di Napoli|"
+    r"Giardini del Molosiglio|Parco dell'Osservatorio Astronomico di Capodimonte)$"
+)
+
+
+def era_napoli() -> Era:
+    """Napoli 1943: edifici e mare dalla pianta del War Office (pave hist napoli); parchi e nomi delle vie da OSM."""
+    hist = hist_layers("napoli", NAPOLI)
+    _, names, _ = osm_streets("napoli", NAPOLI, NA_BOX)
+    cover = hist["copertura"]
+    green = osm_green("napoli", NAPOLI, NA_BOX, lambda p, g: re.match(NA_GREEN, p["name"] or ""))
+    blocks = unary_union([hist["isolati"], hist.get("isolato", Polygon())])
+    return {
+        "blocks": parts(blocks, 40),
+        "water": hist["acqua"],
+        "green": unary_union([green.intersection(cover), hist.get("campo", Polygon())]),
+        "streets": names,
+    }
+
+
 EU_BOX = (-12.0, 35.0, 36.0, 63.0)
 """Riquadro lon/lat da cui si ritaglia l'Europa (un po' più largo della tavola)."""
 
@@ -726,7 +764,8 @@ def era_europa() -> Era:
 
 
 def era(e: str, year: int) -> Era:
-    """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano) per l'anno dato, dalla cache."""
+    """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano, europa, napoli, napoli_oggi)
+    per l'anno dato, dalla cache."""
     if e == "1791":
         return cached("era1791", era_1791)
     if e == "1830":
@@ -747,6 +786,10 @@ def era(e: str, year: int) -> Era:
         return cached("milano1848", era_milano)
     if e == "europa":
         return cached("europa", era_europa)
+    if e == "napoli_oggi":
+        return cached("napoli_oggi", era_napoli_oggi)
+    if e == "napoli":
+        return cached("napoli1943", era_napoli)
     raise ValueError(e)
 
 

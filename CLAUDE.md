@@ -1,6 +1,6 @@
 # Pavé, atlante delle insurrezioni urbane
 
-Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro su GitHub Pages. È nato come artifact di claude.ai, fermo alla wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano. Licenze: testi e tavole CC BY-SA 4.0 (le tavole con dati ALPAGE CC BY-SA 2.0), codice MIT (`LICENSE`, `LICENSES/`).
+Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848, Napoli nel 1943). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro su GitHub Pages. È nato come artifact di claude.ai, fermo alla wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano. Licenze: testi e tavole CC BY-SA 4.0 (le tavole con dati ALPAGE CC BY-SA 2.0), codice MIT (`LICENSE`, `LICENSES/`).
 
 ## Le domande di partenza
 
@@ -44,6 +44,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 | `e1848b`   | Berlino 1848                                     | `mberlin`                                                  |
 | `e1848v`   | Vienna 1848                                      | `mwien`, `dwien` (dettaglio: la città interna)             |
 | `e1848m`   | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)     |
+| `e1943n`   | Napoli, Quattro giornate                         | `mnapoli`, `dnapoli` (dettaglio: il Vomero)                |
 | `e1851`    | colpo di Stato, Haussmann                        | `m1851`                                                    |
 | `e1871`    | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                         |
 | `e1934`    | 6 febbraio                                       | `m1934`                                                    |
@@ -60,6 +61,7 @@ Precisazioni storiche già inserite in riquadri `.call`:
 - il maximum: quello sul grano è del 4 maggio 1793, il maximum generale del 29 settembre 1793, dopo la giornata del 4–5 settembre; non c'entra il 2 giugno;
 - la lezione comparata di Berlino e Vienna: decide l'esercito;
 - Milano, Berlino, Vienna: Radetzky lascia la città per salvare l'esercito e ad agosto, dopo Custoza, rientra.
+- Napoli 1943: decide l'esercito che se ne va (Kesselring sul Volturno), la città decide come se ne va (ostaggi, rastrellamenti); non è un'insurrezione per scelta.
 
 ## Struttura
 
@@ -152,6 +154,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
   - `berlin`: isolati ricalcati per colore dalla pianta di Selter del 1846 (`pave hist berlin`; i campi, tinti anch'essi, tengono solo le case), OSM fuori dalla pianta; acque e nomi da OSM. Mancano i canali interrati (Königsgraben, Grüner Graben) e il muro daziario.
   - `vienna`: cinta bastionata e rivellini dal livello comunale «Stadtbefestigung» (OGD, CC BY 4.0, scaricato da `fetch-geo`), con il fronte della Burg rifatto nel 1817–24 e senza la Burgbastei saltata nel 1809; spalti dal verde della pianta di Guldenstein del 1832 (`pave hist vienna`) più le aree a mano; isolati OSM fuori dagli spalti. Il Linienwall segue il Gürtel (indicativo).
   - `milano`: isolati OSM senza le vie aperte dopo il 1848 (`MI_EXCL`), mura spagnole dai viali dei Bastioni e, a nord-ovest, dal muro della piazza d'armi ricalcato sulla pianta della SDUK (`MI_NW`); cerchia del Naviglio dalle vie che la ricalcano, controllata sulla pianta; piazza d'armi, Foro e piazza del Duomo del 1848 dalle aree a mano di `geo/hist/milano.toml`. Proiezione con centro sul Duomo; le tavole scelgono la città con `city` in `geo/maps.json`.
+  - `napoli`: edifici e mare ricalcati per colore dalla pianta del War Office del 1943 (`pave hist napoli`: edifici neri, mare celeste; tolte le scritte delle vie, i tratteggi delle colline e le scritte a mano di `geo/hist/napoli.toml`); Castel Sant'Elmo e il campo sportivo da OSM; parchi e nomi delle vie da OSM (estratto Overpass). `napoli_oggi` (isolati OSM di oggi) serve solo da riferimento alla georeferenziazione.
   - `europa`: tavola della home; coste, laghi (scalerank ≤ 6) e fiumi (≤ 8) di Natural Earth 1:10m in `geo/raw/ne/`, senza confini politici. Proiezione centrata su 12° E, 50° N: a scala di continente allunga il nord e schiaccia il sud (circa ±20% agli estremi). Il renderer scrive i testi oltre 4000 unità con una `transform`, perché i browser limitano il corpo del testo.
 - Mura: Fermiers généraux fino al 1860, cinta di Thiers dal 1844.
 
@@ -246,10 +249,11 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 | `berlin1846`  | Selter 1846, già raddrizzata (ZLB, Commons)              | Berlino 1848                      | circa 21 m   |
 | `wien1832`    | Guldenstein 1832, dal catasto (Dorotheum, Commons)       | Vienna 1848                       | circa 14 m   |
 | `milano1832`  | Clarke per la SDUK 1832 (Raremaps, Commons)              | Milano 1848 (le due tavole)       | circa 12 m   |
+| `napoli1943`  | War Office, G.S.G.S. 4380, 1943 (Princeton, `url`)       | Napoli 1943 (le due tavole)       | circa 13 m   |
 
 - **Griglia comune.** I tasselli sono 512 px nella proiezione della città (`city` in `plans.toml`, come in `geo/maps.json`): il tassello `(i, j)` al livello `r` (m/px) copre `x ∈ [i·512·r, (i+1)·512·r)`. Livelli da `finest` raddoppiando. Il fondo di ogni tavola (`R` nel JSON) elenca i tasselli che la toccano; il renderer sceglie il livello dai pixel dello schermo.
 - **Georeferenziazione** (`pave plans georef`): da 2–5 punti scelti a mano (`geo/gcp/<pianta>.toml`) a un polinomio per foglio (il Verniquet ha 3×2 fogli con strisce bianche in mezzo), raffinato confrontando a finestre la scansione con gli isolati di riferimento (ALPAGE 1791, Vasserot, OSM) per correlazione di fase. Le maschere in pixel tolgono tabelle e cartigli; `clip` in `plans.toml` taglia fuori la campagna oltre il muro o la cinta. `deg` limita il grado del polinomio (Milano: 2, perché fuori dalle mura non ci sono finestre e un cubico si piega ai margini). I punti fissi (`anchors` nel `.toml`) entrano in ogni passata con peso 5 dove gli isolati di oggi non aiutano (a Milano Arena, Arco della Pace, Lazzaretto). Con `refine = false` (Berlino: la città è troppo cambiata per confrontarla con gli isolati di oggi) vale il polinomio dei soli punti a mano, e l'errore dichiarato è quello lasciandone fuori uno.
-- **Fondi d'epoca** (`pave hist <città>`): dalla pianta raddrizzata a `geo/hist/<città>.geojson` (spalti di Vienna, isolati di Berlino), più le aree a mano di `geo/hist/<città>.toml` con il motivo (`kind`: `glacis`, `aperto`, `isolato`, `acqua`); `pave build` la legge. Rigenerare dopo ogni nuova georeferenziazione della pianta.
+- **Fondi d'epoca** (`pave hist <città>`): dalla pianta raddrizzata a `geo/hist/<città>.geojson` (spalti di Vienna, isolati di Berlino, edifici e mare di Napoli), più le aree a mano di `geo/hist/<città>.toml` con il motivo (`kind`: `glacis`, `aperto`, `isolato`, `acqua`, `campo`; `scritta` toglie una scritta della pianta dagli edifici); `pave build` la legge. Rigenerare dopo ogni nuova georeferenziazione della pianta.
 - Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a zoom massimo si vedono scarti di qualche decina di metri. Il fondo vettoriale resta il riferimento per i simboli.
 - `pave plans preview ID [bbox]` scrive in `shots/plans/` la pianta raddrizzata con sopra gli isolati di riferimento in rosso: è il controllo a occhio da fare dopo ogni georeferenziazione.
 
@@ -287,14 +291,14 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 ```sh
 uv sync                                # Python: venv .venv e dipendenze
 npm install                            # Node (LTS, ≥ 24): Vite, TypeScript, Biome, Vitest
-uv run pave fetch-geo                  # ALPAGE, estratti OSM BBBike, Overpass (Milano), Natural Earth, bastioni di Vienna in geo/raw/
-uv run pave osm paris                  # e berlin, vienna, milano (Milano: estratto Overpass, BBBike non ce l'ha)
+uv run pave fetch-geo                  # ALPAGE, estratti OSM BBBike, Overpass (Milano, Napoli), Natural Earth, bastioni di Vienna in geo/raw/
+uv run pave osm paris                  # e berlin, vienna, milano, napoli (Milano e Napoli: estratti Overpass)
 uv run pave build [ID ...]             # fondi in web/public/data/base/; --debug scarica il Plan IGN in web/debug/
 uv run pave route --all                # web/src/data/routes.gen.json
 uv run pave plans fetch                # scansioni delle piante d'epoca in geo/raw/plans/
 uv run pave plans georef ID            # geo/gcp/ID.json (pochi minuti per pianta)
 uv run pave plans tiles [ID ...]       # web/public/tiles/; poi di nuovo pave build
-uv run pave hist vienna berlin milano   # geo/hist/<città>.geojson dalle piante raddrizzate; poi pave build
+uv run pave hist vienna berlin milano napoli  # geo/hist/<città>.geojson dalle piante raddrizzate; poi pave build
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/

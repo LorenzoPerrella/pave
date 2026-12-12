@@ -24,6 +24,7 @@ Il registro di come sono stati controllati tavole e testi. Tre livelli:
 | Berlino 1848                               | [e1848b.md](e1848b.md) |
 | Vienna 1848                                | [e1848v.md](e1848v.md) |
 | Milano 1848: Cinque giornate               | [e1848m.md](e1848m.md) |
+| Napoli 1943: Quattro giornate              | [e1943n.md](e1943n.md) |
 | 1851 e Haussmann                           | [e1851.md](e1851.md)   |
 | 1870–1871                                  | [e1871.md](e1871.md)   |
 | 6 febbraio 1934                            | [e1934.md](e1934.md)   |

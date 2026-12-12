@@ -127,9 +127,12 @@ export function lanes(root: string): string {
     const label = `<text x="0" y="${y + 5}" class="ln-city">${c.name}</text>`;
     const name = to ? `<a href="${to}">${label}</a>` : label;
     g += name;
-    for (const e of EVENTS.filter((v) => v.city === c.id)) {
-      const xa = x(e.d);
-      const xb = e.end ? x(e.end) : xa;
+    // due giornate vicine (Napoli: 12 e 27 settembre 1943) non si coprono: il simbolo dopo scivola a destra
+    let last = Number.NEGATIVE_INFINITY;
+    for (const e of EVENTS.filter((v) => v.city === c.id).sort((u, v) => u.d.localeCompare(v.d))) {
+      const xa = Math.max(x(e.d), last + 13);
+      last = xa;
+      const xb = e.end ? Math.max(x(e.end), xa) : xa;
       const bar =
         xb - xa > 4
           ? `<line x1="${f1(xa)}" y1="${y}" x2="${f1(xb)}" y2="${y}" class="ln-span" style="stroke:${WINCOL[e.win]}"/>`

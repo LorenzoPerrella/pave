@@ -2,7 +2,7 @@
    per città della home e la striscia «sei qui» degli episodi. Ogni voce riassume ciò che la pagina
    dell'episodio racconta e verifica (docs/verifica/<episodio>.md): qui non si aggiungono fatti nuovi. */
 
-export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna';
+export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'napoli';
 
 export interface City {
   id: CityId;
@@ -19,6 +19,7 @@ export const CITIES: City[] = [
   { id: 'milano', name: 'Milano', place: 'cmilano' },
   { id: 'berlino', name: 'Berlino', place: 'cberlino' },
   { id: 'vienna', name: 'Vienna', place: 'cvienna' },
+  { id: 'napoli', name: 'Napoli', place: 'cnapoli' },
 ];
 
 /** Come si decide la giornata: la folla basta, si combatte, colpo di mano o pressione armata di una
@@ -248,6 +249,17 @@ export const EVENTS: Ev[] = [
     t: 'Le leghe contro la Camera', kind: 'battaglia', win: 'mix', right: true,
     note: 'Leghe di destra ed ex combattenti convergono sulla Concorde, davanti alla Camera; la polizia spara. Cade Daladier, non il regime.',
     syn: { l: '6 febbraio 1934', force: 'Polizia e Guardia mobile', out: 'Cade Daladier, non il regime', choice: 'Sommossa di destra' },
+  },
+  {
+    id: '1943-napoli-assedio', city: 'napoli', ep: 'e1943n', d: '1943-09-12', when: '12 settembre 1943',
+    t: 'Lo stato d’assedio', kind: 'repressione', win: 'gov',
+    note: 'Il colonnello Scholl prende il comando: coprifuoco, consegna delle armi, fucilazioni in pubblico. Poi lo sgombero della costa e i rastrellamenti per il lavoro in Germania.',
+  },
+  {
+    id: '1943-napoli', city: 'napoli', ep: 'e1943n', d: '1943-09-27', end: '1943-09-30', when: '27–30 settembre 1943',
+    t: 'Le Quattro giornate', kind: 'battaglia', win: 'ins',
+    note: 'Contro i rastrellamenti insorgono i quartieri, senza un comando unico; Scholl tratta la libera uscita e se ne va. Il 1° ottobre gli Alleati trovano la città libera.',
+    syn: { l: 'Napoli, 27–30 settembre 1943', force: 'Gruppi di quartiere armati con le armi dei depositi, contro una guarnigione che già si ritira', out: 'I tedeschi trattano e lasciano la città un giorno prima degli Alleati', choice: 'No: nasce contro i rastrellamenti, senza un comando unico' },
   },
   {
     id: '1944-agosto', city: 'parigi', ep: 'e1944', d: '1944-08-19', end: '1944-08-25', when: '19–25 agosto 1944',

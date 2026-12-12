@@ -1,0 +1,56 @@
+# Napoli 1943: aree a mano sulla pianta del War Office raddrizzata (pave plans preview napoli1943).
+# kind: scritta (nome stampato sulla pianta, largo quanto una casa: via dagli edifici), isolato (edificio
+# disegnato a contorno sulla pianta: si toglie il contorno e si mette il poligono), campo (campo sportivo).
+# Le scritte restano nella GeoJSON come promemoria; pave build non le legge.
+# pg: poligono [lon, lat].
+
+[[area]]
+kind = "scritta"
+nome = "Fontanelle"
+nota = "il nome del quartiere stampato sulla collina"
+pg = [[14.2365, 40.8578], [14.2426, 40.8578], [14.2426, 40.8592], [14.2365, 40.8592]]
+
+[[area]]
+kind = "scritta"
+nome = "Pal. Reale (Capodimonte)"
+nota = "il nome della reggia stampato nel bosco"
+pg = [[14.2486, 40.8679], [14.2513, 40.8679], [14.2513, 40.8694], [14.2486, 40.8694]]
+
+[[area]]
+kind = "scritta"
+nome = "Bosco di Capodimonte"
+nota = "il nome del bosco"
+pg = [[14.2520, 40.8659], [14.2542, 40.8659], [14.2542, 40.8671], [14.2520, 40.8671]]
+
+[[area]]
+kind = "scritta"
+nome = "Osservatorio astronomico e quota 145"
+nota = "il nome dell'osservatorio e la quota"
+pg = [[14.2543, 40.8630], [14.2569, 40.8630], [14.2569, 40.8649], [14.2543, 40.8649]]
+
+[[area]]
+kind = "scritta"
+nome = "S. Martino"
+nota = "il nome della certosa stampato sulle terrazze"
+pg = [[14.2388, 40.8414], [14.2431, 40.8414], [14.2431, 40.8427], [14.2388, 40.8427]]
+
+[[area]]
+kind = "isolato"
+nome = "Castel Sant'Elmo"
+nota = "la stella del forte, disegnata sulla pianta solo a contorno: contorno di OpenStreetMap, lo stesso del 1943"
+pg = [
+  [14.23876, 40.84317], [14.23924, 40.84313], [14.23968, 40.84280], [14.23995, 40.84319], [14.24055, 40.84337],
+  [14.24015, 40.84364], [14.23995, 40.84377], [14.23992, 40.84400], [14.23953, 40.84407], [14.23879, 40.84464],
+  [14.23864, 40.84442], [14.23852, 40.84422], [14.23802, 40.84405], [14.23870, 40.84351],
+]
+
+[[area]]
+kind = "campo"
+nome = "Campo sportivo del Littorio (oggi stadio Arturo Collana)"
+nota = "inaugurato nel 1929; contorno di OpenStreetMap, controllato sulla pianta (tribune agli stessi posti)"
+pg = [
+  [14.22327, 40.84702], [14.22351, 40.84700], [14.22352, 40.84717], [14.22364, 40.84718], [14.22382, 40.84720],
+  [14.22406, 40.84724], [14.22427, 40.84723], [14.22456, 40.84710], [14.22474, 40.84698], [14.22494, 40.84699],
+  [14.22496, 40.84669], [14.22490, 40.84589], [14.22471, 40.84563], [14.22390, 40.84563], [14.22376, 40.84571],
+  [14.22323, 40.84570], [14.22322, 40.84660],
+]
