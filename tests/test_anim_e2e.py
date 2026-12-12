@@ -110,3 +110,54 @@ def test_scrolly_follows_the_key(browser: Any, base: str) -> None:
     pg.wait_for_timeout(2200)
     assert pg.evaluate(f"ATLAS.state(document.querySelector('{sel}')).t") == pytest.approx(3.999)
     pg.close()
+
+
+def test_deep_link_opens_phase_and_view(browser: Any, base: str) -> None:
+    """Un link #ID/FASE/O,S,E,N apre l'episodio sulla tavola, alla fase e alla vista indicate (anche da
+    file://), e il pulsante «Link» rimette nella barra lo stesso stato."""
+    for url in (f"{base}/episodi/vienna-1848.html", (DIST / "episodi" / "vienna-1848.html").as_uri()):
+        pg = browser.new_page(viewport={"width": 1280, "height": 900})
+        pg.goto(f"{url}#dwien/5/16.36400,48.20800,16.37000,48.21400", wait_until="load")
+        svg = "document.querySelector('svg[data-map=dwien]')"
+        pg.wait_for_function(f"{svg} && {svg}.classList.contains('ready')")
+        pg.wait_for_timeout(400)
+        # fase 5 (indice 4), finita
+        assert float(pg.evaluate(f"ATLAS.state({svg}).t")) == pytest.approx(4.999)
+        top = pg.evaluate(f"{svg}.getBoundingClientRect().top")
+        assert -50 < top < 400  # la tavola è sullo schermo
+        pg.evaluate(f"{svg}.closest('.fig').querySelector('[data-link]').click()")
+        pg.wait_for_timeout(200)
+        h = pg.evaluate("location.hash")
+        assert h.startswith("#dwien/5/")
+        w, s, e, n = (float(x) for x in h.split("/")[2].split(","))
+        # la vista è quella chiesta, allargata quanto serve a rispettare le proporzioni della tavola
+        assert w <= 16.364 + 1e-4 and e >= 16.370 - 1e-4 and s <= 48.208 + 1e-4 and n >= 48.214 - 1e-4
+        assert e - w < 0.02
+        pg.close()
+
+
+def test_notes_open_with_sources(browser: Any, base: str) -> None:
+    """Le note del testo e il ✓ della chiave aprono la scheda con fonti, esito e rimando al registro
+    (anche da file://); Esc la chiude."""
+    for url in (f"{base}/episodi/1789.html", (DIST / "episodi" / "1789.html").as_uri()):
+        pg = browser.new_page(viewport={"width": 1280, "height": 900})
+        pg.goto(url, wait_until="load")
+        pg.locator("sup.sn a").first.click()
+        pop = pg.locator(".snpop")
+        assert pop.is_visible()
+        text = pop.inner_text()
+        assert "Fonti" in text and "Verifica" in text
+        assert pop.locator("a.snr").get_attribute("href") == "../verifica.html#v-e1789-1"
+        assert pop.locator("a[href^='../fonti.html#f-']").count() >= 1
+        pg.keyboard.press("Escape")
+        assert not pop.is_visible()
+        pg.locator(".fig").first.scroll_into_view_if_needed()
+        pg.wait_for_selector(".snk")
+        vb = "document.querySelector('svg.map').getAttribute('viewBox')"
+        v0 = pg.evaluate(vb)
+        pg.locator(".snk").first.click()
+        assert pop.is_visible() and "Registro" in pop.inner_text()
+        # il ✓ non porta la tavola sulla voce: la vista resta quella
+        pg.wait_for_timeout(700)
+        assert pg.evaluate(vb) == v0
+        pg.close()

@@ -19,7 +19,12 @@ volume di Parigi ha una cronologia con i regimi che si succedono. Le tavole sono
 geografia di ogni epoca: isolati del 1791 e del 1830, Berlino ricalcata dalla pianta del 1846, i bastioni e
 gli spalti di Vienna, la piazza d'armi e la piazza del Duomo di Milano prima delle demolizioni; sotto ogni tavola
 si accende la pianta d'epoca georeferenziata (Parigi 1789–1871, Berlino 1846, Vienna e Milano 1832).
-Si possono ingrandire e si animano fase per fase.
+Si possono ingrandire e si animano fase per fase; ogni tavola, a una fase e con un'inquadratura, ha il suo link diretto.
+
+Ogni cifra e ogni affermazione che regge il ragionamento ha una nota con le fonti e l'esito della verifica,
+nel testo e nella chiave delle tavole. I registri di verifica sono pubblicati nel sito (`verifica.html`), insieme a
+una pagina sul metodo (`metodo.html`) e ai dati scaricabili: le giornate in JSON e CSV, i luoghi e gli elementi di
+ogni tavola in GeoJSON.
 
 ## Aprire il sito
 
@@ -42,12 +47,16 @@ web/                   il sito (sorgente di Vite, TypeScript)
   index.html           home: le città d'Europa, le corsie del tempo, la sintesi
   parigi.html          volume I: pianta d'insieme, cronologia, indice degli episodi
   episodi/*.html       una pagina per episodio
-  fonti.html           bibliografia, cartografia e licenze
+  fonti.html           bibliografia (generata da src/data/sources.ts), cartografia e licenze
+  metodo.html          come è fatto: fondi, piante, controlli, limiti, dati scaricabili, link diretti
+  verifica.html        i registri di docs/verifica/, convertiti in build
   src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom, piante d'epoca
   src/anim/            animazione per fasi, player, scrollytelling
-  src/data/            giornate (events.ts), luoghi, tavole, percorsi e immagini (questi ultimi generati)
+  src/data/            giornate (events.ts), luoghi, tavole, bibliografia (sources.ts), dati scaricabili
+                       (export.ts), percorsi e immagini (questi ultimi generati)
+  src/notes.ts         note con le fonti, dai registri di verifica
   src/chronology.ts    corsie, cronologia e sintesi generate dalle giornate
-  src/page/            tema, gallerie, schema tattico
+  src/page/            tema, gallerie, schema tattico, scheda delle note, link diretti
   public/              fondi delle tavole (data/base), immagini (img, dz), piante d'epoca (tiles)
 src/pave/              pipeline in Python (CLI `pave`)
   geo/                 download, estratti OSM, fondi, percorsi, georeferenziazione e tasselli
@@ -56,7 +65,7 @@ src/pave/              pipeline in Python (CLI `pave`)
 tests/                 pytest (i test del sito sono accanto al codice, *.test.ts)
 config/images.json     elenco delle immagini
 geo/                   tavole (maps.json), percorsi, piante d'epoca (plans.toml, gcp/)
-docs/verifica/         registro della verifica storica e geografica
+docs/verifica/         registri della verifica storica e geografica (anche in verifica.html)
 LICENSES/              licenze e attribuzioni
 ```
 

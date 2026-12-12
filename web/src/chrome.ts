@@ -3,12 +3,20 @@
    sia in sviluppo sia nella build, così la navigazione c'è anche senza JavaScript. */
 import { chrono, lanes, strip, synthesis } from './chronology';
 import { CITIES, type CityId } from './data/events';
+import { bibliography } from './data/sources';
 import { EPISODES, type Episode } from './episodes';
 
 const SITE = 'Pavé';
 const SITE_LONG = 'Pavé, atlante delle insurrezioni urbane';
 const FONTS =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap';
+
+/** Le pagine dell'apparato: pagina, file, titolo nella sotto-navigazione. */
+const APPARATO: readonly (readonly [string, string, string])[] = [
+  ['fonti', 'fonti.html', 'Fonti'],
+  ['metodo', 'metodo.html', 'Come è fatto'],
+  ['verifica', 'verifica.html', 'Registri di verifica'],
+];
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const href = (root: string, e: Episode) => `${root}episodi/${e.file}.html`;
@@ -45,7 +53,7 @@ export function top(page: string, root: string): string {
     : `<a href="${root}parigi.html">Parigi</a>${cities}<a href="${root}index.html#sintesi">Sintesi</a>`;
   return `<header class="top${inParis ? ' long' : ''}"><div class="topin">
 <a class="brand" href="${root}index.html"${cur(page === 'home')}>${SITE}<span class="tag"> · atlante delle insurrezioni urbane</span></a>
-<nav class="eps" aria-label="${inParis ? 'Episodi di Parigi' : 'Città'}">${nav}<a href="${root}fonti.html"${cur(page === 'fonti')}>Fonti</a></nav>
+<nav class="eps" aria-label="${inParis ? 'Episodi di Parigi' : 'Città'}">${nav}<a href="${root}fonti.html"${cur(APPARATO.some((a) => a[0] === page))}>Fonti</a></nav>
 <button type="button" class="theme" data-theme-toggle aria-label="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
 </div></header>${strip(page, root)}`;
 }
@@ -68,9 +76,17 @@ export function pager(page: string, root: string): string {
   return `<nav class="pager band" aria-label="Altri episodi"><div class="wrap">${card(list[i - 1], 'prev', 'Precedente')}${card(list[i + 1], 'next', 'Successivo')}</div></nav>`;
 }
 
+/** Sotto-navigazione delle pagine dell'apparato, più i dati scaricabili. */
+function apparato(page: string, root: string): string {
+  const a = APPARATO.map(
+    ([id, f, t]) => `<a href="${root}${f}"${id === page ? ' aria-current="page"' : ''}>${t}</a>`,
+  ).join('');
+  return `<nav class="apnav" aria-label="Apparato">${a}<a href="${root}metodo.html#dati">Dati scaricabili</a></nav>`;
+}
+
 /** Piede comune. */
 function foot(root: string): string {
-  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848. <a href="${root}fonti.html">Fonti, cartografia e licenze</a>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
+  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848. <a href="${root}fonti.html">Fonti, cartografia e licenze</a> · <a href="${root}metodo.html">Come è fatto</a> · <a href="${root}verifica.html">Registri di verifica</a> · <a href="${root}metodo.html#dati">Dati</a>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
 }
 
 const card = (root: string, e: Episode) =>
@@ -100,6 +116,18 @@ function cities(root: string): string {
   return `<ol class="cards cities">\n${parigi}\n${others}\n</ol>`;
 }
 
+/** Dati scaricabili (metodo.html): le GeoJSON delle tavole, episodio per episodio. */
+function data(root: string): string {
+  const a = (id: string) => `<a href="${root}dati/tavole/${id}.geojson" download>${id}</a>`;
+  const rows = [
+    `<tr><td>Home e volume di Parigi</td><td>${a('meuropa')} ${a('m0')}</td></tr>`,
+    ...EPISODES.filter((e) => e.maps.length).map(
+      (e) => `<tr><td>${esc(e.date)}, ${esc(e.title)}</td><td>${e.maps.map(a).join(' ')}</td></tr>`,
+    ),
+  ];
+  return `<table class="dati"><thead><tr><th>Episodio</th><th>Tavole</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+
 /** Sostituisce i segnaposto di una pagina; page e root vengono da <body data-page> e <html data-root>. */
 export function fill(html: string): string {
   const page = /<body[^>]*data-page="([^"]+)"/.exec(html)?.[1] ?? '';
@@ -114,5 +142,8 @@ export function fill(html: string): string {
     .replace('<!--pave:chrono-->', chrono(root))
     .replace('<!--pave:syn:parigi-->', synthesis('parigi'))
     .replace('<!--pave:syn-->', synthesis())
+    .replace('<!--pave:apparato-->', apparato(page, root))
+    .replace('<!--pave:dati-->', data(root))
+    .replace('<!--pave:fonti-->', bibliography())
     .replace('<!--pave:foot-->', foot(root));
 }

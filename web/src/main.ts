@@ -3,7 +3,9 @@ import './styles/base.css';
 import './styles/atlas.css';
 import './styles/page.css';
 import { ATLAS, initAtlas } from './atlas';
+import { initDeepLinks } from './page/deeplink';
 import { initGalleries } from './page/gallery';
+import { initNotes } from './page/notes';
 import { tactics } from './page/tactics';
 import { initTheme } from './page/theme';
 
@@ -13,6 +15,8 @@ const diagram = document.querySelector<SVGSVGElement>('svg[data-diagram]');
 if (diagram) tactics(diagram);
 initGalleries();
 initAtlas();
+initDeepLinks();
+initNotes();
 // barra e striscia «sei qui» scorrono di lato su telefono: si portano sulla pagina e sulle giornate correnti
 for (const box of document.querySelectorAll<HTMLElement>('.top .eps, .here .scroll')) {
   const cur = box.querySelector('[aria-current], .ln-ev.here');

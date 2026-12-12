@@ -242,11 +242,13 @@ def items_sheet(pg: Page, f: Any, svg: str, mid: str, tag: str, plan: bool) -> N
 
 
 def pages(arg: str | None) -> list[str]:
-    """Le pagine da fotografare: quella indicata, o le pagine principali (home, volume di Parigi, fonti) e tutti
+    """Le pagine da fotografare: quella indicata, o le pagine principali (home, Parigi, fonti, metodo, verifica) e tutti
     gli episodi."""
     if arg:
         return [arg]
-    top = [n for n in ("index.html", "parigi.html", "fonti.html") if (DIST / n).exists()]
+    top = [
+        n for n in ("index.html", "parigi.html", "fonti.html", "metodo.html", "verifica.html") if (DIST / n).exists()
+    ]
     return [*top, *sorted(f"episodi/{p.name}" for p in (DIST / "episodi").glob("*.html"))]
 
 

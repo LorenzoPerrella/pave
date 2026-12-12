@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come è fatto · Pavé</title>
+<meta name="description" content="Come sono costruite le tavole di Pavé: proiezione, fondi d'epoca, piante georeferenziate, controlli, limiti dichiarati, dati scaricabili e link diretti.">
+<!--pave:head-->
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body data-page="metodo">
+<!--pave:top-->
+<main>
+<section class="band doc" id="metodo"><div class="wrap">
+<!--pave:apparato-->
+<h2>Come è fatto</h2>
+<p class="lede">Ogni tavola di Pavé è una ricostruzione: una pianta della città com'era, con sopra quello che le fonti dicono sia successo. Questa pagina spiega da dove vengono le piante, come sono stati messi i simboli, che cosa è stato controllato e dove sono i limiti. I dati si possono scaricare e riusare.</p>
+<nav class="doctoc" aria-label="In questa pagina"><ol>
+<li><a href="#fondo">Il fondo delle tavole</a></li>
+<li><a href="#piante">Le piante d'epoca</a></li>
+<li><a href="#simboli">I simboli</a></li>
+<li><a href="#controlli">I controlli</a></li>
+<li><a href="#limiti">Limiti dichiarati</a></li>
+<li><a href="#dati">Dati scaricabili</a></li>
+<li><a href="#link">Link diretti</a></li>
+<li><a href="#strumenti">Strumenti</a></li>
+</ol></nav>
+
+<h3 id="fondo">Il fondo delle tavole</h3>
+<p>Il fondo è la città disegnata: isolati, vie, acque, ponti, parchi, mura. Non è la città di oggi con qualche via in meno, almeno dove si è potuto: per ogni tavola si sceglie un'«era», cioè una fonte che descrive la città vicino all'anno dell'episodio.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Era</th><th>Fonte</th><th>Tavole</th></tr></thead>
+<tbody>
+<tr><td data-l="Era">Parigi 1791</td><td data-l="Fonte">Isolati e vie della pianta di Verniquet, vettorializzati dal progetto ALPAGE</td><td data-l="Tavole">1789–1795</td></tr>
+<tr><td data-l="Era">Parigi 1830</td><td data-l="Fonte">Catasto Vasserot (1810–36), vettorializzato da ALPAGE</td><td data-l="Tavole">1827, 1830, 1848, 1851</td></tr>
+<tr><td data-l="Era">Parigi dopo Haussmann</td><td data-l="Fonte">Isolati ricavati da OpenStreetMap togliendo le vie aperte dopo l'anno della tavola</td><td data-l="Tavole">1870–71, 1934, 1944, 1968</td></tr>
+<tr><td data-l="Era">Parigi–Versailles</td><td data-l="Fonte">Parigi del 1791 più Senna, boschi e Versailles da OpenStreetMap</td><td data-l="Tavole">5–6 ottobre 1789</td></tr>
+<tr><td data-l="Era">Berlino 1846</td><td data-l="Fonte">Isolati ricalcati per colore dalla pianta di Selter; fuori dalla pianta, OpenStreetMap</td><td data-l="Tavole">Berlino 1848</td></tr>
+<tr><td data-l="Era">Vienna 1832</td><td data-l="Fonte">Bastioni e rivellini dal livello «Stadtbefestigung» della città di Vienna; spalti dal verde della pianta di Guldenstein; isolati OpenStreetMap fuori dagli spalti</td><td data-l="Tavole">Vienna 1848</td></tr>
+<tr><td data-l="Era">Milano 1848</td><td data-l="Fonte">OpenStreetMap senza le vie aperte dopo il 1848; mura spagnole, Naviglio, piazza d'armi e vecchia piazza del Duomo ricostruiti e controllati sulla pianta del 1832</td><td data-l="Tavole">Milano 1848</td></tr>
+<tr><td data-l="Era">Europa</td><td data-l="Fonte">Coste, laghi e fiumi di Natural Earth, senza confini politici</td><td data-l="Tavole">Home</td></tr>
+</tbody>
+</table></div>
+<p>La proiezione è la più semplice possibile: un piano in metri centrato su ogni città (Parigi, Berlino, Vienna, Milano: il centro storico), con il nord in alto. Lo scarto dalla forma vera è di circa un metro per chilometro a cinque chilometri dal centro: a scala di città non si vede. La tavola d'Europa usa la stessa proiezione centrata su 12° E e 50° N; a scala di continente allunga il nord e schiaccia il sud, di circa un quinto agli estremi. Per una carta che serve a dire dove sono le città basta.</p>
+
+<h3 id="piante">Le piante d'epoca</h3>
+<p>Sotto ogni tavola c'è il pulsante della pianta d'epoca: si accende una carta stampata a quel tempo, raddrizzata in modo che coincida con il fondo. Serve a controllare il disegno e a vedere la città come la vedevano i contemporanei.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Pianta</th><th>Tavole</th><th style="text-align:right">Errore medio</th></tr></thead>
+<tbody>
+<tr><td data-l="Pianta">Edme Verniquet, <i>Plan de la ville de Paris</i>, 1789–98</td><td data-l="Tavole">1789 (città), 1792, 1793, 1794–95</td><td data-l="Errore" style="text-align:right">circa 2 m</td></tr>
+<tr><td data-l="Pianta">Girard, Goujon e Andriveau, <i>Plan de la ville de Paris</i>, 1830</td><td data-l="Tavole">Parigi d'insieme, 1827, 1830, 1848, 1851</td><td data-l="Errore" style="text-align:right">circa 12 m</td></tr>
+<tr><td data-l="Pianta">Logerot e Smith, <i>Nouveau plan de Paris</i>, 1871</td><td data-l="Tavole">1870–71</td><td data-l="Errore" style="text-align:right">circa 18 m</td></tr>
+<tr><td data-l="Pianta">IGN, ortofoto 1950–65</td><td data-l="Tavole">1934, 1944, 1968</td><td data-l="Errore" style="text-align:right">già georeferenziata</td></tr>
+<tr><td data-l="Pianta">Carta di Cassini, «exemplaire du roi»</td><td data-l="Tavole">5–6 ottobre 1789</td><td data-l="Errore" style="text-align:right">già georeferenziata</td></tr>
+<tr><td data-l="Pianta">J. C. Selter, <i>Grundriss von Berlin</i>, 1846</td><td data-l="Tavole">Berlino 1848</td><td data-l="Errore" style="text-align:right">circa 21 m</td></tr>
+<tr><td data-l="Pianta">A. von Guldenstein, <i>Grundriss der Haupt- u. Residenz-Stadt Wien</i>, 1832</td><td data-l="Tavole">Vienna 1848</td><td data-l="Errore" style="text-align:right">circa 14 m</td></tr>
+<tr><td data-l="Pianta">W. B. Clarke, <i>Milan</i>, Society for the Diffusion of Useful Knowledge, 1832</td><td data-l="Tavole">Milano 1848</td><td data-l="Errore" style="text-align:right">circa 12 m</td></tr>
+</tbody>
+</table></div>
+<p>Come si raddrizza una pianta. Si parte da due a cinque punti riconoscibili scelti a mano (una chiesa, un ponte, l'angolo di una piazza) e se ne ricava una prima trasformazione. Poi la scansione si confronta con gli isolati di riferimento (ALPAGE per Parigi prima di Haussmann, OpenStreetMap altrove) a finestre sempre più piccole: in ogni finestra lo spostamento che fa coincidere meglio i contorni, calcolato per correlazione di fase, diventa un nuovo punto di controllo. Con tutti i punti si calcola un polinomio per ogni foglio della pianta (il Verniquet è stampato in sei fogli), scartando i punti anomali. Dove gli isolati di oggi non aiutano, perché la città è cambiata troppo, valgono punti fissi scelti a mano su edifici di posizione certa: a Milano l'Arena, l'Arco della Pace, il Lazzaretto.</p>
+<p>L'errore medio è lo scarto medio tra i punti di controllo e la trasformazione. Per Berlino, dove la città è troppo cambiata per il confronto con gli isolati, la trasformazione usa solo i punti scelti a mano, e l'errore dichiarato è quello che si ottiene lasciandone fuori uno alla volta: una stima onesta, non un residuo che si misura da solo. Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a ingrandimento massimo si vedono scarti di qualche decina di metri. Il riferimento per i simboli resta il fondo.</p>
+
+<h3 id="simboli">I simboli</h3>
+<p>Barricate, frecce, zone e scontri sono messi a mano, a partire dai testi: memorie, rapporti, storie. Le coordinate hanno cinque decimali, cioè circa un metro, ma la precisione vera è quella delle fonti: «la barricata all'angolo di rue Saint-Merri» è un punto; «la folla riempiva la piazza» è una zona disegnata larga. Le frecce dei percorsi seguono le vie dell'epoca: un programma cerca il percorso più breve sul grafo delle vie del fondo, attraverso i punti di passaggio che le fonti nominano.</p>
+<p>I colori dicono da che parte sta chi agisce: rosso gli insorti, blu il governo, ocra le truppe che passano con la folla, marrone le leghe e i realisti, grigio i tedeschi, verde acqua la 2ª divisione blindata e gli Alleati. Le fasi dell'animazione seguono l'ordine delle fonti; dove l'ora non è certa, la fase è una sequenza e non un orario.</p>
+
+<h3 id="controlli">I controlli</h3>
+<p>Tre livelli, registrati per esteso nei <a href="verifica.html">registri di verifica</a>.</p>
+<ol>
+<li><b>Controllo automatico.</b> Un programma rilegge tutte le tavole: numeri della chiave consecutivi e ognuno con il suo testo, fasi dichiarate, elementi dentro la tavola; barricate a più di 20 m dalla via più vicina dell'epoca, vertici delle frecce disegnate a mano a più di 35 m, luoghi a più di 120 m; anacronismi, cioè luoghi usati in anni in cui non esistevano ancora o non più. Ogni eccezione accettata ha un motivo scritto. Il controllo deve finire con zero problemi aperti.</li>
+<li><b>Controllo visivo.</b> Ogni tavola fotografata con la pianta d'epoca accesa; per Berlino, Vienna e Milano un ingrandimento per ogni numero della chiave, messo in un foglio unico e guardato uno per uno.</li>
+<li><b>Revisione storica.</b> Per ogni episodio le affermazioni che reggono il ragionamento (chi aveva la forza, chi non sparò) e tutte le cifre: dove si trovano nella pagina, su quali fonti, con quale esito (confermato, intervallo, corretto). Ogni dato nuovo è controllato su due fonti.</li>
+</ol>
+
+<h3 id="cifre">Le cifre</h3>
+<p>Morti, feriti e combattenti sono stime, spesso fatte da una parte in causa. Quando le fonti divergono di poco il testo dà la cifra più accreditata con un «circa»; quando divergono molto dà un intervallo e dice chi sostiene che cosa, senza scegliere. L'esempio più noto è la Settimana di sangue del 1871: dalle 5.700–7.400 vittime contate da Robert Tombs alle 20.000 e oltre delle stime tradizionali.</p>
+
+<h3 id="limiti">Limiti dichiarati</h3>
+<ul>
+<li>Berlino: mancano i canali poi interrati (Königsgraben, Grüner Graben) e il muro daziario; il Tiergarten è fuori dalla pianta di Selter e il fondo lì è quello di oggi.</li>
+<li>Vienna: il Linienwall, la cinta esterna, segue il tracciato del Gürtel ed è indicativo.</li>
+<li>Milano: le mura spagnole sono ricostruite dai viali dei Bastioni che ne prendono il posto, e a nord-ovest dal muro della piazza d'armi ricalcato sulla pianta del 1832.</li>
+<li>Parigi 1870–71: il fondo è OpenStreetMap senza le vie posteriori, non una pianta d'epoca vettorializzata; la pianta di Logerot, che si può accendere, mostra le differenze.</li>
+<li>Zone di folla e fronti sono schemi: dicono dove, non quanti.</li>
+<li>La tavola d'Europa deforma le distanze ai margini (vedi sopra).</li>
+</ul>
+
+<h3 id="dati">Dati scaricabili</h3>
+<p>Tutto quello che c'è sulle tavole si può scaricare, con licenza CC BY-SA 4.0. Le coordinate sono WGS84, longitudine e latitudine con cinque decimali. Le posizioni sono ricostruzioni: chi le riusa citi Pavé e tenga conto dei limiti scritti qui sopra.</p>
+<ul class="files">
+<li><a href="dati/eventi.json" download>eventi.json</a> e <a href="dati/eventi.csv" download>eventi.csv</a>: le giornate di tutte le città, una per riga. Colonne: <code>id</code>, <code>citta</code>, <code>episodio</code>, <code>pagina</code>, <code>inizio</code> e <code>fine</code> (ISO 8601), <code>data</code> (per esteso), <code>titolo</code>, <code>nota</code>, <code>tipo</code> (<code>folla</code>, <code>battaglia</code>, <code>colpo</code>, <code>repressione</code>), <code>vince</code> (<code>ins</code> insorti, <code>gov</code> governo, <code>mix</code>), <code>per_scelta</code> (insurrezione decisa e preparata), <code>destra</code>, <code>forza_decisiva</code> ed <code>esito</code> (le colonne della tabella di sintesi).</li>
+<li><a href="dati/luoghi.geojson" download>luoghi.geojson</a>: i luoghi nominati nelle tavole, con gli anni in cui esistevano quando non sono sempre esistiti (<code>dal</code>, <code>al</code>).</li>
+<li><code>tavole/&lt;id&gt;.geojson</code>: gli elementi di ogni tavola. Frecce e fronti come linee, zone ed edifici come poligoni, barricate e cannoni come gruppi di punti (con l'angolo), scontri e punti come punti. Proprietà: <code>ordine</code>, <code>tipo</code>, <code>lato</code>, <code>numero</code> e <code>testo</code> della chiave, <code>fase</code> e <code>attenuata_dopo</code>, il <code>reparto</code> che si muove lungo le frecce.</li>
+<li><a href="dati/LEGGIMI.txt">LEGGIMI.txt</a>: la stessa descrizione in breve.</li>
+</ul>
+<!--pave:dati-->
+<p>I fondi delle tavole non sono inclusi: vengono da ALPAGE, OpenStreetMap, dalla città di Vienna e da Natural Earth, ognuno con la sua licenza (vedi le <a href="fonti.html">fonti</a>).</p>
+
+<h3 id="link">Link diretti</h3>
+<p>Sotto ogni tavola il pulsante «Link» copia l'indirizzo della tavola com'è sullo schermo: la fase dell'animazione e l'inquadratura. Chi apre il link trova la tavola in quel punto della pagina, alla stessa fase e con la stessa parte di città. La forma è</p>
+<p class="code"><code>pagina.html#tavola/fase/ovest,sud,est,nord</code></p>
+<ul>
+<li><code>tavola</code> è l'id della tavola (quello dei file GeoJSON);</li>
+<li><code>fase</code> conta da 1; <code>0</code> o <code>tutto</code> vuol dire lo stato finale, con tutte le fasi;</li>
+<li>l'inquadratura, facoltativa, è un rettangolo in gradi: la tavola si allarga quanto serve per contenerlo.</li>
+</ul>
+<p>Per esempio <a href="episodi/vienna-1848.html#dwien/4/16.36400,48.20800,16.37000,48.21400">vienna-1848.html#dwien/4/16.36400,48.20800,16.37000,48.21400</a> apre la città interna di Vienna al 6 ottobre 1848, su Am Hof, dove fu ucciso il ministro della guerra Latour.</p>
+
+<h3 id="strumenti">Strumenti</h3>
+<p>Il sito è statico: si apre anche con un doppio clic sul file, senza server, e non scarica niente da fuori tranne i caratteri. Le tavole sono disegnate in SVG nel browser a partire dai fondi e dagli elementi; i fondi, le piante raddrizzate, i percorsi e le immagini sono preparati da un programma in Python (<code>pave</code>) che scarica i dati, costruisce i fondi, georeferenzia le piante, calcola i percorsi e fa i controlli. Le rigenerazioni sono deterministiche: rifatte da capo, danno gli stessi file. Il codice è distribuito con licenza MIT.</p>
+</div></section>
+</main>
+<!--pave:foot-->
+</body>
+</html>

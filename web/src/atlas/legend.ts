@@ -1,4 +1,5 @@
 /* Legenda dei lati, chiave numerata e riga delle fonti sotto la tavola. */
+import { keyNote } from '../page/notes';
 import type { Atlas } from './prepare';
 import { type Raster, rasterOpacity, setOpacity, setRaster } from './raster';
 import { COL, esc, NAME, side } from './sides';
@@ -15,18 +16,24 @@ export function furniture(svg: SVGSVGElement, A: Atlas, focus: (n: number) => vo
       (m.it.some((i) => i.t === 'b') ? '<span style="--c:var(--ink)">Trattini obliqui: barricate</span>' : '');
   }
   const ky = fig?.querySelector<HTMLElement>('[data-key]');
+  const id = svg.dataset.map ?? '';
+  // ✓: la voce ha una riga nel registro di verifica; la scheda con fonti ed esito la apre page/notes.ts
+  const note = (n: number) =>
+    keyNote(id, n)
+      ? ` <button type="button" class="snk" data-k="${id}:${n}" aria-label="Fonti e verifica della voce ${n}">✓</button>`
+      : '';
   if (ky) {
     ky.innerHTML = m.it
       .filter((i) => i.n && i.x)
       .sort((a, b) => (a.n as number) - (b.n as number))
       .map(
         (i) =>
-          `<li data-n="${i.n}"${i.ph != null ? ` data-ph="${esc(i.ph)}" data-pi="${A.phases.indexOf(i.ph)}"` : ''} tabindex="0" title="Mostra sulla mappa"><span class="nb" style="background:${COL[side(i)]}">${i.n}</span><span>${esc(i.x)}</span></li>`,
+          `<li data-n="${i.n}"${i.ph != null ? ` data-ph="${esc(i.ph)}" data-pi="${A.phases.indexOf(i.ph)}"` : ''} tabindex="0" title="Mostra sulla mappa"><span class="nb" style="background:${COL[side(i)]}">${i.n}</span><span>${esc(i.x)}${note(i.n as number)}</span></li>`,
       )
       .join('');
     const go = (e: Event) => {
       const li = (e.target as Element).closest<HTMLElement>('li[data-n]');
-      if (!li) return;
+      if (!li || (e.target as Element).closest('.snk')) return;
       if (e instanceof KeyboardEvent && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       focus(Number(li.dataset.n));
@@ -47,7 +54,29 @@ export function furniture(svg: SVGSVGElement, A: Atlas, focus: (n: number) => vo
       `Fondo: ${esc(A.B.src)}. Geografia reale, proiezione locale; ricostruzione degli eventi: vedi testo e fonti.` +
       (R ? `<span class="plsrc"> Pianta d'epoca: ${esc(R.a)}.</span>` : '');
     if (R && A.rast) planBar(svg, A, A.rast, src as HTMLElement);
+    linkButton(src as HTMLElement);
   }
+}
+
+const LINK_ICON =
+  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.3-1.3a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.3 1.3a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8"/></svg>';
+
+/** «Link» sotto ogni tavola: copia il link alla fase e alla vista correnti (page/deeplink.ts). */
+function linkButton(src: HTMLElement): void {
+  let bar = src.previousElementSibling;
+  if (!bar?.classList.contains('plbar')) {
+    bar = document.createElement('div');
+    bar.className = 'plbar';
+    src.before(bar);
+  }
+  if (bar.querySelector('[data-link]')) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.link = '';
+  b.className = 'plink';
+  b.title = 'Copia il link a questa tavola, alla fase e alla vista di adesso';
+  b.innerHTML = `${LINK_ICON}<span>Link</span>`;
+  bar.append(b);
 }
 
 const LAYERS_ICON =
