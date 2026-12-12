@@ -177,6 +177,11 @@ export const EVENTS: Ev[] = [
     note: 'Il governo vuole sciogliere la Legione accademica; la città risponde con le barricate e il governo cede.',
   },
   {
+    id: '1848-berlino-zeughaus', city: 'berlino', ep: 'e1848b', d: '1848-06-14', when: '14 giugno 1848',
+    t: 'L’assalto allo Zeughaus', kind: 'colpo', win: 'gov',
+    note: 'Operai e artigiani prendono l’arsenale per armare il popolo; nella notte esercito e milizia civica, insieme, lo riprendono.',
+  },
+  {
     id: '1848-giugno', city: 'parigi', ep: 'e1848g', d: '1848-06-23', end: '1848-06-26', when: '23–26 giugno 1848',
     t: 'Le giornate di giugno', kind: 'battaglia', win: 'gov',
     note: 'Chiusi gli Ateliers nationaux, l’est operaio insorge; Cavaignac concentra truppe e cannoni e lo schiaccia.',
@@ -192,6 +197,11 @@ export const EVENTS: Ev[] = [
     t: 'L’insurrezione e l’assedio', kind: 'battaglia', win: 'gov',
     note: 'La città insorge per fermare la guerra all’Ungheria; Windischgrätz e Jelačić la assediano, la bombardano e la riprendono.',
     syn: { l: 'Vienna, ottobre 1848', force: 'Esercito imperiale (Windischgrätz, Jelačić)', out: 'Città assediata, bombardata e ripresa', choice: 'Difensiva, fallita' },
+  },
+  {
+    id: '1848-berlino-ottobre', city: 'berlino', ep: 'e1848b', d: '1848-10-16', when: '16 ottobre 1848',
+    t: 'I canalisti e la milizia', kind: 'repressione', win: 'gov',
+    note: 'Gli operai del canale di Luisenstadt temono di perdere il lavoro per le macchine; la milizia civica spara: una decina di morti.',
   },
   {
     id: '1848-berlino-novembre', city: 'berlino', ep: 'e1848b', d: '1848-11-10', when: '10 novembre 1848',

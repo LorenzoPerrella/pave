@@ -42,7 +42,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 | `e1848f`  | febbraio 1848                                    | `m1848f`                                                   |
 | `e1848g`  | giugno 1848, 13 giugno 1849                      | `m1848g`, `d1848` (dettaglio: Faubourg Saint-Antoine)      |
 | `e1848b`  | Berlino 1848                                     | `mberlin`                                                  |
-| `e1848v`  | Vienna 1848                                      | `mwien`                                                    |
+| `e1848v`  | Vienna 1848                                      | `mwien`, `dwien` (dettaglio: la città interna)             |
 | `e1848m`  | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)     |
 | `e1851`   | colpo di Stato, Haussmann                        | `m1851`                                                    |
 | `e1871`   | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                         |
