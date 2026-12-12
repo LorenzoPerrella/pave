@@ -1,4 +1,4 @@
-/* Pianta d'insieme (home). */
+/* Pianta d'insieme (pagina del volume Parigi). */
 import type { MapDef } from '../../atlas/types';
 
 export const maps = {

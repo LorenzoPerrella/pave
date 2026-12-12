@@ -13,3 +13,10 @@ const diagram = document.querySelector<SVGSVGElement>('svg[data-diagram]');
 if (diagram) tactics(diagram);
 initGalleries();
 initAtlas();
+// barra e striscia «sei qui» scorrono di lato su telefono: si portano sulla pagina e sulle giornate correnti
+for (const box of document.querySelectorAll<HTMLElement>('.top .eps, .here .scroll')) {
+  const cur = box.querySelector('[aria-current], .ln-ev.here');
+  if (!cur || box.scrollWidth <= box.clientWidth) continue;
+  const r = cur.getBoundingClientRect();
+  box.scrollLeft += r.left + r.width / 2 - box.getBoundingClientRect().left - box.clientWidth / 2;
+}

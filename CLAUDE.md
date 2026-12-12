@@ -18,11 +18,20 @@ La tesi della pagina:
 
 ## Episodi e tavole
 
-Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, file, etichetta, data, titolo, gruppo, tavole) è in `web/src/episodes.ts`, e un test controlla che coincida con le pagine. La home (`web/index.html`) ha la pianta d'insieme, le tre regole, l'indice e la sintesi; `web/fonti.html` le fonti.
+Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, file, etichetta, data, titolo, città, tavole) è in `web/src/episodes.ts`, e un test controlla che coincida con le pagine. Le pagine generali:
+
+- `web/index.html`, la home: le tre domande, la tavola d'Europa con le città, le corsie del tempo (una per città), le regole generali e la tabella di sintesi di tutte le città;
+- `web/parigi.html`, il volume di Parigi: pianta d'insieme, cronologia verticale con i regimi, indice degli episodi, regole e sintesi di Parigi;
+- `web/fonti.html`, le fonti.
+
+**Le giornate** (`web/src/data/events.ts`) sono la fonte unica di corsie, cronologia, striscia «sei qui» e tabelle di sintesi: una voce per giornata con data, città, episodio, tipo (`folla|battaglia|colpo|repressione`: la forma del simbolo), chi vince (`ins|gov|mix`: il colore), `chosen` (insurrezione per scelta: l'anello) e, se va in tabella, la riga `syn`. Nello stesso file `CITIES`, `REGIMES` (i regimi francesi) e `CONTEXT` (guerre e svolte in grigio). `web/src/chronology.ts` genera l'HTML statico, inserito in build come le parti di `chrome.ts` (segnaposto `<!--pave:lanes-->`, `<!--pave:chrono-->`, `<!--pave:syn-->`, `<!--pave:syn:parigi-->`, `<!--pave:cities-->`). Nuova giornata o nuovo episodio: prima `events.ts`; i test di `chronology.test.ts` controllano che ogni episodio abbia almeno una giornata della sua città.
+
+**Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home.
 
 | Sezione   | Episodio                                         | Tavole                                                     |
 | --------- | ------------------------------------------------ | ---------------------------------------------------------- |
-| (home)    | pianta d'insieme                                 | `m0`                                                       |
+| (home)    | le città d'Europa                                | `meuropa`                                                  |
+| (Parigi)  | pianta d'insieme (parigi.html)                   | `m0`                                                       |
 | `e1789`   | 14 luglio; 5–6 ottobre                           | `m1789`, `m1789o` (regionale Parigi–Versailles)            |
 | `e1792`   | 1791, 20 giugno, 10 agosto                       | `m1792`, `d1792` (dettaglio: Tuileries e Carrousel)        |
 | `e1793`   | 31 maggio–2 giugno; 4–5 settembre                | `m1793`, `m1793s`                                          |
@@ -40,7 +49,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 | `e1934`   | 6 febbraio                                       | `m1934`                                                    |
 | `e1944`   | Liberazione                                      | `m1944`                                                    |
 | `e1968`   | maggio                                           | `m1968`, `d1968` (dettaglio: rue Gay-Lussac, 10–11 maggio) |
-| `sintesi` | tre regole e tabella riassuntiva (nella home)    |                                                            |
+| `sintesi` | regole e tabelle (home e parigi.html)            |                                                            |
 | `fonti`   | bibliografia, cartografia e crediti (fonti.html) |                                                            |
 
 Precisazioni storiche già inserite in riquadri `.call`:
@@ -54,7 +63,8 @@ Precisazioni storiche già inserite in riquadri `.call`:
 
 ```
 web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
-  index.html               home: volume I, pianta d'insieme, indice, sintesi
+  index.html               home: domande, tavola d'Europa, corsie del tempo, regole, sintesi di tutte le città
+  parigi.html              volume I: pianta d'insieme, cronologia con i regimi, indice, sintesi di Parigi
   episodi/<file>.html      una pagina per episodio
   fonti.html               bibliografia, cartografia, licenze
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
@@ -63,6 +73,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     main.ts                ingresso unico: tema, schema tattico, gallerie, tavole
     episodes.ts            elenco ordinato degli episodi
     chrome.ts              testa, barra, precedente/successivo, piede, indice: HTML statico inserito in build
+    chronology.ts          corsie, cronologia verticale, striscia «sei qui», sintesi: HTML statico da data/events.ts
     atlas/                 renderer delle tavole
       types.ts             MapDef, Item (unione su t), Side, Place, BaseData
       project.ts geom.ts   proiezione e geometria
@@ -72,7 +83,8 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
-      maps/<episodio>.ts   le tavole di ogni episodio (satisfies Record<string, MapDef>)
+      maps/<episodio>.ts   le tavole di ogni episodio (satisfies Record<string, MapDef>); europa.ts e parigi.ts per home e volume
+      events.ts            giornate, città, regimi e contesto: fonte di corsie, cronologia e sintesi
       routes.gen.json      percorsi (generato da pave route --all)
       images.gen.json      immagini con crediti (generato da pave images fetch)
     styles/                base.css atlas.css page.css
@@ -129,6 +141,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
   - `region`: Parigi 1791, Senna, boschi e Versailles da OSM;
   - `berlin` e `vienna`;
   - `milano`: isolati OSM senza le vie aperte dopo il 1848 (`MI_EXCL`), mura spagnole ricostruite dai viali dei Bastioni, cerchia del Naviglio dalle vie che la ricalcano (tracciati indicativi). Proiezione con centro sul Duomo; le tavole scelgono la città con `city` in `geo/maps.json`.
+  - `europa`: tavola della home; coste, laghi (scalerank ≤ 6) e fiumi (≤ 8) di Natural Earth 1:10m in `geo/raw/ne/`, senza confini politici. Proiezione centrata su 12° E, 50° N: a scala di continente allunga il nord e schiaccia il sud (circa ±20% agli estremi). Il renderer scrive i testi oltre 4000 unità con una `transform`, perché i browser limitano il corpo del testo.
 - Mura: Fermiers généraux fino al 1860, cinta di Thiers dal 1844.
 
 **Simboli.** Il fondo si ingrandisce con la viewBox. I simboli invece si ridisegnano a ogni livello di zoom, con dimensione costante sullo schermo: `k = PXK/scala`, con `PXK = 0.72`.
@@ -249,7 +262,7 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 ```sh
 uv sync                                # Python: venv .venv e dipendenze
 npm install                            # Node (LTS, ≥ 24): Vite, TypeScript, Biome, Vitest
-uv run pave fetch-geo                  # ALPAGE + estratti OSM BBBike + Overpass (Milano) in geo/raw/
+uv run pave fetch-geo                  # ALPAGE, estratti OSM BBBike, Overpass (Milano), Natural Earth in geo/raw/
 uv run pave osm paris                  # e berlin, vienna, milano (Milano: estratto Overpass, BBBike non ce l'ha)
 uv run pave build [ID ...]             # fondi in web/public/data/base/; --debug scarica il Plan IGN in web/debug/
 uv run pave route --all                # web/src/data/routes.gen.json
@@ -259,7 +272,7 @@ uv run pave plans tiles [ID ...]       # web/public/tiles/; poi di nuovo pave bu
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
-uv run pave shots [--file] [--compare] # home ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
+uv run pave shots [--file] [--compare] # home, Parigi, fonti ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
 uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n] [--plan]
 uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
 uv run pave shots prova.html?m=ID --phases [--video]  # una foto per fase; video del player

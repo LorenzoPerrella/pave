@@ -14,8 +14,10 @@ Il volume I, **Parigi in armi, 1789–1968**, segue Parigi dalla Bastiglia al ma
 «Altre città» ci sono i confronti: Berlino, Vienna e Milano nel 1848. Altre città sono in
 arrivo, a cominciare da Napoli 1943.
 
-Le tavole sono disegnate sulla geografia di ogni epoca: isolati del 1791 e del 1830, piante
-d'epoca georeferenziate commutabili. Si possono ingrandire e si animano fase per fase.
+La home mette le città sulla carta d'Europa e le giornate su una corsia del tempo per città; il
+volume di Parigi ha una cronologia con i regimi che si succedono. Le tavole sono disegnate sulla
+geografia di ogni epoca: isolati del 1791 e del 1830, piante d'epoca georeferenziate commutabili.
+Si possono ingrandire e si animano fase per fase.
 
 ## Aprire il sito
 
@@ -35,12 +37,14 @@ Per lavorarci: `npm run dev` (http://localhost:5173/, con ricarica automatica). 
 
 ```
 web/                   il sito (sorgente di Vite, TypeScript)
-  index.html           home
+  index.html           home: le città d'Europa, le corsie del tempo, la sintesi
+  parigi.html          volume I: pianta d'insieme, cronologia, indice degli episodi
   episodi/*.html       una pagina per episodio
   fonti.html           bibliografia, cartografia e licenze
   src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom, piante d'epoca
   src/anim/            animazione per fasi, player, scrollytelling
-  src/data/            luoghi, tavole per episodio, percorsi e immagini (questi ultimi generati)
+  src/data/            giornate (events.ts), luoghi, tavole, percorsi e immagini (questi ultimi generati)
+  src/chronology.ts    corsie, cronologia e sintesi generate dalle giornate
   src/page/            tema, gallerie, schema tattico
   public/              fondi delle tavole (data/base), immagini (img, dz), piante d'epoca (tiles)
 src/pave/              pipeline in Python (CLI `pave`)

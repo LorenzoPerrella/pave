@@ -74,6 +74,14 @@ svg .h {
 .b-water {
   fill: var(--water);
 }
+.b-river {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
 .b-block {
   fill: var(--block);
 }

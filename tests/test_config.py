@@ -11,8 +11,8 @@ import pytest
 from pave.geo.mapsfmt import format_maps
 from pave.paths import BASES, CONFIG, GEO
 
-ERAS = {"1791", "1830", "osm", "region", "berlin", "vienna", "milano"}
-CITIES = {"paris", "berlin", "vienna", "milano"}
+ERAS = {"1791", "1830", "osm", "region", "berlin", "vienna", "milano", "europa"}
+CITIES = {"paris", "berlin", "vienna", "milano", "europa"}
 ROUTE_ERA = re.compile(r"^(1791|1830|osm\d{4})$")
 SECTIONS = re.compile(r"^(e\d{4}[a-z]?|sintesi|fonti)$")
 
@@ -35,7 +35,7 @@ def test_maps_fields(maps: dict[str, Any]) -> None:
         assert m.get("city", "paris") in CITIES, mid
         w, s, e, n = m["bbox"]
         assert w < e and s < n, mid
-        assert -10 < w < 30 and 40 < s < 60, mid  # Europa centrale e occidentale
+        assert -12 < w < 35 and 35 < s < 62, mid  # Europa
         for rx, label in m.get("sl", []):  # etichette delle vie: [regex sul nome nei dati, testo]
             re.compile(rx)
             assert label.strip(), mid

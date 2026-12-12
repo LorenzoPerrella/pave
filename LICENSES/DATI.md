@@ -18,6 +18,10 @@ contenuto con la Database Contents License 1.0.
 | Cinta di Thiers                                                                                               | ricostruita dai boulevards des Maréchaux (OSM) | ODbL 1.0 | © OpenStreetMap contributors                                |
 | Milano 1848: isolati, vie, acque; mura spagnole e Naviglio interno ricostruiti dalle vie                      | OpenStreetMap, estratto Overpass               | ODbL 1.0 | © OpenStreetMap contributors                                |
 
+La tavola d'Europa della home (`meuropa`) non viene da OSM: coste, laghi e grandi fiumi sono di
+**Natural Earth** (https://www.naturalearthdata.com/, scala 1:10m: `ne_10m_land`, `ne_10m_lakes`,
+`ne_10m_rivers_lake_centerlines`), in **pubblico dominio**. L'attribuzione non è obbligatoria, ma la tavola la riporta.
+
 ALPAGE è il consorzio «AnaLyse diachronique de l'espace urbain PArisien: approche GEomatique»
 (Université Paris 1 Panthéon-Sorbonne, Université de La Rochelle, CNRS), https://alpage.huma-num.fr/.
 Il consorzio chiede che ogni carta prodotta dai suoi dati abbia la licenza

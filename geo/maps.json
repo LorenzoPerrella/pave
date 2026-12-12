@@ -1,6 +1,11 @@
 {
-  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin e vienna (OSM, con city: berlin|vienna per la proiezione). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
+  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
   "maps": {
+    "meuropa": {
+      "city": "europa", "era": "europa", "year": 1900,
+      "bbox": [-10.6000, 38.6000, 32.6000, 60.6000],
+      "sl": []
+    },
     "m0": {
       "era": "1830", "year": 1850, "plan": "goujon1830",
       "bbox": [2.2230, 48.8120, 2.4720, 48.9060],

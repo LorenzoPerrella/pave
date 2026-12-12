@@ -55,4 +55,7 @@ PARIS = Proj(2.3522, 48.8566)
 BERLIN = Proj(13.4050, 52.5200)
 VIENNA = Proj(16.3725, 48.2083)
 MILANO = Proj(9.1900, 45.4642)
-CITIES: dict[str, Proj] = {"paris": PARIS, "berlin": BERLIN, "vienna": VIENNA, "milano": MILANO}
+# tavola d'Europa della home: a scala continentale l'equirettangolare allunga le terre a nord del 50° parallelo
+# e schiaccia quelle a sud (circa ±20% agli estremi); per una carta di inquadramento basta
+EUROPA = Proj(12.0, 50.0)
+CITIES: dict[str, Proj] = {"paris": PARIS, "berlin": BERLIN, "vienna": VIENNA, "milano": MILANO, "europa": EUROPA}

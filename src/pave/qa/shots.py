@@ -205,10 +205,12 @@ def shoot_figures(pg: Page, tag: str, a: argparse.Namespace, check: bool) -> lis
 
 
 def pages(arg: str | None) -> list[str]:
-    """Le pagine da fotografare: quella indicata, o la home e tutti gli episodi."""
+    """Le pagine da fotografare: quella indicata, o le pagine principali (home, volume di Parigi, fonti) e tutti
+    gli episodi."""
     if arg:
         return [arg]
-    return ["index.html", *sorted(f"episodi/{p.name}" for p in (DIST / "episodi").glob("*.html"))]
+    top = [n for n in ("index.html", "parigi.html", "fonti.html") if (DIST / n).exists()]
+    return [*top, *sorted(f"episodi/{p.name}" for p in (DIST / "episodi").glob("*.html"))]
 
 
 def compare(names: list[str], tol: int = 24) -> list[str]:
@@ -236,7 +238,7 @@ def compare(names: list[str], tol: int = 24) -> list[str]:
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="pave shots")
-    ap.add_argument("page", nargs="?", default=None, help="pagina di dist/ (predefinito: home ed episodi)")
+    ap.add_argument("page", nargs="?", default=None, help="pagina di dist/ (predefinito: pagine principali ed episodi)")
     ap.add_argument("--w", type=int, nargs="*", default=[1280, 390])
     ap.add_argument("--themes", nargs="*", default=["light", "dark"])
     ap.add_argument("--only", default=None, help="solo le figure che contengono questa tavola")

@@ -14,6 +14,8 @@ Epoche:
   osm    OpenStreetMap: isolati ricavati togliendo le vie (larghezza per classe) e le acque;
          per l'anno della tavola si tolgono le vie aperte dopo (EXCL) e i parchi non ancora creati.
          Fuori dalla cinta di Thiers solo le strade principali.
+  berlin, vienna, milano  OpenStreetMap delle altre città, con mura e acque ricostruite
+  europa Natural Earth: mare, laghi e grandi fiumi, senza confini (cambiano troppo tra il 1789 e il 1968)
 Per tutte: muro dei Fermiers généraux (ALPAGE, fino al 1860), cinta di Thiers (dal 1844, ricavata
 dai boulevards des Maréchaux, che corrono lungo l'antica via militare interna).
 """
@@ -34,10 +36,10 @@ from shapely.geometry import LineString, Polygon, shape
 from shapely.ops import linemerge, unary_union
 
 from pave.geo.gpkg import read_gpkg
-from pave.geo.proj import BERLIN, CITIES, MILANO, PARIS, VIENNA, Proj
+from pave.geo.proj import BERLIN, CITIES, EUROPA, MILANO, PARIS, VIENNA, Proj
 from pave.geo.svg import svg_path
 from pave.geo.types import BBox, Feature, Geom, Named, Props
-from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, UA
+from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, RAW, UA
 
 T = TypeVar("T")
 
@@ -67,6 +69,7 @@ class Era(TypedDict, total=False):
     wallt: Geom | None
     bastille: Geom
     b1791: Geom
+    rivers: Geom
 
 
 ATTR = {
@@ -84,6 +87,7 @@ ATTR["milano"] = (
     "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie aperte dopo il 1848; mura spagnole "
     "ricostruite dai viali dei Bastioni, Naviglio interno dalle vie che lo ricalcano: tracciati indicativi"
 )
+ATTR["europa"] = "coste, laghi e fiumi: Natural Earth (pubblico dominio)"
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
 
 # fmt: off
@@ -585,6 +589,38 @@ def era_milano() -> Era:
     }
 
 
+EU_BOX = (-12.0, 35.0, 36.0, 63.0)
+"""Riquadro lon/lat da cui si ritaglia l'Europa (un po' più largo della tavola)."""
+
+
+def _ne(name: str) -> list[dict[str, Any]]:
+    feats: list[dict[str, Any]] = json.loads((RAW / "ne" / f"ne_10m_{name}.geojson").read_text())["features"]
+    return feats
+
+
+def era_europa() -> Era:
+    """Mare, laghi e grandi fiumi d'Europa (Natural Earth 1:10 milioni), senza confini politici."""
+    box = shapely.box(*EU_BOX)
+    land = unary_union([g for f in _ne("land") if (g := shape(f["geometry"])).intersects(box)]).intersection(box)
+    lakes = unary_union(
+        [g for f in _ne("lakes") if f["properties"]["scalerank"] <= 6 and (g := shape(f["geometry"])).intersects(box)]
+    )
+    rivers = unary_union(
+        [
+            g
+            for f in _ne("rivers_lake_centerlines")
+            if f["properties"]["scalerank"] <= 8 and (g := shape(f["geometry"])).intersects(box)
+        ]
+    ).intersection(land)
+    sea = EUROPA.geom(box.difference(land))
+    return {
+        "blocks": [],
+        "water": unary_union([sea, EUROPA.geom(lakes.intersection(box))]),
+        "rivers": EUROPA.geom(rivers),
+        "streets": [],
+    }
+
+
 def era(e: str, year: int) -> Era:
     """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano) per l'anno dato, dalla cache."""
     if e == "1791":
@@ -605,6 +641,8 @@ def era(e: str, year: int) -> Era:
         return cached("vienna1848", era_vienna)
     if e == "milano":
         return cached("milano1848", era_milano)
+    if e == "europa":
+        return cached("europa", era_europa)
     raise ValueError(e)
 
 
@@ -682,6 +720,7 @@ def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
         "blocks": path_of(unary_union([b for b in layers_src["blocks"] if b.intersects(in_box)]), box, tol, nd),
         "green": path_of(layers_src.get("green"), box, tol, nd),
         "roads": path_of(layers_src.get("roads"), box, tol, nd),
+        "rivers": path_of(layers_src.get("rivers"), box, tol, nd),
     }
     paris = proj is PARIS
     if layers_src.get("wallf") is not None:

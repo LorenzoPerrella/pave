@@ -6,6 +6,7 @@ import type { Layer, Side } from './types';
 const LAYERS: [Layer, string][] = [
   ['roads', 'b-road'],
   ['water', 'b-water'],
+  ['rivers', 'b-river'],
   ['bridges', 'b-bridges'],
   ['blocks', 'b-block'],
   ['green', 'b-green'],

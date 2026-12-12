@@ -173,6 +173,15 @@ figcaption {
   padding-left: 0;
   border-left: 0;
 }
+/* nelle pagine di Parigi la barra elenca tutti gli episodi: via il sottotitolo, spazi più stretti */
+@media (max-width: 1700px) {
+  .top.long .tag {
+    display: none;
+  }
+  .top.long .eps {
+    gap: 6px 11px;
+  }
+}
 .theme {
   flex: none;
   width: 32px;
@@ -662,4 +671,306 @@ footer.site p {
     sans-serif;
   color: var(--mute);
   margin: 30px 0 0;
+}
+/* home: le tre domande */
+.home h1 {
+  max-width: 18ch;
+}
+.q3 {
+  list-style: none;
+  counter-reset: q;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.q3 li {
+  counter-increment: q;
+  border-top: 3px solid var(--ink);
+  padding-top: 10px;
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.25;
+}
+.q3 li::before {
+  content: counter(q);
+  display: block;
+  font:
+    600 13px "IBM Plex Sans Condensed",
+    sans-serif;
+  color: var(--ins);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.q3 b {
+  font-weight: 600;
+}
+.lede.small {
+  font-size: 17px;
+  margin-top: 18px;
+}
+@media (max-width: 760px) {
+  .q3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#citta,
+.tempo,
+.cro {
+  border-top: 1px solid var(--rule);
+}
+.cards.cities .vol a {
+  border-left-color: var(--ink);
+  background: var(--tint);
+}
+.cards .sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+/* simboli delle giornate */
+.mk-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6px;
+}
+.mk-neutral > :not(.mk-ring) {
+  fill: var(--mute) !important;
+}
+.mk-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  font:
+    14px "IBM Plex Sans Condensed",
+    sans-serif;
+  color: var(--mute);
+}
+.mk-legend > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.mk-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mk-legend svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* corsie della home */
+.lanes {
+  margin-top: 22px;
+}
+.lanes .scroll > svg {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+}
+.ln-grid {
+  stroke: var(--rule);
+  stroke-width: 1px;
+}
+.ln-grid.ln-major {
+  stroke: var(--rule);
+  stroke-dasharray: 2 3;
+}
+.ln-year {
+  font-size: 12px;
+  fill: var(--mute);
+  text-anchor: middle;
+}
+.ln-year.ln-major {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.ln-lane {
+  stroke: var(--mute);
+  stroke-width: 1px;
+  opacity: 0.5;
+}
+.ln-city {
+  font-size: 16px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+a .ln-city {
+  fill: var(--gov);
+  text-decoration: underline;
+}
+.ln-span {
+  stroke-width: 4px;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.ln-ev {
+  cursor: pointer;
+}
+.ln-ev:hover > g,
+.ln-ev:focus-visible > g {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+.ln-ev:focus-visible {
+  outline: none;
+}
+
+/* striscia «sei qui» negli episodi di Parigi */
+.here {
+  padding-block: 10px 4px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--tint);
+}
+.here p {
+  margin: 0;
+  font:
+    14px "IBM Plex Sans Condensed",
+    sans-serif;
+  color: var(--mute);
+  max-width: none;
+}
+.here svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+}
+.here .ln-ev:not(.here) {
+  opacity: 0.38;
+}
+.here .ln-ev:hover {
+  opacity: 1;
+}
+.here .ln-year {
+  font-size: 13px;
+}
+
+/* cronologia verticale di Parigi */
+.chrono {
+  margin-top: 26px;
+  border-top: 2px solid var(--ink);
+}
+.ch-reg {
+  --f: var(--mute);
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 0 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.ch-reg.mon {
+  --f: light-dark(#8a5a1f, #d9a868);
+}
+.ch-reg.rep {
+  --f: light-dark(#2f6b4f, #7fcaa4);
+}
+.ch-reg.imp {
+  --f: light-dark(#5b3f86, #b9a0e6);
+}
+.ch-reg.occ {
+  --f: light-dark(#4b4e55, #b5b8bf);
+}
+.ch-reg header {
+  border-left: 5px solid var(--f);
+  padding: 12px 0 12px 12px;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  align-self: stretch;
+}
+.ch-reg header > * {
+  position: sticky;
+  top: 64px;
+}
+.ch-reg header b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--f);
+}
+.ch-reg .who,
+.ch-reg .yrs {
+  display: block;
+  font-size: 14px;
+  color: var(--mute);
+  top: 88px;
+}
+.ch-reg .yrs {
+  top: 108px;
+}
+.ch-reg ol {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+.ch-reg.quiet header {
+  padding-block: 8px;
+  opacity: 0.8;
+}
+.ch-reg.quiet ol {
+  padding: 0;
+}
+.ch-ev,
+.ch-ctx {
+  display: grid;
+  grid-template-columns: 11rem 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 7px 0;
+}
+.ch-ev time,
+.ch-ctx time {
+  font:
+    600 14px / 1.5 "IBM Plex Sans Condensed",
+    sans-serif;
+  color: var(--ins);
+}
+.ch-ctx time {
+  color: var(--mute);
+  font-weight: 400;
+}
+.ch-ev svg {
+  width: 22px;
+  height: 22px;
+}
+.ch-ev a {
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.45;
+}
+.ch-ev a b {
+  font-weight: 600;
+}
+.ch-ev a:hover b,
+.ch-ev a:focus-visible b {
+  color: var(--ins);
+  text-decoration: underline;
+}
+.ch-ctx p {
+  margin: 0;
+  color: var(--mute);
+  font-style: italic;
+}
+@media (max-width: 760px) {
+  .ch-reg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ch-reg header > * {
+    position: static;
+  }
+  .ch-ev,
+  .ch-ctx {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .ch-ev time,
+  .ch-ctx time {
+    grid-column: 1 / -1;
+  }
 }
