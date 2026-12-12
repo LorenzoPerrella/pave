@@ -20,6 +20,7 @@ WEB = ROOT / "web"
 PUBLIC = WEB / "public"
 BASES = PUBLIC / "data" / "base"  # fondi delle tavole (pave build)
 IMG = PUBLIC / "img"  # immagini d'epoca e credits.json (pave images fetch)
+DZ = PUBLIC / "dz"  # piramidi Deep Zoom delle immagini con dz (pave images fetch)
 DATA = WEB / "src" / "data"  # routes.gen.json, images.gen.json: importati dal bundle
 DEBUG = WEB / "debug"  # Plan IGN sotto le tavole, solo per web/debug.html (ignorata da git)
 DIST = ROOT / "dist"

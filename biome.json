@@ -8,6 +8,7 @@
       "!dist",
       "!**/*.gen.json",
       "!docs/verifica/auto.md",
+      "!LICENSES/IMMAGINI.md",
       "!src",
       "!tests",
       "!geo",
