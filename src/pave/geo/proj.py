@@ -54,4 +54,5 @@ class Proj:
 PARIS = Proj(2.3522, 48.8566)
 BERLIN = Proj(13.4050, 52.5200)
 VIENNA = Proj(16.3725, 48.2083)
-CITIES: dict[str, Proj] = {"paris": PARIS, "berlin": BERLIN, "vienna": VIENNA}
+MILANO = Proj(9.1900, 45.4642)
+CITIES: dict[str, Proj] = {"paris": PARIS, "berlin": BERLIN, "vienna": VIENNA, "milano": MILANO}

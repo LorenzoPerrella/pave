@@ -182,6 +182,28 @@
         ["^Praterstraße$", "Jägerzeile (oggi Praterstraße)"],
         ["^Landstraßer Hauptstraße$", "Landstraßer Hauptstraße"]
       ]
+    },
+    "mmilano": {
+      "city": "milano", "era": "milano", "year": 1848,
+      "bbox": [9.1590, 45.4470, 9.2230, 45.4845],
+      "sl": [
+        ["^Corso Venezia$", "corso di Porta Orientale"],
+        ["^Corso di Porta Vittoria$", "corso di Porta Tosa"],
+        ["^Corso di Porta Romana$", "corso di Porta Romana"],
+        ["^Corso Magenta$", "corso di Porta Vercellina"],
+        ["^Corso Giuseppe Garibaldi$", "corso di Porta Comasina"],
+        ["^Corso di Porta Ticinese$", "corso di Porta Ticinese"]
+      ]
+    },
+    "dmilano": {
+      "city": "milano", "era": "milano", "year": 1848,
+      "bbox": [9.1975, 45.4572, 9.2165, 45.4672],
+      "sl": [
+        ["^Corso di Porta Vittoria$", "corso di Porta Tosa"],
+        ["^Corso Ventidue Marzo$", "fuori Porta Tosa"],
+        ["^Viale Bianca Maria$", "bastioni"],
+        ["^Via Francesco Sforza$", "Naviglio"]
+      ]
     }
   }
 }

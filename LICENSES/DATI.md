@@ -16,6 +16,7 @@ contenuto con la Database Contents License 1.0.
 | Isolati e acque del catasto Vasserot (1810–1836), vie del 1830                                                | ALPAGE, Vasserot 1 e 2                         | ODbL 1.0 | © ALPAGE: P. Rouet; A.-L. Bethe                             |
 | Isolati, acque, parchi, ferrovie e vie di Parigi (1871–1968), Senna fuori Parigi, Versailles, Berlino, Vienna | OpenStreetMap, estratti BBBike                 | ODbL 1.0 | © OpenStreetMap contributors                                |
 | Cinta di Thiers                                                                                               | ricostruita dai boulevards des Maréchaux (OSM) | ODbL 1.0 | © OpenStreetMap contributors                                |
+| Milano 1848: isolati, vie, acque; mura spagnole e Naviglio interno ricostruiti dalle vie                      | OpenStreetMap, estratto Overpass               | ODbL 1.0 | © OpenStreetMap contributors                                |
 
 ALPAGE è il consorzio «AnaLyse diachronique de l'espace urbain PArisien: approche GEomatique»
 (Université Paris 1 Panthéon-Sorbonne, Université de La Rochelle, CNRS), https://alpage.huma-num.fr/.
