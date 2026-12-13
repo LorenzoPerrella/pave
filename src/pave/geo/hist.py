@@ -4,6 +4,7 @@
     pave hist berlin    isolati di Berlino: la pianta di Selter (1846)
     pave hist milano    piazza d'armi di Milano: solo aree a mano sulla pianta della SDUK (1832)
     pave hist napoli    edifici e mare di Napoli: la pianta del War Office (1943)
+    pave hist barcellona  città costruita e mare di Barcellona: la pianta dell'Army Map Service (1943)
 
 La scansione si raddrizza a passo fisso (il modello è quello di pave plans georef) e i pixel si classificano per
 colore. Vienna: gli spalti sono acquerellati in verde, e basta una soglia. Berlino: Selter tinge gli isolati per
@@ -11,7 +12,9 @@ quartiere e lascia le vie, le piazze e l'acqua del colore della carta; le grandi
 vie e piazze, i cortili chiusi e piccoli tornano all'isolato. I campi, tinti anche loro, si riconoscono perché dentro
 non hanno quasi tratti scuri né colore pieno (le case): si scartano. L'acqua (OSM e i canali scomparsi) si toglie.
 Napoli: la pianta del 1943 stampa gli edifici in nero pieno e il mare in celeste; un'apertura morfologica toglie
-scritte, curve di livello e alberi, che sono tratti sottili.
+scritte, curve di livello e alberi, che sono tratti sottili. Barcellona: la pianta dell'Army Map Service disegna
+le case in nero e il mare in celeste; dove l'inchiostro spesso (le case, non le linee delle strade di campagna) è fitto
+la città è costruita, e pave build vi tiene gli isolati di OpenStreetMap.
 
 Le aree tracciate a mano (depositi di legname, canali interrati dopo il 1848) stanno in geo/hist/<città>.toml, con il
 motivo, e passano nella GeoJSON così come sono. Con la stessa pianta e le stesse soglie l'uscita non cambia.
@@ -294,6 +297,50 @@ def napoli() -> list[tuple[dict[str, Any], Geom]]:
     ]
 
 
+BCN_BOX = [2.105, 41.360, 2.215, 41.445]
+"""Dove si ricavano città costruita e mare del 1943 (la pianta dell'Army Map Service, cornice e riquadro esclusi)."""
+
+
+def barcellona() -> list[tuple[dict[str, Any], Geom]]:
+    """Città costruita e mare dalla pianta dell'Army Map Service (1943): densità dell'inchiostro spesso, più il nucleo
+    sicuro tracciato a mano; il mare è celeste."""
+    res = 2.0
+    rgb, ok, proj, origin = rectified("bcn1943", BCN_BOX, res)
+    lum, a, b = np.moveaxis(lab(rgb), -1, 0)
+    # inchiostro nero (il reticolo blu sovrastampato no); l'apertura toglie i tratti sottili: strade, sentieri, scritte
+    ink = ndi.binary_opening(ok & (lum < 50) & (b > -12), structure=disk(2))
+    # costruito: almeno il 12% di inchiostro spesso in una finestra di 200 m; poi si chiudono i varchi delle vie
+    built = ok & (ndi.uniform_filter(ink.astype(np.float32), size=100) > 0.12)
+    extra = hand("barcellona", proj)
+    core = unary_union([g for p, g in extra if p["kind"] == "citta"])
+    built |= rasterize(core, built.shape, origin, res)
+    built = ndi.binary_closing(built, structure=disk(8))
+    built = ndi.binary_opening(built, structure=disk(12))
+    lab_, n = ndi.label(built)
+    sizes = ndi.sum(built, lab_, range(1, n + 1)) * res * res
+    built = np.isin(lab_, 1 + np.flatnonzero(sizes > 60000))
+    built = fill_small_holes(built, 40000 / (res * res))
+    # mare: celeste (a* intorno a -5; la carta sta intorno a 0); scritte e reticolo dentro si chiudono
+    sea = ok & (a < -3) & (lum > 55)
+    sea = ndi.binary_closing(sea, structure=disk(4))
+    sea = fill_small_holes(sea, 5000 / (res * res))
+    sea = ndi.binary_opening(sea, structure=disk(3))
+    lab2, n2 = ndi.label(sea)
+    sizes2 = ndi.sum(sea, lab2, range(1, n2 + 1)) * res * res
+    sea = np.isin(lab2, 1 + np.flatnonzero(sizes2 > 20000))
+    city = vectorize(built & ~sea, origin, res).simplify(4.0)
+    water = vectorize(sea, origin, res).buffer(-1.5).buffer(1.5).simplify(2.0)
+    valid = vectorize(ok, origin, res).buffer(-3).simplify(2.0)
+    print(f"  Barcellona: città costruita {city.area / 1e6:.1f} km²; mare {water.area / 1e6:.2f} km²")
+    fonte = "bcn1943: ricavata dalla pianta dell'Army Map Service raddrizzata"
+    return [
+        ({"kind": "costruito", "fonte": f"città costruita {fonte}"}, city),
+        ({"kind": "acqua", "fonte": f"mare e porto {fonte}"}, water),
+        ({"kind": "copertura", "fonte": "bcn1943: area coperta dalla pianta"}, valid),
+        *extra,
+    ]
+
+
 def milano() -> list[tuple[dict[str, Any], Geom]]:
     """Solo le aree a mano: la pianta della SDUK è incisa a tratteggio, senza colori da classificare."""
     return hand("milano", proj_of({"city": "milano"}))
@@ -304,6 +351,7 @@ CITIES: dict[str, Callable[[], list[tuple[dict[str, Any], Geom]]]] = {
     "berlin": berlin,
     "milano": milano,
     "napoli": napoli,
+    "barcellona": barcellona,
 }
 
 

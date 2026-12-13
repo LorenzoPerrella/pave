@@ -11,13 +11,14 @@ from shapely.geometry import shape
 from pave.geo import hist
 from pave.paths import GEO
 
-KINDS = {"glacis", "aperto", "acqua", "isolati", "isolato", "copertura", "campo", "scritta"}
+KINDS = {"glacis", "aperto", "acqua", "isolati", "isolato", "copertura", "campo", "scritta", "costruito", "citta"}
 # gli strati che pave build legge, città per città
 NEEDED = {
     "vienna": {"glacis"},
     "berlin": {"isolati", "copertura"},
     "milano": {"aperto", "isolato"},
     "napoli": {"isolati", "acqua", "copertura"},
+    "barcellona": {"costruito", "acqua", "copertura"},
 }
 
 

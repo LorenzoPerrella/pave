@@ -2,7 +2,7 @@
    per città della home e la striscia «sei qui» degli episodi. Ogni voce riassume ciò che la pagina
    dell'episodio racconta e verifica (docs/verifica/<episodio>.md): qui non si aggiungono fatti nuovi. */
 
-export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'pietrogrado' | 'napoli';
+export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'pietrogrado' | 'barcellona' | 'napoli';
 
 export interface City {
   id: CityId;
@@ -20,6 +20,7 @@ export const CITIES: City[] = [
   { id: 'berlino', name: 'Berlino', place: 'cberlino' },
   { id: 'vienna', name: 'Vienna', place: 'cvienna' },
   { id: 'pietrogrado', name: 'Pietrogrado', place: 'cpietrogrado' },
+  { id: 'barcellona', name: 'Barcellona', place: 'cbarcellona' },
   { id: 'napoli', name: 'Napoli', place: 'cnapoli' },
 ];
 
@@ -262,6 +263,12 @@ export const EVENTS: Ev[] = [
     t: 'Le leghe contro la Camera', kind: 'battaglia', win: 'mix', right: true,
     note: 'Leghe di destra ed ex combattenti convergono sulla Concorde, davanti alla Camera; la polizia spara. Cade Daladier, non il regime.',
     syn: { l: '6 febbraio 1934', force: 'Polizia e Guardia mobile', out: 'Cade Daladier, non il regime', choice: 'Sommossa di destra' },
+  },
+  {
+    id: '1936-barcellona', city: 'barcellona', ep: 'e1936b', d: '1936-07-19', end: '1936-07-20', when: '19–20 luglio 1936',
+    t: 'Il golpe battuto in strada', kind: 'battaglia', win: 'ins',
+    note: 'La guarnigione esce dalle caserme per il colpo di Stato; operai della CNT, guardie d’assalto e Guardia civil la fermano e la vincono in trentatré ore. La città passa di fatto ai comitati operai.',
+    syn: { l: 'Barcellona, luglio 1936', force: 'Operai della CNT e forza pubblica rimasta fedele (guardie d’assalto, Guardia civil) contro la guarnigione insorta', out: 'Il golpe fallisce; le armi e la città passano alla CNT', choice: 'No: risposta a un colpo militare, preparata dai comitati di difesa' },
   },
   {
     id: '1943-napoli-assedio', city: 'napoli', ep: 'e1943n', d: '1943-09-12', when: '12 settembre 1943',

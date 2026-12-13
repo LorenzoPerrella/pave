@@ -9,9 +9,10 @@ geo/maps.json) e che hanno qualcosa da mostrare.
 Due sorgenti:
   scan  scansione georeferenziata (geo/gcp/<pianta>.json, da `pave plans georef`), campionata
         con interpolazione bilineare dal livello giusto della piramide;
-  wms   servizio WMS dell'IGN (data.geopf.fr): la proiezione delle tavole è lineare in lon/lat,
-        quindi ogni tassello è una richiesta EPSG:4326 della sua bbox; le risposte restano in
-        geo/raw/wms/ per non chiederle due volte.
+  wms   servizio WMS (dell'IGN, data.geopf.fr, o un altro indicato da `url` in plans.toml, come
+        l'ICGC per Barcellona): la proiezione delle tavole è lineare in lon/lat, quindi ogni tassello
+        è una richiesta EPSG:4326 della sua bbox; le risposte restano in geo/raw/wms/ per non
+        chiederle due volte.
 """
 
 from __future__ import annotations
@@ -90,7 +91,7 @@ def render_scan(pyr: Pyramid, model: Model, i: int, j: int, res: float, clip: Ge
 def render_wms(
     plan: str, cfg: dict[str, Any], i: int, j: int, res: float, session: requests.Session, proj: Proj = PARIS
 ) -> Image.Image | None:
-    """Tassello dal WMS dell'IGN (EPSG:4326, ordine lat,lon), dalla cache se c'è."""
+    """Tassello dal WMS della pianta (url in plans.toml, se no l'IGN; EPSG:4326, ordine lat,lon), dalla cache."""
     cache = RAW / "wms" / plan / res_key(res) / f"{i}_{j}.png"
     if not cache.exists():
         x0, y0, x1, y1 = tile_box(i, j, res)
@@ -110,7 +111,7 @@ def render_wms(
             "TRANSPARENT": "TRUE",
         }
         for attempt in range(6):
-            r = session.get(WMS, params=params, timeout=120)
+            r = session.get(cfg.get("url", WMS), params=params, timeout=120)
             if r.status_code in (429, 500, 502, 503, 504):
                 time.sleep(3 * 2**attempt)
                 continue

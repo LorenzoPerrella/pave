@@ -101,6 +101,7 @@ export const PLACES = {
  cvienna:[16.37250,48.20830,'Vienna','e'],
  cnapoli:[14.25000,40.84500,'Napoli','s'],
  cpietrogrado:[30.31500,59.93900,'Pietrogrado','w'],
+ cbarcellona:[2.17000,41.38700,'Barcellona','s'],
  /* Berlino */
  bschloss:[13.40123,52.51703,'Castello','n'],
  bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],
@@ -201,6 +202,31 @@ export const PLACES = {
  pgbaltico:[30.29872,59.90682,'Stazione Baltica','w'],
  pgvarsavia:[30.30800,59.90700,'Stazione di Varsavia','e'],
  pgrabput:[30.38270,59.94450,'Kavalergardskaja 40','e'],    // tipografia del «Rabočij put'»: posizione indicativa sulla via
+ /* Barcellona 1936 (sulla pianta dell'Army Map Service del 1943) */
+ bcbruc:[2.11000,41.38620,'Caserma del Bruc','s'],            // Pedralbes, fanteria Badajoz; «Barracks» sulla pianta
+ bctarr:[2.14500,41.38000,'Caserme di carrer Tarragona','w'], // cavalleria Montesa e comando della brigata (Burriel)
+ bclepant:[2.16950,41.40920,'Caserma di Lepant','e'],         // cavalleria Santiago; «Barracks» sulla pianta, indicativa
+ bcsandreu:[2.19000,41.44380,'Caserme di Sant Andreu','w'],   // 7º artiglieria leggera, parco d'artiglieria e armeria
+ bcdocks:[2.19120,41.38950,'Caserma dei Docks','e'],          // artiglieria da montagna, all'inizio dell'avinguda Icària
+ bcespanya:[2.14920,41.37510,"Plaça d'Espanya",'w'],
+ bcuniv:[2.16450,41.38580,'Plaça de la Universitat','w'],
+ bccat:[2.17008,41.38687,'Plaça de Catalunya','s'],
+ bccolon:[2.16980,41.38800,'Hotel Colón','n'],                // all'angolo con il passeig de Gràcia (oggi rifatto)
+ bctelef:[2.17152,41.38730,'Telefónica','e'],                 // l'edificio del 1926–28, all'angolo del Portal de l'Àngel
+ bccinc:[2.15953,41.39628,"Cinc d'Oros",'n'],                 // la Diagonal sul passeig de Gràcia
+ bccarmel:[2.16330,41.39724,'Carmelitani','e'],               // convento sulla Diagonal all'angolo con Llúria
+ bcbrecha:[2.16750,41.37515,'Brecha de Sant Pau','s'],        // il Paral·lel sulla ronda de Sant Pau
+ bcarc:[2.17530,41.37845,"Arc del Teatre",'w'],               // posto di comando del comitato di difesa della CNT
+ bcdrass:[2.17643,41.37550,'Drassanes','w'],
+ bcdepmil:[2.17830,41.37640,'Dependencias Militares','e'],    // il governo militare, sul passeig de Colom
+ bccapit:[2.17985,41.37905,'Capitanía','s'],                  // passeig de Colom 14, accanto alla Mercè
+ bcpalau:[2.18401,41.38258,'Pla de Palau','e'],               // consiglieria degli Interni della Generalitat
+ bcgen:[2.17660,41.38300,'Generalitat','n'],
+ bccomiss:[2.17700,41.38530,'Commissariato','e'],             // via Laietana 43, comisaría general de orden público
+ bcurq:[2.17317,41.38924,"Plaça d'Urquinaona",'e'],
+ bcritz:[2.17227,41.39117,'Hotel Ritz','n'],
+ bcradio:[2.17060,41.38960,'Radio Barcelona','w'],            // carrer de Casp 12: posizione indicativa sulla via
+ bcarctri:[2.18064,41.39104,'Arc de Triomf','e'],
 } satisfies Record<string, Place>;
 
 /* Anni in cui il luogo esisteva (o portava quel nome), per il controllo degli anacronismi di pave check.

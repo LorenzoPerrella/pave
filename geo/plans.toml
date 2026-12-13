@@ -132,3 +132,14 @@ commons = "File:Plan Petrograd Suvorin 1917.jpg"
 ref = ["pietrogrado", 1917]
 area = [30.270, 59.905, 30.410, 59.975]
 finest = 2
+
+[bcn1943]
+kind = "scan"
+city = "barcellona"
+title = "Pianta dell'Army Map Service (1943)"
+credit = "U.S. Army Map Service, Barcelona, City Plan, scala 1:14.000, 1ª edizione (Washington, 1943), copiata da una pianta spagnola 1:14.000 aggiornata su un rapporto del G.S.G.S. (1942) e su una pianta spagnola 1:25.000 (1935); University of Texas, Perry-Castañeda Library, via Wikimedia Commons; opera del governo federale degli Stati Uniti, pubblico dominio"
+file = "bcn1943.jpg"
+commons = "File:Map by the US Army Map Service - Barcelona - spain city plans - txu-pclmaps-oclc-6478271-barcelona.jpg"
+ref = ["barcellona_oggi", 2025]
+area = [2.105, 41.360, 2.215, 41.445]
+finest = 2

@@ -1,0 +1,18 @@
+# Pianta di Barcellona dell'Army Map Service (1943), ruotata di circa 45° (il mare in basso): punti di partenza per la
+# georeferenziazione, su incroci ed edifici che esistono ancora nello stesso posto; il raffinamento sugli isolati fa
+# il resto.
+# [nome, x, y in pixel della scansione, lon, lat] (lon e lat: OpenStreetMap)
+points = [
+  ["Passeig de Gràcia × Gran Via", 2589, 2717, 2.16870, 41.38940],
+  ["Monumento a Colombo", 2377, 3464, 2.17777, 41.37580],
+  ["Ospedale di Sant Pau (centro del recinto)", 3606, 2031, 2.17480, 41.41330],
+  ["Cimitero di Les Corts (centro)", 1115, 1662, 2.12075, 41.38271],
+]
+# in pixel, non si mostrano: riquadro della città vecchia, cornice e margini
+masks = [
+  [[4480, 3100], [6136, 3100], [6136, 4747], [4480, 4747]],
+  [[0, 0], [6136, 0], [6136, 150], [0, 150]],
+  [[0, 4390], [6136, 4390], [6136, 4747], [0, 4747]],
+  [[0, 0], [290, 0], [290, 4747], [0, 4747]],
+  [[5860, 0], [6136, 0], [6136, 4747], [5860, 4747]],
+]

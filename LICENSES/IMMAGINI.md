@@ -124,6 +124,16 @@ riporta la descrizione completa, la collezione e lo stato dei diritti.
 | `1917-pg-guardie.jpg` | e1917p | Viktor Bulla | 1917 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Red_guard_unit_Petrograd_1917.jpg) |
 | `1917-pg-piazza.jpg` | e1917p | pubblicata da Albert Rhys Williams | 1917–21 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Guardias_Rojos_junto_al_palacio_de_invierno,_oto%C3%B1o_de_1917.jpg) |
 | `1917-pg-zimny.jpg` | e1917p | Pëtr Novickij | 1917 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:After_the_capture_of_the_Winter_Palace._Petrograd._Morning_on_26_October_1917.jpg) |
+| `1936-bc-pianta.jpg` | e1936b | U.S. Army Map Service | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Barcelona_-_spain_city_plans_-_txu-pclmaps-oclc-6478271-barcelona.jpg) |
+| `1936-bc-cavalli.jpg` | e1936b | Agence Meurisse | 1936 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Troubles_en_Espagne_-_divers_aspects_de_la_guerre_civile_(Barcelone_19_juillet_1936,_barricades_faites_avec_des_chevaux_morts)_-_btv1b90461293.jpg) |
+| `1936-bc-telefonica.jpg` | e1936b | archivio dell'Ilustrowany Kuryer Codzienny | 1936 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Republican_troops_during_the_July_1936_uprising_in_Barcelona.jpg) |
+| `1936-bc-finestre.jpg` | e1936b | archivio dell'Ilustrowany Kuryer Codzienny | 1936 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Republican_troops_during_the_July_1936_uprising_in_Barcelona_(2).jpg) |
+| `1936-bc-goded.jpg` | e1936b | archivio dell'Ilustrowany Kuryer Codzienny | 1927–36 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Goded_NAC_Archive.jpg) |
+| `1936-bc-hurtado.jpg` | e1936b | Víctor Hurtado, «La sublevación», DAU | 2011 | CC BY-SA 3.0 | [pagina](https://commons.wikimedia.org/wiki/File:VictorHurtado-LaSublevacion-Bcn1.jpg) |
+| `1936-bc-nosotros.jpg` | e1936b | fotografo sconosciuto | 1931 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Anarchists_at_the_Poble_Espanyol.jpg) |
+| `1936-bc-companys.jpg` | e1936b | Josep Brangulí | 1936 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Parlament_per_r%C3%A0dio_de_Lluis_Companys_al_Palau_de_la_Generalitat_ANC1-42-N-7842.jpg) |
+| `1936-bc-olimpiada.jpg` | e1936b | Fritz Lewy | 1936 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:1936_Fritz_Lewy_Plakat_Olimpada_Popular_Barcelona,_Publicitat_Coll,_hochkant_gelocht.jpg) |
+| `1936-bc-taro.jpg` | e1936b | Gerda Taro | 1936 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:RepublicanWoman1936GTaro.jpg) |
 | `1943-na-cerasuolo.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Maddalena_Cerasuolo_and_Antonio_Amoretti_armed_in_the_Four_days_of_Naples.jpg) |
 | `1943-na-scalzi.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Napoli,_Quattro_Giornate,_1.jpg) |
 | `1943-na-camion.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Quattrogiornate.jpg) |
