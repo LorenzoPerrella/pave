@@ -36,7 +36,7 @@ from shapely.geometry import LineString, Polygon, shape
 from shapely.ops import linemerge, nearest_points, unary_union
 
 from pave.geo.gpkg import read_gpkg
-from pave.geo.proj import BERLIN, CITIES, EUROPA, MILANO, NAPOLI, PARIS, VIENNA, Proj
+from pave.geo.proj import BERLIN, CITIES, EUROPA, MILANO, NAPOLI, PARIS, PIETRO, VIENNA, Proj
 from pave.geo.svg import svg_path
 from pave.geo.types import BBox, Feature, Geom, Named, Props
 from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, RAW, UA
@@ -90,6 +90,10 @@ ATTR["milano"] = (
     "dalle vie che lo ricalcano, controllato sulla stessa pianta"
 )
 ATTR["europa"] = "coste, laghi e fiumi: Natural Earth (pubblico dominio)"
+ATTR["pietrogrado"] = (
+    "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie e i ponti aperti dopo il 1917, "
+    "controllati sulla pianta di Suvorin (1916–17, pubblico dominio)"
+)
 ATTR["napoli"] = (
     "edifici e mare ricavati dalla pianta del War Office (G.S.G.S. 4380, 1943, pubblico dominio) georeferenziata; "
     "parchi e nomi delle vie: © OpenStreetMap contributors (ODbL)"
@@ -355,9 +359,14 @@ def osm_water(city: str, proj: Proj, box: BBox, keep: Callable[[Props], bool], m
 
 
 def osm_streets(
-    city: str, proj: Proj, box: BBox, excl: tuple[str, ...] | list[str] = ()
+    city: str,
+    proj: Proj,
+    box: BBox,
+    excl: tuple[str, ...] | list[str] = (),
+    bridge: tuple[str, ...] = ("yes", "viaduct"),
 ) -> tuple[Geom, list[Named], Geom]:
-    """Vie (buffer per classe), nomi e ponti di una città, dentro una bbox lon/lat."""
+    """Vie (buffer per classe), nomi e ponti di una città, dentro una bbox lon/lat.
+    bridge: valori del tag che fanno un ponte (a Pietrogrado anche i ponti mobili sulla Neva, movable)."""
     rules = [re.compile(r) for r in excl]
     streets: list[Geom] = []
     names: list[Named] = []
@@ -368,7 +377,7 @@ def osm_streets(
             continue
         gp = proj.geom(g)
         streets.append(gp.buffer(HW_W[hw] / 2, quad_segs=2))
-        if p.get("bridge") in ("yes", "viaduct"):
+        if p.get("bridge") in bridge:
             bridges.append(gp.buffer(max(6, HW_W[hw] / 2), cap_style="flat"))
         if n:
             names.append((n, gp))
@@ -731,6 +740,63 @@ def era_napoli() -> Era:
     }
 
 
+PI_BOX = (30.255, 59.895, 30.420, 59.990)
+"""Pietrogrado: dalle stazioni del sud alle fabbriche del lato di Vyborg, dall'isola Vasil'evskij a Smol'nyj."""
+# vie e ponti aperti dopo il 1917 (OpenStreetMap)
+PI_EXCL = [
+    r"^мост Александра Невского$",  # 1965
+    r"^Кантемировский мост$",  # 1982
+    r"^Ушаковский мост$",  # 1955
+    r"^Володарский мост$",  # 1936
+]
+# parchi, giardini e cimiteri che c'erano nel 1917 (il Campo di Marte no: era una piazza d'armi, sistemata a giardino
+# nel 1920–23)
+PI_GREEN = (
+    r"^(Таврический сад|Александровский парк|Парк-дендрарий Ботанического сада Петра Великого|Летний сад|"
+    r"Михайловский сад|Александровский сад|Юсуповский сад|Лопухинский сад|Митрополичий сад|Сад Аничкова дворца|"
+    r"Румянцевский сад|Михайловский сквер|Екатерининский сквер|Никольский сад|Сампсониевский сад)$"
+)
+
+
+# piazze che per OpenStreetMap sono aree pedonali, non vie: i sentieri che le attraversano le dividono in pezzi che
+# sembrerebbero isolati. Si tolgono i pezzi con il punto interno dentro il contorno (largo, controllato sulla pianta
+# di Suvorin)
+PI_PIAZZE = {
+    "Dvorcovaja ploščad'": (
+        (30.3127, 59.9394),
+        (30.3178, 59.9398),
+        (30.3189, 59.9389),
+        (30.3187, 59.9383),
+        (30.3166, 59.9378),
+        (30.3145, 59.9377),
+        (30.3127, 59.9380),
+    ),
+}
+
+
+def era_pietrogrado() -> Era:
+    """Pietrogrado 1917: isolati OSM senza le vie e i ponti posteriori; la piazza del Palazzo e il Campo di Marte
+    (piazza d'armi) aperti."""
+    st, names, br = osm_streets("pietrogrado", PIETRO, PI_BOX, excl=PI_EXCL, bridge=("yes", "viaduct", "movable"))
+    water = osm_water("pietrogrado", PIETRO, PI_BOX, lambda p: True, 400)
+    green = osm_green(
+        "pietrogrado",
+        PIETRO,
+        PI_BOX,
+        lambda p, g: p["kind"] == "cemetery" or re.match(PI_GREEN, p["name"] or ""),
+    )
+    marte = osm_green("pietrogrado", PIETRO, PI_BOX, lambda p, g: p["name"] == "Марсово поле")
+    piazze = unary_union([PIETRO.geom(Polygon(pg)) for pg in PI_PIAZZE.values()])
+    blocks = PIETRO.box(PI_BOX).difference(st).difference(water).difference(green).difference(marte.buffer(2))
+    return {
+        "blocks": [b for b in parts(blocks) if not piazze.contains(b.representative_point())],
+        "water": water,
+        "green": green,
+        "streets": names,
+        "bridges": br.intersection(water.buffer(15)),
+    }
+
+
 EU_BOX = (-12.0, 35.0, 36.0, 63.0)
 """Riquadro lon/lat da cui si ritaglia l'Europa (un po' più largo della tavola)."""
 
@@ -764,8 +830,8 @@ def era_europa() -> Era:
 
 
 def era(e: str, year: int) -> Era:
-    """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano, europa, napoli, napoli_oggi)
-    per l'anno dato, dalla cache."""
+    """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano, europa, napoli, napoli_oggi,
+    pietrogrado) per l'anno dato, dalla cache."""
     if e == "1791":
         return cached("era1791", era_1791)
     if e == "1830":
@@ -790,6 +856,8 @@ def era(e: str, year: int) -> Era:
         return cached("napoli_oggi", era_napoli_oggi)
     if e == "napoli":
         return cached("napoli1943", era_napoli)
+    if e == "pietrogrado":
+        return cached("pietrogrado1917", era_pietrogrado)
     raise ValueError(e)
 
 

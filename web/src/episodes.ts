@@ -172,6 +172,15 @@ export const EPISODES: Episode[] = [
     maps: ['mmilano', 'dmilano'],
   },
   {
+    id: 'e1917p',
+    file: 'pietrogrado-1917',
+    nav: 'Pietrogrado 1917',
+    date: '23 febbraio – 26 ottobre 1917 (8 marzo – 8 novembre)',
+    title: "Pietrogrado 1917: a febbraio la guarnigione passa con la folla, a ottobre l'insurrezione si sceglie",
+    city: 'pietrogrado',
+    maps: ['mpietro17f', 'mpietro17o', 'dzimny'],
+  },
+  {
     id: 'e1943n',
     file: 'napoli-1943',
     nav: 'Napoli 1943',

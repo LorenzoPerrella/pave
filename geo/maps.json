@@ -1,9 +1,9 @@
 {
-  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), napoli (edifici e mare dalla pianta del War Office del 1943, city: napoli), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
+  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), napoli (edifici e mare dalla pianta del War Office del 1943, city: napoli), pietrogrado (OSM senza le vie e i ponti posteriori al 1917, piazze dalla pianta di Suvorin, city: pietrogrado), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
   "maps": {
     "meuropa": {
       "city": "europa", "era": "europa", "year": 1900,
-      "bbox": [-10.6000, 38.6000, 32.6000, 60.6000],
+      "bbox": [-11.0000, 38.0000, 35.0000, 62.4000],
       "sl": []
     },
     "m0": {
@@ -230,6 +230,38 @@
         ["^Via Luca Giordano$", "via Luca Giordano"],
         ["^Via Domenico Cimarosa$", "via Cimarosa"],
         ["^Corso Vittorio Emanuele$", "corso Vittorio Emanuele"]
+      ]
+    },
+    "mpietro17f": {
+      "city": "pietrogrado", "era": "pietrogrado", "year": 1917, "plan": "pietro1917",
+      "bbox": [30.2750, 59.9180, 30.4050, 59.9720],
+      "sl": [
+        ["^Невский проспект$", "Nevskij prospekt"],
+        ["^Литейный проспект$", "Litejnyj prospekt"],
+        ["^Большой Сампсониевский проспект$", "Bol'šoj Sampsonievskij prospekt"],
+        ["^Кирочная улица$", "Kiročnaja"],
+        ["^Садовая улица$", "Sadovaja"]
+      ]
+    },
+    "mpietro17o": {
+      "city": "pietrogrado", "era": "pietrogrado", "year": 1917, "plan": "pietro1917",
+      "bbox": [30.2700, 59.9030, 30.4120, 59.9620],
+      "sl": [
+        ["^Невский проспект$", "Nevskij prospekt"],
+        ["^Литейный проспект$", "Litejnyj prospekt"],
+        ["^Шпалерная улица$", "Špalernaja"],
+        ["^Садовая улица$", "Sadovaja"],
+        ["^Гороховая улица$", "Gorochovaja"]
+      ]
+    },
+    "dzimny": {
+      "city": "pietrogrado", "era": "pietrogrado", "year": 1917, "plan": "pietro1917",
+      "bbox": [30.3050, 59.9360, 30.3320, 59.9530],
+      "sl": [
+        ["^Миллионная улица$", "Millionnaja"],
+        ["^Невский проспект$", "Nevskij prospekt"],
+        ["^Большая Морская улица$", "Bol'šaja Morskaja"],
+        ["^Адмиралтейский проспект$", "Admiraltejskij prospekt"]
       ]
     },
     "dmilano": {

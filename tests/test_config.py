@@ -11,8 +11,8 @@ import pytest
 from pave.geo.mapsfmt import format_maps
 from pave.paths import BASES, CONFIG, GEO
 
-ERAS = {"1791", "1830", "osm", "region", "berlin", "vienna", "milano", "napoli", "europa"}
-CITIES = {"paris", "berlin", "vienna", "milano", "napoli", "europa"}
+ERAS = {"1791", "1830", "osm", "region", "berlin", "vienna", "milano", "napoli", "pietrogrado", "europa"}
+CITIES = {"paris", "berlin", "vienna", "milano", "napoli", "pietrogrado", "europa"}
 ROUTE_ERA = re.compile(r"^(1791|1830|osm\d{4})$")
 SECTIONS = re.compile(r"^(e\d{4}[a-z]?|sintesi|fonti)$")
 

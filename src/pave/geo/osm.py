@@ -1,7 +1,7 @@
 """Estrae dagli estratti OSM (BBBike, file .osm.pbf in geo/raw/osm; per Milano un .osm di Overpass) gli strati
 che servono alle tavole, in GeoJSON a una feature per riga (lon/lat).
 
-    pave osm paris        # o berlin, vienna, milano, napoli; più città insieme: pave osm paris berlin
+    pave osm paris        # o berlin, vienna, milano, napoli, pietrogrado; più città insieme: pave osm paris berlin
 
 Output in geo/raw/osm/<città>_<strato>.geojsonl:
   highways  vie con nome e classe
@@ -32,6 +32,7 @@ BOX: dict[str, BBox] = {  # lon_min, lat_min, lon_max, lat_max
     "vienna": (16.25, 48.14, 16.50, 48.27),
     "milano": (9.13, 45.43, 9.25, 45.505),
     "napoli": (14.195, 40.815, 14.30, 40.885),
+    "pietrogrado": (30.255, 59.895, 30.42, 59.99),
 }
 PBF = {
     "paris": "Paris.osm.pbf",
@@ -39,6 +40,7 @@ PBF = {
     "vienna": "Wien.osm.pbf",
     "milano": "Milano.osm",
     "napoli": "Napoli.osm",
+    "pietrogrado": "Pietrogrado.osm",
 }
 LAYERS = ("highways", "water", "green", "rail", "named", "waterways")
 
@@ -88,6 +90,9 @@ def extract(city: str) -> None:
     def inbox(x: float, y: float) -> bool:
         return box[0] <= x <= box[2] and box[1] <= y <= box[3]
 
+    # gli estratti di Overpass (.osm) danno le relazioni intere, anche dove escono dal riquadro: un'area grande come
+    # la Neva ha il punto interno fuori, e si tiene ritagliata al riquadro invece di scartarla
+    clip = shapely.box(*box) if PBF[city].endswith(".osm") else None
     wf = osmium.geom.WKBFactory()
     fp = (
         osmium.FileProcessor(str(OSM / PBF[city]))
@@ -121,7 +126,10 @@ def extract(city: str) -> None:
                     g = wkb.loads(wf.create_multipolygon(o), hex=True)
                     c = g.representative_point()
                     if not inbox(c.x, c.y):
-                        continue
+                        if clip is None or not g.intersects(clip):
+                            continue
+                        g = g.intersection(clip)
+                        c = g.representative_point()
                     if water:
                         out.emit(
                             "water", g, {"name": t.get("name", ""), "water": t.get("water", t.get("waterway", ""))}
