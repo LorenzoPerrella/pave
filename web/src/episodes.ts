@@ -181,6 +181,15 @@ export const EPISODES: Episode[] = [
     maps: ['mpietro17f', 'mpietro17o', 'dzimny'],
   },
   {
+    id: 'e1936b',
+    file: 'barcellona-1936',
+    nav: 'Barcellona 1936',
+    date: '19–20 luglio 1936',
+    title: 'Barcellona 1936: il golpe militare battuto in strada',
+    city: 'barcellona',
+    maps: ['mbarcellona', 'dbarcellona'],
+  },
+  {
     id: 'e1943n',
     file: 'napoli-1943',
     nav: 'Napoli 1943',

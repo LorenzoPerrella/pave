@@ -1,0 +1,19 @@
+# Barcellona 1936: aree a mano sulla pianta dell'Army Map Service del 1943 raddrizzata (pave plans preview bcn1943).
+# kind: citta (città costruita senza dubbi: Ciutat Vella, Eixample fino a Diagonal e Marina, Barceloneta, Poble Sec,
+# Hostafrancs; la soglia sull'inchiostro della pianta la coglie a pezzi perché nell'Eixample gli edifici sono
+# disegnati a contorno), aperto (dentro la città ma senza isolati: parchi e spianate).
+# pg: poligono [lon, lat].
+
+[[area]]
+kind = "citta"
+nome = "Ciutat Vella, Eixample, Barceloneta, Poble Sec"
+nota = "contorno largo; fuori decide la pianta (pave hist barcellona)"
+pg = [
+  [2.1468, 41.3728], [2.1440, 41.3770], [2.1430, 41.3800], [2.1470, 41.3840], [2.1500, 41.3880],
+  [2.1530, 41.3925], [2.1585, 41.3968], [2.1650, 41.3985], [2.1720, 41.4005], [2.1790, 41.4000],
+  [2.1840, 41.3965], [2.1875, 41.3925], [2.1880, 41.3905], [2.1840, 41.3905], [2.1815, 41.3885],
+  [2.1830, 41.3850], [2.1850, 41.3835], [2.1885, 41.3815], [2.1930, 41.3800], [2.1915, 41.3765],
+  [2.1895, 41.3740], [2.1880, 41.3725], [2.1865, 41.3745], [2.1860, 41.3790], [2.1835, 41.3810],
+  [2.1800, 41.3780], [2.1780, 41.3760], [2.1745, 41.3743], [2.1700, 41.3728], [2.1650, 41.3712],
+  [2.1590, 41.3702], [2.1530, 41.3706],
+]

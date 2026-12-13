@@ -1,5 +1,5 @@
 {
-  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), napoli (edifici e mare dalla pianta del War Office del 1943, city: napoli), pietrogrado (OSM senza le vie e i ponti posteriori al 1917, piazze dalla pianta di Suvorin, city: pietrogrado), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
+  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), napoli (edifici e mare dalla pianta del War Office del 1943, city: napoli), pietrogrado (OSM senza le vie e i ponti posteriori al 1917, piazze dalla pianta di Suvorin, city: pietrogrado), barcellona (OSM senza le vie posteriori al 1936, dentro la città costruita e con il mare della pianta dell'Army Map Service del 1943, city: barcellona), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans).",
   "maps": {
     "meuropa": {
       "city": "europa", "era": "europa", "year": 1900,
@@ -272,6 +272,30 @@
         ["^Corso Ventidue Marzo$", "fuori Porta Tosa"],
         ["^Viale Bianca Maria$", "bastioni"],
         ["^Via Francesco Sforza$", "Naviglio"]
+      ]
+    },
+    "mbarcellona": {
+      "city": "barcellona", "era": "barcellona", "year": 1936, "plan": "bcn1943",
+      "bbox": [2.1060, 41.3660, 2.2000, 41.4475],
+      "sl": [
+        ["^Avinguda Diagonal$", "Avinguda Diagonal"],
+        ["^Gran Via de les Corts Catalanes$", "Gran Via"],
+        ["^Avinguda del Paral·lel$", "Paral·lel"],
+        ["^Passeig de Gràcia$", "Passeig de Gràcia"]
+      ]
+    },
+    "dbarcellona": {
+      "city": "barcellona", "era": "barcellona", "year": 1936, "plan": "bcn1943",
+      "bbox": [2.1460, 41.3710, 2.1880, 41.3975],
+      "sl": [
+        ["^Rambla (dels Caputxins|de Sant Josep)$", "Rambla"],
+        ["^Via Laietana$", "Via Laietana"],
+        ["^Avinguda del Paral·lel$", "Paral·lel"],
+        ["^Passeig de Gràcia$", "Passeig de Gràcia"],
+        ["^Ronda de Sant Pau$", "Ronda de Sant Pau"],
+        ["^Gran Via de les Corts Catalanes$", "Gran Via"],
+        ["^Carrer de Pelai$", "Pelai"],
+        ["^Passeig de Colom$", "Passeig de Colom"]
       ]
     }
   }

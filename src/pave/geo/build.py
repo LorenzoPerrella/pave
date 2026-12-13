@@ -33,10 +33,10 @@ from typing import Any, NotRequired, TypedDict, TypeVar
 import requests
 import shapely
 from shapely.geometry import LineString, Polygon, shape
-from shapely.ops import linemerge, nearest_points, unary_union
+from shapely.ops import linemerge, nearest_points, polygonize, unary_union
 
 from pave.geo.gpkg import read_gpkg
-from pave.geo.proj import BERLIN, CITIES, EUROPA, MILANO, NAPOLI, PARIS, PIETRO, VIENNA, Proj
+from pave.geo.proj import BARCELLONA, BERLIN, CITIES, EUROPA, MILANO, NAPOLI, PARIS, PIETRO, VIENNA, Proj
 from pave.geo.svg import svg_path
 from pave.geo.types import BBox, Feature, Geom, Named, Props
 from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, RAW, UA
@@ -97,6 +97,11 @@ ATTR["pietrogrado"] = (
 ATTR["napoli"] = (
     "edifici e mare ricavati dalla pianta del War Office (G.S.G.S. 4380, 1943, pubblico dominio) georeferenziata; "
     "parchi e nomi delle vie: © OpenStreetMap contributors (ODbL)"
+)
+ATTR["barcellona"] = (
+    "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie aperte dopo il 1936, dentro la città "
+    "costruita della pianta dell'Army Map Service (1943, pubblico dominio); costa e porto controllati sulla "
+    "stessa pianta"
 )
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
 
@@ -797,6 +802,106 @@ def era_pietrogrado() -> Era:
     }
 
 
+BC_BOX = (2.100, 41.355, 2.220, 41.448)
+"""Barcellona: da Pedralbes a Sant Andreu, da Montjuïc al Poblenou (un po' più largo delle tavole)."""
+
+
+def osm_sea(city: str, proj: Proj, box: BBox) -> Geom:
+    """Il mare dentro box, dalla linea di costa di OpenStreetMap (terra a sinistra, mare a destra del verso)."""
+    bb = shapely.box(*box)
+    lines = [g.intersection(bb) for p, g in osm_iter("waterways", city) if p["ww"] == "coastline" and g.intersects(bb)]
+    cuts = unary_union([bb.boundary, *lines])
+    right, left = [], []
+    for ln in lines:
+        for seg in geoms(ln):
+            if not isinstance(seg, LineString):
+                continue
+            for (x0, y0), (x1, y1) in zip(seg.coords[:-1], seg.coords[1:], strict=True):
+                dx, dy = x1 - x0, y1 - y0
+                d = (dx * dx + dy * dy) ** 0.5 / 3e-5  # sonde a circa 3 m dal lato, a destra (mare) e a sinistra
+                if d > 0:
+                    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                    right.append(shapely.Point(mx + dy / d, my - dx / d))
+                    left.append(shapely.Point(mx - dy / d, my + dx / d))
+    rt, lt = shapely.STRtree(right), shapely.STRtree(left)
+    sea = [pg for pg in polygonize(cuts) if len(rt.query(pg, "contains")) > len(lt.query(pg, "contains"))]
+    return proj.geom(unary_union(sea))
+
+
+def era_barcellona_oggi() -> Era:
+    """Isolati di oggi (OSM: il riquadro meno le vie e il mare): riferimento per georeferenziare la pianta del 1943."""
+    st, names, br = osm_streets("barcellona", BARCELLONA, BC_BOX)
+    water = unary_union(
+        [osm_sea("barcellona", BARCELLONA, BC_BOX), osm_water("barcellona", BARCELLONA, BC_BOX, lambda p: True, 500)]
+    )
+    blocks = BARCELLONA.box(BC_BOX).difference(st).difference(water)
+    return {"blocks": parts(blocks), "water": water, "streets": names, "bridges": br}
+
+
+# vie aperte dopo il 1936 (OpenStreetMap; controllate sulla pianta dell'Army Map Service del 1943)
+BC_EXCL = [
+    r"^Rambla del Raval$",  # 2000
+    r"^Avinguda de la Catedral$",  # anni Cinquanta, sulle case bombardate nel 1938
+    r"^Avinguda de Francesc Cambó$",  # anni Cinquanta
+    r"^Avinguda de les Drassanes$",  # anni Sessanta
+    r"^Ronda del Litoral$",  # 1992
+    r"^Ronda de Dalt$",  # 1992
+    r"^Ronda del General Mitre$",  # anni Sessanta
+    r"^Avinguda Meridiana$",  # anni Cinquanta e Sessanta
+    r"^Gran Via de Carles III$",  # anni Sessanta
+    r"^Avinguda de Josep Tarradellas$",  # anni Sessanta
+    r"^Passeig Marítim",  # 1959–92
+    r"^Plaça dels Països Catalans$",  # 1983
+]
+BC_RAMBLA = r"^Rambla (de Canaletes|dels Estudis|de Sant Josep|dels Caputxins|de Santa Mònica)$"
+# parchi, giardini e cimiteri che c'erano già nel 1936
+BC_GREEN = (
+    r"^(Parc de la Ciutadella|Parc de Montjuïc|Jardins de Laribal|Jardins del Teatre Grec|Jardins de Miramar|"
+    r"Parc Güell|Parc del Laberint d'Horta|Laberint d'Horta|Jardins del Palau de Pedralbes|Turó Parc|"
+    r"Jardí Botànic Històric|Cementiri .*)$"
+)
+# strade fuori dalla città costruita, già tracciate nel 1936
+BC_ROADS = (
+    r"^(Avinguda Diagonal|Gran Via de les Corts Catalanes|Carretera de Sants|Carrer de Sants|"
+    r"Carrer Gran de Sant Andreu|Avinguda de Pedralbes|Passeig de la Bonanova|Travessera de Dalt|Carrer del Clot|"
+    r"Carrer de Pere IV|"
+    r"Carretera de Ribes|Passeig de Fabra i Puig|Passeig de Sant Joan|Carrer Major de Sarrià|Carretera de Collblanc|"
+    r"Travessera de les Corts|Carrer de Badal|Passeig de Maragall|Carrer de la Riera de Horta|Carrer d'Horta)$"
+)
+
+
+def era_barcellona() -> Era:
+    """Barcellona 1936: isolati OSM senza le vie posteriori, dentro la città costruita della pianta dell'Army Map
+    Service (1943, pave hist barcellona); mare e porto dalla stessa pianta, fuori dalla pianta dalla costa OSM."""
+    hist = hist_layers("barcellona", BARCELLONA)
+    st, names, br = osm_streets("barcellona", BARCELLONA, BC_BOX, excl=BC_EXCL)
+    # la Rambla per OpenStreetMap è un passeggio pedonale (footway) con le corsie laterali senza nome: larga 30 m
+    rambla = [
+        (n, BARCELLONA.geom(g))
+        for p, g in osm_iter("highways", "barcellona")
+        if re.match(BC_RAMBLA, n := p["name"] or "")
+    ]
+    st = unary_union([st, *(g.buffer(15, quad_segs=2) for _, g in rambla)])
+    names = [*names, *rambla]
+    cover = hist["copertura"]
+    sea = unary_union([hist["acqua"], osm_sea("barcellona", BARCELLONA, BC_BOX).difference(cover)])
+    green = osm_green("barcellona", BARCELLONA, BC_BOX, lambda p, g: re.match(BC_GREEN, p["name"] or ""))
+    built = hist["costruito"]
+    blocks = BARCELLONA.box(BC_BOX).difference(st).difference(sea).difference(green)
+    keep = [b for b in parts(blocks) if b.intersection(built).area > 0.5 * b.area]
+    rr = re.compile(BC_ROADS)
+    roads = unary_union([g.buffer(7) for n, g in names if rr.match(n)]).difference(built).difference(sea)
+    print(f"  Barcellona: {len(keep)} isolati")
+    return {
+        "blocks": keep,
+        "water": sea,
+        "green": green,
+        "roads": roads,
+        "streets": names,
+        "bridges": br.intersection(sea.buffer(15)),
+    }
+
+
 EU_BOX = (-12.0, 35.0, 36.0, 63.0)
 """Riquadro lon/lat da cui si ritaglia l'Europa (un po' più largo della tavola)."""
 
@@ -831,7 +936,7 @@ def era_europa() -> Era:
 
 def era(e: str, year: int) -> Era:
     """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano, europa, napoli, napoli_oggi,
-    pietrogrado) per l'anno dato, dalla cache."""
+    pietrogrado, barcellona, barcellona_oggi) per l'anno dato, dalla cache."""
     if e == "1791":
         return cached("era1791", era_1791)
     if e == "1830":
@@ -858,6 +963,10 @@ def era(e: str, year: int) -> Era:
         return cached("napoli1943", era_napoli)
     if e == "pietrogrado":
         return cached("pietrogrado1917", era_pietrogrado)
+    if e == "barcellona_oggi":
+        return cached("barcellona_oggi", era_barcellona_oggi)
+    if e == "barcellona":
+        return cached("barcellona1936", era_barcellona)
     raise ValueError(e)
 
 
