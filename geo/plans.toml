@@ -121,3 +121,14 @@ url = "https://figgy.princeton.edu/downloads/cd84b47a-f245-4375-8486-7a24205ceb9
 ref = ["napoli_oggi", 2025]
 area = [14.215, 40.832, 14.275, 40.868]
 finest = 1
+
+[pietro1917]
+kind = "scan"
+city = "pietrogrado"
+title = "Pianta di Suvorin (1916–17)"
+credit = "План Петрограда с ближайшими окрестностями, allegato alla guida «Весь Петроград на 1917 год» (Pietrogrado, Товарищество А. С. Суворина «Новое время», 1916–17), scala 1:21.000 circa; via Wikimedia Commons; pubblico dominio"
+file = "pietro1917.jpg"
+commons = "File:Plan Petrograd Suvorin 1917.jpg"
+ref = ["pietrogrado", 1917]
+area = [30.270, 59.905, 30.410, 59.975]
+finest = 2

@@ -56,6 +56,7 @@ BERLIN = Proj(13.4050, 52.5200)
 VIENNA = Proj(16.3725, 48.2083)
 MILANO = Proj(9.1900, 45.4642)
 NAPOLI = Proj(14.2500, 40.8450)
+PIETRO = Proj(30.3150, 59.9390)
 # tavola d'Europa della home: a scala continentale l'equirettangolare allunga le terre a nord del 50° parallelo
 # e schiaccia quelle a sud (circa ±20% agli estremi); per una carta di inquadramento basta
 EUROPA = Proj(12.0, 50.0)
@@ -65,5 +66,6 @@ CITIES: dict[str, Proj] = {
     "vienna": VIENNA,
     "milano": MILANO,
     "napoli": NAPOLI,
+    "pietrogrado": PIETRO,
     "europa": EUROPA,
 }

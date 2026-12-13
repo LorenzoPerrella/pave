@@ -1,0 +1,19 @@
+# Pianta di Pietrogrado di Suvorin (1916–17): punti di partenza per la georeferenziazione, su chiese ed edifici che
+# esistono ancora nello stesso posto; il raffinamento sugli isolati fa il resto.
+# [nome, x, y in pixel della scansione, lon, lat] (lon e lat: OpenStreetMap, centro dell'edificio)
+points = [
+  ["Cattedrale di Sant'Isacco", 2761, 5014, 30.30614, 59.93408],
+  ["Cattedrale di Smol'nyj", 5008, 4257, 30.39539, 59.94889],
+  ["Castello Michajlovskij (cortile ottagonale)", 3576, 4692, 30.33854, 59.94038],
+  ["Stazione di Finlandia", 4014, 3887, 30.35607, 59.95632],
+  ["Lavra Aleksandr Nevskij, cattedrale della Trinità", 4843, 5656, 30.38858, 59.92110],
+]
+# in pixel, non si mostrano: titolo e legenda, riquadro di Aleksandrovskoe, cornice
+masks = [
+  [[5250, 150], [6900, 150], [6900, 1500], [5250, 1500]],
+  [[5330, 8250], [6050, 8250], [6050, 9600], [5330, 9600]],
+  [[0, 0], [7000, 0], [7000, 140], [0, 140]],
+  [[0, 9580], [7000, 9580], [7000, 9736], [0, 9736]],
+  [[0, 0], [170, 0], [170, 9736], [0, 9736]],
+  [[6860, 0], [7000, 0], [7000, 9736], [6860, 9736]],
+]

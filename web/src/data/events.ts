@@ -2,7 +2,7 @@
    per città della home e la striscia «sei qui» degli episodi. Ogni voce riassume ciò che la pagina
    dell'episodio racconta e verifica (docs/verifica/<episodio>.md): qui non si aggiungono fatti nuovi. */
 
-export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'napoli';
+export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'pietrogrado' | 'napoli';
 
 export interface City {
   id: CityId;
@@ -19,6 +19,7 @@ export const CITIES: City[] = [
   { id: 'milano', name: 'Milano', place: 'cmilano' },
   { id: 'berlino', name: 'Berlino', place: 'cberlino' },
   { id: 'vienna', name: 'Vienna', place: 'cvienna' },
+  { id: 'pietrogrado', name: 'Pietrogrado', place: 'cpietrogrado' },
   { id: 'napoli', name: 'Napoli', place: 'cnapoli' },
 ];
 
@@ -243,6 +244,18 @@ export const EVENTS: Ev[] = [
     t: 'La Settimana di sangue', kind: 'battaglia', win: 'gov',
     note: 'L’esercito ricostruito di Versailles riprende Parigi quartiere per quartiere: migliaia di morti, decine di migliaia di arresti.',
     syn: { l: 'Marzo–maggio 1871', force: 'Esercito ricostruito di Versailles', out: 'Comune schiacciata', choice: 'Difensiva, poi guerra' },
+  },
+  {
+    id: '1917-pietrogrado-febbraio', city: 'pietrogrado', ep: 'e1917p', d: '1917-03-08', end: '1917-03-13', when: '23–28 febbraio (8–13 marzo) 1917',
+    t: 'La rivoluzione di febbraio', kind: 'folla', win: 'ins',
+    note: 'Scioperi e cortei per tre giorni; il 26 la truppa spara, il 27 i battaglioni di riserva della guarnigione passano con gli operai. Il 2 marzo lo zar abdica.',
+    syn: { l: 'Pietrogrado, febbraio 1917', force: 'La guarnigione: i battaglioni di riserva si ammutinano e passano con la folla', out: 'Cade lo zar; nascono il governo provvisorio e il Soviet', choice: 'No: sciopero e cortei, poi l’ammutinamento' },
+  },
+  {
+    id: '1917-pietrogrado-ottobre', city: 'pietrogrado', ep: 'e1917p', d: '1917-11-06', end: '1917-11-08', when: '24–26 ottobre (6–8 novembre) 1917',
+    t: 'L’insurrezione d’ottobre', kind: 'colpo', win: 'ins', chosen: true,
+    note: 'Il Comitato militare rivoluzionario del Soviet occupa ponti, stazioni, posta e telefoni con la Guardia rossa, i reparti della guarnigione e i marinai, poi il palazzo d’Inverno. I morti sono 46.',
+    syn: { l: 'Pietrogrado, ottobre 1917', force: 'Il Comitato militare rivoluzionario: Guardia rossa, buona parte della guarnigione, marinai del Baltico', out: 'Il governo provvisorio è arrestato; i bolscevichi al potere', choice: 'Sì: votata dal comitato centrale bolscevico il 10 ottobre' },
   },
   {
     id: '1934-febbraio', city: 'parigi', ep: 'e1934', d: '1934-02-06', when: '6 febbraio 1934',

@@ -100,6 +100,7 @@ export const PLACES = {
  cberlino:[13.40500,52.52000,'Berlino','n'],
  cvienna:[16.37250,48.20830,'Vienna','e'],
  cnapoli:[14.25000,40.84500,'Napoli','s'],
+ cpietrogrado:[30.31500,59.93900,'Pietrogrado','w'],
  /* Berlino */
  bschloss:[13.40123,52.51703,'Castello','n'],
  bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],
@@ -166,6 +167,40 @@ export const PLACES = {
  nacapodimonte:[14.25035,40.86740,'Capodimonte','n'],         // la reggia
  namuseo:[14.25115,40.85361,'Museo','n'],
  nagaribaldi:[14.26881,40.85197,'Piazza Garibaldi','e'],
+ /* Pietrogrado 1917 (sulla pianta di Suvorin, 1916–17) */
+ pgzimny:[30.31519,59.94046,"Palazzo d'Inverno",'n'],
+ pgpiazza:[30.31565,59.93904,'Piazza del Palazzo','s'],
+ pgstato:[30.31726,59.93807,'Stato maggiore','s'],         // l'arco sulla Bol'šaja Morskaja
+ pgammir:[30.30879,59.93799,'Ammiragliato','w'],
+ pgpp:[30.31642,59.95020,'Fortezza di Pietro e Paolo','n'],
+ pgtrubeckoj:[30.31370,59.94930,'Bastione Trubeckoj','w'],  // la prigione nel bastione sud-ovest della fortezza
+ pgkronverk:[30.31300,59.95400,'Arsenale del Kronverk','n'],
+ pgsmolnyj:[30.39653,59.94595,"Smol'nyj",'e'],              // l'Istituto, sede del Soviet e del Comitato militare rivoluzionario
+ pgtauride:[30.37593,59.94794,'Palazzo di Tauride','n'],
+ pgfinl:[30.35607,59.95632,'Stazione di Finlandia','n'],
+ pgznam:[30.36140,59.93100,'Piazza Znamenskaja','s'],       // oggi piazza Vosstanija
+ pgnikvok:[30.36232,59.92936,'Stazione Nikolaevskij','e'], // oggi stazione di Mosca
+ pglitmost:[30.34970,59.95200,'Ponte Litejnyj','e'],
+ pgtroickij:[30.32700,59.94800,'Ponte Troickij','w'],
+ pgdvormost:[30.30880,59.94200,'Ponte del Palazzo','w'],    // aperto al traffico nel dicembre 1916
+ pgnikmost:[30.28950,59.93530,'Ponte Nikolaevskij','s'],   // oggi ponte Blagoveščenskij
+ pgarsenale:[30.34900,59.94870,'Arsenale e Tribunale','e'], // Litejnyj, all'incrocio con la Špalernaja
+ pgkresty:[30.36434,59.95388,'Kresty','e'],
+ pgkiroch:[30.37050,59.94340,'Caserme della Kiročnaja','s'], // Kiročnaja 37: Volynskij, Preobraženskij, Litovskij
+ pgkonjus:[30.32600,59.94160,'Scuderie imperiali','n'],      // piazza Konjušennaja 1, la 4ª compagnia del Pavlovskij
+ pggoroch:[30.31100,59.93620,'Gorochovaja 2','e'],           // il governatorato della città (gradonačal'stvo)
+ pgnevsad:[30.33500,59.93423,'Nevskij e Sadovaja','s'],
+ pgkazan:[30.32464,59.93446,'Cattedrale di Kazan','s'],
+ pgmarte:[30.33147,59.94353,'Campo di Marte','s'],
+ pgvyborg:[30.34500,59.96550,'Lato di Vyborg','n'],
+ pglitovskij:[30.29250,59.92480,'Castello lituano','w'],     // la prigione sul canale Krjukov, bruciata il 27 febbraio
+ pgmariinskij:[30.30984,59.93070,'Palazzo Mariinskij','s'],
+ pgbanca:[30.32470,59.93060,'Banca di Stato','e'],          // Sadovaja 21, sul canale Ekaterininskij
+ pgtelefono:[30.31510,59.93414,'Centrale telefonica','e'],  // Bol'šaja Morskaja 22 (sulla pianta: «Телеф. ст.»)
+ pgposta:[30.30078,59.93243,'Posta centrale','s'],          // Počtamtskaja 9
+ pgbaltico:[30.29872,59.90682,'Stazione Baltica','w'],
+ pgvarsavia:[30.30800,59.90700,'Stazione di Varsavia','e'],
+ pgrabput:[30.38270,59.94450,'Kavalergardskaja 40','e'],    // tipografia del «Rabočij put'»: posizione indicativa sulla via
 } satisfies Record<string, Place>;
 
 /* Anni in cui il luogo esisteva (o portava quel nome), per il controllo degli anacronismi di pave check.
@@ -207,4 +242,5 @@ export const SPAN: Partial<Record<keyof typeof PLACES, readonly [since: number, 
  miporientale:[1827,2100],
  mipcomasina:[1826,2100],
  nastadio:[1929,2100],     // campo sportivo del Littorio, poi stadio Collana
+ pgdvormost:[1916,2100],   // ponte del Palazzo, aperto al traffico nel dicembre 1916
 };
