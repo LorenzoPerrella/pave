@@ -1,0 +1,18 @@
+# Pianta di Dublino dell'Ordnance Survey (1:20.000, rilievo del 1906–08, riveduta nel 1931): punti di partenza per la
+# georeferenziazione, su ponti e piazze che esistono ancora nello stesso posto; il raffinamento sugli isolati fa il
+# resto.
+# [nome, x, y in pixel della scansione, lon, lat] (lon e lat: OpenStreetMap)
+points = [
+  ["O'Connell Bridge (centro)", 5146, 3799, -6.25910, 53.34727],
+  ["Mountjoy Square (centro)", 5206, 3194, -6.25751, 53.35661],
+  ["St Stephen's Green (centro)", 5168, 4411, -6.25902, 53.33805],
+  ["Merrion Square (centro)", 5566, 4274, -6.24917, 53.33968],
+]
+# in pixel, non si mostrano: margini, cornice, titolo, legenda e note in basso
+masks = [
+  [[0, 0], [12098, 0], [12098, 640], [0, 640]],
+  [[0, 7840], [12098, 7840], [12098, 8581], [0, 8581]],
+  [[0, 0], [760, 0], [760, 8581], [0, 8581]],
+  [[11900, 0], [12098, 0], [12098, 8581], [11900, 8581]],
+  [[9380, 4400], [9920, 4400], [9920, 5430], [9380, 5430]],
+]

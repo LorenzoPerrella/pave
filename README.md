@@ -11,15 +11,15 @@ Parte da tre domande:
 3. Chi ha scelto deliberatamente l'insurrezione per andare al potere, e con quale esito?
 
 Il volume I, **Parigi in armi, 1789–1968**, segue Parigi dalla Bastiglia al maggio '68. Sotto
-«Altre città» ci sono i confronti: Berlino, Vienna e Milano nel 1848, Pietrogrado nel 1917, Barcellona nel 1936,
-Napoli nel 1943, Varsavia nel 1944. Altre città sono in arrivo: Dublino, Berlino nel 1919.
+«Altre città» ci sono i confronti: Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917,
+Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944.
 
 La home mette le città sulla carta d'Europa e le giornate su una corsia del tempo per città; il
 volume di Parigi ha una cronologia con i regimi che si succedono. Le tavole sono disegnate sulla
 geografia di ogni epoca: isolati del 1791 e del 1830, Berlino ricalcata dalla pianta del 1846, i bastioni e
 gli spalti di Vienna, la piazza d'armi e la piazza del Duomo di Milano prima delle demolizioni, la Pietrogrado del 1917
-senza i ponti posteriori, la Barcellona del 1936 ritagliata sulla città costruita della pianta americana del 1943, la Napoli del 1943 ricalcata dalla pianta del War Office, la Varsavia del 1944 ritagliata sulla città costruita della pianta britannica dell'insurrezione; sotto ogni tavola si accende la pianta d'epoca georeferenziata (Parigi
-1789–1871, Berlino 1846, Vienna e Milano 1832, Pietrogrado 1916–17, Barcellona e Napoli 1943, Varsavia 1944).
+senza i ponti posteriori, la Barcellona del 1936 ritagliata sulla città costruita della pianta americana del 1943, la Napoli del 1943 ricalcata dalla pianta del War Office, la Varsavia del 1944 ritagliata sulla città costruita della pianta britannica dell'insurrezione, la Dublino del 1916 ritagliata sulla pianta dell'Ordnance Survey, la Berlino del 1919 ricalcata dalla pianta di Straube del 1910; sotto ogni tavola si accende la pianta d'epoca georeferenziata (Parigi
+1789–1871, Berlino 1846 e 1910, Vienna e Milano 1832, Dublino 1906–08, Pietrogrado 1916–17, Barcellona e Napoli 1943, Varsavia 1944).
 Si possono ingrandire e si animano fase per fase; ogni tavola, a una fase e con un'inquadratura, ha il suo link diretto.
 
 Ogni cifra e ogni affermazione che regge il ragionamento ha una nota con le fonti e l'esito della verifica,
@@ -77,15 +77,15 @@ passo è un comando di `pave` (`uv run pave --help` li elenca tutti):
 
 ```sh
 uv sync                        # venv e dipendenze (una volta)
-uv run pave fetch-geo          # ALPAGE, estratti OSM, Overpass di Milano, Napoli, Pietrogrado, Barcellona e Varsavia, bastioni di Vienna in geo/raw/ (circa 1 GB)
-uv run pave osm paris          # e berlin, vienna, milano, napoli, pietrogrado, barcellona, varsavia
+uv run pave fetch-geo          # ALPAGE, estratti OSM, Overpass di Milano, Napoli, Pietrogrado, Barcellona, Varsavia e Dublino, bastioni di Vienna in geo/raw/ (circa 1 GB)
+uv run pave osm paris          # e berlin, vienna, milano, napoli, pietrogrado, barcellona, varsavia, dublino
 uv run pave build              # fondi in web/public/data/base/ (o solo alcune tavole: m1792 d1968)
 uv run pave route --all        # percorsi di geo/routes.json
 uv run pave images fetch       # immagini, crediti e piramidi dello zoom profondo
 uv run pave plans fetch        # scansioni delle piante d'epoca
 uv run pave plans georef ID    # georeferenziazione di una pianta
 uv run pave plans tiles        # tasselli (poi di nuovo pave build)
-uv run pave hist vienna berlin milano napoli barcellona varsavia  # fondi d'epoca dalle piante (poi di nuovo pave build)
+uv run pave hist vienna berlin milano napoli barcellona varsavia dublino berlin1919  # fondi d'epoca dalle piante (poi di nuovo pave build)
 ```
 
 Le rigenerazioni sono deterministiche: dopo `pave build` e `pave route --all` non deve cambiare

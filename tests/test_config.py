@@ -23,9 +23,11 @@ ERAS = {
     "pietrogrado",
     "barcellona",
     "varsavia",
+    "dublino",
+    "berlin1919",
     "europa",
 }
-CITIES = {"paris", "berlin", "vienna", "milano", "napoli", "pietrogrado", "barcellona", "varsavia", "europa"}
+CITIES = {"paris", "berlin", "vienna", "milano", "napoli", "pietrogrado", "barcellona", "varsavia", "dublino", "europa"}
 ROUTE_ERA = re.compile(r"^(1791|1830|osm\d{4})$")
 SECTIONS = re.compile(r"^(e\d{4}[a-z]?|sintesi|fonti)$")
 

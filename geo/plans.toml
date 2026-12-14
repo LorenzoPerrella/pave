@@ -1,5 +1,8 @@
 # Piante d'epoca commutabili sotto le tavole (pave plans). Una sezione per pianta.
-#   kind     scan (scansione georeferenziata, geo/gcp/<id>.toml e .json) | wms (IGN, data.geopf.fr)
+#   kind     scan (scansione georeferenziata, geo/gcp/<id>.toml e .json) | wms (IGN, data.geopf.fr, o url)
+#   url, layer, format  per wms: servizio (predefinito l'IGN), livello e formato delle immagini
+#   wms_max  per wms: oltre questi metri per pixel il servizio mostra un'altra carta (il quadro d'unione): i
+#            livelli più larghi si ricompongono dai tasselli a wms_max
 #   city     città (pave.geo.proj.CITIES, predefinita paris): i tasselli sono nella sua proiezione e la pianta
 #            serve solo le tavole della stessa città
 #   title    nome breve, nel pulsante e nella didascalia della tavola
@@ -154,3 +157,26 @@ commons = "File:MapWarsawaSept 1944-1324.jpg"
 ref = ["varsavia_oggi", 2025]
 area = [20.930, 52.175, 21.095, 52.295]
 finest = 2
+
+[dublin1931]
+kind = "scan"
+city = "dublino"
+title = "Pianta dell'Ordnance Survey (rilievo del 1906–08)"
+credit = "Ordnance Survey, Dublin and District, scala 1:20.000, ridotta dalla carta di sei pollici per miglio del rilievo del 1906–08, riveduta in parte nel 1931 (Dublino, Ordnance Survey Office, 1931; ristampa 1935); Bibliothèque nationale de France (Gallica), via Wikimedia Commons; pubblico dominio"
+file = "dublin1931.jpg"
+commons = "File:Dublin and district. Reduced from the 1-10 560 Scale of 1906-8... Partially revised in 1931 - btv1b530668274.jpg"
+ref = ["dublino_oggi", 2025]
+area = [-6.330, 53.315, -6.200, 53.375]
+finest = 2
+
+[straube1910]
+kind = "wms"
+city = "berlin"
+title = "Pianta di Straube (1910)"
+credit = "Julius Straube, Übersichtsplan von Berlin, scala 1:4000, in 44 fogli, 2ª edizione (Berlino, 1910); Landesarchiv Berlin, servizio WMS «Straubes Übersichtsplan von Berlin (Historische Mitte)» del Geoportale di Berlino (gdi.berlin.de), Datenlizenz Deutschland – Zero – Version 2.0"
+url = "https://gdi.berlin.de/services/wms/straubeplan"
+layer = "straubeplan"
+format = "image/png"
+finest = 1
+wms_max = 2
+quality = 72

@@ -172,6 +172,15 @@ export const EPISODES: Episode[] = [
     maps: ['mmilano', 'dmilano'],
   },
   {
+    id: 'e1916d',
+    file: 'dublino-1916',
+    nav: 'Dublino 1916',
+    date: '24–29 aprile 1916',
+    title: 'Dublino 1916: la rivolta perduta che vince dopo',
+    city: 'dublino',
+    maps: ['mdublino', 'ddublino'],
+  },
+  {
     id: 'e1917p',
     file: 'pietrogrado-1917',
     nav: 'Pietrogrado 1917',
@@ -179,6 +188,15 @@ export const EPISODES: Episode[] = [
     title: "Pietrogrado 1917: a febbraio la guarnigione passa con la folla, a ottobre l'insurrezione si sceglie",
     city: 'pietrogrado',
     maps: ['mpietro17f', 'mpietro17o', 'dzimny'],
+  },
+  {
+    id: 'e1919b',
+    file: 'berlino-1919',
+    nav: 'Berlino 1919',
+    date: '5–12 gennaio 1919',
+    title: 'Berlino 1919: la rivolta senza capi e la repubblica dei Freikorps',
+    city: 'berlino',
+    maps: ['mberlin19', 'dberlin19'],
   },
   {
     id: 'e1936b',

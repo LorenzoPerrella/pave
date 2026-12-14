@@ -24,7 +24,9 @@ Il registro di come sono stati controllati tavole e testi. Tre livelli:
 | Berlino 1848                                | [e1848b.md](e1848b.md) |
 | Vienna 1848                                 | [e1848v.md](e1848v.md) |
 | Milano 1848: Cinque giornate                | [e1848m.md](e1848m.md) |
+| Dublino 1916: la rivolta di Pasqua          | [e1916d.md](e1916d.md) |
 | Pietrogrado 1917: febbraio e ottobre        | [e1917p.md](e1917p.md) |
+| Berlino 1919: gennaio e marzo               | [e1919b.md](e1919b.md) |
 | Barcellona 1936: il golpe battuto in strada | [e1936b.md](e1936b.md) |
 | Napoli 1943: Quattro giornate               | [e1943n.md](e1943n.md) |
 | Varsavia 1944: l'insurrezione               | [e1944w.md](e1944w.md) |

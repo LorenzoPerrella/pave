@@ -102,6 +102,7 @@ export const PLACES = {
  cnapoli:[14.25000,40.84500,'Napoli','s'],
  cpietrogrado:[30.31500,59.93900,'Pietrogrado','w'],
  cbarcellona:[2.17000,41.38700,'Barcellona','s'],
+ cdublino:[-6.26030,53.34980,'Dublino','w'],
  /* Berlino */
  bschloss:[13.40123,52.51703,'Castello','n'],
  bschlossplatz:[13.40248,52.51671,'Schlossplatz','s'],
@@ -227,6 +228,45 @@ export const PLACES = {
  bcritz:[2.17227,41.39117,'Hotel Ritz','n'],
  bcradio:[2.17060,41.38960,'Radio Barcelona','w'],            // carrer de Casp 12: posizione indicativa sulla via
  bcarctri:[2.18064,41.39104,'Arc de Triomf','e'],
+ /* Dublino 1916 (OSM; sulla pianta dell'Ordnance Survey del 1906–08) */
+ dugpo:[-6.26105,53.34928,'GPO','w'],                       // General Post Office, Sackville Street (O'Connell Street)
+ dulib:[-6.25535,53.34846,'Liberty Hall','e'],               // sede dell'ITGWU e della Citizen Army (l'edificio di oggi è del 1965, sullo stesso sito)
+ dufour:[-6.27376,53.34612,'Four Courts','s'],
+ dujacob:[-6.26724,53.33839,"Jacob's",'w'],                 // la fabbrica di biscotti di Bishop Street (oggi Archivio nazionale)
+ dubolands:[-6.24145,53.33964,"Boland's",'n'],               // il panificio di Grand Canal Street (lapide), accanto al mulino
+ dusdu:[-6.29558,53.34012,'South Dublin Union','s'],         // l'ospizio, oggi St James's Hospital
+ dustephen:[-6.25902,53.33805,"St Stephen's Green",'s'],
+ dusurg:[-6.26270,53.33916,'College of Surgeons','w'],
+ dushel:[-6.25560,53.33890,'Shelbourne','e'],                // l'albergo sul lato nord del parco: posizione indicativa
+ ducityhall:[-6.26717,53.34384,'City Hall','n'],
+ ducastle:[-6.26700,53.34266,'Castello','s'],
+ dumend:[-6.28199,53.34594,'Mendicity','n'],                 // Mendicity Institution, Usher's Island
+ dumag:[-6.31619,53.34863,'Magazine Fort','n'],              // Phoenix Park
+ dutrinity:[-6.25443,53.34371,'Trinity College','s'],
+ dukilm:[-6.30957,53.34169,'Kilmainham','s'],                // il carcere
+ durotunda:[-6.26347,53.35297,'Rotonda','e'],
+ ducustom:[-6.25317,53.34868,'Custom House','e'],
+ dumsb:[-6.24030,53.33742,'Mount Street Bridge','e'],
+ duclan:[-6.24075,53.33780,'Clanwilliam House','n'],         // all'angolo con Clanwilliam Place, sul lato della città
+ dunorth25:[-6.23813,53.33614,'25 Northumberland Road','s'], // all'angolo con Haddington Road
+ dukings:[-6.29406,53.34644,'Kingsbridge','s'],              // la stazione, oggi Heuston
+ duroyalb:[-6.28668,53.34886,'Royal Barracks','n'],          // oggi Collins Barracks
+ dunks:[-6.27427,53.35043,'North King Street','n'],          // all'incrocio con Church Street
+ dumoore:[-6.26262,53.35040,'16 Moore Street','e'],          // vicino a Henry Place: posizione indicativa sulla via
+ dumetro:[-6.26080,53.34880,'Metropole','e'],                // l'albergo accanto al GPO, distrutto: posizione indicativa
+ /* Berlino 1919 (OSM; sulla pianta di Straube del 1910) */
+ b19vorw:[13.39330,52.49990,'Vorwärts','e'],                // Lindenstraße 3, sulla pianta di Straube
+ b19mosse:[13.39590,52.50859,'Mosse','n'],                  // Mossehaus, Schützenstraße 25–32, rifatto nel 1921–23
+ b19dragoner:[13.38845,52.49476,'Caserma dei dragoni','w'], // Garde-Dragoner-Kaserne, Mehringdamm 20–28
+ b19belle:[13.39178,52.49890,'Belle-Alliance-Platz','w'],    // oggi Mehringplatz
+ b19polizei:[13.41560,52.51900,'Polizeipräsidium','e'],     // la «Rote Burg», demolita; sul sito oggi l'Alexa
+ b19marstall:[13.40393,52.51630,'Marstall','s'],            // il nuovo Marstall, sede della Volksmarinedivision
+ b19telegraf:[13.39459,52.52429,'Haupttelegrafenamt','n'],  // Oranienburger Straße 73–76
+ b19druck:[13.40184,52.50804,'Reichsdruckerei','e'],        // Oranienstraße: oggi Bundesdruckerei, sullo stesso isolato
+ b19eden:[13.34059,52.50562,'Eden-Hotel','s'],              // Kurfürstendamm 246/247, oggi Olof-Palme-Platz
+ b19canale:[13.34336,52.50893,'Landwehrkanal','n'],         // il monumento a Rosa Luxemburg, presso il ponte Lichtenstein
+ b19tiergarten:[13.35400,52.51400,'Tiergarten','n'],
+ b19reichstag:[13.37610,52.51865,'Reichstag','n'],
  /* Varsavia 1944 */
  cvarsavia:[21.01200,52.23000,'Varsavia','e'],
  wawrynek:[21.01217,52.24980,'Città vecchia','n'],          // Rynek Starego Miasta (ricostruito dopo il 1945 sul disegno di prima)

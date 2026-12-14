@@ -91,7 +91,21 @@ def render_scan(pyr: Pyramid, model: Model, i: int, j: int, res: float, clip: Ge
 def render_wms(
     plan: str, cfg: dict[str, Any], i: int, j: int, res: float, session: requests.Session, proj: Proj = PARIS
 ) -> Image.Image | None:
-    """Tassello dal WMS della pianta (url in plans.toml, se no l'IGN; EPSG:4326, ordine lat,lon), dalla cache."""
+    """Tassello dal WMS della pianta (url in plans.toml, se no l'IGN; EPSG:4326, ordine lat,lon), dalla cache.
+
+    Sopra wms_max metri per pixel il tassello si ricompone dai 2^k × 2^k tasselli del livello wms_max."""
+    top = float(cfg.get("wms_max", math.inf))
+    if res > top:
+        f = round(res / top)
+        sub = [[render_wms(plan, cfg, i * f + u, j * f + v, top, session, proj) for u in range(f)] for v in range(f)]
+        if all(t is None for row in sub for t in row):
+            return None
+        big = Image.new("RGBA", (T * f, T * f), (0, 0, 0, 0))
+        for v, row in enumerate(sub):
+            for u, t in enumerate(row):
+                if t is not None:
+                    big.paste(t, (u * T, v * T))
+        return big.resize((T, T), Image.Resampling.LANCZOS)
     cache = RAW / "wms" / plan / res_key(res) / f"{i}_{j}.png"
     if not cache.exists():
         x0, y0, x1, y1 = tile_box(i, j, res)

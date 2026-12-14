@@ -59,6 +59,7 @@ NAPOLI = Proj(14.2500, 40.8450)
 PIETRO = Proj(30.3150, 59.9390)
 BARCELLONA = Proj(2.1700, 41.3870)  # plaça de Catalunya
 VARSAVIA = Proj(21.0100, 52.2350)  # Śródmieście, tra la Città vecchia e il Politecnico
+DUBLINO = Proj(-6.2600, 53.3490)  # Sackville Street (O'Connell Street), tra il GPO e il ponte
 # tavola d'Europa della home: a scala continentale l'equirettangolare allunga le terre a nord del 50° parallelo
 # e schiaccia quelle a sud (circa ±20% agli estremi); per una carta di inquadramento basta
 EUROPA = Proj(12.0, 50.0)
@@ -71,5 +72,6 @@ CITIES: dict[str, Proj] = {
     "pietrogrado": PIETRO,
     "barcellona": BARCELLONA,
     "varsavia": VARSAVIA,
+    "dublino": DUBLINO,
     "europa": EUROPA,
 }

@@ -322,6 +322,57 @@
         ["^Bielańska$", "Bielańska"],
         ["^Świętokrzyska$", "Świętokrzyska"]
       ]
+    },
+    "mdublino": {
+      "city": "dublino", "era": "dublino", "year": 1916, "plan": "dublin1931",
+      "bbox": [-6.3220, 53.3280, -6.2280, 53.3600],
+      "sl": [
+        ["^O'Connell Street (Upper|Lower)$", "Sackville Street"],
+        ["^Dame Street$", "Dame Street"],
+        ["^Northumberland Road$", "Northumberland Road"],
+        ["^James's Street$", "James's Street"],
+        ["^Pearse Street$", "Great Brunswick Street"],
+        ["^Harcourt Street$", "Harcourt Street"]
+      ]
+    },
+    "ddublino": {
+      "city": "dublino", "era": "dublino", "year": 1916, "plan": "dublin1931",
+      "bbox": [-6.2690, 53.3440, -6.2490, 53.3545],
+      "sl": [
+        ["^O'Connell Street (Upper|Lower)$", "Sackville Street"],
+        ["^Henry Street$", "Henry Street"],
+        ["^Moore Street$", "Moore Street"],
+        ["^Parnell Street$", "Parnell Street"],
+        ["^Middle Abbey Street$", "Middle Abbey Street"],
+        ["^Talbot Street$", "Talbot Street"],
+        ["^Eden Quay$", "Eden Quay"],
+        ["^Bachelors Walk$", "Bachelors Walk"]
+      ]
+    },
+    "mberlin19": {
+      "city": "berlin", "era": "berlin1919", "year": 1919, "plan": "straube1910",
+      "bbox": [13.3300, 52.4950, 13.4400, 52.5280],
+      "sl": [
+        ["^Unter den Linden$", "Unter den Linden"],
+        ["^Friedrichstraße$", "Friedrichstraße"],
+        ["^Leipziger Straße$", "Leipziger Straße"],
+        ["^Potsdamer Straße$", "Potsdamer Straße"],
+        ["^Straße des 17\\. Juni$", "Charlottenburger Chaussee"]
+      ]
+    },
+    "dberlin19": {
+      "city": "berlin", "era": "berlin1919", "year": 1919, "plan": "straube1910",
+      "bbox": [13.3830, 52.4930, 13.4050, 52.5120],
+      "sl": [
+        ["^Rudi-Dutschke-Straße$", "Kochstraße"],
+        ["^Lindenstraße$", "Lindenstraße"],
+        ["^Friedrichstraße$", "Friedrichstraße"],
+        ["^Zimmerstraße$", "Zimmerstraße"],
+        ["^Schützenstraße$", "Schützenstraße"],
+        ["^Mehringdamm$", "Belle-Alliance-Straße"],
+        ["^Wilhelmstraße$", "Wilhelmstraße"],
+        ["^Jerusalemer Straße$", "Jerusalemer Straße"]
+      ]
     }
   }
 }

@@ -28,12 +28,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import tomllib
 from collections.abc import Callable
 from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import requests
 import shapely
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
@@ -44,8 +46,9 @@ from pave.geo import georef as gr
 from pave.geo.build import berlin_water, osm_green, osm_streets, osm_water
 from pave.geo.plans import plans, proj_of
 from pave.geo.proj import Proj
+from pave.geo.tiles import T, render_wms
 from pave.geo.types import Geom
-from pave.paths import GEO, RAW
+from pave.paths import GEO, RAW, UA
 
 HIST = GEO / "hist"
 Mask = npt.NDArray[np.bool_]
@@ -69,6 +72,28 @@ def rectified(pid: str, bbox: list[float], res: float) -> tuple[F32, Mask, Proj,
     x1, y1 = proj.fwd(bbox[2], bbox[1])
     rgb, ok = gr.warp(pyr, model, (x0, y0, x1, y1), res)
     return (rgb / 255).astype(np.float32), ok, proj, (x0, y0)
+
+
+def wms_rectified(pid: str, bbox: list[float], res: float) -> tuple[F32, Mask, Proj, tuple[float, float]]:
+    """Come rectified, per una pianta servita da un WMS (kind = "wms"): i tasselli di pave plans tiles a res metri
+    per pixel, dalla cache di geo/raw/wms/, cuciti; origine sull'angolo del primo tassello."""
+    cfg = plans()[pid]
+    proj = proj_of(cfg)
+    x0, y0 = proj.fwd(bbox[0], bbox[3])
+    x1, y1 = proj.fwd(bbox[2], bbox[1])
+    s = T * res
+    i0, i1 = math.floor(x0 / s), math.ceil(x1 / s)
+    j0, j1 = math.floor(y0 / s), math.ceil(y1 / s)
+    rgba = np.zeros(((j1 - j0) * T, (i1 - i0) * T, 4), np.uint8)
+    with requests.Session() as session:
+        session.headers["User-Agent"] = UA
+        for j in range(j0, j1):
+            for i in range(i0, i1):
+                tile = render_wms(pid, cfg, i, j, res, session, proj)
+                if tile is not None:
+                    rgba[(j - j0) * T : (j - j0 + 1) * T, (i - i0) * T : (i - i0 + 1) * T] = np.asarray(tile)
+    ok: Mask = rgba[..., 3] > 0
+    return (rgba[..., :3] / 255).astype(np.float32), ok, proj, (i0 * s, j0 * s)
 
 
 def lab(rgb: F32) -> F32:
@@ -389,6 +414,96 @@ def varsavia() -> list[tuple[dict[str, Any], Geom]]:
     ]
 
 
+DUBLINO_BOX = [-6.335, 53.312, -6.205, 53.378]
+"""Dublino: come DU_BOX di build.py."""
+
+
+def dublino() -> list[tuple[dict[str, Any], Geom]]:
+    """Città costruita dalla pianta dell'Ordnance Survey (rilievo del 1906–08): gli isolati sono tratteggiati, le vie
+    bianche. Conta quanto la pianta è più scura della carta intorno, in media su 45 m; il confine rosso del borough no.
+    """
+    res = 4.0
+    rgb, ok, proj, origin = rectified("dublin1931", DUBLINO_BOX, res)
+    _, a, _ = np.moveaxis(lab(rgb), -1, 0)
+    lin = np.where(rgb > 0.04045, ((rgb + 0.055) / 1.055) ** 2.4, rgb / 12.92)
+    y = lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    red = a > 15
+    paper = ndi.uniform_filter(ndi.grey_dilation(np.where(red, 0, y), size=(15, 15)), size=9)
+    dark = np.clip(1 - y / np.maximum(paper, 1e-3), 0, 1)
+    dark[red] = 0
+    # costruito: tratteggio fitto in una finestra di 45 m; l'apertura (circa 25 m) toglie le fasce lungo le strade di
+    # campagna e i confini dei campi
+    built = ok & (ndi.uniform_filter(dark, size=11) > 0.24)
+    built = ndi.binary_opening(built, structure=disk(3))
+    extra = hand("dublino", proj)
+    core = unary_union([g for p, g in extra if p["kind"] == "citta"])
+    built |= rasterize(core, built.shape, origin, res)
+    built = ndi.binary_closing(built, structure=disk(3))
+    lab_, n = ndi.label(built)
+    sizes = ndi.sum(built, lab_, range(1, n + 1)) * res * res
+    built = np.isin(lab_, 1 + np.flatnonzero(sizes > 20000))
+    built = fill_small_holes(built, 20000 / (res * res))
+    city = vectorize(built, origin, res).simplify(4.0)
+    valid = vectorize(ok, origin, res).buffer(-3).simplify(2.0)
+    print(f"  Dublino: città costruita {city.area / 1e6:.1f} km²")
+    return [
+        (
+            {
+                "kind": "costruito",
+                "fonte": "città costruita dublin1931: ricavata dalla pianta dell'Ordnance Survey raddrizzata",
+            },
+            city,
+        ),
+        ({"kind": "copertura", "fonte": "dublin1931: area coperta dalla pianta"}, valid),
+        *extra,
+    ]
+
+
+def polygonal(g: Geom) -> Geom:
+    """Solo le parti poligonali (un'intersezione può lasciare linee e punti sui bordi)."""
+    return unary_union([p for p in getattr(g, "geoms", [g]) if p.geom_type in ("Polygon", "MultiPolygon")])
+
+
+BERLIN19_BOX = [13.326, 52.488, 13.447, 52.537]
+"""Berlino 1919: dal Tiergarten alla stazione di Slesia, da Wedding a Kreuzberg (dove c'è la pianta di Straube)."""
+
+
+def berlin1919() -> list[tuple[dict[str, Any], Geom]]:
+    """Isolati e acque del 1910 dalla pianta di Straube (1:4000, dal WMS del Landesarchiv): le vie e le piazze sono
+    gialle, i giardini verdi, l'acqua celeste; tutto il resto della carta coperta è isolato."""
+    res = 2.0
+    rgb, ok, proj, origin = wms_rectified("straube1910", BERLIN19_BOX, res)
+    lum, a, b = np.moveaxis(lab(rgb), -1, 0)
+    chroma = np.hypot(a, b)
+    water = ok & (a < -5) & (b < 10) & (lum > 70)  # celeste verdino (i giardini hanno b* sopra 20)
+    open_ = ok & (((chroma > 21) & (lum > 70)) | water)  # vie gialle, giardini verdi, acqua
+    open_ = ndi.binary_closing(open_, structure=disk(2))  # le scritte e le linee dei binari nelle vie
+    lab_, n = ndi.label(open_)
+    sizes = ndi.sum(open_, lab_, range(1, n + 1)) * res * res
+    big = sizes >= 3000  # le vie fanno una rete sola; le macchie dentro gli isolati restano agli isolati
+    streets = np.isin(lab_, 1 + np.flatnonzero(big))
+    blocks = ok & ~streets
+    blocks = ndi.binary_opening(blocks, structure=disk(2))  # righe del reticolo e delle cornici dei fogli
+    blocks = fill_small_holes(blocks, 2000 / (res * res))
+    poly = vectorize(blocks, origin, res).buffer(-1.0, join_style="mitre").buffer(1.0, join_style="mitre")
+    poly = poly.simplify(2.0)
+    poly = unary_union([p for p in getattr(poly, "geoms", [poly]) if p.area > 200 and 2 * p.area / p.length > 8])
+    water = ndi.binary_opening(ndi.binary_closing(water, structure=disk(3)), structure=disk(2))
+    lab2, n2 = ndi.label(water)
+    sizes2 = ndi.sum(water, lab2, range(1, n2 + 1)) * res * res
+    water = np.isin(lab2, 1 + np.flatnonzero(sizes2 > 4000))
+    wpoly = vectorize(water, origin, res).buffer(-1.0).buffer(1.0).simplify(2.0)
+    valid = vectorize(ok, origin, res).buffer(-30).simplify(4.0)
+    print(f"  Berlino 1919: {len(getattr(poly, 'geoms', [poly]))} isolati, {poly.area / 1e4:.0f} ha")
+    fonte = "straube1910: ricavati dalla pianta di Straube (WMS del Landesarchiv)"
+    return [
+        ({"kind": "isolati", "fonte": f"isolati {fonte}"}, polygonal(poly.intersection(valid))),
+        ({"kind": "acqua", "fonte": f"acque {fonte}"}, wpoly),
+        ({"kind": "copertura", "fonte": "straube1910: area coperta dalla pianta"}, valid),
+        *hand("berlin1919", proj),
+    ]
+
+
 def milano() -> list[tuple[dict[str, Any], Geom]]:
     """Solo le aree a mano: la pianta della SDUK è incisa a tratteggio, senza colori da classificare."""
     return hand("milano", proj_of({"city": "milano"}))
@@ -401,12 +516,16 @@ CITIES: dict[str, Callable[[], list[tuple[dict[str, Any], Geom]]]] = {
     "napoli": napoli,
     "barcellona": barcellona,
     "varsavia": varsavia,
+    "dublino": dublino,
+    "berlin1919": berlin1919,
 }
+CITY_OF = {"berlin1919": "berlin"}
+"""File di geo/hist/ che non hanno il nome della città (la proiezione è quella della città)."""
 
 
 def write(city: str) -> None:
     feats = CITIES[city]()
-    proj = proj_of({"city": city})
+    proj = proj_of({"city": CITY_OF.get(city, city)})
     lines = [
         json.dumps(
             {"type": "Feature", "properties": p, "geometry": rounded(to_lonlat(g, proj))},
