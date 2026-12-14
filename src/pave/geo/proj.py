@@ -63,6 +63,8 @@ DUBLINO = Proj(-6.2600, 53.3490)  # Sackville Street (O'Connell Street), tra il 
 # tavola d'Europa della home: a scala continentale l'equirettangolare allunga le terre a nord del 50° parallelo
 # e schiaccia quelle a sud (circa ±20% agli estremi); per una carta di inquadramento basta
 EUROPA = Proj(12.0, 50.0)
+# epilogo, da Lisbona a Pechino: lo stesso piano centrato a metà strada; deforma molto, serve solo a dire dove
+MONDO = Proj(55.0, 40.0)
 CITIES: dict[str, Proj] = {
     "paris": PARIS,
     "berlin": BERLIN,
@@ -74,4 +76,5 @@ CITIES: dict[str, Proj] = {
     "varsavia": VARSAVIA,
     "dublino": DUBLINO,
     "europa": EUROPA,
+    "mondo": MONDO,
 }

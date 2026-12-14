@@ -23,17 +23,18 @@ describe('dati scaricabili', () => {
   it('un punto per luogo', () => {
     expect(placesGeoJSON().features.length).toBe(Object.keys(PLACES).length);
   });
-  it('ogni elemento di ogni tavola ha una geometria in Europa', () => {
+  it('ogni elemento di ogni tavola ha una geometria in Europa (l’epilogo: dall’Atlantico alla Cina)', () => {
     for (const id of Object.keys(MAPS)) {
       const fc = mapGeoJSON(id);
+      const [w, s, e, n] = id === 'mepilogo' ? [-16, 14, 130, 64] : [-12, 35, 40, 62];
       expect(fc.features.length).toBe(MAPS[id]?.it.length);
       for (const f of fc.features) {
         expect(f.geometry, `${id} ${f.properties.ordine}`).not.toBeNull();
         for (const [lon, lat] of coords(f.geometry)) {
-          expect(lon).toBeGreaterThan(-12);
-          expect(lon).toBeLessThan(40);
-          expect(lat).toBeGreaterThan(35);
-          expect(lat).toBeLessThan(62);
+          expect(lon).toBeGreaterThan(w);
+          expect(lon).toBeLessThan(e);
+          expect(lat).toBeGreaterThan(s);
+          expect(lat).toBeLessThan(n);
         }
       }
     }

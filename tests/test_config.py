@@ -26,8 +26,21 @@ ERAS = {
     "dublino",
     "berlin1919",
     "europa",
+    "mondo",
 }
-CITIES = {"paris", "berlin", "vienna", "milano", "napoli", "pietrogrado", "barcellona", "varsavia", "dublino", "europa"}
+CITIES = {
+    "paris",
+    "berlin",
+    "vienna",
+    "milano",
+    "napoli",
+    "pietrogrado",
+    "barcellona",
+    "varsavia",
+    "dublino",
+    "europa",
+    "mondo",
+}
 ROUTE_ERA = re.compile(r"^(1791|1830|osm\d{4})$")
 SECTIONS = re.compile(r"^(e\d{4}[a-z]?|sintesi|fonti)$")
 
@@ -46,11 +59,12 @@ def test_maps_fields(maps: dict[str, Any]) -> None:
     assert maps
     for mid, m in maps.items():
         assert m["era"] in ERAS, mid
-        assert 1780 <= m["year"] <= 1970, mid
+        mondo = m["era"] == "mondo"  # l'epilogo: dall'Atlantico alla Cina, fino al 2014
+        assert 1780 <= m["year"] <= (2014 if mondo else 1970), mid
         assert m.get("city", "paris") in CITIES, mid
         w, s, e, n = m["bbox"]
         assert w < e and s < n, mid
-        assert -12 < w < 35 and 35 < s < 62, mid  # Europa
+        assert (-16 < w < 130 and 14 < s < 64) if mondo else (-12 < w < 35 and 35 < s < 62), mid  # Europa
         for rx, label in m.get("sl", []):  # etichette delle vie: [regex sul nome nei dati, testo]
             re.compile(rx)
             assert label.strip(), mid

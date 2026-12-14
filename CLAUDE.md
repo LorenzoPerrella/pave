@@ -23,6 +23,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 - `web/index.html`, la home: le tre domande, la tavola d'Europa con le città, le corsie del tempo (una per città), le regole generali e la tabella di sintesi di tutte le città;
 - `web/parigi.html`, il volume di Parigi: pianta d'insieme, cronologia verticale con i regimi, indice degli episodi, regole e sintesi di Parigi;
 - `web/idee.html`, «Le idee dell'insurrezione»: Bugeaud, Haussmann, Blanqui, Engels, Lenin, Trockij e Gramsci con le loro parole, messi alla prova delle tavole con i link diretti (un riquadro «Il verdetto delle tavole» per autore); poi il glossario e «Chi è chi», generati da `data/glossary.ts` e `data/people.ts`. Ha il suo registro, `docs/verifica/idee.md`;
+- `web/epilogo.html`, «Dopo il '68: la regola regge?»: cinque schede (Lisbona 1974, Bucarest e Pechino 1989, Il Cairo 2011, Kiev 2014) con chi ha le armi, che cosa succede, i morti e «La regola, in una riga», la carta di localizzazione `mepilogo` e «Che cosa ne resta». Registro `docs/verifica/epilogo.md`, fonti nella sezione `epilogo` di `data/sources.ts`;
 - `web/numeri.html`, «I numeri»: la matrice delle giornate per tipo ed esito e i morti in scala logaritmica (da `events.ts`, campo `dead`), e la larghezza delle vie del centro di Parigi nel 1830 e oggi (`pave analysis widths`); le figure le genera `analysis.ts` in build. Registro `docs/verifica/numeri.md`; i numeri della misura nel testo stanno in `<span data-w="…">` e un test li confronta con `widths.gen.json`;
 - l'apparato, con una sotto-navigazione comune: `web/fonti.html` (bibliografia generata da `data/sources.ts`, cartografia, licenze), `web/metodo.html` («Come è fatto»: fondi, piante, simboli, controlli, limiti dichiarati, dati scaricabili, link diretti), `web/verifica.html` (i registri di `docs/verifica/` convertiti in build).
 
@@ -30,7 +31,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 
 **Le giornate** (`web/src/data/events.ts`) sono la fonte unica di corsie, cronologia, striscia «sei qui» e tabelle di sintesi: una voce per giornata con data, città, episodio, tipo (`folla|battaglia|colpo|repressione`: la forma del simbolo), chi vince (`ins|gov|mix`: il colore), `chosen` (insurrezione per scelta: l'anello) e, se va in tabella, la riga `syn`. Nello stesso file `CITIES`, `REGIMES` (i regimi francesi) e `CONTEXT` (guerre e svolte in grigio). `web/src/chronology.ts` genera l'HTML statico, inserito in build come le parti di `chrome.ts` (segnaposto `<!--pave:lanes-->`, `<!--pave:chrono-->`, `<!--pave:syn-->`, `<!--pave:syn:parigi-->`, `<!--pave:cities-->`). Il campo `dead` (`lo`, `hi`, `open`, `w`: chi è contato) riprende le cifre dei morti della pagina dell'episodio, per il grafico di `numeri.html`. Nuova giornata o nuovo episodio: prima `events.ts`; i test di `chronology.test.ts` controllano che ogni episodio abbia almeno una giornata della sua città.
 
-**Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home. In tutte e due le barre, in fondo, «Idee», «Numeri» e «Fonti».
+**Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home. In tutte e due le barre, in fondo, «Idee», «Numeri» e «Fonti»; l'epilogo è linkato dal piede del sito, dalla sintesi della home e dal «Confronto» del 1968.
 
 **Glossario e «Chi è chi».** `data/glossary.ts` (parole: `t`, forme `m`, definizione `d`) e `data/people.ts` (persone: `n`, `m`, `d`, senza date di nascita e morte); le definizioni riprendono quello che le pagine già dicono, niente fatti nuovi. In build `gloss.ts` collega negli episodi la prima occorrenza di ogni voce, solo nel testo di paragrafi ed elenchi dentro `<main>` (non nei titoli, nei link, nelle citazioni, nelle didascalie, nelle tabelle), con confine di parola e le maiuscole; `only` limita le parole ambigue («Comune», «sezioni», «Soviet») agli episodi elencati. Il link porta alla voce di `idee.html` (`#g-ID`, `#p-ID`) e apre la scheda delle note (`data-g`); gli elenchi di `idee.html` dicono in quali episodi è collegata ogni voce. Un test controlla che ogni parola del glossario sia collegata almeno una volta.
 
@@ -67,6 +68,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 | (verifica) | registri di verifica (verifica.html)              |                                                                                        |
 | (idee)     | le idee, glossario, «Chi è chi» (idee.html)       |                                                                                        |
 | (numeri)   | matrice, morti, larghezza delle vie (numeri.html) |                                                                                        |
+| (epilogo)  | dopo il '68: cinque piazze (epilogo.html)         | `mepilogo`                                                                             |
 
 Precisazioni storiche già inserite in riquadri `.call`:
 
@@ -93,6 +95,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   verifica.html            registri di docs/verifica/ convertiti in build
   idee.html                le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   numeri.html              matrice delle giornate, morti, larghezza delle vie nel 1830 e oggi
+  epilogo.html             dopo il '68: cinque piazze dal 1974 al 2014
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
   debug.html               fondo e luoghi sopra il Plan IGN (solo npm run dev; raster in web/debug/)
   src/
@@ -114,7 +117,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
-      maps/<episodio>.ts   le tavole di ogni episodio (satisfies Record<string, MapDef>); europa.ts e parigi.ts per home e volume
+      maps/<episodio>.ts   le tavole di ogni episodio (satisfies Record<string, MapDef>); europa.ts, parigi.ts ed epilogo.ts per home, volume ed epilogo
       events.ts            giornate, città, regimi e contesto: fonte di corsie, cronologia e sintesi
       sources.ts           bibliografia con id e nomi usati dai registri (k)
       glossary.ts people.ts glossario e «Chi è chi»
@@ -187,6 +190,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
   - `dublino`: isolati OSM (estratto Overpass) senza i ponti e le vie dei Docklands aperti dopo il 1916 (`DU_EXCL`), tenuti solo dove la pianta dell'Ordnance Survey (rilievo del 1906–08, riveduta nel 1931) mostra la città costruita (`pave hist dublino`: quanto la pianta è più scura della carta intorno, senza il rosso dei confini del borough). `dublino_oggi` serve solo da riferimento alla georeferenziazione.
   - `berlin1919`: isolati e acque ricalcati per colore dalla pianta di Straube del 1910 (1:4000), letta dal WMS del Landesarchiv già georeferenziata (`pave hist berlin1919`: le vie gialle e le piazze sopra 3000 m² sono aperte, i giardini verdi, l'acqua celeste); OSM fuori dalla pianta, nomi delle vie OSM (le tavole etichettano solo quelle con il nome di allora, con `sl`).
   - `europa`: tavola della home; coste, laghi (scalerank ≤ 6) e fiumi (≤ 8) di Natural Earth 1:10m in `geo/raw/ne/`, senza confini politici. Proiezione centrata su 12° E, 50° N: a scala di continente allunga il nord e schiaccia il sud (circa ±20% agli estremi). Il renderer scrive i testi oltre 4000 unità con una `transform`, perché i browser limitano il corpo del testo.
+  - `mondo`: tavola dell'epilogo (`mepilogo`, anno 2014); come `europa`, con laghi (scalerank ≤ 3) e fiumi (≤ 4) di Natural Earth, dall'Atlantico alla Cina. Proiezione centrata su 55° E, 40° N: deforma molto ai margini e serve solo a dire dove.
 - Mura: Fermiers généraux fino al 1860, cinta di Thiers dal 1844.
 
 **Simboli.** Il fondo si ingrandisce con la viewBox. I simboli invece si ridisegnano a ogni livello di zoom, con dimensione costante sullo schermo: `k = PXK/scala`, con `PXK = 0.72`.

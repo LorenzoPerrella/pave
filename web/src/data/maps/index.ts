@@ -22,7 +22,8 @@ import { maps as e1943n } from './e1943n';
 import { maps as e1944 } from './e1944';
 import { maps as e1944w } from './e1944w';
 import { maps as e1968 } from './e1968';
+import { maps as epilogo } from './epilogo';
 import { maps as europa } from './europa';
 import { maps as parigi } from './parigi';
 
-export const MAPS: Record<string, MapDef> = { ...europa, ...parigi, ...e1789, ...e1792, ...e1793, ...e1795, ...e1827, ...e1830, ...e1848f, ...e1848g, ...e1848b, ...e1848v, ...e1848m, ...e1916d, ...e1917p, ...e1919b, ...e1936b, ...e1943n, ...e1944w, ...e1851, ...e1871, ...e1934, ...e1944, ...e1968 };
+export const MAPS: Record<string, MapDef> = { ...europa, ...parigi, ...e1789, ...e1792, ...e1793, ...e1795, ...e1827, ...e1830, ...e1848f, ...e1848g, ...e1848b, ...e1848v, ...e1848m, ...e1916d, ...e1917p, ...e1919b, ...e1936b, ...e1943n, ...e1944w, ...e1851, ...e1871, ...e1934, ...e1944, ...e1968, ...epilogo };

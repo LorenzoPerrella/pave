@@ -300,6 +300,12 @@ export const PLACES = {
  wawmokot:[21.02303,52.20526,'Mokotów','s'],                // Puławska all'incrocio con Dworkowa
  wawpraga:[21.03800,52.25200,'Praga','e'],
  wawszucha:[21.02365,52.21762,'Aleja Szucha','e'],          // comando della polizia di sicurezza
+ /* Epilogo: le piazze, per la tavola da Lisbona a Pechino */
+ clisbona:[-9.14050,38.71210,'Lisbona','s'],                // Largo do Carmo
+ cbucarest:[26.09680,44.43960,'Bucarest','e'],              // piața Revoluției, già piazza del Palazzo, davanti al Comitato centrale
+ ckiev:[30.52340,50.45010,'Kiev','n'],                      // Majdan Nezaležnosti
+ ccairo:[31.23570,30.04440,'Il Cairo','s'],                 // midan Tahrir
+ cpechino:[116.39750,39.90420,'Pechino','w'],               // piazza Tiananmen
 } satisfies Record<string, Place>;
 
 /* Anni in cui il luogo esisteva (o portava quel nome), per il controllo degli anacronismi di pave check.

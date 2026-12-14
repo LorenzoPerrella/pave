@@ -16,6 +16,7 @@ Epoche:
          Fuori dalla cinta di Thiers solo le strade principali.
   berlin, vienna, milano  OpenStreetMap delle altre città, con mura e acque ricostruite
   europa Natural Earth: mare, laghi e grandi fiumi, senza confini (cambiano troppo tra il 1789 e il 1968)
+  mondo  lo stesso da Lisbona a Pechino, per la tavola dell'epilogo
 Per tutte: muro dei Fermiers généraux (ALPAGE, fino al 1860), cinta di Thiers (dal 1844, ricavata
 dai boulevards des Maréchaux, che corrono lungo l'antica via militare interna).
 """
@@ -43,6 +44,7 @@ from pave.geo.proj import (
     DUBLINO,
     EUROPA,
     MILANO,
+    MONDO,
     NAPOLI,
     PARIS,
     PIETRO,
@@ -104,6 +106,7 @@ ATTR["milano"] = (
     "dalle vie che lo ricalcano, controllato sulla stessa pianta"
 )
 ATTR["europa"] = "coste, laghi e fiumi: Natural Earth (pubblico dominio)"
+ATTR["mondo"] = "coste, laghi e fiumi: Natural Earth (pubblico dominio)"
 ATTR["pietrogrado"] = (
     "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie e i ponti aperti dopo il 1917, "
     "controllati sulla pianta di Suvorin (1916–17, pubblico dominio)"
@@ -1080,27 +1083,45 @@ def _ne(name: str) -> list[dict[str, Any]]:
     return feats
 
 
-def era_europa() -> Era:
-    """Mare, laghi e grandi fiumi d'Europa (Natural Earth 1:10 milioni), senza confini politici."""
-    box = shapely.box(*EU_BOX)
+def _era_ne(bbox: tuple[float, float, float, float], proj: Proj, lakes_rank: int, rivers_rank: int) -> Era:
+    """Mare, laghi e grandi fiumi da Natural Earth (1:10 milioni) nel riquadro lon/lat bbox, senza confini politici."""
+    box = shapely.box(*bbox)
     land = unary_union([g for f in _ne("land") if (g := shape(f["geometry"])).intersects(box)]).intersection(box)
     lakes = unary_union(
-        [g for f in _ne("lakes") if f["properties"]["scalerank"] <= 6 and (g := shape(f["geometry"])).intersects(box)]
+        [
+            g
+            for f in _ne("lakes")
+            if f["properties"]["scalerank"] <= lakes_rank and (g := shape(f["geometry"])).intersects(box)
+        ]
     )
     rivers = unary_union(
         [
             g
             for f in _ne("rivers_lake_centerlines")
-            if f["properties"]["scalerank"] <= 8 and (g := shape(f["geometry"])).intersects(box)
+            if f["properties"]["scalerank"] <= rivers_rank and (g := shape(f["geometry"])).intersects(box)
         ]
     ).intersection(land)
-    sea = EUROPA.geom(box.difference(land))
+    sea = proj.geom(box.difference(land))
     return {
         "blocks": [],
-        "water": unary_union([sea, EUROPA.geom(lakes.intersection(box))]),
-        "rivers": EUROPA.geom(rivers),
+        "water": unary_union([sea, proj.geom(lakes.intersection(box))]),
+        "rivers": proj.geom(rivers),
         "streets": [],
     }
+
+
+def era_europa() -> Era:
+    """Mare, laghi e grandi fiumi d'Europa (Natural Earth 1:10 milioni), senza confini politici."""
+    return _era_ne(EU_BOX, EUROPA, 6, 8)
+
+
+MONDO_BOX = (-16.0, 12.0, 150.0, 66.0)
+"""Riquadro lon/lat della tavola dell'epilogo, da Lisbona a Pechino (un po' più largo della tavola)."""
+
+
+def era_mondo() -> Era:
+    """Da Lisbona a Pechino (epilogo): coste, grandi laghi e grandi fiumi di Natural Earth, senza confini."""
+    return _era_ne(MONDO_BOX, MONDO, 3, 4)
 
 
 def era(e: str, year: int) -> Era:
@@ -1127,6 +1148,8 @@ def era(e: str, year: int) -> Era:
         return cached("milano1848", era_milano)
     if e == "europa":
         return cached("europa", era_europa)
+    if e == "mondo":
+        return cached("mondo", era_mondo)
     if e == "napoli_oggi":
         return cached("napoli_oggi", era_napoli_oggi)
     if e == "napoli":
