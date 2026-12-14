@@ -213,7 +213,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
 - `names`: nomi in legenda per lato.
 - `sx`: scorrimento orizzontale iniziale su telefono, frazione 0–1 (predefinita 0,5).
 - `fs`: corpo delle etichette (predefinito 20).
-- `phases`: le fasi in ordine, `{id, t, v}`: id (valore di `ph`), etichetta nel player, inquadratura `[lon0, lat0, lon1, lat1]`. Obbligatorio se gli elementi hanno `ph`.
+- `phases`: le fasi in ordine, `{id, t, v, h}`: id (valore di `ph`), etichetta nel player, inquadratura `[lon0, lat0, lon1, lat1]`, momento del giorno (`alba|sera|notte`, solo se l'etichetta lo dice: un velo blu notte scurisce il fondo sotto i simboli). Obbligatorio se gli elementi hanno `ph`.
 - `scrolly`: scrollytelling (la tavola resta ferma e la chiave diventa la sequenza dei passi); solo se la chiave segue l'ordine del tempo.
 - `it`: gli elementi.
 

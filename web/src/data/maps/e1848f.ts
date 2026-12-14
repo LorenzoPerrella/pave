@@ -7,12 +7,12 @@ m1848f:{lm:['madeleine','capucines','tuil','pr','hdv','pbourbon','stdenis','cdep
  phases:[
   {id:'22 febbraio'},
   {id:'23 febbraio'},
-  {id:'23 febbraio, sera',v:[2.31800,48.86200,2.34200,48.87500]},
-  {id:'23 febbraio, notte'},
+  {id:'23 febbraio, sera',h:'sera',v:[2.31800,48.86200,2.34200,48.87500]},
+  {id:'23 febbraio, notte',h:'notte'},
   {id:'24 febbraio, mattina',v:[2.31800,48.85600,2.34600,48.87000]},
   {id:'24 febbraio, mezzogiorno',v:[2.31500,48.85600,2.34600,48.87000]},
   {id:'24 febbraio, pomeriggio',v:[2.30800,48.85500,2.33500,48.86900]},
-  {id:'24 febbraio, sera'},
+  {id:'24 febbraio, sera',h:'sera'},
  ],
  it:[
  {t:'p',s:'ins',at:'madeleine',n:1,ph:'22 febbraio',x:`22 febbraio: il banchetto riformista è vietato; studenti e operai si radunano alla Madeleine e marciano verso la Camera. Primi scontri, prime barricate.`},

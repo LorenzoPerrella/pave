@@ -6,8 +6,8 @@ m1934:{lm:['concorde','pbourbon','madeleine','invalides','tuilg'],lab:{tuilg:'Tu
  scrolly:1,
  phases:[
   {id:'6 febbraio, pomeriggio'},
-  {id:'6 febbraio, sera'},
-  {id:'19:30–24',t:'6 febbraio, 19:30–24'},
+  {id:'6 febbraio, sera',h:'sera'},
+  {id:'19:30–24',t:'6 febbraio, 19:30–24',h:'notte'},
  ],
  it:[
  {t:'z',s:'gov',e:[2.31790,48.86155,120,70,0],n:1,ph:'6 febbraio, pomeriggio',x:`Palais-Bourbon: la Camera vota la fiducia al nuovo governo Daladier. La scintilla è stata la rimozione del prefetto di polizia Chiappe, vicino alla destra, nel pieno dello scandalo Stavisky.`},

@@ -44,7 +44,7 @@ mpietro17o:{lm:['pgsmolnyj','pgpp','pgkronverk','pgzimny','pgmariinskij','pgpost
  phases:[
   {id:'10–23 ottobre'},
   {id:'24 ottobre'},
-  {id:'notte 24–25'},
+  {id:'notte 24–25',h:'notte'},
   {id:'25 ottobre'},
  ],
  it:[
@@ -73,8 +73,8 @@ dzimny:{lm:['pgzimny','pgpiazza','pgstato','pgammir','pgpp','pgtrubeckoj','pgdvo
  scrolly:1,
  phases:[
   {id:'25 ottobre, giorno'},
-  {id:'sera'},
-  {id:'notte 25–26'},
+  {id:'sera',h:'sera'},
+  {id:'notte 25–26',h:'notte'},
  ],
  it:[
  {t:'q',s:'neu',np:[30.30800,59.94800],n:1,x:`Il palazzo d’Inverno, la piazza del Palazzo e il lungoneva fino alla fortezza di Pietro e Paolo. Le ore vengono da Kulegin e da Trockij; il racconto dell’ingresso da John Reed, che quella notte entrò nel palazzo con gli insorti.`},

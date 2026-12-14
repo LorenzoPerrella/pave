@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { View } from '../atlas/types';
-import { ease, endOf, FADED, fitView, itemState, PAST, phaseAt } from './timeline';
+import { DARK, darkAt, ease, endOf, FADED, fitView, itemState, PAST, phaseAt } from './timeline';
 
 describe('phaseAt', () => {
   it('fase corrente e stato finale', () => {
@@ -61,5 +61,20 @@ describe('ease e fitView', () => {
     expect(v[1]).toBeLessThanOrEqual(100);
     expect(v[1] + v[3]).toBeGreaterThanOrEqual(400);
     expect(v[0] + v[2] / 2).toBeCloseTo(150);
+  });
+});
+
+describe('buio delle fasi', () => {
+  const defs = [{ id: 'a' }, { id: 'b', h: 'notte' as const }, { id: 'c', h: 'alba' as const }];
+  it('la notte scurisce, lo stato finale è in piena luce', () => {
+    expect(darkAt(defs, 0.5, 3)).toBe(0);
+    expect(darkAt(defs, 1.9, 3)).toBeCloseTo(DARK.notte);
+    expect(darkAt(defs, 2.9, 3)).toBeCloseTo(DARK.alba);
+    expect(darkAt(defs, 3, 3)).toBe(0);
+  });
+  it('dalla fase prima si passa gradualmente', () => {
+    const mid = darkAt(defs, 2.1, 3);
+    expect(mid).toBeLessThan(DARK.notte);
+    expect(mid).toBeGreaterThan(DARK.alba);
   });
 });

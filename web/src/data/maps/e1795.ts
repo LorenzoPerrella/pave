@@ -5,7 +5,7 @@ export const maps = {
 m1794:{lm:['tuil','hdv','fsa','bastille','arts'],lab:{arts:'Sezione dei Gravilliers'},names:{gov:'Convenzione e sue truppe'},
  phases:[
   {id:'9 termidoro',t:'9 termidoro (27 luglio 1794)'},
-  {id:'notte',t:'Notte tra 9 e 10 termidoro'},
+  {id:'notte',h:'notte',t:'Notte tra 9 e 10 termidoro'},
   {id:'1° pratile',t:'1° pratile (20 maggio 1795)'},
   {id:'4 pratile',t:'4 pratile (23 maggio 1795)'},
  ],
@@ -22,7 +22,7 @@ m1794:{lm:['tuil','hdv','fsa','bastille','arts'],lab:{arts:'Sezione dei Gravilli
 
 m1795:{lm:['stroch','concorde','invalides','lepeletier','tuil','pontroyal','etoile'],lab:{concorde:'Place de la Révolution',etoile:"Barrière de l'Étoile"},anc:{tuil:'s',pontroyal:'s'},names:{gov:'Convenzione (Barras, Bonaparte)'},
  phases:[
-  {id:'notte',t:'Notte tra 12 e 13 vendemmiaio'},
+  {id:'notte',h:'notte',t:'Notte tra 12 e 13 vendemmiaio'},
   {id:'mattina',t:'13 vendemmiaio, mattina'},
   {id:'pomeriggio',t:'13 vendemmiaio, pomeriggio'},
   {id:'16:30',t:'13 vendemmiaio, 16:30',v:[2.32200,48.85700,2.34000,48.86800]},

@@ -5,10 +5,10 @@ export const maps = {
 m1871a:{lm:['montmartre','belleville','hdv','tuil','concorde','bastille','mtvalerien','rosiers'],anc:{rosiers:'e'},names:{gov:'Governo Thiers, esercito',ins:'Guardia nazionale, Comune',def:'Soldati che fraternizzano'},
  scrolly:1,
  phases:[
-  {id:'18 marzo, alba',v:[2.32600,48.87800,2.35400,48.89300]},
+  {id:'18 marzo, alba',h:'alba',v:[2.32600,48.87800,2.35400,48.89300]},
   {id:'18 marzo, mattina'},
   {id:'18 marzo, pomeriggio'},
-  {id:'18 marzo, notte',v:[2.33000,48.84800,2.37000,48.86600]},
+  {id:'18 marzo, notte',h:'notte',v:[2.33000,48.84800,2.37000,48.86600]},
   {id:'20 marzo–3 aprile'},
  ],
  it:[

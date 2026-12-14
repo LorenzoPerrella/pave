@@ -4,7 +4,7 @@ import type { MapDef } from '../../atlas/types';
 export const maps = {
 m1827:{lm:['saintleu','grandcerf','innocents'],anc:{innocents:'w'},names:{ins:'Folla del quartiere Saint-Denis',gov:'Truppa e gendarmeria'},
  phases:[
-  {id:'19 novembre',t:'19 novembre, sera'},
+  {id:'19 novembre',t:'19 novembre, sera',h:'sera'},
   {id:'19–20 novembre',t:'19–20 novembre'},
  ],
  it:[

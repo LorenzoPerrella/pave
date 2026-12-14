@@ -29,7 +29,7 @@ d1848:{lm:['bastille','fsa'],lab:{bastille:'Place de la Bastille',fsa:'Faubourg 
  phases:[
   {id:'23–24 giugno'},
   {id:'25 giugno'},
-  {id:'25 giugno, sera'},
+  {id:'25 giugno, sera',h:'sera'},
   {id:'26 giugno, mattina'},
  ],
  it:[

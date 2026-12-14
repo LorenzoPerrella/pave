@@ -49,6 +49,8 @@ export interface Phase {
   t?: string;
   /** inquadratura: [lon0, lat0, lon1, lat1]; se una fase ce l'ha, quelle senza tornano alla vista intera */
   v?: readonly [lon0: number, lat0: number, lon1: number, lat1: number];
+  /** momento del giorno, se l'etichetta lo dice: la notte scurisce la tavola, l'alba e la sera meno */
+  h?: 'alba' | 'sera' | 'notte';
 }
 
 /** Freccia: punti p, oppure r = chiave di ROUTES (percorso lungo le vie dell'epoca). */

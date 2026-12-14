@@ -8,7 +8,7 @@ m1944:{lm:['pref','hdv','meurice','pbourbon','lux','ecolemil','majestic','denfer
   {id:'19 agosto',v:[2.33000,48.84600,2.36400,48.86200]},
   {id:'20 agosto',v:[2.33000,48.84600,2.36400,48.86200]},
   {id:'22 agosto',t:'22–24 agosto'},
-  {id:'24 agosto, sera'},
+  {id:'24 agosto, sera',h:'sera'},
   {id:'25 agosto, mattina'},
   {id:'25 agosto, pomeriggio',v:[2.31200,48.85600,2.34400,48.87200]},
   {id:'26 agosto'},

@@ -7,7 +7,7 @@ mberlin:{lm:['bschloss','bzeughaus','balex','bgendarmen','bbrtor','bspittel','bf
  phases:[
   {id:'18 marzo, 13–14:30',t:'18 marzo, 13:30',v:[13.38800,52.51100,13.41400,52.52300]},
   {id:'18 marzo, 14:30',v:[13.38800,52.51100,13.41400,52.52300]},
-  {id:'18 marzo, notte'},
+  {id:'18 marzo, notte',h:'notte'},
   {id:'19 marzo'},
   {id:'22 marzo'},
   {id:'14 giugno'},
