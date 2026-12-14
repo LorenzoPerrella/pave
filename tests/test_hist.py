@@ -32,6 +32,8 @@ NEEDED = {
     "napoli": {"isolati", "acqua", "copertura"},
     "barcellona": {"costruito", "acqua", "copertura"},
     "varsavia": {"costruito", "copertura", "citta", "rovine"},
+    "dublino": {"costruito", "copertura"},
+    "berlin1919": {"isolati", "acqua", "copertura"},
 }
 
 

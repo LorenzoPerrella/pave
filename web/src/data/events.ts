@@ -2,7 +2,16 @@
    per città della home e la striscia «sei qui» degli episodi. Ogni voce riassume ciò che la pagina
    dell'episodio racconta e verifica (docs/verifica/<episodio>.md): qui non si aggiungono fatti nuovi. */
 
-export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'pietrogrado' | 'barcellona' | 'napoli' | 'varsavia';
+export type CityId =
+  | 'parigi'
+  | 'milano'
+  | 'berlino'
+  | 'vienna'
+  | 'dublino'
+  | 'pietrogrado'
+  | 'barcellona'
+  | 'napoli'
+  | 'varsavia';
 
 export interface City {
   id: CityId;
@@ -19,6 +28,7 @@ export const CITIES: City[] = [
   { id: 'milano', name: 'Milano', place: 'cmilano' },
   { id: 'berlino', name: 'Berlino', place: 'cberlino' },
   { id: 'vienna', name: 'Vienna', place: 'cvienna' },
+  { id: 'dublino', name: 'Dublino', place: 'cdublino' },
   { id: 'pietrogrado', name: 'Pietrogrado', place: 'cpietrogrado' },
   { id: 'barcellona', name: 'Barcellona', place: 'cbarcellona' },
   { id: 'napoli', name: 'Napoli', place: 'cnapoli' },
@@ -248,6 +258,12 @@ export const EVENTS: Ev[] = [
     syn: { l: 'Marzo–maggio 1871', force: 'Esercito ricostruito di Versailles', out: 'Comune schiacciata', choice: 'Difensiva, poi guerra' },
   },
   {
+    id: '1916-dublino', city: 'dublino', ep: 'e1916d', d: '1916-04-24', end: '1916-04-29', when: '24–29 aprile 1916',
+    t: 'La rivolta di Pasqua', kind: 'colpo', win: 'gov', chosen: true,
+    note: 'Il consiglio militare dell’IRB fa insorgere circa 1.250 Volontari e uomini della Citizen Army; la città non si muove, l’esercito britannico arriva a 16.000 uomini con l’artiglieria. Resa dopo sei giorni, sedici giustiziati.',
+    syn: { l: 'Dublino, aprile 1916', force: 'Esercito britannico, rinforzato fino a 16.000 uomini, con l’artiglieria', out: 'Resa dopo sei giorni, sedici giustiziati; nel 1918 il Sinn Féin vince le elezioni', choice: 'Sì: decisa da sette uomini del consiglio militare dell’IRB, contro il contrordine del capo dei Volontari' },
+  },
+  {
     id: '1917-pietrogrado-febbraio', city: 'pietrogrado', ep: 'e1917p', d: '1917-03-08', end: '1917-03-13', when: '23–28 febbraio (8–13 marzo) 1917',
     t: 'La rivoluzione di febbraio', kind: 'folla', win: 'ins',
     note: 'Scioperi e cortei per tre giorni; il 26 la truppa spara, il 27 i battaglioni di riserva della guarnigione passano con gli operai. Il 2 marzo lo zar abdica.',
@@ -258,6 +274,17 @@ export const EVENTS: Ev[] = [
     t: 'L’insurrezione d’ottobre', kind: 'colpo', win: 'ins', chosen: true,
     note: 'Il Comitato militare rivoluzionario del Soviet occupa ponti, stazioni, posta e telefoni con la Guardia rossa, i reparti della guarnigione e i marinai, poi il palazzo d’Inverno. I morti sono 46.',
     syn: { l: 'Pietrogrado, ottobre 1917', force: 'Il Comitato militare rivoluzionario: Guardia rossa, buona parte della guarnigione, marinai del Baltico', out: 'Il governo provvisorio è arrestato; i bolscevichi al potere', choice: 'Sì: votata dal comitato centrale bolscevico il 10 ottobre' },
+  },
+  {
+    id: '1919-berlino-gennaio', city: 'berlino', ep: 'e1919b', d: '1919-01-05', end: '1919-01-12', when: '5–12 gennaio 1919',
+    t: 'La rivolta di gennaio', kind: 'colpo', win: 'gov', chosen: true,
+    note: 'Contro la destituzione del capo della polizia un comitato rivoluzionario occupa i giornali e dichiara deposto il governo; non dà ordini alla folla, la guarnigione resta neutrale. Noske e i Freikorps riprendono la città in una settimana, poi uccidono Luxemburg e Liebknecht.',
+    syn: { l: 'Berlino, gennaio 1919', force: 'Truppe di Noske e Freikorps; la guarnigione e la Volksmarinedivision neutrali', out: 'Rivolta schiacciata in una settimana; Luxemburg e Liebknecht uccisi', choice: 'Sì, decisa la sera del 5 da un comitato senza piano; la KPD non la prepara' },
+  },
+  {
+    id: '1919-berlino-marzo', city: 'berlino', ep: 'e1919b', d: '1919-03-03', end: '1919-03-13', when: '3–13 marzo 1919',
+    t: 'I combattimenti di marzo', kind: 'repressione', win: 'gov',
+    note: 'Sciopero generale e stato d’assedio; Noske ordina di fucilare chiunque combatta con le armi in pugno. I morti sono più di mille.',
   },
   {
     id: '1934-febbraio', city: 'parigi', ep: 'e1934', d: '1934-02-06', when: '6 febbraio 1934',

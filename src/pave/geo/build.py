@@ -40,6 +40,7 @@ from pave.geo.proj import (
     BARCELLONA,
     BERLIN,
     CITIES,
+    DUBLINO,
     EUROPA,
     MILANO,
     NAPOLI,
@@ -119,6 +120,14 @@ ATTR["varsavia"] = (
     "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie aperte dopo il 1944, dentro la città "
     "costruita della pianta dell'insurrezione (settembre 1944, CC0) e senza il ghetto raso al suolo nel 1943 "
     "(contorno indicativo); il disegno del centro, ricostruito dopo il 1945, è quello di oggi"
+)
+ATTR["berlin1919"] = (
+    "isolati e acque ricavati dalla pianta di J. Straube (1910, 1:4000; Landesarchiv Berlin, dl-de/zero-2.0); "
+    "fuori dalla pianta e nomi delle vie: © OpenStreetMap contributors (ODbL)"
+)
+ATTR["dublino"] = (
+    "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie e i ponti aperti dopo il 1916, dentro la "
+    "città costruita della pianta dell'Ordnance Survey (rilievo del 1906–08, riveduta nel 1931, pubblico dominio)"
 )
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
 
@@ -491,6 +500,38 @@ def era_berlin() -> Era:
             r"^(Großer Tiergarten|Tiergarten|Lustgarten|Monbijoupark|Volkspark Friedrichshain)$", p["name"] or ""
         ),
     )
+    return {
+        "blocks": parts(blocks),
+        "water": water,
+        "green": green,
+        "streets": names,
+        "bridges": br.intersection(water.buffer(15)),
+    }
+
+
+B19_BOX = (13.320, 52.485, 13.452, 52.540)
+"""Berlino 1919: dal Kurfürstendamm alla stazione di Slesia, da Wedding a Kreuzberg."""
+# parchi e giardini che c'erano già nel 1919 (non quelli sui binari e sui vuoti del dopoguerra: Gleisdreieck, Mauerpark,
+# Görlitzer Park, Spreebogen)
+B19_GREEN = (
+    r"^(Großer Tiergarten|Tiergarten|Lustgarten|Monbijoupark|Volkspark Friedrichshain|Volkspark Humboldthain|"
+    r"Viktoriapark|Kleiner Tiergarten|Invalidenpark|Volkspark Hasenheide|Treptower Park|Zoologischer Garten Berlin|"
+    r"Schillerpark|Märchenbrunnen)$"
+)
+
+
+def era_berlin1919() -> Era:
+    """Berlino 1919: isolati e acque della pianta di Straube (1910) dove c'è (pave hist berlin1919), OSM fuori; nomi
+    delle vie OSM (le tavole etichettano solo le vie con il nome di allora, in geo/maps.json)."""
+    bb = BERLIN.box(B19_BOX)
+    hist = hist_layers("berlin1919", BERLIN)
+    cover = hist["copertura"]
+    osm_w = osm_water("berlin", BERLIN, B19_BOX, lambda p: p["water"] in ("river", "canal", "riverbank", ""), 3000)
+    water = unary_union([hist["acqua"], osm_w.difference(cover)])
+    st, names, br = osm_streets("berlin", BERLIN, B19_BOX)
+    green = osm_green("berlin", BERLIN, B19_BOX, lambda p, g: re.match(B19_GREEN, p["name"] or ""))
+    outside = bb.difference(st).difference(water).difference(green).difference(cover)
+    blocks = unary_union([hist["isolati"].difference(water), outside])
     return {
         "blocks": parts(blocks),
         "water": water,
@@ -975,6 +1016,60 @@ def era_varsavia() -> Era:
     }
 
 
+DU_BOX = (-6.335, 53.312, -6.205, 53.378)
+"""Dublino: da Kilmainham e dal Phoenix Park a Ringsend, da Glasnevin a Rathmines (un po' più largo delle tavole)."""
+
+
+def dublino_water(box: BBox) -> Geom:
+    """Liffey, canali, darsene e mare: le acque di OSM più il mare dalla linea di costa."""
+    return unary_union([osm_sea("dublino", DUBLINO, box), osm_water("dublino", DUBLINO, box, lambda p: True, 500)])
+
+
+def era_dublino_oggi() -> Era:
+    """Isolati di oggi (OSM: il riquadro meno le vie e le acque): riferimento per georeferenziare la pianta
+    dell'Ordnance Survey."""
+    st, names, br = osm_streets("dublino", DUBLINO, DU_BOX)
+    water = dublino_water(DU_BOX)
+    blocks = DUBLINO.box(DU_BOX).difference(st).difference(water)
+    return {"blocks": parts(blocks), "water": water, "streets": names, "bridges": br}
+
+
+# vie e ponti aperti dopo il 1916 (OpenStreetMap; controllati sulla pianta dell'Ordnance Survey)
+DU_EXCL = [
+    r"^(Matt Talbot Memorial|Samuel Beckett|Seán O'Casey|James Joyce|Rosie Hackett|Frank Sherwin|Millennium|Tom Clarke)"
+    r" Bridge$",  # 1978–2014
+    r"^(Mayor Street (Lower|Upper)|Clarion Quay|Excise Walk|Custom House Square)$",  # i Docklands, anni Novanta
+]
+# parchi, giardini e cimiteri che c'erano già nel 1916 (il Garden of Remembrance, del 1966, no: erano i giardini
+# della Rotonda)
+DU_GREEN = (
+    r"^(Phoenix Park|The Phoenix Park|St Stephen's Green|Merrion Square Park|Mountjoy Square Park|Iveagh Gardens|"
+    r"St Patrick's Park|Herbert Park|Blessington Street Basin|Palmerston Park|Fitzwilliam Square|College Park)$"
+)
+
+
+def era_dublino() -> Era:
+    """Dublino 1916: isolati OSM senza le vie e i ponti posteriori, dentro la città costruita della pianta
+    dell'Ordnance Survey (rilievo del 1906–08, pave hist dublino)."""
+    hist = hist_layers("dublino", DUBLINO)
+    st, names, br = osm_streets("dublino", DUBLINO, DU_BOX, excl=DU_EXCL)
+    water = dublino_water(DU_BOX)
+    green = osm_green(
+        "dublino", DUBLINO, DU_BOX, lambda p, g: p["kind"] == "cemetery" or re.match(DU_GREEN, p["name"] or "")
+    )
+    built = hist["costruito"]
+    blocks = DUBLINO.box(DU_BOX).difference(st).difference(water).difference(green)
+    keep = [b for b in parts(blocks) if b.intersection(built).area > 0.5 * b.area]
+    print(f"  Dublino: {len(keep)} isolati")
+    return {
+        "blocks": keep,
+        "water": water,
+        "green": green,
+        "streets": names,
+        "bridges": br.intersection(water.buffer(15)),
+    }
+
+
 EU_BOX = (-12.0, 35.0, 36.0, 63.0)
 """Riquadro lon/lat da cui si ritaglia l'Europa (un po' più largo della tavola)."""
 
@@ -1009,7 +1104,8 @@ def era_europa() -> Era:
 
 def era(e: str, year: int) -> Era:
     """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano, europa, napoli, napoli_oggi,
-    pietrogrado, barcellona, barcellona_oggi, varsavia_oggi, varsavia) per l'anno dato, dalla cache."""
+    pietrogrado, barcellona, barcellona_oggi, varsavia_oggi, varsavia, dublino_oggi, dublino, berlin1919) per l'anno
+    dato, dalla cache."""
     if e == "1791":
         return cached("era1791", era_1791)
     if e == "1830":
@@ -1044,6 +1140,12 @@ def era(e: str, year: int) -> Era:
         return cached("varsavia_oggi", era_varsavia_oggi)
     if e == "varsavia":
         return cached("varsavia1944", era_varsavia)
+    if e == "dublino_oggi":
+        return cached("dublino_oggi", era_dublino_oggi)
+    if e == "dublino":
+        return cached("dublino1916", era_dublino)
+    if e == "berlin1919":
+        return cached("berlin1919", era_berlin1919)
     raise ValueError(e)
 
 

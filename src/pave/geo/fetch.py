@@ -7,14 +7,14 @@
   geo/raw/alpage/x/      i geopackage usati da pave build, estratti senza cartelle
   geo/raw/osm/*.osm.pbf  estratti OpenStreetMap di BBBike per Parigi, Berlino e Vienna (ODbL)
   geo/raw/osm/Milano.osm centro di Milano da Overpass (BBBike non ha Milano), solo gli oggetti che servono;
-  geo/raw/osm/Napoli.osm, Pietrogrado.osm, Barcellona.osm, Varsavia.osm lo stesso per Napoli, Pietrogrado,
-                         Barcellona e Varsavia
+  geo/raw/osm/Napoli.osm, Pietrogrado.osm, Barcellona.osm, Varsavia.osm, Dublino.osm lo stesso per Napoli,
+                         Pietrogrado, Barcellona, Varsavia e Dublino
                          (per Barcellona anche la linea di costa, da cui pave build ricava il mare)
   geo/raw/ne/*.geojson   Natural Earth 1:10 milioni (pubblico dominio): terre, laghi e fiumi per la tavola d'Europa
   geo/raw/wien/stadtbefestigung.json  fortificazione di Vienna del XVI–XIX secolo (Stadt Wien, data.wien.gv.at,
                          CC BY 4.0): bastioni, cortine, rivellini e controscarpa per la tavola del 1848
 
-Dopo: pave osm paris berlin vienna milano napoli pietrogrado barcellona varsavia, poi pave build.
+Dopo: pave osm paris berlin vienna milano napoli pietrogrado barcellona varsavia dublino, poi pave build.
 Gli indirizzi degli archivi ALPAGE sono quelli della pagina «Données SIG» del sito ALPAGE:
 se cambiano, aggiornare ALPAGE_ZIPS.
 """
@@ -86,6 +86,10 @@ BCN_QUERY = MILANO_QUERY.replace("[bbox:45.430,9.130,45.505,9.250]", "[bbox:41.3
 WAW_QUERY = MILANO_QUERY.replace("[bbox:45.430,9.130,45.505,9.250]", "[bbox:52.170,20.900,52.300,21.100]").replace(
     "[timeout:300]", "[timeout:900][maxsize:1073741824]"
 )
+# Dublino: da Kilmainham e dal Phoenix Park a Ringsend, da Glasnevin a Rathmines
+DUB_QUERY = MILANO_QUERY.replace("[bbox:45.430,9.130,45.505,9.250]", "[bbox:53.310,-6.340,53.380,-6.200]").replace(
+    "way[water]; relation[water];", "way[water]; relation[water]; way[natural=coastline];"
+)
 
 
 def get(url: str, dest: Path) -> None:
@@ -150,6 +154,7 @@ def main(argv: list[str] | None = None) -> None:
         overpass(PIETRO_QUERY, RAW / "osm" / "Pietrogrado.osm")
         overpass(BCN_QUERY, RAW / "osm" / "Barcellona.osm")
         overpass(WAW_QUERY, RAW / "osm" / "Varsavia.osm")
+        overpass(DUB_QUERY, RAW / "osm" / "Dublino.osm")
 
 
 if __name__ == "__main__":
