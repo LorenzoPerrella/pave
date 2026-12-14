@@ -29,7 +29,9 @@ ogni tavola in GeoJSON.
 
 La pagina «Le idee dell'insurrezione» (`idee.html`) mette alla prova delle tavole le tesi di Bugeaud, Haussmann,
 Blanqui, Engels, Lenin, Trockij e Gramsci, con le loro parole; lì stanno anche il glossario e «Chi è chi», che negli
-episodi si aprono in una scheda dalla prima occorrenza di ogni parola e di ogni nome.
+episodi si aprono in una scheda dalla prima occorrenza di ogni parola e di ogni nome. «I numeri» (`numeri.html`) mette
+a confronto le giornate (come si decidono, chi vince, quanti morti) e misura la larghezza delle vie del centro di
+Parigi nel 1830 e oggi, per rispondere alla domanda se Haussmann abbia ucciso la barricata.
 
 ## Aprire il sito
 
@@ -56,6 +58,7 @@ web/                   il sito (sorgente di Vite, TypeScript)
   metodo.html          come è fatto: fondi, piante, controlli, limiti, dati scaricabili, link diretti
   verifica.html        i registri di docs/verifica/, convertiti in build
   idee.html            le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
+  numeri.html          le giornate a confronto e la larghezza delle vie (pave analysis widths)
   src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom, piante d'epoca
   src/anim/            animazione per fasi, player, scrollytelling
   src/data/            giornate (events.ts), luoghi, tavole, bibliografia (sources.ts), dati scaricabili
@@ -88,6 +91,7 @@ uv run pave osm paris          # e berlin, vienna, milano, napoli, pietrogrado, 
 uv run pave build              # fondi in web/public/data/base/ (o solo alcune tavole: m1792 d1968)
 uv run pave route --all        # percorsi di geo/routes.json
 uv run pave images fetch       # immagini, crediti e piramidi dello zoom profondo
+uv run pave analysis widths    # larghezza delle vie del centro di Parigi (numeri.html)
 uv run pave plans fetch        # scansioni delle piante d'epoca
 uv run pave plans georef ID    # georeferenziazione di una pianta
 uv run pave plans tiles        # tasselli (poi di nuovo pave build)

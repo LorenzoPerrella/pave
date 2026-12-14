@@ -63,6 +63,16 @@ export interface Ev {
   right?: boolean;
   /** riga della tabella di sintesi: etichetta, chi aveva la forza decisiva, esito, per scelta? */
   syn?: { l: string; force: string; out: string; choice: string };
+  /** morti, come li dà la pagina dell'episodio (con le fonti nel suo registro): da lo a hi; open se la cifra
+      più alta è un minimo («almeno», «oltre»); w dice chi è contato */
+  dead?: Dead;
+}
+
+export interface Dead {
+  lo: number;
+  hi?: number;
+  open?: boolean;
+  w: string;
 }
 
 export const EVENTS: Ev[] = [
@@ -71,6 +81,7 @@ export const EVENTS: Ev[] = [
     t: 'La Bastiglia', kind: 'folla', win: 'ins',
     note: 'Le Gardes françaises passano con la folla, le truppe reali restano ferme: la fortezza cade e il re cede.',
     syn: { l: 'Luglio 1789', force: 'Gardes françaises che disertano; truppe reali inerti', out: 'Il re cede, nasce la Guardia nazionale', choice: 'No, spontanea' },
+    dead: { lo: 98, w: 'tra gli assalitori' },
   },
   {
     id: '1789-versailles', city: 'parigi', ep: 'e1789', d: '1789-10-05', end: '1789-10-06', when: '5–6 ottobre 1789',
@@ -82,6 +93,7 @@ export const EVENTS: Ev[] = [
     id: '1791-campo', city: 'parigi', ep: 'e1792', d: '1791-07-17', when: '17 luglio 1791',
     t: 'Il Campo di Marte', kind: 'repressione', win: 'gov',
     note: 'La Guardia nazionale di Lafayette spara sulla folla venuta a firmare una petizione che chiede di sostituire il re.',
+    dead: { lo: 12, hi: 50, w: 'da una dozzina a una cinquantina' },
   },
   {
     id: '1792-giugno', city: 'parigi', ep: 'e1792', d: '1792-06-20', when: '20 giugno 1792',
@@ -93,6 +105,7 @@ export const EVENTS: Ev[] = [
     t: 'La presa delle Tuileries', kind: 'battaglia', win: 'ins', chosen: true,
     note: 'Sezioni e federati, con un piano e un comando, prendono il palazzo difeso dagli svizzeri: cade la monarchia.',
     syn: { l: '10 agosto 1792', force: 'Sezioni armate e federati', out: 'Caduta della monarchia', choice: 'Sì, pianificata, riuscita' },
+    dead: { lo: 300, hi: 600, open: true, w: 'gli svizzeri, più gli assalitori' },
   },
   {
     id: '1793-giugno', city: 'parigi', ep: 'e1793', d: '1793-05-31', end: '1793-06-02', when: '31 maggio – 2 giugno 1793',
@@ -133,12 +146,14 @@ export const EVENTS: Ev[] = [
     t: 'Rue Saint-Denis', kind: 'battaglia', win: 'gov',
     note: 'La festa per la vittoria elettorale dei liberali diventa sommossa; gendarmeria e truppa prendono le barricate sparando.',
     syn: { l: 'Novembre 1827', force: 'Gendarmeria e truppa fedeli', out: 'Sommossa repressa; Villèle cade due mesi dopo, per il voto', choice: 'No, spontanea' },
+    dead: { lo: 4, open: true, w: 'almeno quattro, nei conti più prudenti' },
   },
   {
     id: '1830-luglio', city: 'parigi', ep: 'e1830', d: '1830-07-27', end: '1830-07-29', when: '27–29 luglio 1830',
     t: 'Le Tre gloriose', kind: 'battaglia', win: 'ins',
     note: 'Tre giorni di barricate nelle vie medievali; reggimenti di linea fraternizzano e Carlo X cade.',
     syn: { l: 'Luglio 1830', force: 'Truppe di linea che fraternizzano', out: 'Caduta di Carlo X', choice: 'No, spontanea' },
+    dead: { lo: 650, hi: 1000, w: 'insorti 500–800, soldati 150–200' },
   },
   {
     id: '1832-saintmerri', city: 'parigi', ep: 'e1839', d: '1832-06-05', end: '1832-06-06', when: '5–6 giugno 1832',
@@ -161,6 +176,7 @@ export const EVENTS: Ev[] = [
     t: 'Febbraio', kind: 'folla', win: 'ins',
     note: 'La Guardia nazionale si schiera con la piazza, il re non usa l’esercito: in tre giorni cade la monarchia di luglio.',
     syn: { l: 'Febbraio 1848', force: 'Guardia nazionale contro il governo', out: 'Caduta di Luigi Filippo', choice: 'No, spontanea' },
+    dead: { lo: 35, open: true, w: 'solo la fucilata dei Capucines: da 35 a oltre 50' },
   },
   {
     id: '1848-vienna-marzo', city: 'vienna', ep: 'e1848v', d: '1848-03-13', when: '13 marzo 1848',
@@ -172,12 +188,14 @@ export const EVENTS: Ev[] = [
     t: 'Le Cinque giornate', kind: 'battaglia', win: 'ins',
     note: 'Una città quasi disarmata isola una guarnigione dispersa; Radetzky lascia Milano per salvare l’esercito.',
     syn: { l: 'Milano, 18–22 marzo 1848', force: 'Tutta la città contro una guarnigione dispersa; Radetzky sceglie di salvare l’esercito', out: 'Gli austriaci lasciano Milano; tornano ad agosto, dopo Custoza', choice: 'No, spontanea, poi diretta dal Consiglio di guerra' },
+    dead: { lo: 400, hi: 425, open: true, w: 'i milanesi; gli austriaci alcune centinaia' },
   },
   {
     id: '1848-berlino-marzo', city: 'berlino', ep: 'e1848b', d: '1848-03-18', end: '1848-03-19', when: '18–19 marzo 1848',
     t: 'Le barricate di marzo', kind: 'battaglia', win: 'ins',
     note: 'La truppa prende le barricate una a una, poi il re la ritira dalla città.',
     syn: { l: 'Berlino, marzo–novembre 1848', force: 'Esercito prussiano, ritirato dal re e poi riportato in città', out: 'A marzo il re cede; a novembre la reazione vince senza combattere', choice: 'No, spontanea' },
+    dead: { lo: 270, open: true, w: 'i civili; i soldati alcune decine' },
   },
   {
     id: '1848-maggio', city: 'parigi', ep: 'e1848g', d: '1848-05-15', when: '15 maggio 1848',
@@ -200,17 +218,20 @@ export const EVENTS: Ev[] = [
     t: 'Le giornate di giugno', kind: 'battaglia', win: 'gov',
     note: 'Chiusi gli Ateliers nationaux, l’est operaio insorge; Cavaignac concentra truppe e cannoni e lo schiaccia.',
     syn: { l: 'Giugno 1848', force: 'Esercito, Guardia mobile, guardie di provincia', out: 'Massacro degli insorti', choice: 'Difensiva, fallita' },
+    dead: { lo: 2000, hi: 4000, open: true, w: 'gli insorti, alcune migliaia; le forze dell’ordine fino a 1.600' },
   },
   {
     id: '1848-prater', city: 'vienna', ep: 'e1848v', d: '1848-08-23', when: '23 agosto 1848',
     t: 'La battaglia del Prater', kind: 'repressione', win: 'gov',
     note: 'La Guardia nazionale dei quartieri borghesi carica e spara sugli operai dei lavori pubblici: una ventina di morti.',
+    dead: { lo: 20, w: 'una ventina' },
   },
   {
     id: '1848-vienna-ottobre', city: 'vienna', ep: 'e1848v', d: '1848-10-06', end: '1848-10-31', when: '6–31 ottobre 1848',
     t: 'L’insurrezione e l’assedio', kind: 'battaglia', win: 'gov',
     note: 'La città insorge per fermare la guerra all’Ungheria; Windischgrätz e Jelačić la assediano, la bombardano e la riprendono.',
     syn: { l: 'Vienna, ottobre 1848', force: 'Esercito imperiale (Windischgrätz, Jelačić)', out: 'Città assediata, bombardata e ripresa', choice: 'Difensiva, fallita' },
+    dead: { lo: 2000, w: 'circa 2.000 in tutto' },
   },
   {
     id: '1848-berlino-ottobre', city: 'berlino', ep: 'e1848b', d: '1848-10-16', when: '16 ottobre 1848',
@@ -233,6 +254,7 @@ export const EVENTS: Ev[] = [
     t: 'Il colpo di Stato', kind: 'repressione', win: 'gov',
     note: 'Luigi Napoleone scioglie l’Assemblea con l’esercito; i deputati repubblicani provano a sollevare i sobborghi, ma le masse non si muovono.',
     syn: { l: 'Dicembre 1851', force: 'Esercito', out: 'Colpo di Stato riuscito', choice: 'Resistenza, fallita' },
+    dead: { lo: 100, open: true, w: 'il 4 dicembre, da un centinaio a diverse centinaia' },
   },
   {
     id: '1870-settembre', city: 'parigi', ep: 'e1871', d: '1870-09-04', when: '4 settembre 1870',
@@ -256,47 +278,55 @@ export const EVENTS: Ev[] = [
     t: 'La Settimana di sangue', kind: 'battaglia', win: 'gov',
     note: 'L’esercito ricostruito di Versailles riprende Parigi quartiere per quartiere: migliaia di morti, decine di migliaia di arresti.',
     syn: { l: 'Marzo–maggio 1871', force: 'Esercito ricostruito di Versailles', out: 'Comune schiacciata', choice: 'Difensiva, poi guerra' },
+    dead: { lo: 5700, hi: 20000, open: true, w: 'da circa 5.700–7.400 a 20.000 e oltre, secondo le stime' },
   },
   {
     id: '1916-dublino', city: 'dublino', ep: 'e1916d', d: '1916-04-24', end: '1916-04-29', when: '24–29 aprile 1916',
     t: 'La rivolta di Pasqua', kind: 'colpo', win: 'gov', chosen: true,
     note: 'Il consiglio militare dell’IRB fa insorgere circa 1.250 Volontari e uomini della Citizen Army; la città non si muove, l’esercito britannico arriva a 16.000 uomini con l’artiglieria. Resa dopo sei giorni, sedici giustiziati.',
     syn: { l: 'Dublino, aprile 1916', force: 'Esercito britannico, rinforzato fino a 16.000 uomini, con l’artiglieria', out: 'Resa dopo sei giorni, sedici giustiziati; nel 1918 il Sinn Féin vince le elezioni', choice: 'Sì: decisa da sette uomini del consiglio militare dell’IRB, contro il contrordine del capo dei Volontari' },
+    dead: { lo: 485, hi: 488, w: 'in tutto, civili 260–262' },
   },
   {
     id: '1917-pietrogrado-febbraio', city: 'pietrogrado', ep: 'e1917p', d: '1917-03-08', end: '1917-03-13', when: '23–28 febbraio (8–13 marzo) 1917',
     t: 'La rivoluzione di febbraio', kind: 'folla', win: 'ins',
     note: 'Scioperi e cortei per tre giorni; il 26 la truppa spara, il 27 i battaglioni di riserva della guarnigione passano con gli operai. Il 2 marzo lo zar abdica.',
     syn: { l: 'Pietrogrado, febbraio 1917', force: 'La guarnigione: i battaglioni di riserva si ammutinano e passano con la folla', out: 'Cade lo zar; nascono il governo provvisorio e il Soviet', choice: 'No: sciopero e cortei, poi l’ammutinamento' },
+    dead: { lo: 300, open: true, w: 'più di 300' },
   },
   {
     id: '1917-pietrogrado-ottobre', city: 'pietrogrado', ep: 'e1917p', d: '1917-11-06', end: '1917-11-08', when: '24–26 ottobre (6–8 novembre) 1917',
     t: 'L’insurrezione d’ottobre', kind: 'colpo', win: 'ins', chosen: true,
     note: 'Il Comitato militare rivoluzionario del Soviet occupa ponti, stazioni, posta e telefoni con la Guardia rossa, i reparti della guarnigione e i marinai, poi il palazzo d’Inverno. I morti sono 46.',
     syn: { l: 'Pietrogrado, ottobre 1917', force: 'Il Comitato militare rivoluzionario: Guardia rossa, buona parte della guarnigione, marinai del Baltico', out: 'Il governo provvisorio è arrestato; i bolscevichi al potere', choice: 'Sì: votata dal comitato centrale bolscevico il 10 ottobre' },
+    dead: { lo: 46, w: 'in tutta la città' },
   },
   {
     id: '1919-berlino-gennaio', city: 'berlino', ep: 'e1919b', d: '1919-01-05', end: '1919-01-12', when: '5–12 gennaio 1919',
     t: 'La rivolta di gennaio', kind: 'colpo', win: 'gov', chosen: true,
     note: 'Contro la destituzione del capo della polizia un comitato rivoluzionario occupa i giornali e dichiara deposto il governo; non dà ordini alla folla, la guarnigione resta neutrale. Noske e i Freikorps riprendono la città in una settimana, poi uccidono Luxemburg e Liebknecht.',
     syn: { l: 'Berlino, gennaio 1919', force: 'Truppe di Noske e Freikorps; la guarnigione e la Volksmarinedivision neutrali', out: 'Rivolta schiacciata in una settimana; Luxemburg e Liebknecht uccisi', choice: 'Sì, decisa la sera del 5 da un comitato senza piano; la KPD non la prepara' },
+    dead: { lo: 156, hi: 165, w: 'in tutto' },
   },
   {
     id: '1919-berlino-marzo', city: 'berlino', ep: 'e1919b', d: '1919-03-03', end: '1919-03-13', when: '3–13 marzo 1919',
     t: 'I combattimenti di marzo', kind: 'repressione', win: 'gov',
     note: 'Sciopero generale e stato d’assedio; Noske ordina di fucilare chiunque combatta con le armi in pugno. I morti sono più di mille.',
+    dead: { lo: 1000, hi: 1200, w: 'più di mille, 1.200' },
   },
   {
     id: '1934-febbraio', city: 'parigi', ep: 'e1934', d: '1934-02-06', when: '6 febbraio 1934',
     t: 'Le leghe contro la Camera', kind: 'battaglia', win: 'mix', right: true,
     note: 'Leghe di destra ed ex combattenti convergono sulla Concorde, davanti alla Camera; la polizia spara. Cade Daladier, non il regime.',
     syn: { l: '6 febbraio 1934', force: 'Polizia e Guardia mobile', out: 'Cade Daladier, non il regime', choice: 'Sommossa di destra' },
+    dead: { lo: 15, open: true, w: '15 nella notte, altri nei giorni seguenti' },
   },
   {
     id: '1936-barcellona', city: 'barcellona', ep: 'e1936b', d: '1936-07-19', end: '1936-07-20', when: '19–20 luglio 1936',
     t: 'Il golpe battuto in strada', kind: 'battaglia', win: 'ins',
     note: 'La guarnigione esce dalle caserme per il colpo di Stato; operai della CNT, guardie d’assalto e Guardia civil la fermano e la vincono in trentatré ore. La città passa di fatto ai comitati operai.',
     syn: { l: 'Barcellona, luglio 1936', force: 'Operai della CNT e forza pubblica rimasta fedele (guardie d’assalto, Guardia civil) contro la guarnigione insorta', out: 'Il golpe fallisce; le armi e la città passano alla CNT', choice: 'No: risposta a un colpo militare, preparata dai comitati di difesa' },
+    dead: { lo: 500, w: 'circa 500 in due giorni' },
   },
   {
     id: '1943-napoli-assedio', city: 'napoli', ep: 'e1943n', d: '1943-09-12', when: '12 settembre 1943',
@@ -308,18 +338,21 @@ export const EVENTS: Ev[] = [
     t: 'Le Quattro giornate', kind: 'battaglia', win: 'ins',
     note: 'Contro i rastrellamenti insorgono i quartieri, senza un comando unico; Scholl tratta la libera uscita e se ne va. Il 1° ottobre gli Alleati trovano la città libera.',
     syn: { l: 'Napoli, 27–30 settembre 1943', force: 'Gruppi di quartiere armati con le armi dei depositi, contro una guarnigione che già si ritira', out: 'I tedeschi trattano e lasciano la città un giorno prima degli Alleati', choice: 'No: nasce contro i rastrellamenti, senza un comando unico' },
+    dead: { lo: 295, hi: 327, w: 'insorti 155–168, civili 140–159' },
   },
   {
     id: '1944-varsavia', city: 'varsavia', ep: 'e1944w', d: '1944-08-01', end: '1944-10-02', when: '1° agosto – 2 ottobre 1944',
     t: 'L’insurrezione di Varsavia', kind: 'battaglia', win: 'gov', chosen: true,
     note: 'L’Armia Krajowa insorge mentre l’Armata rossa arriva alla Vistola; i soccorsi non vengono, e dopo sessantatré giorni capitola. Tra i civili i morti sono tra 150.000 e 200.000; la città è rasa al suolo.',
     syn: { l: 'Varsavia, agosto–ottobre 1944', force: 'Armia Krajowa, poche armi, contro SS, polizia e Wehrmacht; l’Armata rossa ferma sulla Vistola', out: 'Capitolazione dopo 63 giorni; la città distrutta', choice: 'Sì: decisa dal comando dell’AK per liberare la città prima dell’arrivo sovietico' },
+    dead: { lo: 165200, hi: 218000, w: 'insorti 15.200–18.000, civili 150.000–200.000' },
   },
   {
     id: '1944-agosto', city: 'parigi', ep: 'e1944', d: '1944-08-19', end: '1944-08-25', when: '19–25 agosto 1944',
     t: 'La Liberazione', kind: 'battaglia', win: 'ins', chosen: true,
     note: 'Le FFI insorgono contro la guarnigione tedesca; la 2ª divisione corazzata entra in città e Choltitz si arrende.',
     syn: { l: 'Agosto 1944', force: 'FFI e 2ª divisione corazzata contro la guarnigione tedesca', out: 'Liberazione', choice: 'Sì, riuscita con l’aiuto esterno' },
+    dead: { lo: 4700, open: true, w: 'circa 1.700 francesi, oltre 3.000 tedeschi' },
   },
   {
     id: '1968-maggio', city: 'parigi', ep: 'e1968', d: '1968-05-03', end: '1968-05-30', when: '3–30 maggio 1968',

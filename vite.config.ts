@@ -7,6 +7,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { deaths, matrix, streets } from './web/src/analysis';
 import { fill as fillChrome } from './web/src/chrome';
 import { dataFiles } from './web/src/data/export';
 import { glossaryHTML, glossLinks, peopleHTML, uses } from './web/src/gloss';
@@ -24,6 +25,7 @@ const PAGES = [
   'metodo.html',
   'verifica.html',
   'idee.html',
+  'numeri.html',
   'prova.html',
   ...readdirSync(join(WEB, 'episodi'))
     .filter((f) => f.endsWith('.html'))
@@ -63,11 +65,23 @@ function glossary(html: string): string {
     .replace('<!--pave:persone-->', () => peopleHTML(where, root));
 }
 
+/** Le figure di numeri.html (analysis.ts). */
+function figures(html: string): string {
+  if (!html.includes('<!--pave:numeri:')) return html;
+  const root = /<html[^>]*data-root="([^"]*)"/.exec(html)?.[1] ?? './';
+  return html
+    .replace('<!--pave:numeri:matrice-->', () => matrix(root))
+    .replace('<!--pave:numeri:morti-->', () => deaths(root))
+    .replace('<!--pave:numeri:vie-->', () => streets());
+}
+
 /** Segnaposto comuni (chrome.ts), link del glossario (gloss.ts), note con le fonti nel testo e registri di
     verifica (notes.ts, verifica.ts). */
 function fill(html: string): string {
   const reg = registers();
-  return textNotes(glossary(glossLinks(fillChrome(html))), reg).replace('<!--pave:verifica-->', () => verifica(reg));
+  return textNotes(figures(glossary(glossLinks(fillChrome(html)))), reg).replace('<!--pave:verifica-->', () =>
+    verifica(reg),
+  );
 }
 
 /** Le note della chiave delle tavole, dai registri: import NOTES from 'virtual:pave-notes'. */
