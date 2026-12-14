@@ -50,10 +50,13 @@ export function furniture(svg: SVGSVGElement, A: Atlas, focus: (n: number) => vo
       wrap.after(src);
     }
     const R = A.B.R;
+    const H = A.B.H;
     src.innerHTML =
       `Fondo: ${esc(A.B.src)}. Geografia reale, proiezione locale; ricostruzione degli eventi: vedi testo e fonti.` +
+      (H ? `<span class="rlsrc"> ${esc(H.a[0]?.toUpperCase() ?? '')}${esc(H.a.slice(1))}.</span>` : '') +
       (R ? `<span class="plsrc"> Pianta d'epoca: ${esc(R.a)}.</span>` : '');
     if (R && A.rast) planBar(svg, A, A.rast, src as HTMLElement);
+    if (H && A.relief) reliefButton(svg, A, A.relief, src as HTMLElement);
     linkButton(src as HTMLElement);
   }
 }
@@ -77,6 +80,45 @@ function linkButton(src: HTMLElement): void {
   b.title = 'Copia il link a questa tavola, alla fase e alla vista di adesso';
   b.innerHTML = `${LINK_ICON}<span>Link</span>`;
   bar.append(b);
+}
+
+const RELIEF_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 13 5.5 6l2.6 3.6L10.5 6 15 13z"/></svg>';
+
+/** Interruttore del rilievo ombreggiato, nella barra sotto la tavola; acceso finché il lettore non lo spegne. */
+function reliefButton(svg: SVGSVGElement, A: Atlas, st: Raster, src: HTMLElement): void {
+  let bar = src.previousElementSibling;
+  if (!bar?.classList.contains('plbar')) {
+    bar = document.createElement('div');
+    bar.className = 'plbar';
+    src.before(bar);
+  }
+  if (bar.querySelector('[data-relief]')) return;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.relief = '';
+  b.setAttribute('aria-pressed', String(st.on));
+  b.title = 'Mostra il rilievo del terreno (di oggi, smussato)';
+  b.innerHTML = `${RELIEF_ICON}<span>Rilievo</span>`;
+  const plan = bar.querySelector('label');
+  if (plan) plan.after(b);
+  else bar.prepend(b);
+  const show = (on: boolean) => {
+    b.setAttribute('aria-pressed', String(on));
+    svg.closest('.mapwrap')?.parentElement?.classList.toggle('relief-on', on);
+  };
+  show(st.on);
+  b.addEventListener('click', () => {
+    const on = !st.on;
+    setRaster(svg, A, st, on);
+    show(on);
+    document.dispatchEvent(new CustomEvent('pave:relief', { detail: { on, from: svg } }));
+  });
+  document.addEventListener('pave:relief', (e) => {
+    const d = (e as CustomEvent<{ on: boolean; from: SVGSVGElement }>).detail;
+    if (d.from === svg) return;
+    setRaster(svg, A, st, d.on);
+    show(d.on);
+  });
 }
 
 const LAYERS_ICON =

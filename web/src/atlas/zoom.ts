@@ -55,6 +55,7 @@ export function apply(svg: SVGSVGElement, A: Atlas, v: View): void {
   }
   overlay(svg, A);
   updateRaster(svg, A, A.rast);
+  updateRaster(svg, A, A.relief);
   for (const h of A.hooks) h();
 }
 

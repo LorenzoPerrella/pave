@@ -78,6 +78,19 @@ Le riproduzioni fotografiche fedeli di opere bidimensionali in pubblico dominio 
 dominio (è anche la posizione di Wikimedia Commons). Le attribuzioni complete sono in `geo/plans.toml`
 e compaiono sotto ogni tavola quando la pianta è accesa.
 
+## Rilievo ombreggiato (`web/public/tiles/rilievo-<città>/`)
+
+Tasselli WebP generati da `pave relief` (`src/pave/geo/relief.py`, configurazione in `geo/relief.toml`)
+da modelli digitali del terreno: le quote sono ricampionate, smussate e ombreggiate per questo atlante.
+L'attribuzione compare sotto ogni tavola quando il rilievo è acceso.
+
+| Modello del terreno                                                                         | Fonte                                                            | Licenza                    | Tavole                          |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------- | ------------------------------- |
+| RGE ALTI® (`ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES`)                                       | IGN, Géoplateforme (WMS `data.geopf.fr`, quote in `image/x-bil`) | Licence Ouverte Etalab 2.0 | tutte le tavole di Parigi       |
+| TINITALY 1.1 (Tarquini, Isola, Favalli, Battistini, Dotta, 2023), doi:10.13127/tinitaly/1.1 | Istituto Nazionale di Geofisica e Vulcanologia (WCS)             | CC BY 4.0                  | Napoli 1943 (le due tavole)     |
+| MDT05 (`Elevacion4258_5`)                                                                   | Instituto Geográfico Nacional, CNIG (WCS dell'IDEE)              | CC BY 4.0 scne.es          | Barcellona 1936 (le due tavole) |
+| Numeryczny model terenu (`DTM_PL-KRON86-NH_TIFF`)                                           | Główny Urząd Geodezji i Kartografii (WCS di Geoportal.gov.pl)    | gratuiti e di libero uso   | Varsavia 1944 (le due tavole)   |
+
 ## Strati usati solo per controllare
 
 - **IGN, Géoplateforme** (Plan IGN v2; WMS `data.geopf.fr`), Licence Ouverte

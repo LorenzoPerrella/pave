@@ -128,17 +128,19 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     img/                   <id>.jpg (1600 px), <id>-t.jpg (520 px di altezza), credits.json
     dz/<id>/               piramidi DZI delle immagini a zoom profondo (generate da pave images fetch)
     tiles/<pianta>/<r>/    tasselli WebP delle piante d'epoca (generati da pave plans tiles)
+    tiles/rilievo-<città>/ tasselli del rilievo ombreggiato (generati da pave relief)
 dist/                      build (npm run build, ignorata da git): si apre con doppio clic; dist/dati/ i dati scaricabili
 src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
   cli.py paths.py          comandi e percorsi del repo
-  geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans hist analysis
+  geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans hist analysis relief
   images/                  commons search fetch deepzoom
   qa/                      shots check
 scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
 tests/                     pytest (test_assets: nessun file orfano in web/public)
 config/images.json         elenco delle immagini
-geo/maps.json              per ogni tavola: era del fondo, anno, pianta d'epoca (plan), bbox, etichette delle vie (sl), bastille
+geo/maps.json              per ogni tavola: era del fondo, anno, pianta d'epoca (plan), rilievo (relief), bbox, etichette delle vie (sl), bastille
 geo/plans.toml             piante d'epoca: titolo, attribuzione, sorgente (scansione o WMS IGN), livelli
+geo/relief.toml            rilievo ombreggiato per città: modello del terreno, smussamento, esagerazione, attribuzione
 geo/gcp/<pianta>.toml      punti di partenza e punti fissi scelti a mano; <pianta>.json: modello e punti della georeferenziazione
 geo/hist/<città>.toml      aree ricalcate a mano sulle piante d'epoca; <città>.geojson: fondo d'epoca (generato da pave hist)
 geo/routes.json            punti di passaggio dei percorsi
@@ -291,6 +293,15 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 - Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a zoom massimo si vedono scarti di qualche decina di metri. Il fondo vettoriale resta il riferimento per i simboli.
 - `pave plans preview ID [bbox]` scrive in `shots/plans/` la pianta raddrizzata con sopra gli isolati di riferimento in rosso: è il controllo a occhio da fare dopo ogni georeferenziazione.
 
+## Rilievo ombreggiato
+
+Le tavole di Parigi, Napoli, Barcellona e Varsavia hanno sopra il fondo vettoriale (e sotto la pianta d'epoca e i simboli) un rilievo ombreggiato, acceso finché il lettore non lo spegne con «Rilievo» sotto la tavola (`localStorage` `pave-relief`). Le tavole lo scelgono con `relief` in `geo/maps.json`; il fondo lo elenca in `H` (come `R` per la pianta), l'attribuzione compare sotto la tavola quando è acceso.
+
+- **Sorgenti** (`geo/relief.toml`): modelli digitali del terreno, senza edifici (a scala di città gli edifici di oggi sarebbero un anacronismo; niente DSM come Copernicus GLO-30). Parigi: RGE ALTI dal WMS della Géoplateforme con le quote in `image/x-bil;bits=32` (Licence Ouverte); Napoli: TINITALY 1.1 (WCS dell'INGV, UTM 32, CC BY 4.0); Barcellona: MDT05 dell'IGN spagnolo (WCS dell'IDEE, `Elevacion4258_5`, CC BY 4.0); Varsavia: NMT del GUGiK (WCS, EPSG:2180, `SCALEFACTOR` 0.2, richieste piccole con `chunk` perché i fogli mancanti tornano pieni di zeri: `zmin`). I GeoTIFF si leggono con PIL (tag 34264 o 33922/33550, nodata 42113), senza GDAL; le risposte restano in `geo/raw/relief/`.
+- **Calcolo** (`pave relief`, `src/pave/geo/relief.py`): quote ricampionate sulla griglia della città, smussate (`sigma`, normalizzato sui vuoti: via trincee, riporti, muri dei quai, le faccette della TIN di TINITALY), ombreggiate con luce da nord-ovest a 45° ed esagerazione `z`. Il tassello è nero (ombra) o bianco (luce) con l'alfa nello scarto dal piano: il piano è trasparente, va bene sui due temi. Stessa griglia e stessi livelli delle piante (`build_tiles` con `render`).
+- **Renderer**: gruppo `.rlf` subito dopo `.base`; i tasselli del rilievo non si sovrappongono (`eps = 0`), perché con l'alfa nei pixel la sovrapposizione raddoppierebbe l'ombra sulle giunte.
+- `pave relief --preview ID` scrive l'ombreggiatura intera in `shots/relief/`: guardarla dopo ogni cambio di parametri. Il terreno è quello di oggi: lo dicono `metodo.html` e i limiti dichiarati.
+
 ## Apparato: note, registri, dati, link diretti
 
 - **Registri di verifica** (`docs/verifica/`): `README.md`, `tavole.md`, un file per episodio (`<id>.md`), uno per le pagine generali con note (`idee.md`), `auto.md` (generato da `pave check`). Le tabelle con le colonne Affermazione | Dove | Fonti | Esito sono la fonte delle note. `verifica.html` li mostra tutti, in build (`md.ts`: titoli, paragrafi, elenchi, tabelle, grassetto, corsivo, codice, link; i link a `*.md` diventano ancore della pagina); ogni riga di affermazione ha l'ancora `v-<episodio>-<n>`. Sono pubblici: niente gergo di lavoro (branch, wave).
@@ -332,6 +343,7 @@ uv run pave route --all                # web/src/data/routes.gen.json
 uv run pave plans fetch                # scansioni delle piante d'epoca in geo/raw/plans/
 uv run pave plans georef ID            # geo/gcp/ID.json (pochi minuti per pianta)
 uv run pave plans tiles [ID ...]       # web/public/tiles/; poi di nuovo pave build
+uv run pave relief [ID ...]            # rilievo ombreggiato in web/public/tiles/rilievo-<città>/ (--preview: shots/relief/); poi pave build
 uv run pave hist vienna berlin milano napoli barcellona varsavia dublino berlin1919  # geo/hist/<città>.geojson dalle piante raddrizzate; poi pave build
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 uv run pave analysis widths            # web/src/data/widths.gen.json (estrae una volta gli edifici OSM del centro)
