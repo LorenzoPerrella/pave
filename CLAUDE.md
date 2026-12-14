@@ -23,6 +23,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 - `web/index.html`, la home: le tre domande, la tavola d'Europa con le città, le corsie del tempo (una per città), le regole generali e la tabella di sintesi di tutte le città;
 - `web/parigi.html`, il volume di Parigi: pianta d'insieme, cronologia verticale con i regimi, indice degli episodi, regole e sintesi di Parigi;
 - `web/idee.html`, «Le idee dell'insurrezione»: Bugeaud, Haussmann, Blanqui, Engels, Lenin, Trockij e Gramsci con le loro parole, messi alla prova delle tavole con i link diretti (un riquadro «Il verdetto delle tavole» per autore); poi il glossario e «Chi è chi», generati da `data/glossary.ts` e `data/people.ts`. Ha il suo registro, `docs/verifica/idee.md`;
+- `web/percorso.html`, «Il percorso: le tre regole in dodici tappe»: dodici link diretti a tavola e fase, raggruppati per regola, da `data/tour.ts` (elenco generato in build da `tour.ts`, segnaposto `<!--pave:tour-->`); i testi riprendono chiavi ed episodi, niente fatti nuovi. Le tappe aprono la pagina con `?tappa=N`, e `page/tour.ts` mostra in basso la barra con la tappa precedente e la successiva;
 - `web/epilogo.html`, «Dopo il '68: la regola regge?»: cinque schede (Lisbona 1974, Bucarest e Pechino 1989, Il Cairo 2011, Kiev 2014) con chi ha le armi, che cosa succede, i morti e «La regola, in una riga», la carta di localizzazione `mepilogo` e «Che cosa ne resta». Registro `docs/verifica/epilogo.md`, fonti nella sezione `epilogo` di `data/sources.ts`;
 - `web/numeri.html`, «I numeri»: la matrice delle giornate per tipo ed esito e i morti in scala logaritmica (da `events.ts`, campo `dead`), e la larghezza delle vie del centro di Parigi nel 1830 e oggi (`pave analysis widths`); le figure le genera `analysis.ts` in build. Registro `docs/verifica/numeri.md`; i numeri della misura nel testo stanno in `<span data-w="…">` e un test li confronta con `widths.gen.json`;
 - l'apparato, con una sotto-navigazione comune: `web/fonti.html` (bibliografia generata da `data/sources.ts`, cartografia, licenze), `web/metodo.html` («Come è fatto»: fondi, piante, simboli, controlli, limiti dichiarati, dati scaricabili, link diretti), `web/verifica.html` (i registri di `docs/verifica/` convertiti in build).
@@ -96,6 +97,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   idee.html                le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   numeri.html              matrice delle giornate, morti, larghezza delle vie nel 1830 e oggi
   epilogo.html             dopo il '68: cinque piazze dal 1974 al 2014
+  percorso.html            il percorso guidato: le tre regole in dodici tappe
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
   debug.html               fondo e luoghi sopra il Plan IGN (solo npm run dev; raster in web/debug/)
   src/

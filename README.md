@@ -62,6 +62,7 @@ web/                   il sito (sorgente di Vite, TypeScript)
   idee.html            le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   numeri.html          le giornate a confronto e la larghezza delle vie (pave analysis widths)
   epilogo.html         dopo il '68: cinque piazze dal 1974 al 2014, con la carta di localizzazione
+  percorso.html        il percorso guidato: le tre regole in dodici tappe, con i link diretti alle fasi
   src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom, piante d'epoca
   src/anim/            animazione per fasi, player, scrollytelling
   src/data/            giornate (events.ts), luoghi, tavole, bibliografia (sources.ts), dati scaricabili
