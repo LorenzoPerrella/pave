@@ -1,9 +1,14 @@
 /* Note con le fonti nel browser. Una scheda a comparsa sopra i numeri delle note nel testo (l'elenco in fondo
    all'episodio lo scrive la build, notes.ts) e sopra il segno ✓ delle voci della chiave (note dai registri di
    verifica, virtual:pave-notes). Si apre al passaggio del mouse, al clic, al tocco e con Invio; si chiude con Esc
-   o con un clic fuori. Senza JavaScript i numeri portano all'elenco. */
+   o con un clic fuori. Senza JavaScript i numeri portano all'elenco.
+   La stessa scheda dà la definizione delle parole del glossario e delle persone collegate negli episodi (data-g,
+   gloss.ts); senza JavaScript il link porta alla voce in idee.html. */
 import NOTES from 'virtual:pave-notes';
+import { ENTRIES, key } from '../gloss';
 import { root } from './root';
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** La nota di una voce della chiave, se il registro ne ha una. */
 export function keyNote(map: string, n: number): boolean {
@@ -16,6 +21,12 @@ let pinned = false;
 let timer = 0;
 
 function content(t: HTMLElement): string {
+  if (t.dataset.g) {
+    const e = ENTRIES.find((x) => key(x) === t.dataset.g);
+    if (!e) return '';
+    const where = e.kind === 'g' ? 'Glossario' : 'Chi è chi';
+    return `<span class="snc"><b>${esc(e.t)}</b></span> ${esc(e.d)} <a class="snr" href="${root()}idee.html#${e.kind}-${e.id}">${where}</a>`;
+  }
   if (t.dataset.note) {
     const li = document.getElementById(`nota-${t.dataset.note}`)?.cloneNode(true) as HTMLElement | undefined;
     li?.querySelector('.snb')?.remove();
@@ -73,7 +84,8 @@ const later = () => {
 };
 
 export function initNotes(): void {
-  const trig = (e: Event) => (e.target as Element | null)?.closest?.<HTMLElement>('[data-note], .snk') ?? null;
+  const trig = (e: Event) =>
+    (e.target as Element | null)?.closest?.<HTMLElement>('[data-note], .snk, [data-g]') ?? null;
   document.addEventListener('click', (e) => {
     const t = trig(e);
     if (t) {

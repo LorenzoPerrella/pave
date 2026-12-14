@@ -182,6 +182,12 @@ figcaption {
     gap: 6px 11px;
   }
 }
+@media (max-width: 1440px) {
+  .top.long .eps {
+    gap: 6px 10px;
+    font-size: 14px;
+  }
+}
 .theme {
   flex: none;
   width: 32px;
@@ -249,19 +255,22 @@ figcaption {
   margin-bottom: 4px;
   font-size: 16px;
 }
-/* «La voce»: citazioni dei protagonisti */
-.ep blockquote {
+/* «La voce»: citazioni dei protagonisti (anche in idee.html) */
+.ep blockquote,
+.doc blockquote {
   margin: 18px 0;
   padding: 2px 0 2px 18px;
   border-left: 2px solid var(--ins);
   max-width: 68ch;
 }
-.ep blockquote p {
+.ep blockquote p,
+.doc blockquote p {
   margin: 0 0 4px;
   font-size: 19px;
   font-style: italic;
 }
-.ep blockquote footer {
+.ep blockquote footer,
+.doc blockquote footer {
   font-size: 15px;
   color: var(--mute);
 }
@@ -761,6 +770,43 @@ sup.sn a[aria-describedby] {
 }
 .doc p.code {
   font-size: 18px;
+}
+/* glossario e «Chi è chi»: le parole collegate negli episodi, gli elenchi di idee.html */
+a.gl {
+  color: inherit;
+  text-decoration: underline dotted var(--mute);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a.gl:hover,
+a.gl:focus-visible,
+a.gl[aria-describedby] {
+  text-decoration: underline solid var(--ins);
+}
+dl.gloss {
+  margin: 14px 0 0;
+  max-width: 72ch;
+}
+dl.gloss dt {
+  font:
+    600 17px / 1.3 "IBM Plex Sans Condensed",
+    sans-serif;
+  margin-top: 14px;
+  scroll-margin-top: 80px;
+}
+dl.gloss dd {
+  margin: 3px 0 0;
+  font-size: 17px;
+}
+dl.gloss dt:target,
+dl.gloss dt:target + dd {
+  background: var(--tint);
+}
+.gin {
+  color: var(--mute);
+  font:
+    14px / 1.4 "IBM Plex Sans Condensed",
+    sans-serif;
 }
 table.dati td:last-child a {
   margin-right: 12px;
