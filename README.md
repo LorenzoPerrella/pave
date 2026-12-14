@@ -31,7 +31,9 @@ La pagina «Le idee dell'insurrezione» (`idee.html`) mette alla prova delle tav
 Blanqui, Engels, Lenin, Trockij e Gramsci, con le loro parole; lì stanno anche il glossario e «Chi è chi», che negli
 episodi si aprono in una scheda dalla prima occorrenza di ogni parola e di ogni nome. «I numeri» (`numeri.html`) mette
 a confronto le giornate (come si decidono, chi vince, quanti morti) e misura la larghezza delle vie del centro di
-Parigi nel 1830 e oggi, per rispondere alla domanda se Haussmann abbia ucciso la barricata.
+Parigi nel 1830 e oggi, per rispondere alla domanda se Haussmann abbia ucciso la barricata. «Dopo il '68»
+(`epilogo.html`) mette alla prova delle stesse regole cinque piazze più vicine a noi: Lisbona 1974, Bucarest e Pechino
+1989, Il Cairo 2011, Kiev 2014.
 
 ## Aprire il sito
 
@@ -59,6 +61,7 @@ web/                   il sito (sorgente di Vite, TypeScript)
   verifica.html        i registri di docs/verifica/, convertiti in build
   idee.html            le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   numeri.html          le giornate a confronto e la larghezza delle vie (pave analysis widths)
+  epilogo.html         dopo il '68: cinque piazze dal 1974 al 2014, con la carta di localizzazione
   src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom, piante d'epoca
   src/anim/            animazione per fasi, player, scrollytelling
   src/data/            giornate (events.ts), luoghi, tavole, bibliografia (sources.ts), dati scaricabili

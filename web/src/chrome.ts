@@ -86,7 +86,7 @@ function apparato(page: string, root: string): string {
 
 /** Piede comune. */
 function foot(root: string): string {
-  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944. <a href="${root}idee.html">Le idee dell'insurrezione</a> · <a href="${root}idee.html#glossario">Glossario</a> · <a href="${root}numeri.html">I numeri</a> · <a href="${root}fonti.html">Fonti, cartografia e licenze</a> · <a href="${root}metodo.html">Come è fatto</a> · <a href="${root}verifica.html">Registri di verifica</a> · <a href="${root}metodo.html#dati">Dati</a>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
+  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944. <a href="${root}idee.html">Le idee dell'insurrezione</a> · <a href="${root}idee.html#glossario">Glossario</a> · <a href="${root}numeri.html">I numeri</a> · <a href="${root}epilogo.html">Dopo il '68</a> · <a href="${root}fonti.html">Fonti, cartografia e licenze</a> · <a href="${root}metodo.html">Come è fatto</a> · <a href="${root}verifica.html">Registri di verifica</a> · <a href="${root}metodo.html#dati">Dati</a>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
 }
 
 const card = (root: string, e: Episode) =>
@@ -124,6 +124,7 @@ function data(root: string): string {
     ...EPISODES.filter((e) => e.maps.length).map(
       (e) => `<tr><td>${esc(e.date)}, ${esc(e.title)}</td><td>${e.maps.map(a).join(' ')}</td></tr>`,
     ),
+    `<tr><td>Dopo il '68: cinque piazze, 1974–2014</td><td>${a('mepilogo')}</td></tr>`,
   ];
   return `<table class="dati"><thead><tr><th>Episodio</th><th>Tavole</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }

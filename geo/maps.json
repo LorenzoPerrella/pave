@@ -1,5 +1,5 @@
 {
-  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), napoli (edifici e mare dalla pianta del War Office del 1943, city: napoli), pietrogrado (OSM senza le vie e i ponti posteriori al 1917, piazze dalla pianta di Suvorin, city: pietrogrado), barcellona (OSM senza le vie posteriori al 1936, dentro la città costruita e con il mare della pianta dell'Army Map Service del 1943, city: barcellona), varsavia (OSM senza le vie posteriori al 1944, dentro la città costruita della pianta dell'insurrezione e senza le rovine del ghetto, city: varsavia), europa (Natural Earth, city: europa: la tavola d'Europa della home). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans). relief: rilievo ombreggiato (geo/relief.toml, pave relief).",
+  "_doc": "Fondi delle tavole. bbox = [ovest, sud, est, nord] in gradi WGS84. era: 1791 (ALPAGE, isolati e vie da Verniquet), 1830 (ALPAGE, catasto Vasserot 1810-36), osm (OpenStreetMap, togliendo le vie aperte dopo year), region (5–6 ottobre 1789: Parigi 1791 + Senna, boschi e Versailles da OSM), berlin, vienna e milano (OSM, con city: berlin|vienna|milano per la proiezione), napoli (edifici e mare dalla pianta del War Office del 1943, city: napoli), pietrogrado (OSM senza le vie e i ponti posteriori al 1917, piazze dalla pianta di Suvorin, city: pietrogrado), barcellona (OSM senza le vie posteriori al 1936, dentro la città costruita e con il mare della pianta dell'Army Map Service del 1943, city: barcellona), varsavia (OSM senza le vie posteriori al 1944, dentro la città costruita della pianta dell'insurrezione e senza le rovine del ghetto, city: varsavia), europa (Natural Earth, city: europa: la tavola d'Europa della home), mondo (lo stesso da Lisbona a Pechino, city: mondo: la tavola dell'epilogo). year: anno della tavola (ponti, mura, parchi, vie). sl = etichette di vie: [regex sul nome nei dati, senza distinzione di maiuscole, testo mostrato]. bastille: disegna la fortezza. plan: pianta d'epoca commutabile (geo/plans.toml, pave plans). relief: rilievo ombreggiato (geo/relief.toml, pave relief).",
   "maps": {
     "meuropa": {
       "city": "europa", "era": "europa", "year": 1900,
@@ -373,6 +373,11 @@
         ["^Wilhelmstraße$", "Wilhelmstraße"],
         ["^Jerusalemer Straße$", "Jerusalemer Straße"]
       ]
+    },
+    "mepilogo": {
+      "city": "mondo", "era": "mondo", "year": 2014,
+      "bbox": [-13.0000, 18.0000, 140.0000, 60.0000],
+      "sl": []
     }
   }
 }

@@ -56,9 +56,10 @@ describe('pagine', () => {
   }
 
   it('ogni tavola compare in una pagina', () => {
-    const used = new Set(['meuropa', 'm0', ...EPISODES.flatMap((e) => e.maps)]);
+    const used = new Set(['meuropa', 'm0', 'mepilogo', ...EPISODES.flatMap((e) => e.maps)]);
     expect(Object.keys(MAPS).filter((id) => !used.has(id))).toEqual([]);
     expect(read('index.html')).toContain('data-map="meuropa"');
     expect(read('parigi.html')).toContain('data-map="m0"');
+    expect(read('epilogo.html')).toContain('data-map="mepilogo"');
   });
 });

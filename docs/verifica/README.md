@@ -10,33 +10,34 @@ Il registro di come sono stati controllati tavole e testi. Tre livelli:
 3. **Revisione storica** per episodio: un file per sezione, con le affermazioni chiave del testo e della chiave delle
    tavole, dove si trovano, le fonti, l'esito e l'eventuale correzione.
 
-| Episodio                                    | File                   |
-| ------------------------------------------- | ---------------------- |
-| 1789: Bastiglia e giornate di ottobre       | [e1789.md](e1789.md)   |
-| 1791–1792: Campo di Marte e 10 agosto       | [e1792.md](e1792.md)   |
-| 1793: 2 giugno e 4–5 settembre              | [e1793.md](e1793.md)   |
-| 1794–1795: termidoro, pratile, vendemmiaio  | [e1795.md](e1795.md)   |
-| 1827: rue Saint-Denis                       | [e1827.md](e1827.md)   |
-| 1830: Tre Gloriose                          | [e1830.md](e1830.md)   |
-| 1832–1839 e Bugeaud                         | [e1839.md](e1839.md)   |
-| Febbraio 1848                               | [e1848f.md](e1848f.md) |
-| Giugno 1848 e 13 giugno 1849                | [e1848g.md](e1848g.md) |
-| Berlino 1848                                | [e1848b.md](e1848b.md) |
-| Vienna 1848                                 | [e1848v.md](e1848v.md) |
-| Milano 1848: Cinque giornate                | [e1848m.md](e1848m.md) |
-| Dublino 1916: la rivolta di Pasqua          | [e1916d.md](e1916d.md) |
-| Pietrogrado 1917: febbraio e ottobre        | [e1917p.md](e1917p.md) |
-| Berlino 1919: gennaio e marzo               | [e1919b.md](e1919b.md) |
-| Barcellona 1936: il golpe battuto in strada | [e1936b.md](e1936b.md) |
-| Napoli 1943: Quattro giornate               | [e1943n.md](e1943n.md) |
-| Varsavia 1944: l'insurrezione               | [e1944w.md](e1944w.md) |
-| 1851 e Haussmann                            | [e1851.md](e1851.md)   |
-| 1870–1871                                   | [e1871.md](e1871.md)   |
-| 6 febbraio 1934                             | [e1934.md](e1934.md)   |
-| Agosto 1944                                 | [e1944.md](e1944.md)   |
-| Maggio 1968                                 | [e1968.md](e1968.md)   |
-| Le idee dell'insurrezione                   | [idee.md](idee.md)     |
-| I numeri                                    | [numeri.md](numeri.md) |
+| Episodio                                    | File                     |
+| ------------------------------------------- | ------------------------ |
+| 1789: Bastiglia e giornate di ottobre       | [e1789.md](e1789.md)     |
+| 1791–1792: Campo di Marte e 10 agosto       | [e1792.md](e1792.md)     |
+| 1793: 2 giugno e 4–5 settembre              | [e1793.md](e1793.md)     |
+| 1794–1795: termidoro, pratile, vendemmiaio  | [e1795.md](e1795.md)     |
+| 1827: rue Saint-Denis                       | [e1827.md](e1827.md)     |
+| 1830: Tre Gloriose                          | [e1830.md](e1830.md)     |
+| 1832–1839 e Bugeaud                         | [e1839.md](e1839.md)     |
+| Febbraio 1848                               | [e1848f.md](e1848f.md)   |
+| Giugno 1848 e 13 giugno 1849                | [e1848g.md](e1848g.md)   |
+| Berlino 1848                                | [e1848b.md](e1848b.md)   |
+| Vienna 1848                                 | [e1848v.md](e1848v.md)   |
+| Milano 1848: Cinque giornate                | [e1848m.md](e1848m.md)   |
+| Dublino 1916: la rivolta di Pasqua          | [e1916d.md](e1916d.md)   |
+| Pietrogrado 1917: febbraio e ottobre        | [e1917p.md](e1917p.md)   |
+| Berlino 1919: gennaio e marzo               | [e1919b.md](e1919b.md)   |
+| Barcellona 1936: il golpe battuto in strada | [e1936b.md](e1936b.md)   |
+| Napoli 1943: Quattro giornate               | [e1943n.md](e1943n.md)   |
+| Varsavia 1944: l'insurrezione               | [e1944w.md](e1944w.md)   |
+| 1851 e Haussmann                            | [e1851.md](e1851.md)     |
+| 1870–1871                                   | [e1871.md](e1871.md)     |
+| 6 febbraio 1934                             | [e1934.md](e1934.md)     |
+| Agosto 1944                                 | [e1944.md](e1944.md)     |
+| Maggio 1968                                 | [e1968.md](e1968.md)     |
+| Le idee dell'insurrezione                   | [idee.md](idee.md)       |
+| I numeri                                    | [numeri.md](numeri.md)   |
+| Dopo il '68                                 | [epilogo.md](epilogo.md) |
 
 ## Metodo della revisione storica
 
