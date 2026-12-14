@@ -227,6 +227,39 @@ export const PLACES = {
  bcritz:[2.17227,41.39117,'Hotel Ritz','n'],
  bcradio:[2.17060,41.38960,'Radio Barcelona','w'],            // carrer de Casp 12: posizione indicativa sulla via
  bcarctri:[2.18064,41.39104,'Arc de Triomf','e'],
+ /* Varsavia 1944 */
+ cvarsavia:[21.01200,52.23000,'Varsavia','e'],
+ wawrynek:[21.01217,52.24980,'Città vecchia','n'],          // Rynek Starego Miasta (ricostruito dopo il 1945 sul disegno di prima)
+ wawzamek:[21.01528,52.24790,'Castello','e'],               // Zamek Królewski
+ wawzamkowy:[21.01377,52.24815,'Plac Zamkowy','s'],
+ wawkras:[21.00384,52.24926,'Plac Krasińskich','n'],        // palazzo Krasiński
+ wawwlaz:[21.00616,52.24868,'Tombino','sw'],                // ingresso del canale all'angolo di Długa e Miodowa (oggi il monumento all'insurrezione)
+ wawdanil:[21.00638,52.24445,'Daniłowiczowska','e'],        // ingresso secondario dei canali, all'incrocio con Bielańska
+ wawwarecka:[21.01813,52.23557,'Warecka','e'],              // uscita dei canali, vicino a Nowy Świat
+ wawbank:[21.00625,52.24474,'Banca di Polonia','w'],        // ridotta di Bielańska 10 (rudere conservato)
+ wawbankowy:[21.00305,52.24305,'Plac Bankowy','w'],
+ wawteatr:[21.01043,52.24348,'Teatro Grande','s'],          // e municipio in plac Teatralny
+ wawraczyn:[21.00830,52.24996,'Palazzo Raczyński','n'],     // Długa 7, ospedale degli insorti
+ wawjacek:[21.00941,52.25140,'San Giacinto','n'],           // chiesa dei domenicani in Freta, ospedale
+ wawkilin:[21.00938,52.24924,'Kilińskiego','e'],            // il carro esploso del 13 agosto, incrocio con Podwale
+ wawsimons:[21.00420,52.24880,'Pasaż Simonsa','w'],         // Długa 50 / Nalewki: oggi il palazzo della Corte suprema, posizione indicativa
+ wawmirow:[20.99853,52.23874,'Hale Mirowskie','w'],
+ wawsaski:[21.00850,52.24071,'Giardino Sassone','s'],
+ wawgdanski:[20.99419,52.25806,'Stazione di Danzica','w'],  // Dworzec Gdański
+ wawcytad:[20.99983,52.26448,'Cittadella','e'],
+ wawzolib:[20.98543,52.26877,'Żoliborz','n'],               // plac Wilsona
+ wawwola:[20.97273,52.23505,'Wola','s'],                    // Wolska all'incrocio con Młynarska
+ wawgesia:[20.98517,52.24625,'Gęsiówka','w'],               // campo di Gęsia (oggi Anielewicza), tra Okopowa e Zamenhofa: posizione indicativa
+ wawzielen:[20.97579,52.20884,'Zieleniak','w'],             // mercato di Grójecka, a Ochota
+ wawpast:[21.00631,52.23630,'PAST','w'],                    // centrale telefonica di Zielna 37
+ wawprud:[21.01231,52.23566,'Prudential','e'],              // plac Napoleona, oggi plac Powstańców Warszawy
+ wawelektr:[21.02783,52.24077,'Centrale elettrica','e'],    // Powiśle
+ wawkierb:[21.02098,52.24884,'Ponte Kierbedź','n'],         // sui piloni del ponte del 1864 corre oggi il ponte Śląsko-Dąbrowski
+ wawponiat:[21.04078,52.23588,'Ponte Poniatowski','s'],
+ wawczern:[21.04109,52.23084,'Czerniaków','e'],             // Wilanowska all'incrocio con Solec
+ wawmokot:[21.02303,52.20526,'Mokotów','s'],                // Puławska all'incrocio con Dworkowa
+ wawpraga:[21.03800,52.25200,'Praga','e'],
+ wawszucha:[21.02365,52.21762,'Aleja Szucha','e'],          // comando della polizia di sicurezza
 } satisfies Record<string, Place>;
 
 /* Anni in cui il luogo esisteva (o portava quel nome), per il controllo degli anacronismi di pave check.

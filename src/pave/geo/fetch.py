@@ -7,13 +7,14 @@
   geo/raw/alpage/x/      i geopackage usati da pave build, estratti senza cartelle
   geo/raw/osm/*.osm.pbf  estratti OpenStreetMap di BBBike per Parigi, Berlino e Vienna (ODbL)
   geo/raw/osm/Milano.osm centro di Milano da Overpass (BBBike non ha Milano), solo gli oggetti che servono;
-  geo/raw/osm/Napoli.osm, Pietrogrado.osm, Barcellona.osm lo stesso per Napoli, Pietrogrado e Barcellona
+  geo/raw/osm/Napoli.osm, Pietrogrado.osm, Barcellona.osm, Varsavia.osm lo stesso per Napoli, Pietrogrado,
+                         Barcellona e Varsavia
                          (per Barcellona anche la linea di costa, da cui pave build ricava il mare)
   geo/raw/ne/*.geojson   Natural Earth 1:10 milioni (pubblico dominio): terre, laghi e fiumi per la tavola d'Europa
   geo/raw/wien/stadtbefestigung.json  fortificazione di Vienna del XVI–XIX secolo (Stadt Wien, data.wien.gv.at,
                          CC BY 4.0): bastioni, cortine, rivellini e controscarpa per la tavola del 1848
 
-Dopo: pave osm paris berlin vienna milano napoli pietrogrado barcellona, poi pave build.
+Dopo: pave osm paris berlin vienna milano napoli pietrogrado barcellona varsavia, poi pave build.
 Gli indirizzi degli archivi ALPAGE sono quelli della pagina «Données SIG» del sito ALPAGE:
 se cambiano, aggiornare ALPAGE_ZIPS.
 """
@@ -80,6 +81,11 @@ PIETRO_QUERY = MILANO_QUERY.replace("[bbox:45.430,9.130,45.505,9.250]", "[bbox:5
 BCN_QUERY = MILANO_QUERY.replace("[bbox:45.430,9.130,45.505,9.250]", "[bbox:41.350,2.095,41.450,2.225]").replace(
     "way[water]; relation[water];", "way[water]; relation[water]; way[natural=coastline];"
 )
+# Varsavia: da Żoliborz a Mokotów, da Wola a Praga oltre la Vistola
+# (220 MB: con il limite di 300 s il server chiude la connessione)
+WAW_QUERY = MILANO_QUERY.replace("[bbox:45.430,9.130,45.505,9.250]", "[bbox:52.170,20.900,52.300,21.100]").replace(
+    "[timeout:300]", "[timeout:900][maxsize:1073741824]"
+)
 
 
 def get(url: str, dest: Path) -> None:
@@ -143,6 +149,7 @@ def main(argv: list[str] | None = None) -> None:
         overpass(NAPOLI_QUERY, RAW / "osm" / "Napoli.osm")
         overpass(PIETRO_QUERY, RAW / "osm" / "Pietrogrado.osm")
         overpass(BCN_QUERY, RAW / "osm" / "Barcellona.osm")
+        overpass(WAW_QUERY, RAW / "osm" / "Varsavia.osm")
 
 
 if __name__ == "__main__":

@@ -143,6 +143,17 @@ riporta la descrizione completa, la collezione e lo stato dei diritti.
 | `1943-na-raf.jpg` | e1943n | B. J. Daventry, Royal Air Force | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:The_Campaign_in_Italy,_September-december_1943-_the_Allied_Advance_To_the_Gustav_Line_CNA1714.jpg) |
 | `1943-na-posta.jpg` | e1943n | fotografo sconosciuto | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Napoli_1943,_Posta_Centrale.jpg) |
 | `1943-na-ardizzone.jpg` | e1943n | Edward Ardizzone | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:The_Entry_into_Naples,_October_1943-_Women_in_a_Doorway_Art.IWMARTLD3617.jpg) |
+| `1944-waw-pianta.jpg` | e1944w | Geographical Section, General Staff | 1944 | CC0 | [pagina](https://commons.wikimedia.org/wiki/File:MapWarsawaSept_1944-1324.jpg) |
+| `1944-waw-ghetto.jpg` | e1944w | ricognizione aerea tedesca | 1943 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_destroyed_Warsaw_Ghetto.jpg) |
+| `1944-waw-gesiowka.jpg` | e1944w | fotografo del battaglione «Zośka» | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Warsaw_Uprising_Howerla%26Orlicz.jpg) |
+| `1944-waw-barykada.jpg` | e1944w | Sylwester Braun | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Barykada.jpg) |
+| `1944-waw-prudential.jpg` | e1944w | Eugeniusz Lokajski | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Lokajski_-_Stefan_Mich_(1944).jpg) |
+| `1944-waw-borgward.jpg` | e1944w | Jerzy Tomaszewski | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Exploded_Borgward_IV_Warsaw_uprising_1.jpg) |
+| `1944-waw-pasta.jpg` | e1944w | Eugeniusz Lokajski | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Lokajski_-_P%C5%82on%C4%85ca_Pasta_(1944).jpg) |
+| `1944-waw-rynek.jpg` | e1944w | Ewa Faryaszewska | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Warsaw_Uprising_12345.jpg) |
+| `1944-waw-kanal.jpg` | e1944w | Jerzy Tomaszewski | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Polish_Boy_Scouts_fighting_in_the_Warsaw_Uprising.jpg) |
+| `1944-waw-zrzut.jpg` | e1944w | Jerzy Tomaszewski (archivio) | 1944 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:AGAD_Grupa_powsta%C5%84c%C3%B3w_podejmuje_zrzut_ze_spadochronu.jpg) |
+| `1944-waw-macerie.jpg` | e1944w | Maciej Świerczyński | 1945 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Destroyed_Warsaw,_capital_of_Poland,_January_1945.jpg) |
 | `1851-decret.jpg` | e1851 | Imprimerie nationale | 2 dicembre 1851 | CC0 | [pagina](https://commons.wikimedia.org/wiki/File:AU_NOM_DU_PEUPLE_FRANCAIS._LE_PRESIDENT_DE_LA_REPUBLIQUE_DECRETE_Art._1._L%27Assembl%C3%A9e_nationale_est_dissoute._AFF3532.jpg) |
 | `1851-cavalerie.jpg` | e1851 | anonimo | dicembre 1851 | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Cavalerie_rues_paris_(1851).jpg) |
 | `1851-berryer.jpg` | e1851 | anonimo | XIX secolo | Public domain | [pagina](https://commons.wikimedia.org/wiki/File:Pierre-Antoine_Berryer_%C3%A0_la_fen%C3%AAtre_de_la_mairie_du_10e_arrondissement_de_Paris_le_2_d%C3%A9cembre_1851.jpg) |

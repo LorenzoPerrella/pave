@@ -2,7 +2,7 @@
    per città della home e la striscia «sei qui» degli episodi. Ogni voce riassume ciò che la pagina
    dell'episodio racconta e verifica (docs/verifica/<episodio>.md): qui non si aggiungono fatti nuovi. */
 
-export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'pietrogrado' | 'barcellona' | 'napoli';
+export type CityId = 'parigi' | 'milano' | 'berlino' | 'vienna' | 'pietrogrado' | 'barcellona' | 'napoli' | 'varsavia';
 
 export interface City {
   id: CityId;
@@ -22,6 +22,7 @@ export const CITIES: City[] = [
   { id: 'pietrogrado', name: 'Pietrogrado', place: 'cpietrogrado' },
   { id: 'barcellona', name: 'Barcellona', place: 'cbarcellona' },
   { id: 'napoli', name: 'Napoli', place: 'cnapoli' },
+  { id: 'varsavia', name: 'Varsavia', place: 'cvarsavia' },
 ];
 
 /** Come si decide la giornata: la folla basta, si combatte, colpo di mano o pressione armata di una
@@ -280,6 +281,12 @@ export const EVENTS: Ev[] = [
     t: 'Le Quattro giornate', kind: 'battaglia', win: 'ins',
     note: 'Contro i rastrellamenti insorgono i quartieri, senza un comando unico; Scholl tratta la libera uscita e se ne va. Il 1° ottobre gli Alleati trovano la città libera.',
     syn: { l: 'Napoli, 27–30 settembre 1943', force: 'Gruppi di quartiere armati con le armi dei depositi, contro una guarnigione che già si ritira', out: 'I tedeschi trattano e lasciano la città un giorno prima degli Alleati', choice: 'No: nasce contro i rastrellamenti, senza un comando unico' },
+  },
+  {
+    id: '1944-varsavia', city: 'varsavia', ep: 'e1944w', d: '1944-08-01', end: '1944-10-02', when: '1° agosto – 2 ottobre 1944',
+    t: 'L’insurrezione di Varsavia', kind: 'battaglia', win: 'gov', chosen: true,
+    note: 'L’Armia Krajowa insorge mentre l’Armata rossa arriva alla Vistola; i soccorsi non vengono, e dopo sessantatré giorni capitola. Tra i civili i morti sono tra 150.000 e 200.000; la città è rasa al suolo.',
+    syn: { l: 'Varsavia, agosto–ottobre 1944', force: 'Armia Krajowa, poche armi, contro SS, polizia e Wehrmacht; l’Armata rossa ferma sulla Vistola', out: 'Capitolazione dopo 63 giorni; la città distrutta', choice: 'Sì: decisa dal comando dell’AK per liberare la città prima dell’arrivo sovietico' },
   },
   {
     id: '1944-agosto', city: 'parigi', ep: 'e1944', d: '1944-08-19', end: '1944-08-25', when: '19–25 agosto 1944',

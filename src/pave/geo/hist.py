@@ -5,6 +5,7 @@
     pave hist milano    piazza d'armi di Milano: solo aree a mano sulla pianta della SDUK (1832)
     pave hist napoli    edifici e mare di Napoli: la pianta del War Office (1943)
     pave hist barcellona  città costruita e mare di Barcellona: la pianta dell'Army Map Service (1943)
+    pave hist varsavia  città costruita di Varsavia: la pianta dell'insurrezione (settembre 1944)
 
 La scansione si raddrizza a passo fisso (il modello è quello di pave plans georef) e i pixel si classificano per
 colore. Vienna: gli spalti sono acquerellati in verde, e basta una soglia. Berlino: Selter tinge gli isolati per
@@ -14,7 +15,10 @@ non hanno quasi tratti scuri né colore pieno (le case): si scartano. L'acqua (O
 Napoli: la pianta del 1943 stampa gli edifici in nero pieno e il mare in celeste; un'apertura morfologica toglie
 scritte, curve di livello e alberi, che sono tratti sottili. Barcellona: la pianta dell'Army Map Service disegna
 le case in nero e il mare in celeste; dove l'inchiostro spesso (le case, non le linee delle strade di campagna) è fitto
-la città è costruita, e pave build vi tiene gli isolati di OpenStreetMap.
+la città è costruita, e pave build vi tiene gli isolati di OpenStreetMap. Varsavia: la pianta del 1944 stampa gli
+isolati in grigio, e sopra le aree dell'insurrezione in rosso, rosa e giallo trasparenti; si confronta la luminanza
+lineare di ogni pixel con quella della carta del dintorno (che sotto le tinte è tinta anch'essa, nella stessa
+proporzione), e dove gli isolati grigi sono fitti la città è costruita.
 
 Le aree tracciate a mano (depositi di legname, canali interrati dopo il 1848) stanno in geo/hist/<città>.toml, con il
 motivo, e passano nella GeoJSON così come sono. Con la stessa pianta e le stesse soglie l'uscita non cambia.
@@ -341,6 +345,50 @@ def barcellona() -> list[tuple[dict[str, Any], Geom]]:
     ]
 
 
+VARSAVIA_BOX = [20.905, 52.170, 21.098, 52.298]
+"""Varsavia: come VA_BOX di build.py."""
+
+
+def varsavia() -> list[tuple[dict[str, Any], Geom]]:
+    """Città costruita dalla pianta dell'insurrezione (settembre 1944): densità degli isolati grigi, anche sotto le
+    tinte delle aree tenute dagli insorti."""
+    res = 3.0
+    rgb, ok, proj, origin = rectified("waw1944", VARSAVIA_BOX, res)
+    lin = np.where(rgb > 0.04045, ((rgb + 0.055) / 1.055) ** 2.4, rgb / 12.92)
+    y = lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    # carta del dintorno (circa 60 m): il massimo locale, appena sfocato. Le tinte trasparenti moltiplicano carta e
+    # isolati per lo stesso fattore, e il rapporto resta quello della carta bianca
+    paper = ndi.uniform_filter(ndi.grey_dilation(y, size=(21, 21)), size=11)
+    ratio = y / np.maximum(paper, 1e-3)
+    # isolati: tra il nero delle scritte e la carta; l'apertura (circa 20 m) toglie linee, binari, puntinati e scritte
+    blk = ndi.binary_opening(ok & (ratio > 0.2) & (ratio < 0.62), structure=disk(3))
+    # costruito: almeno un quarto di isolati in una finestra di 150 m; poi si chiudono i varchi delle vie
+    built = ok & (ndi.uniform_filter(blk.astype(np.float32), size=50) > 0.25)
+    extra = hand("varsavia", proj)
+    core = unary_union([g for p, g in extra if p["kind"] == "citta"])
+    built |= rasterize(core, built.shape, origin, res)
+    built = ndi.binary_closing(built, structure=disk(5))
+    built = ndi.binary_opening(built, structure=disk(8))
+    lab_, n = ndi.label(built)
+    sizes = ndi.sum(built, lab_, range(1, n + 1)) * res * res
+    built = np.isin(lab_, 1 + np.flatnonzero(sizes > 60000))
+    built = fill_small_holes(built, 40000 / (res * res))
+    city = vectorize(built, origin, res).simplify(4.0)
+    valid = vectorize(ok, origin, res).buffer(-3).simplify(2.0)
+    print(f"  Varsavia: città costruita {city.area / 1e6:.1f} km²")
+    return [
+        (
+            {
+                "kind": "costruito",
+                "fonte": "città costruita waw1944: ricavata dalla pianta dell'insurrezione raddrizzata",
+            },
+            city,
+        ),
+        ({"kind": "copertura", "fonte": "waw1944: area coperta dalla pianta"}, valid),
+        *extra,
+    ]
+
+
 def milano() -> list[tuple[dict[str, Any], Geom]]:
     """Solo le aree a mano: la pianta della SDUK è incisa a tratteggio, senza colori da classificare."""
     return hand("milano", proj_of({"city": "milano"}))
@@ -352,6 +400,7 @@ CITIES: dict[str, Callable[[], list[tuple[dict[str, Any], Geom]]]] = {
     "milano": milano,
     "napoli": napoli,
     "barcellona": barcellona,
+    "varsavia": varsavia,
 }
 
 

@@ -198,4 +198,13 @@ export const EPISODES: Episode[] = [
     city: 'napoli',
     maps: ['mnapoli', 'dnapoli'],
   },
+  {
+    id: 'e1944w',
+    file: 'varsavia-1944',
+    nav: 'Varsavia 1944',
+    date: '1° agosto – 2 ottobre 1944',
+    title: "Varsavia 1944: l'insurrezione scelta che nessuno viene a salvare",
+    city: 'varsavia',
+    maps: ['mvarsavia', 'dvarsavia'],
+  },
 ];

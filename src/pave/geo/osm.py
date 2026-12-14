@@ -1,7 +1,8 @@
 """Estrae dagli estratti OSM (BBBike, file .osm.pbf in geo/raw/osm; per Milano un .osm di Overpass) gli strati
 che servono alle tavole, in GeoJSON a una feature per riga (lon/lat).
 
-    pave osm paris        # o berlin, vienna, milano, napoli, pietrogrado, barcellona; più città: pave osm paris berlin
+    pave osm paris        # o berlin, vienna, milano, napoli, pietrogrado, barcellona, varsavia
+    pave osm paris berlin # più città
 
 Output in geo/raw/osm/<città>_<strato>.geojsonl:
   highways  vie con nome e classe
@@ -35,6 +36,7 @@ BOX: dict[str, BBox] = {  # lon_min, lat_min, lon_max, lat_max
     "napoli": (14.195, 40.815, 14.30, 40.885),
     "pietrogrado": (30.255, 59.895, 30.42, 59.99),
     "barcellona": (2.095, 41.35, 2.225, 41.45),
+    "varsavia": (20.90, 52.17, 21.10, 52.30),
 }
 PBF = {
     "paris": "Paris.osm.pbf",
@@ -44,6 +46,7 @@ PBF = {
     "napoli": "Napoli.osm",
     "pietrogrado": "Pietrogrado.osm",
     "barcellona": "Barcellona.osm",
+    "varsavia": "Varsavia.osm",
 }
 LAYERS = ("highways", "water", "green", "rail", "named", "waterways")
 

@@ -1,6 +1,6 @@
 # Pavé, atlante delle insurrezioni urbane
 
-Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848, Pietrogrado nel 1917, Barcellona nel 1936, Napoli nel 1943). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro su GitHub Pages. È nato come artifact di claude.ai, fermo alla wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano. Licenze: testi e tavole CC BY-SA 4.0 (le tavole con dati ALPAGE CC BY-SA 2.0), codice MIT (`LICENSE`, `LICENSES/`).
+Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848, Pietrogrado nel 1917, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro su GitHub Pages. È nato come artifact di claude.ai, fermo alla wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano. Licenze: testi e tavole CC BY-SA 4.0 (le tavole con dati ALPAGE CC BY-SA 2.0), codice MIT (`LICENSE`, `LICENSES/`).
 
 ## Le domande di partenza
 
@@ -12,7 +12,7 @@ La tesi della pagina:
 
 - La piazza basta quando la forza armata del regime (esercito o Guardia nazionale) non vuole o non può sparare: 1789, febbraio 1848, settembre 1870, Berlino nel marzo 1848, Pietrogrado nel febbraio 1917.
 - Si combatte davvero quando una parte della truppa resta fedele e il comando accetta di usare l'artiglieria in città: 1792, 1830, giugno 1848, 1871, 1944, Vienna nell'ottobre 1848; rovesciata a Barcellona nel luglio 1936, dove si ribella l'esercito e la forza pubblica resta fedele.
-- L'insurrezione per scelta vince solo se chi la lancia ha già una forza armata: le sezioni nel 1792–93, i bolscevichi a Pietrogrado nell'ottobre 1917 (Guardia rossa e guarnigione), le FFI con la 2ª DB nel 1944.
+- L'insurrezione per scelta vince solo se chi la lancia ha già una forza armata: le sezioni nel 1792–93, i bolscevichi a Pietrogrado nell'ottobre 1917 (Guardia rossa e guarnigione), le FFI con la 2ª DB nel 1944. La controprova è Varsavia nel 1944: l'AK, armata per un quarto, conta sull'Armata rossa, che si ferma sulla Vistola.
 - I colpi di mano di minoranza falliscono tutti: 1839, maggio 1848, 1849, 1870.
 - Nel '68 PCF e CGT scelgono di non insorgere.
 
@@ -28,34 +28,35 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 
 **Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home.
 
-| Sezione    | Episodio                                         | Tavole                                                                                |
-| ---------- | ------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| (home)     | le città d'Europa                                | `meuropa`                                                                             |
-| (Parigi)   | pianta d'insieme (parigi.html)                   | `m0`                                                                                  |
-| `e1789`    | 14 luglio; 5–6 ottobre                           | `m1789`, `m1789o` (regionale Parigi–Versailles)                                       |
-| `e1792`    | 1791, 20 giugno, 10 agosto                       | `m1792`, `d1792` (dettaglio: Tuileries e Carrousel)                                   |
-| `e1793`    | 31 maggio–2 giugno; 4–5 settembre                | `m1793`, `m1793s`                                                                     |
-| `e1795`    | termidoro, pratile, vendemmiaio                  | `m1794`, `m1795`                                                                      |
-| `e1827`    | rue Saint-Denis, novembre 1827                   | `m1827`                                                                               |
-| `e1830`    | Tre Gloriose                                     | `m1830`                                                                               |
-| `e1839`    | 1832, 1834, 1839, Bugeaud                        | schema tattico (`tactics()`)                                                          |
-| `e1848f`   | febbraio 1848                                    | `m1848f`                                                                              |
-| `e1848g`   | giugno 1848, 13 giugno 1849                      | `m1848g`, `d1848` (dettaglio: Faubourg Saint-Antoine)                                 |
-| `e1848b`   | Berlino 1848                                     | `mberlin`                                                                             |
-| `e1848v`   | Vienna 1848                                      | `mwien`, `dwien` (dettaglio: la città interna)                                        |
-| `e1848m`   | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)                                |
-| `e1917p`   | Pietrogrado, febbraio e ottobre 1917             | `mpietro17f`, `mpietro17o`, `dzimny` (dettaglio: il palazzo d'Inverno, 25–26 ottobre) |
-| `e1936b`   | Barcellona, 19–20 luglio 1936                    | `mbarcellona`, `dbarcellona` (dettaglio: il centro, da plaça de Catalunya al porto)   |
-| `e1943n`   | Napoli, Quattro giornate                         | `mnapoli`, `dnapoli` (dettaglio: il Vomero)                                           |
-| `e1851`    | colpo di Stato, Haussmann                        | `m1851`                                                                               |
-| `e1871`    | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                                                    |
-| `e1934`    | 6 febbraio                                       | `m1934`                                                                               |
-| `e1944`    | Liberazione                                      | `m1944`                                                                               |
-| `e1968`    | maggio                                           | `m1968`, `d1968` (dettaglio: rue Gay-Lussac, 10–11 maggio)                            |
-| `sintesi`  | regole e tabelle (home e parigi.html)            |                                                                                       |
-| `fonti`    | bibliografia, cartografia e crediti (fonti.html) |                                                                                       |
-| (metodo)   | come è fatto, dati, link diretti (metodo.html)   |                                                                                       |
-| (verifica) | registri di verifica (verifica.html)             |                                                                                       |
+| Sezione    | Episodio                                         | Tavole                                                                                 |
+| ---------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| (home)     | le città d'Europa                                | `meuropa`                                                                              |
+| (Parigi)   | pianta d'insieme (parigi.html)                   | `m0`                                                                                   |
+| `e1789`    | 14 luglio; 5–6 ottobre                           | `m1789`, `m1789o` (regionale Parigi–Versailles)                                        |
+| `e1792`    | 1791, 20 giugno, 10 agosto                       | `m1792`, `d1792` (dettaglio: Tuileries e Carrousel)                                    |
+| `e1793`    | 31 maggio–2 giugno; 4–5 settembre                | `m1793`, `m1793s`                                                                      |
+| `e1795`    | termidoro, pratile, vendemmiaio                  | `m1794`, `m1795`                                                                       |
+| `e1827`    | rue Saint-Denis, novembre 1827                   | `m1827`                                                                                |
+| `e1830`    | Tre Gloriose                                     | `m1830`                                                                                |
+| `e1839`    | 1832, 1834, 1839, Bugeaud                        | schema tattico (`tactics()`)                                                           |
+| `e1848f`   | febbraio 1848                                    | `m1848f`                                                                               |
+| `e1848g`   | giugno 1848, 13 giugno 1849                      | `m1848g`, `d1848` (dettaglio: Faubourg Saint-Antoine)                                  |
+| `e1848b`   | Berlino 1848                                     | `mberlin`                                                                              |
+| `e1848v`   | Vienna 1848                                      | `mwien`, `dwien` (dettaglio: la città interna)                                         |
+| `e1848m`   | Milano, Cinque giornate                          | `mmilano`, `dmilano` (dettaglio: Porta Tosa, 22 marzo)                                 |
+| `e1917p`   | Pietrogrado, febbraio e ottobre 1917             | `mpietro17f`, `mpietro17o`, `dzimny` (dettaglio: il palazzo d'Inverno, 25–26 ottobre)  |
+| `e1936b`   | Barcellona, 19–20 luglio 1936                    | `mbarcellona`, `dbarcellona` (dettaglio: il centro, da plaça de Catalunya al porto)    |
+| `e1943n`   | Napoli, Quattro giornate                         | `mnapoli`, `dnapoli` (dettaglio: il Vomero)                                            |
+| `e1944w`   | Varsavia, 1° agosto – 2 ottobre 1944             | `mvarsavia` (fasi per settimane), `dvarsavia` (dettaglio: la Città vecchia e i canali) |
+| `e1851`    | colpo di Stato, Haussmann                        | `m1851`                                                                                |
+| `e1871`    | 4 settembre 1870, 18 marzo, Settimana di sangue  | `m1871a`, `m1871b`                                                                     |
+| `e1934`    | 6 febbraio                                       | `m1934`                                                                                |
+| `e1944`    | Liberazione                                      | `m1944`                                                                                |
+| `e1968`    | maggio                                           | `m1968`, `d1968` (dettaglio: rue Gay-Lussac, 10–11 maggio)                             |
+| `sintesi`  | regole e tabelle (home e parigi.html)            |                                                                                        |
+| `fonti`    | bibliografia, cartografia e crediti (fonti.html) |                                                                                        |
+| (metodo)   | come è fatto, dati, link diretti (metodo.html)   |                                                                                        |
+| (verifica) | registri di verifica (verifica.html)             |                                                                                        |
 
 Precisazioni storiche già inserite in riquadri `.call`:
 
@@ -66,6 +67,7 @@ Precisazioni storiche già inserite in riquadri `.call`:
 - Pietrogrado 1917: le date sono nel calendario giuliano, con il gregoriano tra parentesi; a febbraio decide la guarnigione che passa con la folla, a ottobre vince chi ha già la guarnigione dalla sua (la prima e la terza regola nella stessa città).
 - Barcellona 1936: il golpe fallisce perché la forza pubblica (guardie d'assalto, poi Guardia civil) resta fedele e combatte con gli operai della CNT; non è un'insurrezione per scelta, ma alla fine le armi della città sono della CNT. Le versioni sulla resa dei Carmelitani (Paz e Aróstegui) sono date tutte e due.
 - Napoli 1943: decide l'esercito che se ne va (Kesselring sul Volturno), la città decide come se ne va (ostaggi, rastrellamenti); non è un'insurrezione per scelta.
+- Varsavia 1944: insurrezione per scelta senza forza propria sufficiente, con l'esercito esterno che non arriva: la controprova di Parigi 1944. Perché l'Armata rossa si fermi è discusso (perdite e stanchezza, ma anche il rifiuto degli aeroporti agli Alleati): la pagina dà le due ragioni. Le zone della tavola d'insieme vengono dalla pianta britannica del 1944 e sono le notizie arrivate a Londra, non un rilievo.
 
 ## Struttura
 
@@ -161,6 +163,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
   - `napoli`: edifici e mare ricalcati per colore dalla pianta del War Office del 1943 (`pave hist napoli`: edifici neri, mare celeste; tolte le scritte delle vie, i tratteggi delle colline e le scritte a mano di `geo/hist/napoli.toml`); Castel Sant'Elmo e il campo sportivo da OSM; parchi e nomi delle vie da OSM (estratto Overpass). `napoli_oggi` (isolati OSM di oggi) serve solo da riferimento alla georeferenziazione.
   - `pietrogrado`: isolati OSM (estratto Overpass) senza le vie e i ponti aperti dopo il 1917 (`PI_EXCL`), giardini dell'epoca (`PI_GREEN`); la piazza del Palazzo (`PI_PIAZZE`) e il Campo di Marte restano aperti. Negli estratti Overpass le aree grandi come la Neva hanno il punto interno fuori dal riquadro: `osm.py` le ritaglia al riquadro invece di scartarle.
   - `barcellona`: isolati OSM (estratto Overpass) senza le vie aperte dopo il 1936 (`BC_EXCL`), tenuti solo dove la pianta dell'Army Map Service del 1943 mostra la città costruita (`pave hist barcellona`: densità dell'inchiostro, più il nucleo a mano di `geo/hist/barcellona.toml`); mare dalla pianta più la costa OSM (`osm_sea`, che decide il lato del mare dal verso della linea di costa); la Rambla dai tratti pedonali (`BC_RAMBLA`); strade fuori città da `BC_ROADS`. `barcellona_oggi` serve solo da riferimento alla georeferenziazione.
+  - `varsavia`: isolati OSM (estratto Overpass) senza le vie aperte dopo il 1944 (`VA_EXCL`), tenuti solo dove la pianta britannica dell'insurrezione mostra la città costruita (`pave hist varsavia`: rapporto tra luminanza e carta del dintorno, così le tinte delle zone non contano; più il nucleo a mano `citta` di `geo/hist/varsavia.toml`) e senza il ghetto raso al suolo nel 1943 (`rovine`, contorno indicativo); giardini dell'epoca (`VA_GREEN`). Il centro, ricostruito dopo il 1945, ha il disegno di oggi. `varsavia_oggi` serve solo da riferimento alla georeferenziazione.
   - `europa`: tavola della home; coste, laghi (scalerank ≤ 6) e fiumi (≤ 8) di Natural Earth 1:10m in `geo/raw/ne/`, senza confini politici. Proiezione centrata su 12° E, 50° N: a scala di continente allunga il nord e schiaccia il sud (circa ±20% agli estremi). Il renderer scrive i testi oltre 4000 unità con una `transform`, perché i browser limitano il corpo del testo.
 - Mura: Fermiers généraux fino al 1860, cinta di Thiers dal 1844.
 
@@ -245,23 +248,24 @@ Prima di tutto viene riservato lo spazio della scala grafica (in basso a sinistr
 
 Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `legend.ts`): accende i tasselli tra il fondo vettoriale e i simboli, con l'opacità regolabile. La scelta vale per tutte le tavole e resta in `localStorage` (`pave-plan`, `pave-plan-op`).
 
-| Pianta        | Fonte                                                    | Tavole                            | Errore medio |
-| ------------- | -------------------------------------------------------- | --------------------------------- | ------------ |
-| `verniquet`   | Verniquet 1789–98, fac-simile BHVP (Commons)             | 1789 (città), 1792, 1793, 1794–95 | circa 2 m    |
-| `goujon1830`  | Girard, Goujon e Andriveau 1830 (Gallica, Commons)       | m0, 1827, 1830, 1848, 1851        | circa 12 m   |
-| `logerot1871` | Logerot e Smith 1871 (UWM, Commons)                      | 1870–71                           | circa 18 m   |
-| `ortho1950`   | IGN, ortofoto 1950–65 (WMS)                              | 1934, 1944, 1968                  | –            |
-| `cassini`     | Cassini, «exemplaire du roi» (IGN e Archives nationales) | 5–6 ottobre 1789                  | –            |
-| `berlin1846`  | Selter 1846, già raddrizzata (ZLB, Commons)              | Berlino 1848                      | circa 21 m   |
-| `wien1832`    | Guldenstein 1832, dal catasto (Dorotheum, Commons)       | Vienna 1848                       | circa 14 m   |
-| `milano1832`  | Clarke per la SDUK 1832 (Raremaps, Commons)              | Milano 1848 (le due tavole)       | circa 12 m   |
-| `pietro1917`  | Suvorin 1916–17, allegata a «Весь Петроград» (Commons)   | Pietrogrado 1917 (le tre tavole)  | circa 18 m   |
-| `napoli1943`  | War Office, G.S.G.S. 4380, 1943 (Princeton, `url`)       | Napoli 1943 (le due tavole)       | circa 13 m   |
-| `bcn1943`     | Army Map Service, 1:14.000, 1943 (UT Austin, Commons)    | Barcellona 1936 (le due tavole)   | circa 13 m   |
+| Pianta        | Fonte                                                                | Tavole                            | Errore medio |
+| ------------- | -------------------------------------------------------------------- | --------------------------------- | ------------ |
+| `verniquet`   | Verniquet 1789–98, fac-simile BHVP (Commons)                         | 1789 (città), 1792, 1793, 1794–95 | circa 2 m    |
+| `goujon1830`  | Girard, Goujon e Andriveau 1830 (Gallica, Commons)                   | m0, 1827, 1830, 1848, 1851        | circa 12 m   |
+| `logerot1871` | Logerot e Smith 1871 (UWM, Commons)                                  | 1870–71                           | circa 18 m   |
+| `ortho1950`   | IGN, ortofoto 1950–65 (WMS)                                          | 1934, 1944, 1968                  | –            |
+| `cassini`     | Cassini, «exemplaire du roi» (IGN e Archives nationales)             | 5–6 ottobre 1789                  | –            |
+| `berlin1846`  | Selter 1846, già raddrizzata (ZLB, Commons)                          | Berlino 1848                      | circa 21 m   |
+| `wien1832`    | Guldenstein 1832, dal catasto (Dorotheum, Commons)                   | Vienna 1848                       | circa 14 m   |
+| `milano1832`  | Clarke per la SDUK 1832 (Raremaps, Commons)                          | Milano 1848 (le due tavole)       | circa 12 m   |
+| `pietro1917`  | Suvorin 1916–17, allegata a «Весь Петроград» (Commons)               | Pietrogrado 1917 (le tre tavole)  | circa 18 m   |
+| `napoli1943`  | War Office, G.S.G.S. 4380, 1943 (Princeton, `url`)                   | Napoli 1943 (le due tavole)       | circa 13 m   |
+| `bcn1943`     | Army Map Service, 1:14.000, 1943 (UT Austin, Commons)                | Barcellona 1936 (le due tavole)   | circa 13 m   |
+| `waw1944`     | War Office, 1:50.000, le zone dell'insurrezione, 1944 (Commons, CC0) | Varsavia 1944 (le due tavole)     | circa 19 m   |
 
 - **Griglia comune.** I tasselli sono 512 px nella proiezione della città (`city` in `plans.toml`, come in `geo/maps.json`): il tassello `(i, j)` al livello `r` (m/px) copre `x ∈ [i·512·r, (i+1)·512·r)`. Livelli da `finest` raddoppiando. Il fondo di ogni tavola (`R` nel JSON) elenca i tasselli che la toccano; il renderer sceglie il livello dai pixel dello schermo.
 - **Georeferenziazione** (`pave plans georef`): da 2–5 punti scelti a mano (`geo/gcp/<pianta>.toml`) a un polinomio per foglio (il Verniquet ha 3×2 fogli con strisce bianche in mezzo), raffinato confrontando a finestre la scansione con gli isolati di riferimento (ALPAGE 1791, Vasserot, OSM) per correlazione di fase. Le maschere in pixel tolgono tabelle e cartigli; `clip` in `plans.toml` taglia fuori la campagna oltre il muro o la cinta. `deg` limita il grado del polinomio (Milano: 2, perché fuori dalle mura non ci sono finestre e un cubico si piega ai margini). I punti fissi (`anchors` nel `.toml`) entrano in ogni passata con peso 5 dove gli isolati di oggi non aiutano (a Milano Arena, Arco della Pace, Lazzaretto). Con `refine = false` (Berlino: la città è troppo cambiata per confrontarla con gli isolati di oggi) vale il polinomio dei soli punti a mano, e l'errore dichiarato è quello lasciandone fuori uno.
-- **Fondi d'epoca** (`pave hist <città>`): dalla pianta raddrizzata a `geo/hist/<città>.geojson` (spalti di Vienna, isolati di Berlino, edifici e mare di Napoli, città costruita e mare di Barcellona), più le aree a mano di `geo/hist/<città>.toml` con il motivo (`kind`: `glacis`, `aperto`, `isolato`, `acqua`, `campo`, `citta`; `scritta` toglie una scritta della pianta dagli edifici); `pave build` la legge. Rigenerare dopo ogni nuova georeferenziazione della pianta.
+- **Fondi d'epoca** (`pave hist <città>`): dalla pianta raddrizzata a `geo/hist/<città>.geojson` (spalti di Vienna, isolati di Berlino, edifici e mare di Napoli, città costruita e mare di Barcellona, città costruita di Varsavia), più le aree a mano di `geo/hist/<città>.toml` con il motivo (`kind`: `glacis`, `aperto`, `isolato`, `acqua`, `campo`, `citta`, `rovine`; `scritta` toglie una scritta della pianta dagli edifici); `pave build` la legge. Rigenerare dopo ogni nuova georeferenziazione della pianta.
 - Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a zoom massimo si vedono scarti di qualche decina di metri. Il fondo vettoriale resta il riferimento per i simboli.
 - `pave plans preview ID [bbox]` scrive in `shots/plans/` la pianta raddrizzata con sopra gli isolati di riferimento in rosso: è il controllo a occhio da fare dopo ogni georeferenziazione.
 
@@ -299,14 +303,14 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 ```sh
 uv sync                                # Python: venv .venv e dipendenze
 npm install                            # Node (LTS, ≥ 24): Vite, TypeScript, Biome, Vitest
-uv run pave fetch-geo                  # ALPAGE, estratti OSM BBBike, Overpass (Milano, Napoli, Pietrogrado, Barcellona), Natural Earth, bastioni di Vienna in geo/raw/
-uv run pave osm paris                  # e berlin, vienna, milano, napoli, pietrogrado, barcellona (le ultime quattro: estratti Overpass)
+uv run pave fetch-geo                  # ALPAGE, estratti OSM BBBike, Overpass (Milano, Napoli, Pietrogrado, Barcellona, Varsavia), Natural Earth, bastioni di Vienna in geo/raw/
+uv run pave osm paris                  # e berlin, vienna, milano, napoli, pietrogrado, barcellona, varsavia (le ultime cinque: estratti Overpass)
 uv run pave build [ID ...]             # fondi in web/public/data/base/; --debug scarica il Plan IGN in web/debug/
 uv run pave route --all                # web/src/data/routes.gen.json
 uv run pave plans fetch                # scansioni delle piante d'epoca in geo/raw/plans/
 uv run pave plans georef ID            # geo/gcp/ID.json (pochi minuti per pianta)
 uv run pave plans tiles [ID ...]       # web/public/tiles/; poi di nuovo pave build
-uv run pave hist vienna berlin milano napoli barcellona  # geo/hist/<città>.geojson dalle piante raddrizzate; poi pave build
+uv run pave hist vienna berlin milano napoli barcellona varsavia  # geo/hist/<città>.geojson dalle piante raddrizzate; poi pave build
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/

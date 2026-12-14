@@ -143,3 +143,14 @@ commons = "File:Map by the US Army Map Service - Barcelona - spain city plans - 
 ref = ["barcellona_oggi", 2025]
 area = [2.105, 41.360, 2.215, 41.445]
 finest = 2
+
+[waw1944]
+kind = "scan"
+city = "varsavia"
+title = "Pianta dell'insurrezione (settembre 1944)"
+credit = "Warsaw, scala 1:50.000, «basata sulla carta 1:25.000 della Sezione geografica dello Stato maggiore polacco», con le aree tenute dall'Armia Krajowa a inizio agosto, verso il 19 settembre e a fine settembre 1944, datata 1° ottobre 1944; Geographical Section, General Staff (War Office); via Wikimedia Commons, CC0"
+file = "waw1944.jpg"
+commons = "File:MapWarsawaSept 1944-1324.jpg"
+ref = ["varsavia_oggi", 2025]
+area = [20.930, 52.175, 21.095, 52.295]
+finest = 2
