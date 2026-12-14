@@ -2,7 +2,7 @@
 import type { MapDef } from '../../atlas/types';
 
 export const maps = {
-meuropa:{lm:['cparigi','cmilano','cberlino','cvienna','cpietrogrado','cbarcellona','cnapoli'],names:{ins:'Città con episodi nell’atlante'},fs:22,sx:0.42,
+meuropa:{lm:['cparigi','cmilano','cberlino','cvienna','cpietrogrado','cbarcellona','cnapoli','cvarsavia'],names:{ins:'Città con episodi nell’atlante'},fs:22,sx:0.42,
  it:[
  {t:'p',s:'ins',at:'cparigi',n:1,x:`Parigi, volume I: dal 1789 al 1968 la stessa città insorge quasi trenta volte, contro re, imperatori e repubbliche. È il laboratorio dove si vede meglio quando la piazza basta, quando si combatte e chi sceglie l’insurrezione.`},
  {t:'p',s:'ins',at:'cmilano',n:2,x:`Milano, 18–22 marzo 1848: le Cinque giornate. Una città quasi disarmata isola una guarnigione dispersa e costringe Radetzky a lasciarla; ad agosto, vinta la guerra in campo aperto, l’esercito torna.`},
@@ -11,6 +11,7 @@ meuropa:{lm:['cparigi','cmilano','cberlino','cvienna','cpietrogrado','cbarcellon
  {t:'p',s:'ins',at:'cpietrogrado',n:5,x:`Pietrogrado, 1917: a febbraio cinque giorni di scioperi e cortei, poi la guarnigione passa con gli operai e cade lo zar. A ottobre i bolscevichi scelgono l’insurrezione e la fanno con una forza armata già pronta: Guardia rossa, reggimenti, marinai.`},
  {t:'p',s:'ins',at:'cbarcellona',n:6,x:`Barcellona, 19–20 luglio 1936: la guarnigione esce per il colpo di Stato dei generali e in trentatré ore è battuta dagli operai della CNT e dalla forza pubblica rimasta fedele. Le armi delle caserme passano agli operai, e la città alla rivoluzione.`},
  {t:'p',s:'ins',at:'cnapoli',n:7,x:`Napoli, 27–30 settembre 1943: le Quattro giornate. Contro i rastrellamenti per il lavoro in Germania insorgono i quartieri, senza un comando unico; i tedeschi, che già si ritirano verso il Volturno, trattano la libera uscita. Gli Alleati trovano la città libera.`},
- {t:'q',s:'neu',np:[-6.50000,45.50000],n:8,x:`La carta non ha confini politici: tra il 1789 e il 1968 cambiano troppe volte. Coste, laghi e grandi fiumi vengono da Natural Earth; la proiezione è la stessa delle tavole di città, a scala di continente.`}
+ {t:'p',s:'ins',at:'cvarsavia',n:8,x:`Varsavia, 1° agosto – 2 ottobre 1944: l’Armia Krajowa sceglie di insorgere mentre l’Armata rossa arriva alla Vistola, per liberare la città da sé. L’Armata rossa si ferma; dopo sessantatré giorni gli insorti capitolano, e i tedeschi radono al suolo la città.`},
+ {t:'q',s:'neu',np:[-6.50000,45.50000],n:9,x:`La carta non ha confini politici: tra il 1789 e il 1968 cambiano troppe volte. Coste, laghi e grandi fiumi vengono da Natural Earth; la proiezione è la stessa delle tavole di città, a scala di continente.`}
  ]},
 } satisfies Record<string, MapDef>;

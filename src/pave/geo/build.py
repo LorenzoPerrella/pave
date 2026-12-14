@@ -36,7 +36,19 @@ from shapely.geometry import LineString, Polygon, shape
 from shapely.ops import linemerge, nearest_points, polygonize, unary_union
 
 from pave.geo.gpkg import read_gpkg
-from pave.geo.proj import BARCELLONA, BERLIN, CITIES, EUROPA, MILANO, NAPOLI, PARIS, PIETRO, VIENNA, Proj
+from pave.geo.proj import (
+    BARCELLONA,
+    BERLIN,
+    CITIES,
+    EUROPA,
+    MILANO,
+    NAPOLI,
+    PARIS,
+    PIETRO,
+    VARSAVIA,
+    VIENNA,
+    Proj,
+)
 from pave.geo.svg import svg_path
 from pave.geo.types import BBox, Feature, Geom, Named, Props
 from pave.paths import ALPAGE, BASES, CACHE, DEBUG, GEO, OSM, RAW, UA
@@ -102,6 +114,11 @@ ATTR["barcellona"] = (
     "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie aperte dopo il 1936, dentro la città "
     "costruita della pianta dell'Army Map Service (1943, pubblico dominio); costa e porto controllati sulla "
     "stessa pianta"
+)
+ATTR["varsavia"] = (
+    "isolati ricavati da © OpenStreetMap contributors (ODbL) togliendo le vie aperte dopo il 1944, dentro la città "
+    "costruita della pianta dell'insurrezione (settembre 1944, CC0) e senza il ghetto raso al suolo nel 1943 "
+    "(contorno indicativo); il disegno del centro, ricostruito dopo il 1945, è quello di oggi"
 )
 ATTR_THIERS = "cinta di Thiers ricostruita dai boulevards des Maréchaux (OSM)"
 
@@ -902,6 +919,62 @@ def era_barcellona() -> Era:
     }
 
 
+VA_BOX = (20.905, 52.170, 21.098, 52.298)
+"""Varsavia: da Bielany a Wilanów, da Wola a Praga e Grochów (un po' più largo delle tavole)."""
+
+
+def era_varsavia_oggi() -> Era:
+    """Isolati di oggi (OSM: il riquadro meno le vie e la Vistola): riferimento per georeferenziare la pianta del
+    1944."""
+    st, names, br = osm_streets("varsavia", VARSAVIA, VA_BOX)
+    water = osm_water("varsavia", VARSAVIA, VA_BOX, lambda p: True, 500)
+    blocks = VARSAVIA.box(VA_BOX).difference(st).difference(water)
+    return {"blocks": parts(blocks), "water": water, "streets": names, "bridges": br}
+
+
+# vie e ponti aperti dopo il 1944 (OpenStreetMap; controllati sulla pianta dell'insurrezione)
+VA_EXCL = [
+    r"^Aleja Jana Pawła II$",  # anni Sessanta
+    r"^Aleja Prymasa Tysiąclecia$",  # anni Settanta
+    r"^Generała Władysława Andersa$",  # anni Sessanta, sul ghetto distrutto
+    r"^Zygmunta Słomińskiego$",  # anni Settanta
+    r"^Wybrzeże (Gdyńskie|Szczecińskie|Helskie|Puckie)$",  # la Wisłostrada, anni Settanta
+    r"^Most (Gdański|Łazienkowski|Siekierkowski|Świętokrzyski|Generała Stefana Grota-Roweckiego)$",  # 1959–2002
+    r"^Aleja Armii Krajowej$",  # anni Settanta
+]
+# parchi, giardini e cimiteri che c'erano già nel 1944 (il Pole Mokotowskie no: era un campo d'aviazione)
+VA_GREEN = (
+    r"^(Łazienki Królewskie|Ogród Saski|Ogród Krasińskich|Park Ujazdowski|Park Agrykola|Park Skaryszewski|"
+    r"Park Praski|Park Traugutta|Park Żeromskiego|Park Józefa Sowińskiego|Park Morskie Oko|Park Kazimierzowski|"
+    r"Ogród Botaniczny Uniwersytetu Warszawskiego)$"
+)
+
+
+def era_varsavia() -> Era:
+    """Varsavia 1944: isolati OSM senza le vie posteriori, dentro la città costruita della pianta dell'insurrezione
+    (pave hist varsavia); tolte le rovine del ghetto, rase al suolo nel 1943."""
+    hist = hist_layers("varsavia", VARSAVIA)
+    st, names, br = osm_streets("varsavia", VARSAVIA, VA_BOX, excl=VA_EXCL)
+    water = osm_water("varsavia", VARSAVIA, VA_BOX, lambda p: True, 500)
+    green = osm_green(
+        "varsavia",
+        VARSAVIA,
+        VA_BOX,
+        lambda p, g: p["kind"] == "cemetery" or re.match(VA_GREEN, p["name"] or ""),
+    )
+    built = hist["costruito"].difference(hist.get("rovine", Polygon()))
+    blocks = VARSAVIA.box(VA_BOX).difference(st).difference(water).difference(green)
+    keep = [b for b in parts(blocks) if b.intersection(built).area > 0.5 * b.area]
+    print(f"  Varsavia: {len(keep)} isolati")
+    return {
+        "blocks": keep,
+        "water": water,
+        "green": green,
+        "streets": names,
+        "bridges": br.intersection(water.buffer(15)),
+    }
+
+
 EU_BOX = (-12.0, 35.0, 36.0, 63.0)
 """Riquadro lon/lat da cui si ritaglia l'Europa (un po' più largo della tavola)."""
 
@@ -936,7 +1009,7 @@ def era_europa() -> Era:
 
 def era(e: str, year: int) -> Era:
     """Strati dell'epoca e (1791, 1830, osm, region, berlin, vienna, milano, europa, napoli, napoli_oggi,
-    pietrogrado, barcellona, barcellona_oggi) per l'anno dato, dalla cache."""
+    pietrogrado, barcellona, barcellona_oggi, varsavia_oggi, varsavia) per l'anno dato, dalla cache."""
     if e == "1791":
         return cached("era1791", era_1791)
     if e == "1830":
@@ -967,6 +1040,10 @@ def era(e: str, year: int) -> Era:
         return cached("barcellona_oggi", era_barcellona_oggi)
     if e == "barcellona":
         return cached("barcellona1936", era_barcellona)
+    if e == "varsavia_oggi":
+        return cached("varsavia_oggi", era_varsavia_oggi)
+    if e == "varsavia":
+        return cached("varsavia1944", era_varsavia)
     raise ValueError(e)
 
 

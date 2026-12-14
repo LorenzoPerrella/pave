@@ -1,0 +1,27 @@
+# Varsavia 1944: aree a mano sulla pianta dell'insurrezione (settembre 1944) raddrizzata (pave plans preview waw1944).
+# kind: citta (città costruita senza dubbi: Śródmieście, Città vecchia, Powiśle, Muranów, Wola fino alla ferrovia di
+# circonvallazione, Ochota nord; la soglia sugli isolati grigi della pianta lì la coglie a pezzi, sotto le tinte più
+# scure e le scritte); rovine (dentro la città costruita, ma rase al suolo prima dell'agosto 1944: pave build vi toglie
+# gli isolati). pg: poligono [lon, lat], sugli incroci di OpenStreetMap.
+
+[[area]]
+kind = "citta"
+nome = "il centro, da Muranów e dalla Città vecchia a Powiśle, Wola e Ochota nord"
+nota = "contorno largo, a est fino alle vie lungo la Vistola; fuori decide la pianta (pave hist varsavia)"
+pg = [
+  [20.9780, 52.2550], [20.9900, 52.2560], [20.9975, 52.2580], [21.0040, 52.2600], [21.0080, 52.2600],
+  [21.0120, 52.2545], [21.0175, 52.2490], [21.0240, 52.2440], [21.0310, 52.2395], [21.0365, 52.2350],
+  [21.0410, 52.2315], [21.0420, 52.2270], [21.0350, 52.2240], [21.0260, 52.2215], [21.0220, 52.2160],
+  [21.0150, 52.2165], [21.0060, 52.2190], [20.9950, 52.2205], [20.9840, 52.2200], [20.9760, 52.2250],
+  [20.9700, 52.2300], [20.9600, 52.2340], [20.9550, 52.2400], [20.9560, 52.2480], [20.9650, 52.2510],
+  [20.9730, 52.2530],
+]
+
+[[area]]
+kind = "rovine"
+nome = "il ghetto settentrionale"
+nota = "raso al suolo dai tedeschi dopo la rivolta dell'aprile–maggio 1943; nel 1944 restava in piedi solo il campo di via Gęsia. Contorno indicativo: Okopowa, Stawki, Nalewki e Bonifraterska, a nord di Leszno"
+pg = [
+  [20.9800, 52.2502], [20.9884, 52.2519], [20.9977, 52.2537], [20.9998, 52.2538], [21.0010, 52.2470],
+  [21.0005, 52.2452], [20.9900, 52.2420], [20.9800, 52.2388],
+]

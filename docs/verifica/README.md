@@ -27,6 +27,7 @@ Il registro di come sono stati controllati tavole e testi. Tre livelli:
 | Pietrogrado 1917: febbraio e ottobre        | [e1917p.md](e1917p.md) |
 | Barcellona 1936: il golpe battuto in strada | [e1936b.md](e1936b.md) |
 | Napoli 1943: Quattro giornate               | [e1943n.md](e1943n.md) |
+| Varsavia 1944: l'insurrezione               | [e1944w.md](e1944w.md) |
 | 1851 e Haussmann                            | [e1851.md](e1851.md)   |
 | 1870–1871                                   | [e1871.md](e1871.md)   |
 | 6 febbraio 1934                             | [e1934.md](e1934.md)   |

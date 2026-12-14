@@ -21,12 +21,13 @@ contenuto con la Database Contents License 1.0.
 | Napoli 1943: parchi, nomi delle vie; contorni del Castel Sant'Elmo e del campo sportivo                       | OpenStreetMap, estratto Overpass               | ODbL 1.0  | © OpenStreetMap contributors                                |
 | Pietrogrado 1917: isolati, vie, acque, parchi; senza le vie e i ponti aperti dopo il 1917                     | OpenStreetMap, estratto Overpass               | ODbL 1.0  | © OpenStreetMap contributors                                |
 | Barcellona 1936: isolati, vie, costa, parchi; senza le vie aperte dopo il 1936                                | OpenStreetMap, estratto Overpass               | ODbL 1.0  | © OpenStreetMap contributors                                |
+| Varsavia 1944: isolati, vie, acque, parchi; senza le vie aperte dopo il 1944                                  | OpenStreetMap, estratto Overpass               | ODbL 1.0  | © OpenStreetMap contributors                                |
 
 Alcuni strati vengono dalle piante d'epoca georeferenziate (qui sotto), ricalcati da `pave hist`
 (`src/pave/geo/hist.py`) in `geo/hist/<città>.geojson`: gli isolati di Berlino dalla pianta di Selter (1846), gli
 spalti di Vienna dalla pianta di Guldenstein (1832), la piazza d'armi e la piazza del Duomo di Milano dalla pianta
 della SDUK (1832), gli edifici e il mare di Napoli dalla pianta del War Office (1943), la città costruita e il mare di Barcellona
-dalla pianta dell'Army Map Service (1943). Le piante sono in pubblico dominio; le aree tracciate a mano, con il motivo, stanno in
+dalla pianta dell'Army Map Service (1943), la città costruita di Varsavia dalla pianta britannica del settembre 1944. Le piante sono in pubblico dominio; le aree tracciate a mano, con il motivo, stanno in
 `geo/hist/<città>.toml`. Il livello delle fortificazioni di Vienna (WFS `ogdwien:STADTBEFESTIGOGD`) è dell'Open
 Government Data della città di Vienna, con licenza Creative Commons Attribuzione 4.0
 (https://creativecommons.org/licenses/by/4.0/): l'attribuzione è nella tavola.
@@ -67,6 +68,7 @@ quando si accende «pianta d'epoca». Le scansioni sono state georeferenziate da
 | Geographical Section, General Staff, _Naples_ (G.S.G.S. 4380), 2ª edizione (War Office, 1943)                                              | Princeton University Library                                        | pubblico dominio (Crown copyright scaduto) | Napoli 1943 (le due tavole)              |
 | _План Петрограда с ближайшими окрестностями_, allegata a «Весь Петроград на 1917 год» (Товарищество А. С. Суворина «Новое время», 1916–17) | scansione di q-map.ru, via Wikimedia Commons                        | pubblico dominio                           | Pietrogrado 1917 (le tre tavole)         |
 | U.S. Army Map Service, _Barcelona_, Spain City Plans, 1:14.000 (Washington, 1943)                                                          | Perry-Castañeda Library, University of Texas, via Wikimedia Commons | pubblico dominio (opera federale USA)      | Barcellona 1936 (le due tavole)          |
+| Geographical Section, General Staff, _Warsaw_, 1:50.000, le zone dell'insurrezione (War Office, 1° ottobre 1944)                           | scansione di q-map.ru, via Wikimedia Commons                        | CC0 (Crown copyright scaduto)              | Varsavia 1944 (le due tavole)            |
 
 Le riproduzioni fotografiche fedeli di opere bidimensionali in pubblico dominio restano in pubblico
 dominio (è anche la posizione di Wikimedia Commons). Le attribuzioni complete sono in `geo/plans.toml`
