@@ -34,6 +34,8 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 
 **Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home. In tutte e due le barre, in fondo, «Idee», «Numeri» e «Fonti»; l'epilogo è linkato dal piede del sito, dalla sintesi della home e dal «Confronto» del 1968.
 
+**Ricerca e scorciatoie.** La lente nella barra (o «/») apre la ricerca (`page/search.ts`): l'indice si costruisce nel browser dai dati già nel bundle (pagine, episodi, giornate di `events.ts`, persone, parole del glossario, luoghi, voci della chiave con il link diretto alla fase), senza file a parte; tutte le parole della domanda devono esserci, senza badare ad accenti e maiuscole, e il titolo pesa più del resto. «?» (o il link nel piede) apre il pannello delle scorciatoie (`page/keys.ts`): una scorciatoia nuova va scritta anche lì.
+
 **Glossario e «Chi è chi».** `data/glossary.ts` (parole: `t`, forme `m`, definizione `d`) e `data/people.ts` (persone: `n`, `m`, `d`, senza date di nascita e morte); le definizioni riprendono quello che le pagine già dicono, niente fatti nuovi. In build `gloss.ts` collega negli episodi la prima occorrenza di ogni voce, solo nel testo di paragrafi ed elenchi dentro `<main>` (non nei titoli, nei link, nelle citazioni, nelle didascalie, nelle tabelle), con confine di parola e le maiuscole; `only` limita le parole ambigue («Comune», «sezioni», «Soviet») agli episodi elencati. Il link porta alla voce di `idee.html` (`#g-ID`, `#p-ID`) e apre la scheda delle note (`data-g`); gli elenchi di `idee.html` dicono in quali episodi è collegata ogni voce. Un test controlla che ogni parola del glossario sia collegata almeno una volta.
 
 | Sezione    | Episodio                                          | Tavole                                                                                 |
@@ -115,7 +117,8 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
       prepare.ts base.ts overlay.ts legend.ts zoom.ts load.ts index.ts
     anim/                  timeline.ts (motore), player.ts, scrolly.ts
     page/                  theme.ts gallery.ts tactics.ts root.ts notes.ts (scheda delle note e del glossario)
-                           deeplink.ts hash.ts (link diretti #ID/fase/vista)
+                           deeplink.ts hash.ts (link diretti #ID/fase/vista) tour.ts (barra del percorso)
+                           search.ts (ricerca) keys.ts (pannello delle scorciatoie)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
