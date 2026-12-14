@@ -1196,6 +1196,37 @@ export const BIBLIO: readonly Section[] = [
       },
     },
   },
+  {
+    id: 'numeri',
+    t: 'I numeri',
+    note: 'Le fonti della misura delle vie in «I numeri». Le cifre dei morti sono quelle degli episodi, con le fonti dei loro registri.',
+    items: {
+      alpage_vasserot: {
+        a: 'ALPAGE (LAMOP e altri laboratori)',
+        t: 'Atlas Vasserot: isolati (Vasserot_2_Ilots_calibres) e vie (Vasserot_1_Voies) del catasto 1810–1836',
+        y: 'consultato nel 2026',
+        url: 'https://alpage.huma-num.fr/',
+        note: 'licenza ODbL',
+        k: ['ALPAGE, Vasserot'],
+      },
+      osm_edifici: {
+        a: 'OpenStreetMap',
+        t: 'Edifici, vie e Senna nel centro di Parigi',
+        y: 'estratto BBBike, 2026',
+        url: 'https://www.openstreetmap.org/',
+        note: 'licenza ODbL',
+        k: ['OpenStreetMap'],
+      },
+      wpfr_vie: {
+        a: 'Wikipedia',
+        t: 'Boulevard de Sébastopol; Rue de Rivoli; Rue Rambuteau; Rue de Turbigo; Rue Étienne-Marcel; Rue Saint-Denis; Rue Quincampoix',
+        y: 'consultata nel 2026',
+        url: 'https://fr.wikipedia.org/wiki/Boulevard_de_S%C3%A9bastopol',
+        note: 'le larghezze della nomenclatura delle vie di Parigi, riportate nelle voci',
+        k: ['Wikipedia (fr), vie di Parigi'],
+      },
+    },
+  },
 ];
 
 /** Tutte le voci, per id. */

@@ -100,7 +100,8 @@ function ticks(
   return out.sort((a, b) => a.px - b.px);
 }
 
-const title = (e: Ev) =>
+/** Testo del tooltip di una giornata: data, città, titolo, tipo, esito. */
+export const evTitle = (e: Ev) =>
   `${e.when} · ${CITIES.find((c) => c.id === e.city)?.name}: ${e.t}. ${KIND[e.kind]}; ${WIN[e.win]}${e.chosen ? '; insurrezione per scelta' : ''}.`;
 
 // ---------------------------------------------------------------- corsie della home
@@ -137,7 +138,7 @@ export function lanes(root: string): string {
         xb - xa > 4
           ? `<line x1="${f1(xa)}" y1="${y}" x2="${f1(xb)}" y2="${y}" class="ln-span" style="stroke:${WINCOL[e.win]}"/>`
           : '';
-      g += `<a href="${href(root, e)}" class="ln-ev"><title>${esc(title(e))}</title>${bar}${marker(e, xa, y, 6)}</a>`;
+      g += `<a href="${href(root, e)}" class="ln-ev"><title>${esc(evTitle(e))}</title>${bar}${marker(e, xa, y, 6)}</a>`;
     }
   });
   return `<div class="lanes"><div class="scroll"><svg viewBox="0 0 ${W} ${h}" role="img" aria-label="Le giornate dell'atlante, una corsia per città, dal 1789 al 1968">${g}</svg></div>${legend()}</div>`;
@@ -159,7 +160,7 @@ export function strip(page: string, root: string): string {
     g += `<text x="${f1(t.px)}" y="44" class="ln-year${mine.has(t.y) ? ' ln-major' : ''}">${t.y}</text>`;
   for (const e of evs) {
     const here = e.ep === page;
-    g += `<a href="${href(root, e)}" class="ln-ev${here ? ' here' : ''}"><title>${esc(title(e))}</title>${marker(e, x(e.d), y, here ? 7 : 5)}</a>`;
+    g += `<a href="${href(root, e)}" class="ln-ev${here ? ' here' : ''}"><title>${esc(evTitle(e))}</title>${marker(e, x(e.d), y, here ? 7 : 5)}</a>`;
   }
   return `<nav class="here band" aria-label="Le giornate di Parigi"><div class="wrap"><p><a href="${root}parigi.html#cronologia">Parigi, 1789–1968</a>: le giornate dell'atlante. In evidenza quelle di questo episodio.</p><div class="scroll"><svg viewBox="0 0 ${W} 50" role="img" aria-label="Le giornate di Parigi dal 1789 al 1968">${g}</svg></div></div></nav>`;
 }

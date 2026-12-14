@@ -10,6 +10,7 @@
     pave images search ...  candidati su Wikimedia Commons
     pave images fetch       scarica le immagini di config/images.json e scrive i crediti
     pave shots ...          screenshot di controllo e report delle sovrapposizioni
+    pave analysis widths    larghezza delle vie del centro nel 1791, nel 1830 e oggi
 
 `pave <comando> -h` mostra le opzioni di ciascuno.
 """
@@ -32,6 +33,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "fmt-maps": ("pave.geo.mapsfmt", "riformatta geo/maps.json nel formato compatto"),
     "shots": ("pave.qa.shots", "screenshot e controlli delle tavole"),
     "check": ("pave.qa.check", "controlli automatici sui dati delle tavole (docs/verifica/auto.md)"),
+    "analysis": ("pave.geo.analysis", "analisi per numeri.html (larghezza delle vie)"),
 }
 
 

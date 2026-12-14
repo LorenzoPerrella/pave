@@ -36,6 +36,7 @@ Il registro di come sono stati controllati tavole e testi. Tre livelli:
 | Agosto 1944                                 | [e1944.md](e1944.md)   |
 | Maggio 1968                                 | [e1968.md](e1968.md)   |
 | Le idee dell'insurrezione                   | [idee.md](idee.md)     |
+| I numeri                                    | [numeri.md](numeri.md) |
 
 ## Metodo della revisione storica
 

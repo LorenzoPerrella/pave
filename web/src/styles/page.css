@@ -184,8 +184,11 @@ figcaption {
 }
 @media (max-width: 1440px) {
   .top.long .eps {
-    gap: 6px 10px;
+    gap: 6px 8px;
     font-size: 14px;
+  }
+  .top.long .topin {
+    gap: 6px 14px;
   }
 }
 .theme {
@@ -1265,5 +1268,322 @@ a .ln-city {
   .ch-ev time,
   .ch-ctx time {
     grid-column: 1 / -1;
+  }
+}
+/* numeri.html: matrice delle giornate */
+table.mtx {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 860px;
+  margin-top: 16px;
+  font:
+    14px / 1.3 "IBM Plex Sans Condensed",
+    sans-serif;
+}
+table.mtx th {
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  color: var(--mute);
+}
+table.mtx thead th {
+  border-bottom: 1px solid var(--rule);
+  width: 22%;
+}
+table.mtx tbody th {
+  width: 12%;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+table.mtx td {
+  vertical-align: top;
+  padding: 6px 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+table.mtx tbody tr:first-child td {
+  background: var(--tint);
+}
+.mtx ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mtx li {
+  margin: 0 0 5px;
+}
+.mtx li a {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mtx li a:hover span,
+.mtx li a:focus-visible span {
+  text-decoration: underline;
+}
+.mtx li svg {
+  flex: none;
+  margin-top: 0;
+}
+.mtx li b {
+  font-weight: 600;
+  display: block;
+}
+.mtx-n {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--mute);
+  opacity: 0.5;
+}
+/* numeri.html: morti in scala logaritmica */
+.dd-tick {
+  font-size: 12px;
+  fill: var(--mute);
+  text-anchor: middle;
+}
+.dd-hit {
+  fill: transparent;
+}
+.dd-row:hover .dd-hit,
+.dd-row:focus-visible .dd-hit {
+  fill: var(--tint);
+}
+.dd-label {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.dd-sub {
+  font-weight: 400;
+  fill: var(--mute);
+}
+.dd-span {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+.dd-open {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-dasharray: 3 3;
+  fill: none;
+}
+.dd-dot {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 2px;
+}
+.dd-note {
+  font-size: 13px;
+  fill: var(--mute);
+}
+.dd-val {
+  font-weight: 600;
+  fill: var(--ink);
+}
+.dd-axis {
+  font-size: 12px;
+  fill: var(--mute);
+}
+/* numeri.html: larghezza delle vie; rampa ordinale di un solo colore, chiara e scura validate a parte */
+.swmaps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.swmap {
+  margin: 0;
+}
+.swmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--land);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.swmap figcaption {
+  font:
+    600 14px "IBM Plex Sans Condensed",
+    sans-serif;
+  margin-top: 6px;
+}
+.sw {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sw0 {
+  stroke: light-dark(#84b9f3, #1757ac);
+  background: light-dark(#84b9f3, #1757ac);
+}
+.sw1 {
+  stroke: light-dark(#519ced, #2370cd);
+  background: light-dark(#519ced, #2370cd);
+}
+.sw2 {
+  stroke: light-dark(#2370cd, #338ced);
+  background: light-dark(#2370cd, #338ced);
+}
+.sw3 {
+  stroke: light-dark(#1757ac, #6aabf1);
+  background: light-dark(#1757ac, #6aabf1);
+}
+.sw4 {
+  stroke: light-dark(#0e3d7e, #b6d5f8);
+  background: light-dark(#0e3d7e, #b6d5f8);
+}
+.sw-water {
+  fill: var(--tint);
+  stroke: var(--rule);
+  vector-effect: non-scaling-stroke;
+}
+.sw-pt {
+  fill: var(--ins);
+  stroke: var(--bg);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.sw-lab {
+  font:
+    600 44px "IBM Plex Sans Condensed",
+    sans-serif;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--land);
+  stroke-width: 10px;
+}
+.swlegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  font:
+    14px "IBM Plex Sans Condensed",
+    sans-serif;
+}
+.swlegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swbars {
+  margin-top: 16px;
+  max-width: 900px;
+  font:
+    14px "IBM Plex Sans Condensed",
+    sans-serif;
+}
+.swrow {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.swname {
+  font-weight: 600;
+}
+.swname small {
+  display: block;
+  font-weight: 400;
+  color: var(--mute);
+}
+.swbar {
+  position: relative;
+  height: 26px;
+}
+.swb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 2px solid var(--bg);
+  border-radius: 3px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+  overflow: hidden;
+}
+.swb.sw0,
+.swb.sw1 {
+  color: light-dark(#0b2a55, #fff);
+}
+.swb.sw3,
+.swb.sw4 {
+  color: light-dark(#fff, #0b2a55);
+}
+@media (max-width: 700px) {
+  .swmaps {
+    grid-template-columns: 1fr;
+  }
+  .swrow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+.dd-narrow {
+  display: none;
+  margin-top: 18px;
+}
+.dd-narrow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+}
+@media (max-width: 640px) {
+  .dd-wide {
+    display: none;
+  }
+  .dd-narrow {
+    display: block;
+  }
+}
+/* matrice su telefono: una riga per esito, le celle una sotto l'altra con il tipo come titoletto */
+@media (max-width: 640px) {
+  table.mtx {
+    min-width: 0;
+  }
+  table.mtx thead {
+    display: none;
+  }
+  table.mtx,
+  table.mtx tbody,
+  table.mtx tr,
+  table.mtx th,
+  table.mtx td {
+    display: block;
+    width: auto;
+  }
+  table.mtx tbody th {
+    width: auto;
+    font-size: 17px;
+    padding: 14px 0 6px;
+    border-bottom: 2px solid var(--rule);
+  }
+  table.mtx td {
+    padding: 8px 0 8px 12px;
+  }
+  table.mtx td.mtx-0 {
+    display: none;
+  }
+  table.mtx td::before {
+    content: attr(data-k);
+    display: block;
+    color: var(--mute);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  table.mtx tbody tr:first-child td {
+    background: none;
   }
 }
