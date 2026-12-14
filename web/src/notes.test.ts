@@ -7,7 +7,17 @@ import { keyNotes, keyRefs, parseRegister, sourcesHTML, textNotes } from './note
 import { verifica } from './verifica';
 
 const DOCS = join(import.meta.dirname, '..', '..', 'docs', 'verifica');
-const EPS = join(import.meta.dirname, '..', 'episodi');
+const WEB = join(import.meta.dirname, '..');
+const EPS = join(WEB, 'episodi');
+/** Le pagine con note nel testo: gli episodi e le pagine generali con un registro (idee.html). */
+const PAGES = [
+  ...readdirSync(EPS)
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => join(EPS, f)),
+  ...readdirSync(WEB)
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => join(WEB, f)),
+];
 const registers = Object.fromEntries(
   readdirSync(DOCS)
     .filter((f) => f.endsWith('.md'))
@@ -66,16 +76,14 @@ describe('note con le fonti', () => {
   });
   it('ogni riga del registro che riguarda il testo ha la sua nota nella pagina', () => {
     const pages = Object.fromEntries(
-      readdirSync(EPS)
-        .filter((f) => f.endsWith('.html'))
-        .map((f) => {
-          const h = readFileSync(join(EPS, f), 'utf8');
-          return [/data-page="([^"]+)"/.exec(h)?.[1] ?? f, h];
-        }),
+      PAGES.map((f) => {
+        const h = readFileSync(f, 'utf8');
+        return [/<body[^>]*data-page="([^"]+)"/.exec(h)?.[1] ?? f, h];
+      }),
     );
     const missing: string[] = [];
     for (const [ep, text] of Object.entries(registers)) {
-      if (!/^e\d/.test(ep)) continue;
+      if (!/^e\d/.test(ep) && pages[ep] == null) continue;
       const cited = [...(pages[ep] ?? '').matchAll(/data-v="([^"]+)"/g)].flatMap((m) => (m[1] as string).split('|'));
       for (const r of parseRegister(ep, text))
         if (/testo|contesto|pagina|riquadro|dinamica/.test(r.where) && !cited.some((c) => r.claim.startsWith(c)))
@@ -83,8 +91,7 @@ describe('note con le fonti', () => {
     }
     expect(missing).toEqual([]);
   });
-  it('le pagine degli episodi passano', () => {
-    for (const f of readdirSync(EPS).filter((x) => x.endsWith('.html')))
-      expect(() => textNotes(readFileSync(join(EPS, f), 'utf8'), registers), f).not.toThrow();
+  it('le pagine con le note passano', () => {
+    for (const f of PAGES) expect(() => textNotes(readFileSync(f, 'utf8'), registers), f).not.toThrow();
   });
 });

@@ -9,6 +9,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { fill as fillChrome } from './web/src/chrome';
 import { dataFiles } from './web/src/data/export';
+import { glossaryHTML, glossLinks, peopleHTML, uses } from './web/src/gloss';
 import { keyNotes, textNotes } from './web/src/notes';
 import { verifica } from './web/src/verifica';
 
@@ -22,6 +23,7 @@ const PAGES = [
   'fonti.html',
   'metodo.html',
   'verifica.html',
+  'idee.html',
   'prova.html',
   ...readdirSync(join(WEB, 'episodi'))
     .filter((f) => f.endsWith('.html'))
@@ -39,10 +41,33 @@ function registers(): Record<string, string> {
   );
 }
 
-/** Segnaposto comuni (chrome.ts), note con le fonti nel testo e registri di verifica (notes.ts, verifica.ts). */
+/** Le pagine degli episodi, per id (data-page): servono al glossario per dire dove compare ogni voce. */
+function episodePages(): Record<string, string> {
+  return Object.fromEntries(
+    readdirSync(join(WEB, 'episodi'))
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => {
+        const h = readFileSync(join(WEB, 'episodi', f), 'utf8');
+        return [/<body[^>]*data-page="([^"]+)"/.exec(h)?.[1] ?? f, h];
+      }),
+  );
+}
+
+/** Glossario e «Chi è chi» di idee.html, con gli episodi in cui ogni voce è collegata. */
+function glossary(html: string): string {
+  if (!html.includes('<!--pave:glossario-->') && !html.includes('<!--pave:persone-->')) return html;
+  const root = /<html[^>]*data-root="([^"]*)"/.exec(html)?.[1] ?? './';
+  const where = uses(episodePages());
+  return html
+    .replace('<!--pave:glossario-->', () => glossaryHTML(where, root))
+    .replace('<!--pave:persone-->', () => peopleHTML(where, root));
+}
+
+/** Segnaposto comuni (chrome.ts), link del glossario (gloss.ts), note con le fonti nel testo e registri di
+    verifica (notes.ts, verifica.ts). */
 function fill(html: string): string {
   const reg = registers();
-  return textNotes(fillChrome(html), reg).replace('<!--pave:verifica-->', () => verifica(reg));
+  return textNotes(glossary(glossLinks(fillChrome(html))), reg).replace('<!--pave:verifica-->', () => verifica(reg));
 }
 
 /** Le note della chiave delle tavole, dai registri: import NOTES from 'virtual:pave-notes'. */

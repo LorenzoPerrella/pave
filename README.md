@@ -27,6 +27,10 @@ nel testo e nella chiave delle tavole. I registri di verifica sono pubblicati ne
 una pagina sul metodo (`metodo.html`) e ai dati scaricabili: le giornate in JSON e CSV, i luoghi e gli elementi di
 ogni tavola in GeoJSON.
 
+La pagina «Le idee dell'insurrezione» (`idee.html`) mette alla prova delle tavole le tesi di Bugeaud, Haussmann,
+Blanqui, Engels, Lenin, Trockij e Gramsci, con le loro parole; lì stanno anche il glossario e «Chi è chi», che negli
+episodi si aprono in una scheda dalla prima occorrenza di ogni parola e di ogni nome.
+
 ## Aprire il sito
 
 Dopo la build basta un doppio clic su `dist/index.html`. Il sito non usa moduli ES né `fetch`,
@@ -51,11 +55,13 @@ web/                   il sito (sorgente di Vite, TypeScript)
   fonti.html           bibliografia (generata da src/data/sources.ts), cartografia e licenze
   metodo.html          come è fatto: fondi, piante, controlli, limiti, dati scaricabili, link diretti
   verifica.html        i registri di docs/verifica/, convertiti in build
+  idee.html            le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom, piante d'epoca
   src/anim/            animazione per fasi, player, scrollytelling
   src/data/            giornate (events.ts), luoghi, tavole, bibliografia (sources.ts), dati scaricabili
                        (export.ts), percorsi e immagini (questi ultimi generati)
   src/notes.ts         note con le fonti, dai registri di verifica
+  src/gloss.ts         link del glossario e di «Chi è chi» negli episodi (src/data/glossary.ts, people.ts)
   src/chronology.ts    corsie, cronologia e sintesi generate dalle giornate
   src/page/            tema, gallerie, schema tattico, scheda delle note, link diretti
   public/              fondi delle tavole (data/base), immagini (img, dz), piante d'epoca (tiles)

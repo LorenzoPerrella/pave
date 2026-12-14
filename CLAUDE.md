@@ -22,13 +22,16 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 
 - `web/index.html`, la home: le tre domande, la tavola d'Europa con le città, le corsie del tempo (una per città), le regole generali e la tabella di sintesi di tutte le città;
 - `web/parigi.html`, il volume di Parigi: pianta d'insieme, cronologia verticale con i regimi, indice degli episodi, regole e sintesi di Parigi;
+- `web/idee.html`, «Le idee dell'insurrezione»: Bugeaud, Haussmann, Blanqui, Engels, Lenin, Trockij e Gramsci con le loro parole, messi alla prova delle tavole con i link diretti (un riquadro «Il verdetto delle tavole» per autore); poi il glossario e «Chi è chi», generati da `data/glossary.ts` e `data/people.ts`. Ha il suo registro, `docs/verifica/idee.md`;
 - l'apparato, con una sotto-navigazione comune: `web/fonti.html` (bibliografia generata da `data/sources.ts`, cartografia, licenze), `web/metodo.html` («Come è fatto»: fondi, piante, simboli, controlli, limiti dichiarati, dati scaricabili, link diretti), `web/verifica.html` (i registri di `docs/verifica/` convertiti in build).
 
 **Schema di un episodio.** Contesto e dinamica (con titoli propri), «Perché finisce così» con il riquadro «La regola, in una riga», «La voce» (testi d'epoca, tradotti da noi; l'originale sta nel registro con la riga «voce»; i testi non liberi solo in citazione breve), «La posta in gioco», «Che cosa dice delle tre regole» (le tre regole in grassetto, una voce ciascuna), «Confronto» con i link ad altri episodi, poi «Le tavole», la galleria e le note. Le opere citate nella voce stanno nella sezione `testi` di `data/sources.ts`.
 
 **Le giornate** (`web/src/data/events.ts`) sono la fonte unica di corsie, cronologia, striscia «sei qui» e tabelle di sintesi: una voce per giornata con data, città, episodio, tipo (`folla|battaglia|colpo|repressione`: la forma del simbolo), chi vince (`ins|gov|mix`: il colore), `chosen` (insurrezione per scelta: l'anello) e, se va in tabella, la riga `syn`. Nello stesso file `CITIES`, `REGIMES` (i regimi francesi) e `CONTEXT` (guerre e svolte in grigio). `web/src/chronology.ts` genera l'HTML statico, inserito in build come le parti di `chrome.ts` (segnaposto `<!--pave:lanes-->`, `<!--pave:chrono-->`, `<!--pave:syn-->`, `<!--pave:syn:parigi-->`, `<!--pave:cities-->`). Nuova giornata o nuovo episodio: prima `events.ts`; i test di `chronology.test.ts` controllano che ogni episodio abbia almeno una giornata della sua città.
 
-**Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home.
+**Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home. In tutte e due le barre, in fondo, «Idee» e «Fonti».
+
+**Glossario e «Chi è chi».** `data/glossary.ts` (parole: `t`, forme `m`, definizione `d`) e `data/people.ts` (persone: `n`, `m`, `d`, senza date di nascita e morte); le definizioni riprendono quello che le pagine già dicono, niente fatti nuovi. In build `gloss.ts` collega negli episodi la prima occorrenza di ogni voce, solo nel testo di paragrafi ed elenchi dentro `<main>` (non nei titoli, nei link, nelle citazioni, nelle didascalie, nelle tabelle), con confine di parola e le maiuscole; `only` limita le parole ambigue («Comune», «sezioni», «Soviet») agli episodi elencati. Il link porta alla voce di `idee.html` (`#g-ID`, `#p-ID`) e apre la scheda delle note (`data-g`); gli elenchi di `idee.html` dicono in quali episodi è collegata ogni voce. Un test controlla che ogni parola del glossario sia collegata almeno una volta.
 
 | Sezione    | Episodio                                         | Tavole                                                                                 |
 | ---------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
@@ -61,6 +64,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 | `fonti`    | bibliografia, cartografia e crediti (fonti.html) |                                                                                        |
 | (metodo)   | come è fatto, dati, link diretti (metodo.html)   |                                                                                        |
 | (verifica) | registri di verifica (verifica.html)             |                                                                                        |
+| (idee)     | le idee, glossario, «Chi è chi» (idee.html)      |                                                                                        |
 
 Precisazioni storiche già inserite in riquadri `.call`:
 
@@ -85,6 +89,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   fonti.html               bibliografia (da data/sources.ts), cartografia, licenze
   metodo.html              come è fatto: fondi, piante, controlli, limiti, dati scaricabili, link diretti
   verifica.html            registri di docs/verifica/ convertiti in build
+  idee.html                le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
   debug.html               fondo e luoghi sopra il Plan IGN (solo npm run dev; raster in web/debug/)
   src/
@@ -94,12 +99,13 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     chronology.ts          corsie, cronologia verticale, striscia «sei qui», sintesi: HTML statico da data/events.ts
     md.ts verifica.ts      Markdown minimo e pagina dei registri di verifica
     notes.ts               note con le fonti dai registri: nel testo (build) e nella chiave (virtual:pave-notes)
+    gloss.ts               link del glossario negli episodi ed elenchi di idee.html (build)
     atlas/                 renderer delle tavole
       types.ts             MapDef, Item (unione su t), Side, Place, BaseData
       project.ts geom.ts   proiezione e geometria
       prepare.ts base.ts overlay.ts legend.ts zoom.ts load.ts index.ts
     anim/                  timeline.ts (motore), player.ts, scrolly.ts
-    page/                  theme.ts gallery.ts tactics.ts root.ts notes.ts (scheda delle note)
+    page/                  theme.ts gallery.ts tactics.ts root.ts notes.ts (scheda delle note e del glossario)
                            deeplink.ts hash.ts (link diretti #ID/fase/vista)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
@@ -107,6 +113,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
       maps/<episodio>.ts   le tavole di ogni episodio (satisfies Record<string, MapDef>); europa.ts e parigi.ts per home e volume
       events.ts            giornate, città, regimi e contesto: fonte di corsie, cronologia e sintesi
       sources.ts           bibliografia con id e nomi usati dai registri (k)
+      glossary.ts people.ts glossario e «Chi è chi»
       export.ts            dati scaricabili: giornate (JSON, CSV), luoghi ed elementi delle tavole (GeoJSON)
       routes.gen.json      percorsi (generato da pave route --all)
       images.gen.json      immagini con crediti (generato da pave images fetch)
@@ -281,7 +288,7 @@ Sotto ogni tavola c'è il pulsante della pianta d'epoca (`raster.ts`, barra in `
 
 ## Apparato: note, registri, dati, link diretti
 
-- **Registri di verifica** (`docs/verifica/`): `README.md`, `tavole.md`, un file per episodio (`<id>.md`), `auto.md` (generato da `pave check`). Le tabelle con le colonne Affermazione | Dove | Fonti | Esito sono la fonte delle note. `verifica.html` li mostra tutti, in build (`md.ts`: titoli, paragrafi, elenchi, tabelle, grassetto, corsivo, codice, link; i link a `*.md` diventano ancore della pagina); ogni riga di affermazione ha l'ancora `v-<episodio>-<n>`. Sono pubblici: niente gergo di lavoro (branch, wave).
+- **Registri di verifica** (`docs/verifica/`): `README.md`, `tavole.md`, un file per episodio (`<id>.md`), uno per le pagine generali con note (`idee.md`), `auto.md` (generato da `pave check`). Le tabelle con le colonne Affermazione | Dove | Fonti | Esito sono la fonte delle note. `verifica.html` li mostra tutti, in build (`md.ts`: titoli, paragrafi, elenchi, tabelle, grassetto, corsivo, codice, link; i link a `*.md` diventano ancore della pagina); ogni riga di affermazione ha l'ancora `v-<episodio>-<n>`. Sono pubblici: niente gergo di lavoro (branch, wave).
 - **Note nel testo.** `<sup class="sn" data-v="Inizio dell'affermazione"></sup>` subito dopo la frase, prima della punteggiatura; più righe con `|`. In build diventano numeri, con l'elenco «Note: fonti e verifica» al segnaposto `<!--pave:note-->` in fondo a ogni episodio; senza JavaScript il numero porta all'elenco. I test controllano che ogni rimando trovi una riga sola e che ogni riga il cui «Dove» dice testo, contesto, pagina, riquadro o dinamica abbia la sua nota: una riga nuova di quel tipo vuole la sua nota.
 - **Note nella chiave.** Nessun lavoro a mano: «m1830 n. 8», «m1848g n. 8, d1848 n. 3, 4», «mwien n. 5–7» nella colonna «Dove» mettono il ✓ sulla voce (le note arrivano al bundle da `virtual:pave-notes`, in `vite.config.ts`); un test controlla che le voci esistano.
 - **Scheda.** `page/notes.ts`: al passaggio del mouse, al clic, al tocco, con Invio; Esc o un clic fuori la chiudono. Il ✓ non porta la tavola sulla voce.
