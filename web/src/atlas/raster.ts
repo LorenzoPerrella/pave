@@ -1,4 +1,5 @@
-/* Pianta d'epoca sotto i simboli: tasselli WebP (pave plans tiles) in una griglia comune in metri.
+/* Pianta d'epoca sotto i simboli e rilievo ombreggiato sopra il fondo: tasselli WebP (pave plans tiles,
+   pave relief) in una griglia comune in metri.
    Il tassello (i, j) al livello r (metri per pixel) copre x in [i·512·r, (i+1)·512·r), y lo stesso.
    Si sceglie il livello più grossolano che non sia più rado dei pixel dello schermo; finché i tasselli
    del nuovo livello non sono arrivati restano sotto quelli del livello precedente. L'opacità è sul
@@ -11,6 +12,7 @@ const T = 512;
 const NS = 'http://www.w3.org/2000/svg';
 const KEY_ON = 'pave-plan';
 const KEY_OP = 'pave-plan-op';
+const KEY_RELIEF = 'pave-relief';
 
 export interface Raster {
   id: string;
@@ -21,6 +23,8 @@ export interface Raster {
   /** livello mostrato in hi */
   r: number;
   on: boolean;
+  /** pianta d'epoca o rilievo */
+  kind: 'plan' | 'relief';
 }
 
 const store = {
@@ -44,6 +48,21 @@ const store = {
       return v >= 0.2 && v <= 1 ? v : 0.85;
     } catch {
       return 0.85;
+    }
+  },
+  /** il rilievo è acceso finché il lettore non lo spegne */
+  get relief(): boolean {
+    try {
+      return localStorage.getItem(KEY_RELIEF) !== '0';
+    } catch {
+      return true;
+    }
+  },
+  set relief(v: boolean) {
+    try {
+      localStorage.setItem(KEY_RELIEF, v ? '1' : '0');
+    } catch {
+      // come sopra
     }
   },
   set op(v: number) {
@@ -80,10 +99,35 @@ export function initRaster(svg: SVGSVGElement, A: Atlas): Raster | null {
     hi,
     r: 0,
     on: store.on,
+    kind: 'plan',
   };
   g.style.opacity = String(store.op);
   mark(svg, st.on);
   return st;
+}
+
+/** Gruppo del rilievo ombreggiato, subito sopra il fondo vettoriale e sotto la pianta; null se non c'è. */
+export function initRelief(svg: SVGSVGElement, A: Atlas): Raster | null {
+  const H = A.B.H;
+  if (!H) return null;
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'rlf');
+  g.setAttribute('clip-path', `url(#cp-${A.uid})`);
+  g.setAttribute('aria-hidden', 'true');
+  const lo = document.createElementNS(NS, 'g');
+  const hi = document.createElementNS(NS, 'g');
+  g.append(lo, hi);
+  svg.querySelector('.base')?.after(g);
+  return {
+    id: H.id,
+    levels: H.z.map((z) => ({ r: z.r, have: new Set(z.t.split(' ')) })).sort((a, b) => a.r - b.r),
+    g,
+    lo,
+    hi,
+    r: 0,
+    on: store.relief,
+    kind: 'relief',
+  };
 }
 
 function level(svg: SVGSVGElement, A: Atlas, st: Raster): number {
@@ -135,7 +179,8 @@ export function updateRaster(svg: SVGSVGElement, A: Atlas, st: Raster | null | u
     pending--;
     if (pending <= 0) st.lo.replaceChildren();
   };
-  const eps = r * 0.6; // sovrapposizione minima contro le giunte
+  // sovrapposizione minima contro le giunte; non per il rilievo, che ha l'alfa nei pixel e si raddoppierebbe
+  const eps = st.kind === 'relief' ? 0 : r * 0.6;
   for (const k of want) {
     if (cur.has(k)) continue;
     const [i, j] = k.split('_').map(Number) as [number, number];
@@ -155,11 +200,14 @@ export function updateRaster(svg: SVGSVGElement, A: Atlas, st: Raster | null | u
   if (!pending) st.lo.replaceChildren();
 }
 
-/** Accende o spegne la pianta (la scelta vale per tutte le tavole e resta tra una visita e l'altra). */
+/** Accende o spegne la pianta o il rilievo (la scelta vale per tutte le tavole e resta tra una visita e l'altra). */
 export function setRaster(svg: SVGSVGElement, A: Atlas, st: Raster, on: boolean): void {
   st.on = on;
-  store.on = on;
-  mark(svg, on);
+  if (st.kind === 'relief') store.relief = on;
+  else {
+    store.on = on;
+    mark(svg, on);
+  }
   updateRaster(svg, A, st);
 }
 

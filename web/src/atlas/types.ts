@@ -166,4 +166,6 @@ export interface BaseData {
   src: string;
   /** pianta d'epoca: id, titolo, attribuzione, livelli (metri per pixel e tasselli «i_j» separati da spazi) */
   R?: { id: string; t: string; a: string; z: { r: number; t: string }[] };
+  /** rilievo ombreggiato (pave relief), stessa forma della pianta */
+  H?: { id: string; t: string; a: string; z: { r: number; t: string }[] };
 }

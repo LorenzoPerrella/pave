@@ -1,0 +1,68 @@
+# Rilievo ombreggiato delle tavole (pave relief): per ogni città il modello digitale del terreno (DTM, il suolo
+# senza edifici né alberi) e come ombreggiarlo. Le tavole lo scelgono con il campo relief di geo/maps.json.
+#
+#   source   ign: WMS della Géoplateforme con le quote in float32 (image/x-bil), in EPSG:4326;
+#            wcs: WCS 2.0.1 che risponde con un GeoTIFF nel suo sistema (crs; axes: etichette dei SUBSET
+#            per est e nord; scale: SCALEFACTOR, se la griglia nativa è più fine di quella che serve)
+#   res      lato della griglia delle quote, nella proiezione della città (m)
+#   sigma    smussamento gaussiano (m): toglie le trincee, i riporti e il rumore del terreno di oggi,
+#            lascia colline e scarpate
+#   z        esagerazione verticale
+#   finest   livello più fine dei tasselli (m/px)
+#   title    nome nella barra sotto la tavola; credit: attribuzione
+
+["rilievo-parigi"]
+city = "paris"
+source = "ign"
+layer = "ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES"
+res = 5
+sigma = 35
+z = 2.5
+finest = 4
+title = "Rilievo"
+credit = "rilievo ombreggiato da RGE ALTI® (IGN, Géoplateforme, ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES), Licence Ouverte Etalab 2.0: il terreno di oggi, smussato"
+
+["rilievo-napoli"]
+city = "napoli"
+source = "wcs"
+url = "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs"
+coverage = "TINItaly_1_1__tinitaly_dem"
+crs = 32632
+axes = ["E", "N"]
+res = 10
+sigma = 25
+z = 1.5
+finest = 8
+title = "Rilievo"
+credit = "rilievo ombreggiato da TINITALY 1.1 (Tarquini, Isola, Favalli, Battistini, Dotta, INGV 2023, doi:10.13127/tinitaly/1.1), CC BY 4.0: il terreno di oggi, smussato"
+
+["rilievo-barcellona"]
+city = "barcellona"
+source = "wcs"
+url = "https://servicios.idee.es/wcs-inspire/mdt"
+coverage = "Elevacion4258_5"
+crs = 4258
+axes = ["Long", "Lat"]
+res = 5
+sigma = 15
+z = 1.5
+finest = 4
+title = "Rilievo"
+credit = "rilievo ombreggiato dal MDT05 dell'Instituto Geográfico Nacional (CNIG, servizio WCS dell'IDEE), CC BY 4.0 scne.es: il terreno di oggi, smussato"
+
+["rilievo-varsavia"]
+city = "varsavia"
+source = "wcs"
+url = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF"
+coverage = "DTM_PL-KRON86-NH_TIFF"
+crs = 2180
+axes = ["x", "y"]
+scale = 0.2
+chunk = 400
+zmin = 60
+res = 5
+sigma = 25
+z = 3
+finest = 4
+title = "Rilievo"
+credit = "rilievo ombreggiato dal modello numerico del terreno (NMT) del Główny Urząd Geodezji i Kartografii (Geoportal.gov.pl, servizio WCS), dati gratuiti e di libero uso: il terreno di oggi, smussato"

@@ -15,7 +15,7 @@ import { furniture } from './legend';
 import { loadBase } from './load';
 import { type Atlas, prepare } from './prepare';
 import { projector } from './project';
-import { initRaster } from './raster';
+import { initRaster, initRelief } from './raster';
 import type { BaseData, MapDef, View } from './types';
 import { apply, focusItem, interact } from './zoom';
 
@@ -38,6 +38,7 @@ function render(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
   interact(svg, A);
   drawBase(svg, A);
   A.rast = initRaster(svg, A);
+  A.relief = initRelief(svg, A);
   furniture(svg, A, (n) => focusItem(svg, A, n));
   const P = initPlayer(svg, A);
   if (P && m.scrolly) initScrolly(svg, P);

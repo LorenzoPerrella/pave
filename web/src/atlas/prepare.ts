@@ -58,6 +58,8 @@ export interface Atlas {
   ui?: { in: HTMLButtonElement; out: HTMLButtonElement; home: HTMLButtonElement; big: HTMLButtonElement };
   /** pianta d'epoca, se la tavola ne ha una */
   rast?: Raster | null;
+  /** rilievo ombreggiato, se la tavola ne ha uno */
+  relief?: Raster | null;
   /** funzioni chiamate dopo ogni cambio di vista (pianta d'epoca, animazioni) */
   hooks: (() => void)[];
 }

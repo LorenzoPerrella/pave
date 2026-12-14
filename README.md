@@ -67,14 +67,14 @@ web/                   il sito (sorgente di Vite, TypeScript)
   src/gloss.ts         link del glossario e di «Chi è chi» negli episodi (src/data/glossary.ts, people.ts)
   src/chronology.ts    corsie, cronologia e sintesi generate dalle giornate
   src/page/            tema, gallerie, schema tattico, scheda delle note, link diretti
-  public/              fondi delle tavole (data/base), immagini (img, dz), piante d'epoca (tiles)
+  public/              fondi delle tavole (data/base), immagini (img, dz), piante d'epoca e rilievo (tiles)
 src/pave/              pipeline in Python (CLI `pave`)
-  geo/                 download, estratti OSM, fondi, percorsi, georeferenziazione e tasselli
+  geo/                 download, estratti OSM, fondi, percorsi, georeferenziazione, tasselli e rilievo
   images/              immagini da Wikimedia Commons, crediti, zoom profondo
   qa/                  controllo delle tavole e screenshot
 tests/                 pytest (i test del sito sono accanto al codice, *.test.ts)
 config/images.json     elenco delle immagini
-geo/                   tavole (maps.json), percorsi, piante d'epoca (plans.toml, gcp/)
+geo/                   tavole (maps.json), percorsi, piante d'epoca (plans.toml, gcp/), rilievo (relief.toml)
 docs/verifica/         registri della verifica storica e geografica (anche in verifica.html)
 LICENSES/              licenze e attribuzioni
 ```
@@ -95,6 +95,7 @@ uv run pave analysis widths    # larghezza delle vie del centro di Parigi (numer
 uv run pave plans fetch        # scansioni delle piante d'epoca
 uv run pave plans georef ID    # georeferenziazione di una pianta
 uv run pave plans tiles        # tasselli (poi di nuovo pave build)
+uv run pave relief             # rilievo ombreggiato dai modelli del terreno (poi di nuovo pave build)
 uv run pave hist vienna berlin milano napoli barcellona varsavia dublino berlin1919  # fondi d'epoca dalle piante (poi di nuovo pave build)
 ```
 

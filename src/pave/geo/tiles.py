@@ -20,7 +20,7 @@ from __future__ import annotations
 import io
 import math
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -169,8 +169,12 @@ def build_tiles(
     boxes: list[tuple[float, float, float, float]],
     clip: Geom | None = None,
     proj: Proj = PARIS,
+    render: Callable[[int, int, float], Image.Image | None] | None = None,
 ) -> None:
-    """Scrive i tasselli della pianta per le tavole che la usano (boxes in metri, nella proiezione proj)."""
+    """Scrive i tasselli della pianta per le tavole che la usano (boxes in metri, nella proiezione proj).
+
+    Con render (i, j, res) -> tassello i tasselli vengono da lì invece che dalla scansione o dal WMS:
+    è il rilievo ombreggiato (pave.geo.relief)."""
     widest = max(b[2] - b[0] for b in boxes)
     lv = levels(float(cfg.get("finest", 1)), widest)
     quality = int(cfg.get("quality", 72))
@@ -180,7 +184,7 @@ def build_tiles(
     model: Model | None = None
     session = requests.Session()
     session.headers["User-Agent"] = UA
-    if kind == "scan":
+    if kind == "scan" and render is None:
         model = model_from_json((GEO / "gcp" / f"{plan}.json").read_text())
         im = Image.open(RAW / "plans" / cfg["file"]).convert("RGB")
         pyr = Pyramid(im)
@@ -190,7 +194,9 @@ def build_tiles(
         n = 0
         for i, j in want:
             f = out / res_key(res) / f"{i}_{j}.webp"
-            if pyr is not None and model is not None:
+            if render is not None:
+                tile = render(i, j, res)
+            elif pyr is not None and model is not None:
                 tile = render_scan(pyr, model, i, j, res, clip)
             else:
                 tile = render_wms(plan, cfg, i, j, res, session, proj)

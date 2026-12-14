@@ -343,6 +343,18 @@ svg .bdg {
 .mapsrc .plsrc {
   display: none;
 }
+/* rilievo ombreggiato: tasselli neri (ombra) e bianchi (luce) con l'alfa già dentro, buoni per tutti e due
+   i temi; l'attribuzione sotto la tavola compare solo quando è acceso */
+.rlf {
+  opacity: 0.9;
+  pointer-events: none;
+}
+.mapsrc .rlsrc {
+  display: none;
+}
+.relief-on > .mapsrc .rlsrc {
+  display: inline;
+}
 .plan > .mapsrc .plsrc {
   display: inline;
 }

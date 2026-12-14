@@ -64,6 +64,7 @@ class MapCfg(TypedDict):
     year: int
     bbox: list[float]
     plan: NotRequired[str]
+    relief: NotRequired[str]
     sl: NotRequired[list[list[str]]]
     bastille: NotRequired[bool]
     city: NotRequired[str]
@@ -1182,19 +1183,21 @@ def street_label_path(streets: list[Named], rx: str, box: BBox) -> Geom | None:
     return shapely.LineString(c)
 
 
-def raster_index(plan: str, box: BBox, city: str = "paris") -> dict[str, Any] | None:
-    """Pianta d'epoca della tavola: titolo, attribuzione e, per livello, i tasselli che toccano la tavola.
-    I tasselli sono nella proiezione della città della pianta, che deve essere quella della tavola."""
+def raster_index(plan: str, box: BBox, city: str = "paris", conf: str = "plans.toml") -> dict[str, Any] | None:
+    """Pianta d'epoca (o, con conf = relief.toml, rilievo) della tavola: titolo, attribuzione e, per livello,
+    i tasselli che toccano la tavola. I tasselli sono nella proiezione della città, che deve essere quella
+    della tavola."""
     import tomllib
 
     from pave.geo.tiles import existing, tiles_for
 
-    cfg = tomllib.loads((GEO / "plans.toml").read_text()).get(plan)
+    what = "rilievo" if conf == "relief.toml" else "pianta"
+    cfg = tomllib.loads((GEO / conf).read_text()).get(plan)
     if not cfg:
-        print(f"  ! pianta sconosciuta: {plan}")
+        print(f"  ! {what} sconosciuto: {plan}")
         return None
     if cfg.get("city", "paris") != city:
-        print(f"  ! la pianta {plan} è di {cfg.get('city', 'paris')}, la tavola di {city}")
+        print(f"  ! {what} {plan} è di {cfg.get('city', 'paris')}, la tavola di {city}")
         return None
     have = existing(plan)
     levels = []
@@ -1203,7 +1206,8 @@ def raster_index(plan: str, box: BBox, city: str = "paris") -> dict[str, Any] | 
         if want:
             levels.append({"r": int(res) if res.is_integer() else res, "t": " ".join(f"{i}_{j}" for i, j in want)})
     if not levels:
-        print(f"  ! nessun tassello per la pianta {plan} (pave plans tiles {plan})")
+        cmd = "pave relief" if what == "rilievo" else "pave plans tiles"
+        print(f"  ! nessun tassello per {what} {plan} ({cmd} {plan})")
         return None
     return {"id": plan, "t": cfg["title"], "a": cfg["credit"], "z": levels}
 
@@ -1259,6 +1263,8 @@ def build(mid: str, cfg: MapCfg, debug: bool = False) -> None:
     }
     if "plan" in cfg and (r := raster_index(cfg["plan"], box, cfg.get("city", "paris"))):
         out["R"] = r
+    if "relief" in cfg and (h := raster_index(cfg["relief"], box, cfg.get("city", "paris"), "relief.toml")):
+        out["H"] = h
     BASES.mkdir(parents=True, exist_ok=True)
     f = BASES / f"{mid}.json"
     f.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

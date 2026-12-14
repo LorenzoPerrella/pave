@@ -1,7 +1,7 @@
 """Nessun file orfano negli asset pubblicati: ogni file in web/public deve corrispondere a una voce di configurazione.
 
 Fondi (data/base) ↔ geo/maps.json; immagini (img) e piramidi (dz) ↔ config/images.json; tasselli (tiles) ↔
-geo/plans.toml. Un orfano pesa sul repository e sulla build senza servire a nulla.
+geo/plans.toml e geo/relief.toml. Un orfano pesa sul repository e sulla build senza servire a nulla.
 """
 
 from __future__ import annotations
@@ -39,5 +39,19 @@ def test_no_orphan_deepzoom() -> None:
 
 def test_no_orphan_tiles() -> None:
     plans = set(tomllib.loads((GEO / "plans.toml").read_text()))
+    reliefs = set(tomllib.loads((GEO / "relief.toml").read_text()))
     dirs = {p.name for p in (PUBLIC / "tiles").iterdir() if p.is_dir()}
-    assert dirs <= plans, f"tasselli di piante non elencate in geo/plans.toml: {sorted(dirs - plans)}"
+    known = plans | reliefs
+    assert dirs <= known, f"tasselli non elencati in geo/plans.toml o geo/relief.toml: {sorted(dirs - known)}"
+
+
+def test_reliefs_used() -> None:
+    """Ogni rilievo di geo/relief.toml ha i tasselli ed è usato da almeno una tavola della sua città."""
+    reliefs = tomllib.loads((GEO / "relief.toml").read_text())
+    maps = json.loads((GEO / "maps.json").read_text())["maps"]
+    for rid, cfg in reliefs.items():
+        assert (PUBLIC / "tiles" / rid).is_dir(), f"{rid}: mancano i tasselli (pave relief {rid})"
+        users = [k for k, m in maps.items() if m.get("relief") == rid]
+        assert users, f"{rid}: nessuna tavola lo usa"
+        for k in users:
+            assert maps[k].get("city", "paris") == cfg["city"], f"{k}: città diversa da quella del rilievo {rid}"

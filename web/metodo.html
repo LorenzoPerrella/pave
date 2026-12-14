@@ -18,6 +18,7 @@
 <nav class="doctoc" aria-label="In questa pagina"><ol>
 <li><a href="#fondo">Il fondo delle tavole</a></li>
 <li><a href="#piante">Le piante d'epoca</a></li>
+<li><a href="#rilievo">Il rilievo</a></li>
 <li><a href="#simboli">I simboli</a></li>
 <li><a href="#controlli">I controlli</a></li>
 <li><a href="#limiti">Limiti dichiarati</a></li>
@@ -73,6 +74,10 @@
 <p>Come si raddrizza una pianta. Si parte da due a cinque punti riconoscibili scelti a mano (una chiesa, un ponte, l'angolo di una piazza) e se ne ricava una prima trasformazione. Poi la scansione si confronta con gli isolati di riferimento (ALPAGE per Parigi prima di Haussmann, OpenStreetMap altrove) a finestre sempre più piccole: in ogni finestra lo spostamento che fa coincidere meglio i contorni, calcolato per correlazione di fase, diventa un nuovo punto di controllo. Con tutti i punti si calcola un polinomio per ogni foglio della pianta (il Verniquet è stampato in sei fogli), scartando i punti anomali. Dove gli isolati di oggi non aiutano, perché la città è cambiata troppo, valgono punti fissi scelti a mano su edifici di posizione certa: a Milano l'Arena, l'Arco della Pace, il Lazzaretto.</p>
 <p>L'errore medio è lo scarto medio tra i punti di controllo e la trasformazione. Per Berlino, dove la città è troppo cambiata per il confronto con gli isolati, la trasformazione usa solo i punti scelti a mano, e l'errore dichiarato è quello che si ottiene lasciandone fuori uno alla volta: una stima onesta, non un residuo che si misura da solo. Le piante commerciali del 1830 e del 1871 sono meno precise del Verniquet: a ingrandimento massimo si vedono scarti di qualche decina di metri. Il riferimento per i simboli resta il fondo.</p>
 
+<h3 id="rilievo">Il rilievo</h3>
+<p>Le città delle insurrezioni non sono piatte, e il terreno conta: i cannoni della Guardia nazionale stanno sulla collina di Montmartre, le ultime barricate della Comune sulle alture di Belleville, quelle del giugno 1848 e del maggio 1968 sulla Montagne Sainte-Geneviève; a Napoli il Vomero è una collina sopra la città, a Varsavia la Città vecchia sta in cima alla scarpata della Vistola. Per questo le tavole di Parigi, Napoli, Barcellona e Varsavia hanno sotto i simboli un rilievo ombreggiato, con la luce da nord-ovest come nelle carte; il pulsante «Rilievo» sotto la tavola lo spegne.</p>
+<p>Il rilievo viene da modelli digitali del terreno, cioè del suolo senza edifici né alberi: RGE ALTI dell'IGN per Parigi, TINITALY dell'INGV per Napoli, il modello a 5 m dell'Instituto Geográfico Nacional per Barcellona, quello del GUGiK per Varsavia. Le quote si ricampionano nella proiezione della città, si smussano su qualche decina di metri e si ombreggiano esagerando un poco le pendenze (da una volta e mezza a tre volte, secondo la città), perché a scala di città una collina di cento metri altrimenti non si vedrebbe. Il terreno è quello di oggi: lo smussamento toglie quasi del tutto le trincee delle ferrovie, i riporti e i muri dei lungofiume, ma non le cave colmate, i parchi rimodellati o le macerie su cui è stata ricostruita Varsavia.</p>
+
 <h3 id="simboli">I simboli</h3>
 <p>Barricate, frecce, zone e scontri sono messi a mano, a partire dai testi: memorie, rapporti, storie. Le coordinate hanno cinque decimali, cioè circa un metro, ma la precisione vera è quella delle fonti: «la barricata all'angolo di rue Saint-Merri» è un punto; «la folla riempiva la piazza» è una zona disegnata larga. Le frecce dei percorsi seguono le vie dell'epoca: un programma cerca il percorso più breve sul grafo delle vie del fondo, attraverso i punti di passaggio che le fonti nominano.</p>
 <p>I colori dicono da che parte sta chi agisce: rosso gli insorti, blu il governo, ocra le truppe che passano con la folla, marrone le leghe e i realisti, grigio i tedeschi, verde acqua la 2ª divisione blindata e gli Alleati. Le fasi dell'animazione seguono l'ordine delle fonti; dove l'ora non è certa, la fase è una sequenza e non un orario.</p>
@@ -94,6 +99,7 @@
 <li>Vienna: il Linienwall, la cinta esterna, segue il tracciato del Gürtel ed è indicativo.</li>
 <li>Milano: le mura spagnole sono ricostruite dai viali dei Bastioni che ne prendono il posto, e a nord-ovest dal muro della piazza d'armi ricalcato sulla pianta del 1832.</li>
 <li>Parigi 1870–71: il fondo è OpenStreetMap senza le vie posteriori, non una pianta d'epoca vettorializzata; la pianta di Logerot, che si può accendere, mostra le differenze.</li>
+<li>Il rilievo è il terreno di oggi, smussato (vedi sopra): le forme grandi, colline e scarpate, sono quelle di allora; i dettagli no.</li>
 <li>Zone di folla e fronti sono schemi: dicono dove, non quanti.</li>
 <li>La tavola d'Europa deforma le distanze ai margini (vedi sopra).</li>
 </ul>
