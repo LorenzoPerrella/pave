@@ -358,7 +358,7 @@ uv run pave images fetch               # immagini, crediti e piramidi dello zoom
 uv run pave analysis widths            # web/src/data/widths.gen.json (estrae una volta gli edifici OSM del centro)
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
-uv run pave shots [--file] [--compare] # home, Parigi, apparato ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
+uv run pave shots [--file] [--compare] # tutte le pagine generali ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
 uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n] [--plan]
 uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
 uv run pave shots prova.html?m=ID --phases [--video]  # una foto per fase; video del player

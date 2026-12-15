@@ -241,14 +241,24 @@ def items_sheet(pg: Page, f: Any, svg: str, mid: str, tag: str, plan: bool) -> N
     sheet.save(OUT / f"items-{mid}-{tag}.jpg", quality=85)
 
 
+TOP_PAGES = (
+    "index.html",
+    "parigi.html",
+    "percorso.html",
+    "idee.html",
+    "numeri.html",
+    "epilogo.html",
+    "fonti.html",
+    "metodo.html",
+    "verifica.html",
+)
+
+
 def pages(arg: str | None) -> list[str]:
-    """Le pagine da fotografare: quella indicata, o le pagine principali (home, Parigi, fonti, metodo, verifica) e tutti
-    gli episodi."""
+    """Le pagine da fotografare: quella indicata, o tutte le pagine generali e tutti gli episodi."""
     if arg:
         return [arg]
-    top = [
-        n for n in ("index.html", "parigi.html", "fonti.html", "metodo.html", "verifica.html") if (DIST / n).exists()
-    ]
+    top = [n for n in TOP_PAGES if (DIST / n).exists()]
     return [*top, *sorted(f"episodi/{p.name}" for p in (DIST / "episodi").glob("*.html"))]
 
 
