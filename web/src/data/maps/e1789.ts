@@ -27,8 +27,8 @@ m1789o:{lm:['hdv','tuil','chaillot','passy','auteuil','sevres','chaville','virof
  phases:[
   {id:'5 ottobre, 7–10'},
   {id:'5 ottobre, 10–16'},
-  {id:'5 ottobre, sera'},
-  {id:'6 ottobre, alba'},
+  {id:'5 ottobre, sera',h:'sera'},
+  {id:'6 ottobre, alba',h:'alba'},
   {id:'6 ottobre, 13–22'},
   {id:'19 ottobre'},
  ],

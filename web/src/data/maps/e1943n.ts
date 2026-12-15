@@ -41,7 +41,7 @@ dnapoli:{lm:['naelmo','nastadio','nafloridiana','nasannazaro','napagliarone'],an
  phases:[
   {id:'27 settembre'},
   {id:'28 settembre'},
-  {id:'29 settembre',t:'28–29 settembre, notte'},
+  {id:'29 settembre',t:'28–29 settembre, notte',h:'notte'},
   {id:'30 settembre'},
  ],
  it:[

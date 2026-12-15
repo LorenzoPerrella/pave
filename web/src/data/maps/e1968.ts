@@ -26,10 +26,10 @@ m1968:{lm:['sorbonne','pantheon','odeon','cde','denfert','concorde','etoile','bo
 
 d1968:{lm:['sorbonne','pantheon','lux','rostand'],anc:{rostand:'w',sorbonne:'n'},names:{ins:'Studenti e giovani del Quartiere Latino',gov:'CRS e gendarmi mobili'},
  phases:[
-  {id:'10 maggio, 21',t:'10 maggio, dalle 21'},
-  {id:'10 maggio, notte'},
-  {id:'11 maggio, 2–6'},
-  {id:'11 maggio',t:'11 maggio, alba'},
+  {id:'10 maggio, 21',t:'10 maggio, dalle 21',h:'sera'},
+  {id:'10 maggio, notte',h:'notte'},
+  {id:'11 maggio, 2–6',h:'notte'},
+  {id:'11 maggio',t:'11 maggio, alba',h:'alba'},
  ],
  it:[
  {t:'z',s:'ins',e:[2.34230,48.84450,330,240,-20],dash:1,n:1,ph:'10 maggio, 21',to:'11 maggio, 2–6',x:`10 maggio 1968, sera: dopo il corteo partito da Denfert-Rochereau, migliaia di studenti si fermano nel Quartiere Latino, davanti alla Sorbona chiusa e presidiata dalla polizia. Dalle 21 si scalza il selciato: nasce un quartiere trincerato tra boulevard Saint-Michel, rue Gay-Lussac e rue Saint-Jacques.`},

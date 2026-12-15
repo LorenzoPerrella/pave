@@ -23,6 +23,7 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 - `web/index.html`, la home: le tre domande, la tavola d'Europa con le città, le corsie del tempo (una per città), le regole generali e la tabella di sintesi di tutte le città;
 - `web/parigi.html`, il volume di Parigi: pianta d'insieme, cronologia verticale con i regimi, indice degli episodi, regole e sintesi di Parigi;
 - `web/idee.html`, «Le idee dell'insurrezione»: Bugeaud, Haussmann, Blanqui, Engels, Lenin, Trockij e Gramsci con le loro parole, messi alla prova delle tavole con i link diretti (un riquadro «Il verdetto delle tavole» per autore); poi il glossario e «Chi è chi», generati da `data/glossary.ts` e `data/people.ts`. Ha il suo registro, `docs/verifica/idee.md`;
+- `web/percorso.html`, «Il percorso: le tre regole in dodici tappe»: dodici link diretti a tavola e fase, raggruppati per regola, da `data/tour.ts` (elenco generato in build da `tour.ts`, segnaposto `<!--pave:tour-->`); i testi riprendono chiavi ed episodi, niente fatti nuovi. Le tappe aprono la pagina con `?tappa=N`, e `page/tour.ts` mostra in basso la barra con la tappa precedente e la successiva;
 - `web/epilogo.html`, «Dopo il '68: la regola regge?»: cinque schede (Lisbona 1974, Bucarest e Pechino 1989, Il Cairo 2011, Kiev 2014) con chi ha le armi, che cosa succede, i morti e «La regola, in una riga», la carta di localizzazione `mepilogo` e «Che cosa ne resta». Registro `docs/verifica/epilogo.md`, fonti nella sezione `epilogo` di `data/sources.ts`;
 - `web/numeri.html`, «I numeri»: la matrice delle giornate per tipo ed esito e i morti in scala logaritmica (da `events.ts`, campo `dead`), e la larghezza delle vie del centro di Parigi nel 1830 e oggi (`pave analysis widths`); le figure le genera `analysis.ts` in build. Registro `docs/verifica/numeri.md`; i numeri della misura nel testo stanno in `<span data-w="…">` e un test li confronta con `widths.gen.json`;
 - l'apparato, con una sotto-navigazione comune: `web/fonti.html` (bibliografia generata da `data/sources.ts`, cartografia, licenze), `web/metodo.html` («Come è fatto»: fondi, piante, simboli, controlli, limiti dichiarati, dati scaricabili, link diretti), `web/verifica.html` (i registri di `docs/verifica/` convertiti in build).
@@ -32,6 +33,8 @@ Ogni episodio è una pagina `web/episodi/<file>.html`; l'elenco ordinato (id, fi
 **Le giornate** (`web/src/data/events.ts`) sono la fonte unica di corsie, cronologia, striscia «sei qui» e tabelle di sintesi: una voce per giornata con data, città, episodio, tipo (`folla|battaglia|colpo|repressione`: la forma del simbolo), chi vince (`ins|gov|mix`: il colore), `chosen` (insurrezione per scelta: l'anello) e, se va in tabella, la riga `syn`. Nello stesso file `CITIES`, `REGIMES` (i regimi francesi) e `CONTEXT` (guerre e svolte in grigio). `web/src/chronology.ts` genera l'HTML statico, inserito in build come le parti di `chrome.ts` (segnaposto `<!--pave:lanes-->`, `<!--pave:chrono-->`, `<!--pave:syn-->`, `<!--pave:syn:parigi-->`, `<!--pave:cities-->`). Il campo `dead` (`lo`, `hi`, `open`, `w`: chi è contato) riprende le cifre dei morti della pagina dell'episodio, per il grafico di `numeri.html`. Nuova giornata o nuovo episodio: prima `events.ts`; i test di `chronology.test.ts` controllano che ogni episodio abbia almeno una giornata della sua città.
 
 **Navigazione.** Nelle pagine di Parigi la barra elenca gli episodi del volume e sotto c'è la striscia «sei qui» con tutte le giornate; altrove la barra elenca le città. Precedente e successivo restano dentro la città (Parigi) o tra le altre città; ai capi si torna al volume o alla home. In tutte e due le barre, in fondo, «Idee», «Numeri» e «Fonti»; l'epilogo è linkato dal piede del sito, dalla sintesi della home e dal «Confronto» del 1968.
+
+**Ricerca e scorciatoie.** La lente nella barra (o «/») apre la ricerca (`page/search.ts`): l'indice si costruisce nel browser dai dati già nel bundle (pagine, episodi, giornate di `events.ts`, persone, parole del glossario, luoghi, voci della chiave con il link diretto alla fase), senza file a parte; tutte le parole della domanda devono esserci, senza badare ad accenti e maiuscole, e il titolo pesa più del resto. «?» (o il link nel piede) apre il pannello delle scorciatoie (`page/keys.ts`): una scorciatoia nuova va scritta anche lì.
 
 **Glossario e «Chi è chi».** `data/glossary.ts` (parole: `t`, forme `m`, definizione `d`) e `data/people.ts` (persone: `n`, `m`, `d`, senza date di nascita e morte); le definizioni riprendono quello che le pagine già dicono, niente fatti nuovi. In build `gloss.ts` collega negli episodi la prima occorrenza di ogni voce, solo nel testo di paragrafi ed elenchi dentro `<main>` (non nei titoli, nei link, nelle citazioni, nelle didascalie, nelle tabelle), con confine di parola e le maiuscole; `only` limita le parole ambigue («Comune», «sezioni», «Soviet») agli episodi elencati. Il link porta alla voce di `idee.html` (`#g-ID`, `#p-ID`) e apre la scheda delle note (`data-g`); gli elenchi di `idee.html` dicono in quali episodi è collegata ogni voce. Un test controlla che ogni parola del glossario sia collegata almeno una volta.
 
@@ -96,6 +99,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   idee.html                le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   numeri.html              matrice delle giornate, morti, larghezza delle vie nel 1830 e oggi
   epilogo.html             dopo il '68: cinque piazze dal 1974 al 2014
+  percorso.html            il percorso guidato: le tre regole in dodici tappe
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
   debug.html               fondo e luoghi sopra il Plan IGN (solo npm run dev; raster in web/debug/)
   src/
@@ -113,7 +117,8 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
       prepare.ts base.ts overlay.ts legend.ts zoom.ts load.ts index.ts
     anim/                  timeline.ts (motore), player.ts, scrolly.ts
     page/                  theme.ts gallery.ts tactics.ts root.ts notes.ts (scheda delle note e del glossario)
-                           deeplink.ts hash.ts (link diretti #ID/fase/vista)
+                           deeplink.ts hash.ts (link diretti #ID/fase/vista) tour.ts (barra del percorso)
+                           search.ts (ricerca) keys.ts (pannello delle scorciatoie)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
@@ -213,7 +218,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
 - `names`: nomi in legenda per lato.
 - `sx`: scorrimento orizzontale iniziale su telefono, frazione 0–1 (predefinita 0,5).
 - `fs`: corpo delle etichette (predefinito 20).
-- `phases`: le fasi in ordine, `{id, t, v}`: id (valore di `ph`), etichetta nel player, inquadratura `[lon0, lat0, lon1, lat1]`. Obbligatorio se gli elementi hanno `ph`.
+- `phases`: le fasi in ordine, `{id, t, v, h}`: id (valore di `ph`), etichetta nel player, inquadratura `[lon0, lat0, lon1, lat1]`, momento del giorno (`alba|sera|notte`, solo se l'etichetta lo dice: un velo blu notte scurisce il fondo sotto i simboli). Obbligatorio se gli elementi hanno `ph`.
 - `scrolly`: scrollytelling (la tavola resta ferma e la chiave diventa la sequenza dei passi); solo se la chiave segue l'ordine del tempo.
 - `it`: gli elementi.
 
@@ -353,7 +358,7 @@ uv run pave images fetch               # immagini, crediti e piramidi dello zoom
 uv run pave analysis widths            # web/src/data/widths.gen.json (estrae una volta gli edifici OSM del centro)
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
-uv run pave shots [--file] [--compare] # home, Parigi, apparato ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
+uv run pave shots [--file] [--compare] # tutte le pagine generali ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
 uv run pave shots prova.html?m=ID --w 1280 --themes light [--zoom N | --view o,s,e,n] [--plan]
 uv run pave shots --gal [SEZIONI]      # gallerie e vista grande
 uv run pave shots prova.html?m=ID --phases [--video]  # una foto per fase; video del player

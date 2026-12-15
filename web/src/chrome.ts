@@ -5,6 +5,7 @@ import { chrono, lanes, strip, synthesis } from './chronology';
 import { CITIES, type CityId } from './data/events';
 import { bibliography } from './data/sources';
 import { EPISODES, type Episode } from './episodes';
+import { tourList } from './tour';
 
 const SITE = 'Pavé';
 const SITE_LONG = 'Pavé, atlante delle insurrezioni urbane';
@@ -54,7 +55,7 @@ export function top(page: string, root: string): string {
   return `<header class="top${inParis ? ' long' : ''}"><div class="topin">
 <a class="brand" href="${root}index.html"${cur(page === 'home')}>${SITE}<span class="tag"> · atlante delle insurrezioni urbane</span></a>
 <nav class="eps" aria-label="${inParis ? 'Episodi di Parigi' : 'Città'}">${nav}<a href="${root}idee.html"${cur(page === 'idee')}>Idee</a><a href="${root}numeri.html"${cur(page === 'numeri')}>Numeri</a><a href="${root}fonti.html"${cur(APPARATO.some((a) => a[0] === page))}>Fonti</a></nav>
-<button type="button" class="theme" data-theme-toggle aria-label="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
+<button type="button" class="srch-btn" data-search hidden aria-label="Cerca (/)" title="Cerca (/)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg></button><button type="button" class="theme" data-theme-toggle aria-label="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
 </div></header>${strip(page, root)}`;
 }
 
@@ -86,7 +87,7 @@ function apparato(page: string, root: string): string {
 
 /** Piede comune. */
 function foot(root: string): string {
-  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944. <a href="${root}idee.html">Le idee dell'insurrezione</a> · <a href="${root}idee.html#glossario">Glossario</a> · <a href="${root}numeri.html">I numeri</a> · <a href="${root}epilogo.html">Dopo il '68</a> · <a href="${root}fonti.html">Fonti, cartografia e licenze</a> · <a href="${root}metodo.html">Come è fatto</a> · <a href="${root}verifica.html">Registri di verifica</a> · <a href="${root}metodo.html#dati">Dati</a>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
+  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> <a href="${root}percorso.html">Il percorso: le tre regole in dodici tappe</a>. Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944. <a href="${root}idee.html">Le idee dell'insurrezione</a> · <a href="${root}idee.html#glossario">Glossario</a> · <a href="${root}numeri.html">I numeri</a> · <a href="${root}epilogo.html">Dopo il '68</a> · <a href="${root}fonti.html">Fonti, cartografia e licenze</a> · <a href="${root}metodo.html">Come è fatto</a> · <a href="${root}verifica.html">Registri di verifica</a> · <a href="${root}metodo.html#dati">Dati</a><span data-keys hidden> · <a href="#">Scorciatoie da tastiera</a></span>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
 }
 
 const card = (root: string, e: Episode) =>
@@ -146,5 +147,6 @@ export function fill(html: string): string {
     .replace('<!--pave:apparato-->', apparato(page, root))
     .replace('<!--pave:dati-->', data(root))
     .replace('<!--pave:fonti-->', bibliography())
+    .replace('<!--pave:tour-->', () => tourList(root))
     .replace('<!--pave:foot-->', foot(root));
 }

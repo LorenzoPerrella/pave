@@ -8,12 +8,12 @@ mmilano:{lm:['miduomo','micastello','migoverno','mibroletto','mitaverna','migeni
  scrolly:1,
  phases:[
   {id:'18 marzo',t:'18 marzo, pomeriggio',v:[9.18300,45.46000,9.21000,45.47400]},
-  {id:'18 marzo, sera',v:[9.17200,45.46000,9.20200,45.47500]},
+  {id:'18 marzo, sera',h:'sera',v:[9.17200,45.46000,9.20200,45.47500]},
   {id:'19 marzo',t:'19 marzo: le barricate'},
   {id:'20 marzo'},
   {id:'21 marzo',v:[9.17600,45.46200,9.20200,45.47600]},
   {id:'22 marzo',v:[9.18600,45.45600,9.21600,45.47000]},
-  {id:'22–23 marzo',t:'22–23 marzo, notte'},
+  {id:'22–23 marzo',t:'22–23 marzo, notte',h:'notte'},
  ],
  it:[
  {t:'q',s:'neu',np:[9.16600,45.45250],n:1,x:`La Milano del 1848: la città dentro le mura spagnole, i bastioni (linea continua), con le porte; dentro, la cerchia del Naviglio (in azzurro), coperta nel 1929–30. Gli isolati sono ricavati dalla città di oggi togliendo le vie aperte dopo il 1848 (via Dante, piazza Cordusio, il Foro Buonaparte); piazza del Duomo, un quarto di quella di oggi, con il Rebecchino e il Coperto dei Figini, è ricalcata sulla pianta del 1832 (pulsante sotto la tavola). Mura e Naviglio seguono i viali e le vie che li ricalcano, controllati sulla stessa pianta: a nord-ovest il muro chiudeva la piazza d'armi, oggi parco Sempione.`},
@@ -40,7 +40,7 @@ dmilano:{lm:['miptosa','mimartinitt','misanpietro'],anc:{miptosa:'ne'},
  phases:[
   {id:'mattina',t:'22 marzo, mattina'},
   {id:'pomeriggio',t:'22 marzo, pomeriggio'},
-  {id:'notte',t:'22–23 marzo, notte'},
+  {id:'notte',t:'22–23 marzo, notte',h:'notte'},
  ],
  it:[
  {t:'k',s:'gov',p:[[9.20640,45.46262],[9.20660,45.46190],[9.20690,45.46300]],n:1,ph:'mattina',to:'mattina',x:`Porta Tosa, una delle undici porte nelle mura spagnole, apre la strada più diretta verso Lodi. La difendono la fanteria e sei cannoni sul bastione, che tirano lungo il corso.`},

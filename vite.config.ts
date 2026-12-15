@@ -27,6 +27,7 @@ const PAGES = [
   'idee.html',
   'numeri.html',
   'epilogo.html',
+  'percorso.html',
   'prova.html',
   ...readdirSync(join(WEB, 'episodi'))
     .filter((f) => f.endsWith('.html'))

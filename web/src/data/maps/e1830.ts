@@ -7,9 +7,9 @@ m1830:{lm:['tuil','hdv','bastille','vendome','innocents','etoile','pr','louvre']
  phases:[
   {id:'27 luglio'},
   {id:'28 luglio'},
-  {id:'28 luglio, sera'},
+  {id:'28 luglio, sera',h:'sera'},
   {id:'29 luglio'},
-  {id:'29 luglio, sera'},
+  {id:'29 luglio, sera',h:'sera'},
  ],
  it:[
  {t:'z',s:'gov',e:[2.33300,48.86300,330,250,20],n:1,ph:'27 luglio',to:'29 luglio',x:`Marmont, con circa 12.000 uomini (meno della metà davvero disponibili) e scarsi rifornimenti, si appoggia a Tuileries, Carrousel, Palais-Royal e place Vendôme.`},

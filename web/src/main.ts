@@ -5,9 +5,12 @@ import './styles/page.css';
 import { ATLAS, initAtlas } from './atlas';
 import { initDeepLinks } from './page/deeplink';
 import { initGalleries } from './page/gallery';
+import { initKeys } from './page/keys';
 import { initNotes } from './page/notes';
+import { initSearch } from './page/search';
 import { tactics } from './page/tactics';
 import { initTheme } from './page/theme';
+import { initTour } from './page/tour';
 
 window.ATLAS = ATLAS;
 initTheme();
@@ -17,6 +20,9 @@ initGalleries();
 initAtlas();
 initDeepLinks();
 initNotes();
+initTour();
+initSearch();
+initKeys();
 // barra e striscia «sei qui» scorrono di lato su telefono: si portano sulla pagina e sulle giornate correnti
 for (const box of document.querySelectorAll<HTMLElement>('.top .eps, .here .scroll')) {
   const cur = box.querySelector('[aria-current], .ln-ev.here');

@@ -377,6 +377,12 @@ svg.map.anim .ov g.now circle[style*="--fire"] {
 svg.map .units {
   pointer-events: none;
 }
+/* le fasi di notte, di sera e all'alba: un velo blu notte tra il fondo e i simboli (--dark dal motore, 0–1) */
+svg.map .night {
+  fill: light-dark(rgb(12 22 52 / 0.42), rgb(0 0 8 / 0.62));
+  opacity: var(--dark, 0);
+  pointer-events: none;
+}
 .key li.now {
   background: var(--tint);
   box-shadow:

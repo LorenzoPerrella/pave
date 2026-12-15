@@ -21,6 +21,8 @@ gli spalti di Vienna, la piazza d'armi e la piazza del Duomo di Milano prima del
 senza i ponti posteriori, la Barcellona del 1936 ritagliata sulla città costruita della pianta americana del 1943, la Napoli del 1943 ricalcata dalla pianta del War Office, la Varsavia del 1944 ritagliata sulla città costruita della pianta britannica dell'insurrezione, la Dublino del 1916 ritagliata sulla pianta dell'Ordnance Survey, la Berlino del 1919 ricalcata dalla pianta di Straube del 1910; sotto ogni tavola si accende la pianta d'epoca georeferenziata (Parigi
 1789–1871, Berlino 1846 e 1910, Vienna e Milano 1832, Dublino 1906–08, Pietrogrado 1916–17, Barcellona e Napoli 1943, Varsavia 1944).
 Si possono ingrandire e si animano fase per fase; ogni tavola, a una fase e con un'inquadratura, ha il suo link diretto.
+Le fasi della sera e della notte scuriscono la tavola. Il percorso (`percorso.html`) attraversa le tre regole in dodici
+tappe, ognuna un link diretto a una fase; la lente in alto (o «/») cerca in tutto l'atlante, «?» elenca le scorciatoie.
 
 Ogni cifra e ogni affermazione che regge il ragionamento ha una nota con le fonti e l'esito della verifica,
 nel testo e nella chiave delle tavole. I registri di verifica sono pubblicati nel sito (`verifica.html`), insieme a
@@ -62,6 +64,7 @@ web/                   il sito (sorgente di Vite, TypeScript)
   idee.html            le idee dell'insurrezione alla prova delle tavole, glossario, «Chi è chi»
   numeri.html          le giornate a confronto e la larghezza delle vie (pave analysis widths)
   epilogo.html         dopo il '68: cinque piazze dal 1974 al 2014, con la carta di localizzazione
+  percorso.html        il percorso guidato: le tre regole in dodici tappe, con i link diretti alle fasi
   src/atlas/           renderer SVG delle tavole: fondo, simboli, etichette, zoom, piante d'epoca
   src/anim/            animazione per fasi, player, scrollytelling
   src/data/            giornate (events.ts), luoghi, tavole, bibliografia (sources.ts), dati scaricabili
@@ -69,7 +72,7 @@ web/                   il sito (sorgente di Vite, TypeScript)
   src/notes.ts         note con le fonti, dai registri di verifica
   src/gloss.ts         link del glossario e di «Chi è chi» negli episodi (src/data/glossary.ts, people.ts)
   src/chronology.ts    corsie, cronologia e sintesi generate dalle giornate
-  src/page/            tema, gallerie, schema tattico, scheda delle note, link diretti
+  src/page/            tema, gallerie, schema tattico, scheda delle note, link diretti, percorso, ricerca, scorciatoie
   public/              fondi delle tavole (data/base), immagini (img, dz), piante d'epoca e rilievo (tiles)
 src/pave/              pipeline in Python (CLI `pave`)
   geo/                 download, estratti OSM, fondi, percorsi, georeferenziazione, tasselli e rilievo

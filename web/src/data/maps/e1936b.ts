@@ -7,7 +7,7 @@ mbarcellona:{lm:['bcbruc','bctarr','bclepant','bcsandreu','bcdocks','bcespanya',
  names:{right:'Militari insorti (gen. Goded)',ins:'Operai della CNT e della FAI, militanti dei partiti',gov:'Forza pubblica fedele alla Repubblica (Asalto, Guardia civil, Mossos)'},
  scrolly:1,
  phases:[
-  {id:'alba',t:'19 luglio, alba',v:[2.10600,41.36600,2.20000,41.44750]},
+  {id:'alba',t:'19 luglio, alba',h:'alba',v:[2.10600,41.36600,2.20000,41.44750]},
   {id:'mattina',t:'19 luglio, mattina',v:[2.13800,41.36800,2.19600,41.40500]},
   {id:'pomeriggio',t:'19 luglio, pomeriggio e sera'},
   {id:'20 luglio',t:'20 luglio',v:[2.15500,41.36800,2.19000,41.40200]},

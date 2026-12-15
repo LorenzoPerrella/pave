@@ -6,7 +6,7 @@
 import { f1 } from '../atlas/geom';
 import type { Atlas } from '../atlas/prepare';
 import { COL } from '../atlas/sides';
-import type { Box, Unit, View, XY } from '../atlas/types';
+import type { Box, Phase, Unit, View, XY } from '../atlas/types';
 
 /** Opacità degli elementi delle fasi già passate e di quelli dopo la fase «to». */
 export const PAST = 0.5;
@@ -48,6 +48,38 @@ export function itemState(pi: number, ti: number, t: number, n: number): ItemSta
   if (pi < cur) return { op: PAST, draw: 1, now: false };
   const u = t - cur;
   return { op: clamp01(u / FADE_IN), draw: ease(clamp01(u / DRAW)), now: true };
+}
+
+/** Buio della tavola per momento del giorno (opacità del velo, in proporzione al massimo). */
+export const DARK: Readonly<Record<NonNullable<Phase['h']>, number>> = { alba: 0.45, sera: 0.6, notte: 1 };
+
+/** Buio al tempo t: quello della fase corrente, a cui si arriva dal buio della fase prima mentre la fase compare;
+    nello stato finale la tavola è in piena luce. */
+export function darkAt(defs: readonly Phase[], t: number, n: number): number {
+  const cur = phaseAt(t, n);
+  if (cur < 0) return 0;
+  const d = (j: number) => {
+    const h = defs[j]?.h;
+    return h ? DARK[h] : 0;
+  };
+  const d1 = d(cur);
+  const d0 = cur > 0 ? d(cur - 1) : d1;
+  return d0 + (d1 - d0) * ease(clamp01((t - cur) / FADE_IN));
+}
+
+/** Velo della notte tra il fondo e i simboli: creato la prima volta che serve, poi solo la sua opacità. */
+function night(svg: SVGSVGElement, A: Atlas, dark: number): void {
+  svg.style.setProperty('--dark', dark.toFixed(3));
+  if (dark <= 0 || svg.querySelector('rect.night')) return;
+  const [x, y, w, h] = A.full;
+  const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  r.setAttribute('class', 'night');
+  r.setAttribute('x', String(f1(x - w)));
+  r.setAttribute('y', String(f1(y - h)));
+  r.setAttribute('width', String(f1(3 * w)));
+  r.setAttribute('height', String(f1(3 * h)));
+  r.setAttribute('clip-path', `url(#cp-${A.uid})`);
+  svg.querySelector('g.ov')?.before(r);
 }
 
 /** Vista che contiene il rettangolo b (in metri), con le proporzioni della vista intera e un margine. */
@@ -99,6 +131,7 @@ export function applyState(svg: SVGSVGElement, A: Atlas, t: number): void {
   const n = A.phases.length;
   const fin = phaseAt(t, n) < 0;
   svg.classList.toggle('anim', !fin);
+  night(svg, A, darkAt(A.phaseDefs, t, n));
   const r = svg.getBoundingClientRect();
   const k = r.width ? (0.72 * A.v[2]) / r.width : 1;
   const units: string[] = [];
