@@ -373,19 +373,27 @@ Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` 
 
 **Node e certificati.** Il Node di Homebrew cerca le CA nel `cert.pem` di openssl@3, che su questa macchina manca: se npm dà `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, usare `NODE_OPTIONS=--use-bundled-ca npm install` (oppure `brew postinstall ca-certificates openssl@3`).
 
-## Wave 3 (in corso)
+## Stato
 
-Obiettivo: un atlante bello da esplorare, che dia stimolo intellettuale, soddisfazione nerd sull'approfondimento e un po' di fervore politico. Tono «appassionato ma rigoroso»: voci degli insorti, posta in gioco, ma l'analisi resta onesta anche quando smentisce. Ogni dato nuovo su due fonti.
+Le wave 1–3 sono chiuse e tutto è in `main` (unico branch). La wave 3 ha portato le altre città, le piante d'epoca per ogni città, l'apparato (note, registri, metodo, dati, link diretti), le idee, i numeri, il rilievo, l'epilogo, il momento del giorno delle fasi, il percorso, la ricerca e le scorciatoie. La pagina «Confronta» (due tavole alla stessa scala) è stata scartata dall'utente. Qualità (accessibilità, stampa, hook) e pubblicazione passano alla wave 4.
 
-Branch in ordine, ognuno unito in main con `merge --no-ff` dopo le verifiche (CP = checkpoint con l'utente):
+La cartella va rinominata da `paris` a `pave` a sessione chiusa (`mv paris pave`, copiando la memoria di Claude Code nella cartella del progetto nuovo).
 
-1. Ordine e struttura: `chore/ordine`, `feat/berlino-vienna` (due pagine distinte), `feat/home-cronologia` (home generica con l'Europa e le corsie per città, pagina del volume Parigi con la cronologia verticale; CP1).
-2. Rigore: `fix/geografia` (piante d'epoca per città, fondi di Berlino, Vienna e Milano corretti, verifica elemento per elemento), `feat/berlino-vienna-dettaglio` (nuove giornate di Berlino, tavola della città interna di Vienna, immagini), `feat/apparato` (note a margine con le fonti, pagina sul metodo, registri di verifica nel sito, dati scaricabili, link diretti a fase e inquadratura).
-3. Nuovi episodi: `feat/napoli-1943` (CP2), `feat/pietrogrado-1917`, `feat/barcellona-1936`, `feat/varsavia-1944`, `feat/dublino-berlino` (Dublino 1916, Berlino 1919).
-4. Idee e analisi: `feat/voci`, `feat/idee` (Blanqui, Bugeaud, Engels, Lenin, Trotsky, Gramsci contro le tavole; glossario; «Chi è chi»), `feat/analisi` (matrice comparata, larghezza delle vie), `feat/rilievo`, `feat/epilogo` (dopo il '68), `feat/esplorazione` (ora delle fasi, percorso guidato, confronto, ricerca).
-5. Qualità e pubblicazione: `chore/qualita` (accessibilità, stampa, hook), `chore/pubblicazione` (workflow di GitHub Pages; repository e push solo con il via esplicito dell'utente).
+## Wave 4: esperienza (pilot)
 
-A fine wave la cartella `paris` diventa `pave`.
+Obiettivo dell'utente: «impressionare e divertire degli amici curiosi». Una navigazione piacevole, quasi da videogioco, che resti seria e rigorosa: niente fatti nuovi senza due fonti, media solo con licenze libere, file:// e telefono, `prefers-reduced-motion` rispettato.
+
+Prima i pilot, sul branch `pilot/esperienza`, provati su uno o due casi e descritti in `web/pilota.html` (pagina non linkata); in `main` solo dopo il riscontro dell'utente, che sceglie che cosa estendere a tutto il sito.
+
+- **La mascotte: Pavé, un sanpietrino simpatico che fa da guida alla navigazione.** Occhi e sopracciglia, berretto da monello parigino, poche pose (saluta, indica, pensa, legge, raccolto). Parla del «tu», con frasi brevi e calde; indica dove andare (carta, ▶, tappe del percorso, che cosa guardare dopo, ricerca vuota), mai nel contenuto. Niente battute su morti e repressioni: nelle pagine gravi compare raccolto e in silenzio, o non compare. Si spegne con «Faccio da solo» (`localStorage`).
+- **La carta come mondo:** città cliccabili sulla carta d'Europa (scheda d'anteprima, camera verso la città, poi l'episodio); episodi come «livelli» sulla pianta d'insieme di Parigi; cursore del tempo; apertura della home con le giornate che si accendono dal 1789 al 1968; mini-carta in testa agli episodi.
+- **Strati senza ridondanza:** ogni strato ha un compito. Il trailer sta fuori dalla scheda (anteprima, condivisione) e invita senza dare la risposta; l'apertura dell'episodio pone la domanda sopra un'immagine; «Guarda la giornata» mostra la tavola che avanza da sola con la chiave come sottotitoli; il corpo argomenta. Niente sintesi «in 30 secondi».
+- **Multimedia al posto giusto:** un medio entra solo se dice qualcosa che tavole e testo non dicono, nel luogo e nel momento giusti: immagini e voci appuntate sulla tavola, canti d'epoca da registrazioni libere, filmati d'archivio liberi per il Novecento. Fuori: effetti sonori di spari, voce sintetica, musica di sottofondo.
+- **Navigazione da gioco:** anteprime dei link agli episodi, barra di avanzamento e indice laterale, briciole con il pulsante «Carta», transizioni tra pagine.
+- **Prestazioni su telefono:** gli amici apriranno il sito dal telefono.
+- Esclusi dall'utente: il telefono «come console» (gesti sulle fasi) e il quiz di previsione.
+
+Pubblicazione (GitHub Pages, anteprime `og:image`): repository e push solo con il via esplicito dell'utente.
 
 ## Idee ancora aperte
 
