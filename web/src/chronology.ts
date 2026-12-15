@@ -145,8 +145,9 @@ export function lanes(root: string): string {
 }
 
 // ---------------------------------------------------------------- striscia «sei qui»
-/** Le giornate di Parigi in una riga, con quelle dell'episodio evidenziate; porta alla cronologia. */
-export function strip(page: string, root: string): string {
+/** Le giornate di Parigi in una riga, con quelle dell'episodio evidenziate; porta alla cronologia.
+    lead è la riga di testa: le briciole di chrome.ts. */
+export function strip(page: string, root: string, lead: string): string {
   const ep = epOf(page);
   if (ep?.city !== 'parigi') return '';
   const evs = EVENTS.filter((e) => e.city === 'parigi');
@@ -162,7 +163,7 @@ export function strip(page: string, root: string): string {
     const here = e.ep === page;
     g += `<a href="${href(root, e)}" class="ln-ev${here ? ' here' : ''}"><title>${esc(evTitle(e))}</title>${marker(e, x(e.d), y, here ? 7 : 5)}</a>`;
   }
-  return `<nav class="here band" aria-label="Le giornate di Parigi"><div class="wrap"><p><a href="${root}parigi.html#cronologia">Parigi, 1789–1968</a>: le giornate dell'atlante. In evidenza quelle di questo episodio.</p><div class="scroll"><svg viewBox="0 0 ${W} 50" role="img" aria-label="Le giornate di Parigi dal 1789 al 1968">${g}</svg></div></div></nav>`;
+  return `<nav class="here band" aria-label="Le giornate di Parigi"><div class="wrap">${lead}<div class="scroll"><svg viewBox="0 0 ${W} 50" role="img" aria-label="Le giornate di Parigi dal 1789 al 1968">${g}</svg></div></div></nav>`;
 }
 
 // ---------------------------------------------------------------- cronologia verticale di Parigi

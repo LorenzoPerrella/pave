@@ -1,6 +1,6 @@
 /* Scheda d'anteprima di un episodio, o del volume di Parigi: miniatura della prima immagine della galleria,
    data, titolo e le giornate come simboli (forma, colore, anello, come nelle corsie del tempo). La usano la
-   carta come mondo (page/world.ts) e, nei pilot successivi, i link agli episodi. Una sola scheda per pagina:
+   carta come mondo (page/world.ts) e i link agli episodi (initPeek). Una sola scheda per pagina:
    al passaggio del puntatore o al fuoco si apre accanto all'elemento; «fissata» (tocco, scelta tra due
    episodi) resta finché non si tocca altrove o si preme Esc. */
 import { marker } from '../chronology';
@@ -117,3 +117,50 @@ document.addEventListener('pointerdown', (e) => {
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') hideCard(true);
 });
+
+/** Dove porta un link: un episodio o il volume di Parigi (null per tutto il resto). */
+export function linkTarget(a: Element): Target | null {
+  let u: URL;
+  try {
+    u = new URL(a.getAttribute('href') ?? '', location.href);
+  } catch {
+    return null;
+  }
+  const m = /\/episodi\/([^/]+)\.html$/.exec(u.pathname);
+  if (m) {
+    const ep = EPISODES.find((e) => e.file === m[1]);
+    return ep ? { ep } : null;
+  }
+  return /\/parigi\.html$/.test(u.pathname) && !u.hash ? { vol: 'parigi' } : null;
+}
+
+/** Anteprime dei link agli episodi in tutto il sito (pilot P3): la scheda dopo un attimo fermi sul link,
+    solo con il mouse (su telefono il tocco apre il link come sempre). */
+export function initPeek(): void {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const page = document.body.dataset.page ?? '';
+  let timer = 0;
+  let over: Element | null = null;
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || !fine.matches) return;
+    const a = (e.target as Element).closest?.('a[href]');
+    if (!a || a === over) return;
+    if (a.closest('.pcard, .guide, .pager, .crumbs, .crumbs-band') || !linkTarget(a)) return;
+    const t = linkTarget(a) as Target;
+    if ('ep' in t && t.ep.id === page) return;
+    over = a;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      if (over === a) showCard(a, [t]);
+    }, 300);
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (!over) return;
+    const to = e.relatedTarget as Node | null;
+    if (to && (over.contains(to) || (to instanceof Element && to.closest('.pcard')))) return;
+    if ((e.target as Element).closest?.('a[href]') !== over) return;
+    over = null;
+    clearTimeout(timer);
+    hideSoon();
+  });
+}

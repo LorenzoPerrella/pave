@@ -6,8 +6,10 @@ import { ATLAS, initAtlas } from './atlas';
 import { initDeepLinks } from './page/deeplink';
 import { initGalleries } from './page/gallery';
 import { initGuide } from './page/guide';
+import { initHud } from './page/hud';
 import { initKeys } from './page/keys';
 import { initNotes } from './page/notes';
+import { initPeek } from './page/preview';
 import { initSearch } from './page/search';
 import { initStory } from './page/story';
 import { tactics } from './page/tactics';
@@ -28,6 +30,8 @@ initNotes();
 initTour();
 initSearch();
 initKeys();
+initHud();
+initPeek();
 initGuide();
 // barra e striscia «sei qui» scorrono di lato su telefono: si portano sulla pagina e sulle giornate correnti
 for (const box of document.querySelectorAll<HTMLElement>('.top .eps, .here .scroll')) {

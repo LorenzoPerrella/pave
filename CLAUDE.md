@@ -124,6 +124,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
                            guide.ts pave-glyph.ts (Pavé, la guida: suggerimenti e pose)
                            world.ts preview.ts (la carta come mondo, scheda d'anteprima)
                            story.ts («Guarda la giornata»: tavola a schermo intero con i sottotitoli)
+                           hud.ts (barra di lettura e indice a pallini degli episodi)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
@@ -406,6 +407,8 @@ Fatto sul branch: **P5, Pavé** (`page/guide.ts`, `page/pave-glyph.ts`, `pave ma
 Fatto sul branch: **P1, la carta come mondo** (`page/world.ts`, `page/preview.ts`, `data/levels.ts`, `minimap.ts`). Sulla carta d'Europa le città hanno un segno che pulsa: scheda d'anteprima al passaggio (o al primo tocco), clic = camera sulla città e poi la pagina; cursore del tempo sotto la carta (anni di `EVENTS`); la prima volta per sessione l'apertura accende le giornate dal 1789 al 1968 (`pave:aperto` sveglia Pavé). Sulla pianta `m0` gli episodi di Parigi sono livelli sul luogo chiave (`LEVELS`). In testa agli episodi la mini-carta, generata in build da `vite.config.ts` con le acque semplificate di `meuropa`. Eventi delle tavole: `pave:ready`, `pave:player`, `pave:play`, `pave:played`.
 
 Fatto sul branch: **P2, apertura e racconto** (`page/story.ts`, `initHero` in `page/gallery.ts`), provato su 1830 e Varsavia 1944. L'apertura è `<header class="hero" data-img="ID" data-pos="x% y%" data-go="Guarda …">` in testa alla sezione, con data, titolo e la domanda (`p.ask`: riformula il problema, senza risposta e senza fatti nuovi); la mini-carta va dentro l'apertura. «Guarda» (nell'apertura e sotto ogni tavola con le fasi, solo nelle pagine con l'apertura) porta la tavola a schermo intero: le voci della chiave diventano sottotitoli fase per fase, `blockquote[data-story="ID"][data-at="FASE|inizio|fine"]` mette la «voce» al suo momento; alla fine «Perché finisce così ↓». Lo schermo intero delle tavole con lo scrollytelling ora funziona anche su telefono.
+
+Fatto sul branch: **P3, navigazione da gioco**, in tutto il sito. Anteprime dei link agli episodi e al volume (`initPeek` e `linkTarget` in `page/preview.ts`: dopo 300 ms, solo con il mouse; non nel pager né nelle briciole). Briciole degli episodi (`crumbs` in `chrome.ts`): a Parigi sono la riga di testa della striscia «sei qui», altrove la fascia `.crumbs-band`; «Carta» porta a `parigi.html#m0` o a `index.html#citta`. `page/hud.ts`: barra di lettura e, da 1400 px, indice a pallini dagli h3 dell'episodio. Transizioni tra pagine con `@view-transition` (la barra e la mini-carta hanno un `view-transition-name`); da file:// non ci sono.
 
 Pubblicazione (GitHub Pages, anteprime `og:image`): repository e push solo con il via esplicito dell'utente.
 

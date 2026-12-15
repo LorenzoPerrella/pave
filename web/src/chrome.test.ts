@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fill, pager, top } from './chrome';
+import { crumbs, fill, pager, top } from './chrome';
 import { EPISODES } from './episodes';
 
 describe('parti comuni delle pagine', () => {
@@ -39,6 +39,18 @@ describe('parti comuni delle pagine', () => {
     expect(top('e1830', '../')).toContain('class="here band"');
     expect(top('e1848m', '../')).not.toContain('class="here band"');
     expect(top('home', './')).not.toContain('class="here band"');
+  });
+
+  it('briciole negli episodi, con la carta giusta', () => {
+    const paris = top('e1830', '../');
+    expect(paris).toContain('<a href="../parigi.html">Parigi</a>');
+    expect(paris).toContain('<span aria-current="page">1830</span>');
+    expect(paris).toContain('class="crumb-map" href="../parigi.html#m0"');
+    const waw = top('e1944w', '../');
+    expect(waw).toContain('class="crumbs-band band"');
+    expect(waw).toContain('class="crumb-map" href="../index.html#citta"');
+    expect(top('home', './')).not.toContain('crumbs');
+    expect(crumbs('idee', './')).toBe('');
   });
 
   it('riempie i segnaposto usando data-page e data-root', () => {

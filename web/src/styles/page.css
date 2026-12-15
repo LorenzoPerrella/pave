@@ -2722,3 +2722,181 @@ svg.map.flying {
     height: clamp(150px, 28vh, 230px);
   }
 }
+
+/* briciole degli episodi (chrome.ts, pilot P3): «Europa › Parigi › 1830» e il pulsante «Carta» */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--mute);
+  font:
+    14px / 1.4 "IBM Plex Sans Condensed",
+    sans-serif;
+}
+.crumb-trail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.crumb-trail a {
+  color: var(--ink);
+}
+.crumb-trail [aria-current] {
+  color: var(--ins);
+  font-weight: 600;
+}
+.crumb-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 2px 11px 2px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.crumb-map:hover,
+.crumb-map:focus-visible {
+  border-color: var(--ins);
+  color: var(--ins);
+}
+.crumb-map svg,
+.here .crumb-map svg {
+  display: inline;
+  width: 14px;
+  min-width: 0;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.crumbs-band {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--tint);
+}
+@media (max-width: 640px) {
+  .crumb-note {
+    display: none;
+  }
+}
+
+/* HUD degli episodi (page/hud.ts): avanzamento della lettura e indice a pallini */
+.hud-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  height: 3px;
+  pointer-events: none;
+}
+.hud-bar i {
+  display: block;
+  height: 100%;
+  background: var(--ins);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hud-toc {
+  display: none;
+}
+@media (min-width: 1400px) {
+  .hud-toc {
+    position: fixed;
+    top: 50%;
+    right: 16px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(-50%);
+  }
+  .hud-toc a {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+  .hud-toc a::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: var(--rule);
+    transition:
+      background-color 0.2s,
+      transform 0.2s;
+  }
+  .hud-toc a:hover::before {
+    background: var(--mute);
+  }
+  .hud-toc a.on::before {
+    background: var(--ins);
+    transform: scale(1.5);
+  }
+  .hud-toc span {
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    padding: 2px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      600 13px "IBM Plex Sans Condensed",
+      sans-serif;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 0.15s;
+  }
+  .hud-toc a:hover span,
+  .hud-toc a:focus-visible span {
+    opacity: 1;
+  }
+}
+html.mapbig .hud-bar,
+html.mapbig .hud-toc {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-toc a::before,
+  .hud-toc span {
+    transition: none;
+  }
+}
+@media print {
+  .hud-bar,
+  .hud-toc {
+    display: none;
+  }
+}
+
+/* transizioni tra le pagine (pilot P3): dissolvenza, la barra resta ferma, la mini-carta si sposta;
+   da file:// il browser non le fa */
+@view-transition {
+  navigation: auto;
+}
+.top {
+  view-transition-name: pave-top;
+}
+.mini {
+  view-transition-name: pave-mini;
+}
+::view-transition-group(root) {
+  animation-duration: 0.28s;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

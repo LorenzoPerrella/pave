@@ -284,3 +284,76 @@ def test_story_button_under_the_map_and_phone(browser: Any, base: str) -> None:
     pg2, _ = page(browser, f"{base}/episodi/1789.html")
     assert pg2.locator(".hero-go, .pstory").count() == 0, "il pilot è solo nelle pagine con l'apertura"
     assert not errors
+
+
+# P3. Navigazione da gioco
+
+CONFRONTO = "main h3:text-is('Confronto') + p a[href='1832-39.html']"
+
+
+def test_link_preview_with_the_mouse(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/1830.html")
+    a = pg.locator(CONFRONTO)
+    a.scroll_into_view_if_needed()
+    a.hover()
+    pg.wait_for_selector(".pcard")
+    assert "Le insurrezioni dei repubblicani" in pg.inner_text(".pcard")
+    pg.mouse.move(5, 600)
+    pg.wait_for_timeout(500)
+    assert pg.locator(".pcard").count() == 0, "la scheda si chiude quando il mouse va via"
+    pg.hover(".pager a")
+    pg.wait_for_timeout(600)
+    assert pg.locator(".pcard").count() == 0, "precedente e successivo dicono già data e titolo"
+    assert not errors
+
+
+def test_no_link_preview_on_touch(browser: Any, base: str) -> None:
+    pg, _ = page(
+        browser,
+        f"{base}/episodi/1830.html",
+        viewport={"width": 390, "height": 844},
+        has_touch=True,
+        is_mobile=True,
+    )
+    a = pg.locator(CONFRONTO)
+    a.scroll_into_view_if_needed()
+    a.tap()
+    pg.wait_for_url("**/1832-39.html")
+    assert pg.locator(".pcard").count() == 0
+
+
+def test_hud_progress_and_sections(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/1830.html", viewport={"width": 1440, "height": 900})
+    dots = pg.locator(".hud-toc a")
+    assert dots.count() == pg.locator("main section.ep > .wrap > h3").count()
+    assert pg.eval_on_selector(".hud-bar i", "e => getComputedStyle(e).transform") in (
+        "none",
+        "matrix(0, 0, 0, 1, 0, 0)",
+    )
+    pg.locator(".hud-toc a:has(span:text-is('Perché finisce così'))").click()
+    pg.wait_for_timeout(1500)
+    assert pg.inner_text(".hud-toc a.on span") == "Perché finisce così"
+    top = pg.evaluate(
+        "[...document.querySelectorAll('main h3')]"
+        ".find(h => h.textContent === 'Perché finisce così').getBoundingClientRect().top"
+    )
+    assert 40 < top < 120, "il titolo arriva sotto la barra in alto"
+    assert pg.eval_on_selector(".hud-bar i", "e => new DOMMatrix(getComputedStyle(e).transform).a") > 0.05
+    pg2, _ = page(browser, f"{base}/episodi/1830.html")
+    assert pg2.locator(".hud-toc").is_hidden(), "l'indice a pallini solo su schermo largo"
+    assert not errors
+
+
+def test_crumbs_and_page_transitions(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/1830.html")
+    trail = " ".join(pg.text_content(".crumb-trail").replace("›", " › ").split())
+    assert trail == "Europa › Parigi › 1830"
+    assert pg.eval_on_selector(".top", "e => getComputedStyle(e).viewTransitionName") == "pave-top"
+    pg.click(".crumb-map")
+    pg.wait_for_url("**/parigi.html#m0")
+    pg.wait_for_selector("svg[data-map=m0] g.world .go")
+    pg.goto(f"{base}/episodi/napoli-1943.html")
+    trail = " ".join(pg.text_content(".crumbs-band .crumb-trail").replace("›", " › ").split())
+    assert trail == "Europa › Napoli 1943"
+    assert pg.get_attribute(".crumb-map", "href") == "../index.html#citta"
+    assert not errors

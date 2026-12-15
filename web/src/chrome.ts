@@ -22,7 +22,7 @@ const APPARATO: readonly (readonly [string, string, string])[] = [
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const href = (root: string, e: Episode) => `${root}episodi/${e.file}.html`;
 
-/** Font, icona e tema salvato, applicato prima del disegno. */
+/** Font, icona, tema salvato (applicato prima del disegno) e transizioni tra le pagine. */
 function head(root: string): string {
   return [
     `<link rel="icon" type="image/png" href="${root}mascotte/icona.png">`,
@@ -30,7 +30,26 @@ function head(root: string): string {
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     `<link rel="stylesheet" href="${FONTS}">`,
     "<script>try{var t=localStorage.getItem('pave-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>",
+    // transizioni tra le pagine (@view-transition): una transizione saltata dal browser non è un errore
+    "<script>addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='AbortError'&&/^Transition was skipped/.test(r.message))e.preventDefault()})</script>",
   ].join('\n');
+}
+
+const MAP_ICON =
+  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5zM5.5 2v10.5M10.5 3.5V14"/></svg>';
+
+/** Briciole degli episodi, «Europa › Parigi › 1830», con il pulsante «Carta»: a Parigi la pianta d'insieme
+    con gli episodi come livelli, altrove la carta d'Europa. */
+export function crumbs(page: string, root: string): string {
+  const me = EPISODES.find((e) => e.id === page);
+  if (!me) return '';
+  const paris = me.city === 'parigi';
+  const trail = paris
+    ? `<a href="${root}index.html#citta">Europa</a><span aria-hidden="true">›</span><a href="${root}parigi.html">Parigi</a><span aria-hidden="true">›</span><span aria-current="page">${esc(me.nav)}</span>`
+    : `<a href="${root}index.html#citta">Europa</a><span aria-hidden="true">›</span><span aria-current="page">${esc(me.nav)}</span>`;
+  const map = `<a class="crumb-map" href="${root}${paris ? 'parigi.html#m0' : 'index.html#citta'}" title="${paris ? "La pianta d'insieme di Parigi, con gli episodi" : "La carta d'Europa, con le città"}">${MAP_ICON}<span>Carta</span></a>`;
+  const note = paris ? `<span class="crumb-note">In evidenza le giornate di questo episodio.</span>` : '';
+  return `<p class="crumbs"><span class="crumb-trail">${trail}</span>${note}${map}</p>`;
 }
 
 /** Barra in alto: nome del sito, Parigi e i suoi episodi, altre città, sintesi, idee, numeri e fonti, tema.
@@ -57,7 +76,7 @@ export function top(page: string, root: string): string {
 <a class="brand" href="${root}index.html"${cur(page === 'home')}><img class="logo" src="${root}mascotte/icona.png" alt="" width="28" height="28">${SITE}<span class="tag"> · atlante delle insurrezioni urbane</span></a>
 <nav class="eps" aria-label="${inParis ? 'Episodi di Parigi' : 'Città'}">${nav}<a href="${root}idee.html"${cur(page === 'idee')}>Idee</a><a href="${root}numeri.html"${cur(page === 'numeri')}>Numeri</a><a href="${root}fonti.html"${cur(APPARATO.some((a) => a[0] === page))}>Fonti</a></nav>
 <button type="button" class="srch-btn" data-search hidden aria-label="Cerca (/)" title="Cerca (/)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg></button><button type="button" class="theme" data-theme-toggle aria-label="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
-</div></header>${strip(page, root)}`;
+</div></header>${me?.city === 'parigi' ? strip(page, root, crumbs(page, root)) : me ? `<nav class="crumbs-band band" aria-label="Sei qui"><div class="wrap">${crumbs(page, root)}</div></nav>` : ''}`;
 }
 
 /** Episodio precedente e successivo: a Parigi nell'ordine del volume, altrove tra le altre città.
