@@ -123,6 +123,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
                            search.ts (ricerca) keys.ts (pannello delle scorciatoie)
                            guide.ts pave-glyph.ts (Pavé, la guida: suggerimenti e pose)
                            world.ts preview.ts (la carta come mondo, scheda d'anteprima)
+                           story.ts («Guarda la giornata»: tavola a schermo intero con i sottotitoli)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
@@ -403,6 +404,8 @@ Prima i pilot, sul branch `pilot/esperienza`, provati su uno o due casi e descri
 Fatto sul branch: **P5, Pavé** (`page/guide.ts`, `page/pave-glyph.ts`, `pave mascotte`). La pietra è un rendering 3D (raymarching in numpy, grana dalla foto CC0 del trofeo della Paris-Roubaix), viso e braccia sono tratti SVG proiettati sulla faccia: sei pose (saluta, indica, ferma, pensa, legge, raccolto), con palpebre che battono. Suggerimenti: carta d'Europa, primo player in vista (con il pulsante che lo fa partire), fine riproduzione e fondo dell'episodio («E adesso?» dai link del «Confronto», senza il precedente e il successivo), tappe del percorso, ricerca vuota. Una volta per pagina (`pave-guida-visti`); nelle pagine gravi (`GRAVE`: giugno 1848, 1871, Berlino 1919, Varsavia 1944, epilogo) tace e compare raccolto in fondo. Con `window.PAVE_STATIC` (pave shots) non parla. È anche logo e favicon.
 
 Fatto sul branch: **P1, la carta come mondo** (`page/world.ts`, `page/preview.ts`, `data/levels.ts`, `minimap.ts`). Sulla carta d'Europa le città hanno un segno che pulsa: scheda d'anteprima al passaggio (o al primo tocco), clic = camera sulla città e poi la pagina; cursore del tempo sotto la carta (anni di `EVENTS`); la prima volta per sessione l'apertura accende le giornate dal 1789 al 1968 (`pave:aperto` sveglia Pavé). Sulla pianta `m0` gli episodi di Parigi sono livelli sul luogo chiave (`LEVELS`). In testa agli episodi la mini-carta, generata in build da `vite.config.ts` con le acque semplificate di `meuropa`. Eventi delle tavole: `pave:ready`, `pave:player`, `pave:play`, `pave:played`.
+
+Fatto sul branch: **P2, apertura e racconto** (`page/story.ts`, `initHero` in `page/gallery.ts`), provato su 1830 e Varsavia 1944. L'apertura è `<header class="hero" data-img="ID" data-pos="x% y%" data-go="Guarda …">` in testa alla sezione, con data, titolo e la domanda (`p.ask`: riformula il problema, senza risposta e senza fatti nuovi); la mini-carta va dentro l'apertura. «Guarda» (nell'apertura e sotto ogni tavola con le fasi, solo nelle pagine con l'apertura) porta la tavola a schermo intero: le voci della chiave diventano sottotitoli fase per fase, `blockquote[data-story="ID"][data-at="FASE|inizio|fine"]` mette la «voce» al suo momento; alla fine «Perché finisce così ↓». Lo schermo intero delle tavole con lo scrollytelling ora funziona anche su telefono.
 
 Pubblicazione (GitHub Pages, anteprime `og:image`): repository e push solo con il via esplicito dell'utente.
 

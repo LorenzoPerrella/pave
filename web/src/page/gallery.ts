@@ -206,7 +206,28 @@ function initInline(f: HTMLElement): void {
   });
 }
 
+/** Apertura dell'episodio (header.hero[data-img]): l'immagine a tutta larghezza sotto titolo e domanda,
+    inquadrata da data-pos; il clic la apre in grande, con la didascalia intera. */
+function initHero(h: HTMLElement): void {
+  const i = IM.find((x) => x.id === h.dataset.img);
+  if (!i) return;
+  const list = IM.filter((x) => x.sec === i.sec);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'hero-ph';
+  b.setAttribute('aria-label', `Ingrandisci l'immagine: ${i.cap}`);
+  b.innerHTML = `<img src="${esc(root() + i.src)}" width="${i.w}" height="${i.h}" alt="" decoding="async" fetchpriority="high"${h.dataset.pos ? ` style="object-position:${esc(h.dataset.pos)}"` : ''}>`;
+  const cr = document.createElement('p');
+  cr.className = 'hero-cr';
+  cr.innerHTML = credit(i);
+  h.prepend(b);
+  h.append(cr);
+  h.classList.add('on');
+  b.addEventListener('click', () => lbOpen(list, list.indexOf(i)));
+}
+
 export function initGalleries(): void {
+  for (const h of document.querySelectorAll<HTMLElement>('header.hero[data-img]')) initHero(h);
   for (const g of document.querySelectorAll<HTMLElement>('[data-gal]')) initGallery(g);
   for (const f of document.querySelectorAll<HTMLElement>('figure[data-img]')) initInline(f);
 }

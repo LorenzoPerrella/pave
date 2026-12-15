@@ -85,13 +85,16 @@ let miniBase: Mini | null = null;
 function mini(html: string): string {
   const page = /<body[^>]*data-page="([^"]+)"/.exec(html)?.[1] ?? '';
   const root = /<html[^>]*data-root="([^"]*)"/.exec(html)?.[1] ?? './';
-  if (!/<section class="band ep" id="[^"]+"><div class="wrap">/.test(html)) return html;
+  // in testa alla sezione, o dentro l'apertura con l'immagine (header.hero) dove c'è
+  const at =
+    /(<section class="band ep" id="[^"]+"><header class="hero"[^>]*>|<section class="band ep" id="[^"]+"><div class="wrap">)/;
+  if (!at.test(html)) return html;
   if (!miniBase) {
     const B = JSON.parse(readFileSync(join(WEB, 'public', 'data', 'base', 'meuropa.json'), 'utf8'));
     miniBase = { d: simplify(B.L.water, B.v, 30000, 160000), v: B.v, c: B.c };
   }
   const m = minimap(page, root, miniBase);
-  return html.replace(/(<section class="band ep" id="[^"]+"><div class="wrap">)/, `$1${m}`);
+  return html.replace(at, `$1${m}`);
 }
 
 /** Segnaposto comuni (chrome.ts), link del glossario (gloss.ts), note con le fonti nel testo e registri di

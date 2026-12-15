@@ -1,4 +1,4 @@
-"""I pilot della wave 4 nel browser, sulla build (dist/): Pavé, la guida.
+"""I pilot della wave 4 nel browser, sulla build (dist/): Pavé, la carta come mondo, apertura e racconto.
 
 Si saltano se manca dist/ (npm run build) o se Playwright non trova Chromium.
 """
@@ -34,7 +34,7 @@ def base() -> Iterator[str]:
 
 
 def page(browser: Any, url: str, **kw: Any) -> tuple[Any, Any]:
-    ctx = browser.new_context(viewport={"width": 1280, "height": 900}, **kw)
+    ctx = browser.new_context(**{"viewport": {"width": 1280, "height": 900}, **kw})
     pg = ctx.new_page()
     errors: list[str] = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -189,3 +189,98 @@ def test_paris_levels(browser: Any, base: str) -> None:
     pg.wait_for_selector(".pcard")
     pg.keyboard.press("Enter")
     pg.wait_for_url("**/episodi/1968.html")
+
+
+# P2. Apertura e racconto
+
+STORY = ".mapwrap.story"
+
+
+def test_hero_asks_the_question(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/1830.html")
+    hero = pg.locator("header.hero.on")
+    assert hero.locator("img").get_attribute("src", timeout=5000).endswith("img/1830-hdv.jpg")
+    assert hero.locator(".ask").inner_text().endswith("?"), "l'apertura pone la domanda"
+    assert hero.locator(".mini").count() == 1, "la mini-carta sta nell'apertura"
+    assert "Wikimedia Commons" in hero.locator(".hero-cr").inner_text()
+    hero.locator(".hero-ph").click(position={"x": 60, "y": 60})  # fuori dal testo
+    pg.wait_for_selector("dialog.lb[open]")
+    assert "Hôtel de Ville" in pg.locator(".lbcap").inner_text()
+    assert not errors
+
+
+def test_story_subtitles_follow_the_phases(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/1830.html")
+    pg.click(".hero-go")
+    pg.wait_for_selector(f"{STORY}.big .st-txt .nb")
+    assert pg.locator(f"{STORY} .player").is_hidden(), "nel racconto il player lascia il posto ai sottotitoli"
+    assert pg.inner_text(".st-ph") == "27 luglio"
+    assert pg.inner_text(".st-txt").startswith("1 ")
+    pg.keyboard.press("ArrowRight")
+    assert pg.inner_text(".st-ph") == "28 luglio"
+    assert pg.inner_text(".st-txt").startswith("2 "), "i sottotitoli sono le voci della chiave, in ordine"
+    pg.keyboard.press("Space")
+    assert pg.locator(".mapwrap.st-paused").count() == 1
+    for _ in range(12):
+        if pg.locator(".st-end").count():
+            break
+        pg.keyboard.press("ArrowRight")
+    assert "Ho intrapreso un soggetto moderno" in pg.locator(".st-txt").inner_text() or pg.locator(".st-end").count()
+    pg.wait_for_selector(".st-end")
+    pg.click(".st-acts [data-s=why]")
+    pg.wait_for_timeout(900)
+    assert pg.locator(STORY).count() == 0 and pg.locator(".mapwrap.big").count() == 0
+    top = pg.evaluate(
+        "[...document.querySelectorAll('main h3')].find(h => h.textContent === 'Perché finisce così')"
+        ".getBoundingClientRect().top"
+    )
+    assert 0 <= top < 300, "«Perché finisce così» porta al testo"
+    assert not errors
+
+
+def test_story_quote_at_its_phase_and_escape(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/varsavia-1944.html")
+    pg.click(".hero-go")
+    pg.wait_for_selector(f"{STORY} .st-q")
+    assert "Ragazzi di Varsavia" in pg.inner_text(".st-txt"), "la voce «inizio» apre il racconto"
+    assert pg.inner_text(".st-ph") == "Prima"
+    seen = []
+    for _ in range(8):
+        pg.keyboard.press("ArrowRight")
+        seen.append((pg.inner_text(".st-ph"), pg.inner_text(".st-txt")))
+        if "rasa al suolo" in seen[-1][1]:
+            break
+    assert seen[-1][0] == "1–4 agosto", "l'ordine tedesco compare alla sua fase, dopo le voci della chiave"
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(300)
+    assert pg.locator(STORY).count() == 0 and pg.locator(".mapwrap.big").count() == 0
+    assert pg.evaluate("document.activeElement.className") == "hero-go"
+    t = pg.evaluate("ATLAS.state(document.querySelector('svg[data-map=mvarsavia]')).t")
+    assert t == 5, "chiuso il racconto, la tavola torna allo stato finale"
+    assert not errors
+
+
+def test_story_button_under_the_map_and_phone(browser: Any, base: str) -> None:
+    pg, errors = page(
+        browser,
+        f"{base}/episodi/varsavia-1944.html",
+        viewport={"width": 390, "height": 844},
+        has_touch=True,
+        is_mobile=True,
+    )
+    # senza animazione: la tavola che precede, disegnandosi, allunga la pagina
+    go = "document.querySelector('svg[data-map=dvarsavia]').scrollIntoView({block: 'center', behavior: 'instant'})"
+    pg.evaluate(go)
+    pg.wait_for_selector("svg[data-map=mvarsavia].ready")
+    pg.evaluate(go)
+    b = pg.locator(".fig:has(svg[data-map=dvarsavia]) .pstory")
+    b.click()
+    pg.wait_for_selector(f"{STORY} .st-txt")
+    box = pg.locator(f"{STORY}").bounding_box()
+    assert box["y"] == 0 and box["height"] == 844, "a schermo intero anche con lo scrollytelling su telefono"
+    assert pg.inner_text(".st-ph") == "13–29 agosto"
+    pg.click(".st-x")
+    assert pg.locator(STORY).count() == 0
+    pg2, _ = page(browser, f"{base}/episodi/1789.html")
+    assert pg2.locator(".hero-go, .pstory").count() == 0, "il pilot è solo nelle pagine con l'apertura"
+    assert not errors

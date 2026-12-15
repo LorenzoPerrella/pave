@@ -2392,3 +2392,333 @@ svg.map.flying {
     display: none;
   }
 }
+
+/* apertura dell'episodio (pilot P2): immagine a tutta larghezza, titolo e la domanda; il testo è sempre
+   chiaro su un velo scuro, nei due temi */
+.band.ep:has(> .hero) {
+  padding-top: 0;
+}
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(360px, 64vh, 620px);
+  margin: 0 calc(-1 * max(5vw, 16px)) clamp(22px, 3vw, 36px);
+  background: #221d19;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(14 11 9 / 0.92) 0%, rgb(14 11 9 / 0.62) 36%, rgb(14 11 9 / 0) 72%);
+}
+.hero-ph {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.hero-ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-in {
+  width: 100%;
+  max-width: calc(1180px + 2 * max(5vw, 16px));
+  margin: 0 auto;
+  padding: 0 max(5vw, 16px) clamp(34px, 4.4vw, 54px);
+  pointer-events: none;
+}
+.hero-in > * {
+  pointer-events: auto;
+}
+.hero .date {
+  color: #ff9e8c;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+.hero h2 {
+  max-width: 17em;
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(30px, 4.6vw, 56px);
+  line-height: 1.06;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+}
+.hero .ask {
+  max-width: 32em;
+  margin: 0 0 20px;
+  color: rgb(255 255 255 / 0.93);
+  font-size: clamp(18px, 2vw, 23px);
+  font-style: italic;
+  line-height: 1.4;
+  text-wrap: pretty;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+}
+.hero-go,
+.pstory {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 600;
+}
+.hero-go {
+  padding: 11px 20px 11px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #c8102e;
+  color: #fff;
+  font-size: 17px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+.hero-go:hover {
+  background: #a50d26;
+  transform: translateY(-1px);
+}
+.hero-go:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.hero-go svg,
+.pstory svg {
+  width: 15px;
+  height: 15px;
+}
+.hero-cr {
+  position: absolute;
+  right: max(5vw, 16px);
+  bottom: 8px;
+  max-width: min(60%, 36em);
+  margin: 0;
+  color: rgb(255 255 255 / 0.66);
+  font:
+    11.5px / 1.3 "IBM Plex Sans Condensed",
+    sans-serif;
+  text-align: right;
+}
+.hero-cr a {
+  color: inherit;
+}
+.hero .mini {
+  position: absolute;
+  top: 16px;
+  right: max(5vw, 16px);
+  z-index: 1;
+  float: none;
+  margin: 0;
+  border-color: rgb(255 255 255 / 0.35);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.3);
+}
+.pstory {
+  color: var(--ins);
+}
+@media (max-width: 640px) {
+  .hero {
+    min-height: clamp(420px, 78svh, 560px);
+  }
+  .hero::after {
+    background: linear-gradient(to top, rgb(14 11 9 / 0.93) 0%, rgb(14 11 9 / 0.7) 48%, rgb(14 11 9 / 0) 86%);
+  }
+  .hero-cr {
+    left: max(5vw, 16px);
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-go {
+    transition: none;
+  }
+}
+@media print {
+  .hero {
+    min-height: 0;
+    margin: 0 0 16px;
+    color: var(--ink);
+    background: none;
+  }
+  .hero::after,
+  .hero-ph,
+  .hero-go,
+  .hero-cr {
+    display: none;
+  }
+  .hero h2,
+  .hero .ask {
+    color: var(--ink);
+    text-shadow: none;
+  }
+  .hero .date {
+    color: var(--ins);
+    text-shadow: none;
+  }
+}
+
+/* «Guarda la giornata» (page/story.ts): la tavola a schermo intero, i sottotitoli sotto */
+.mapwrap.story .player {
+  display: none;
+}
+.st-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  pointer-events: none;
+}
+.st-ph {
+  font-size: clamp(19px, 2.4vw, 28px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.st-pn,
+.st-rot {
+  color: var(--mute);
+  font-size: 13px;
+}
+.st-sub {
+  flex: none;
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+}
+.st-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 820px;
+  height: clamp(140px, 23vh, 204px);
+  margin: 0 auto;
+  padding: 12px max(4vw, 14px) calc(8px + env(safe-area-inset-bottom));
+}
+.st-txt {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.st-txt p {
+  margin: 0;
+}
+.st-txt .nb {
+  margin-right: 4px;
+  vertical-align: 2px;
+}
+.st-q {
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 3px solid var(--ins);
+}
+.st-q p {
+  font-style: italic;
+}
+.st-q footer {
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.st-end {
+  font-style: italic;
+}
+.st-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px !important;
+}
+.st-ctl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+}
+.st-ctl button,
+.st-acts button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--land);
+  color: var(--ink);
+  font:
+    600 15px "IBM Plex Sans Condensed",
+    sans-serif;
+  cursor: pointer;
+}
+.st-acts button:first-child {
+  border-color: var(--ins);
+  color: var(--ins);
+}
+.st-ctl button:hover,
+.st-acts button:hover {
+  border-color: var(--mute);
+}
+.st-ctl svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.st-ct {
+  margin-left: 4px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.st-x {
+  margin-left: auto;
+}
+.st-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  overflow: hidden;
+}
+.st-bar i {
+  display: block;
+  height: 100%;
+  background: var(--ins);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mapwrap.st-paused .st-bar i {
+  animation-play-state: paused !important;
+}
+@keyframes st-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 640px) {
+  .st-txt {
+    font-size: 16px;
+  }
+  .st-in {
+    height: clamp(150px, 28vh, 230px);
+  }
+}

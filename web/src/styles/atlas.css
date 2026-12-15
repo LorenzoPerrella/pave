@@ -495,6 +495,10 @@ svg.map .night {
   margin: 0;
   padding: 8px 12px;
 }
+/* schermo intero di una tavola con lo scrollytelling: il contenitore fermo non deve restare sotto la barra */
+html.mapbig .fig.scrolly > div:first-child {
+  z-index: 1000;
+}
 @media (max-width: 900px) {
   /* su telefono resta ferma solo la mappa con il player; pianta e fonte scorrono via */
   .fig.scrolly > div:first-child {
@@ -511,6 +515,15 @@ svg.map .night {
   .fig.scrolly svg.map {
     min-width: 0;
     max-height: 46vh;
+  }
+  .fig.scrolly .mapwrap.big {
+    position: fixed;
+    z-index: 1000;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .fig.scrolly .mapwrap.big svg.map {
+    max-height: none;
   }
   .fig.scrolly .swipe {
     display: none;
