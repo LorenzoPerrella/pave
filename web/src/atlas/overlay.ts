@@ -7,7 +7,7 @@ import { COL, esc, side } from './sides';
 import type { Anchor, Box, Item, Side, XY } from './types';
 
 /** 1 unità di disegno = 0,72 px sullo schermo (testo delle etichette: 20 unità = 14,4 px). */
-const PXK = 0.72;
+export const PXK = 0.72;
 const FONT = "'IBM Plex Sans Condensed',sans-serif";
 
 /* I browser limitano il corpo del testo (Chrome a 10000 unità). A scala di continente un'unità della tavola è un

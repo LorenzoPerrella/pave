@@ -136,7 +136,7 @@ function whenSeen(el: Element | null, fn: () => void, ratio = 0.5, clear = 0): v
   if (!el) return;
   const io = new IntersectionObserver(
     (es) => {
-      if (es.some((e) => e.isIntersecting)) {
+      if (es.some((e) => e.isIntersecting && e.intersectionRatio >= ratio - 0.01)) {
         io.disconnect();
         fn();
       }
@@ -300,11 +300,22 @@ export function initGuide(): void {
   }
   // negli screenshot di controllo (pave shots) la guida non parla: coprirebbe le pagine
   if (!guideOn() || window.PAVE_STATIC) return;
-  if (page() === 'home')
-    whenSeen(
-      document.querySelector('svg.map[data-map="meuropa"]'),
-      () => void show({ id: 'ciao', pose: 'saluta', say: 'Ciao, sono Pavé. Tocca una città: ti ci porto io.' }),
-    );
+  // la carta d'Europa avvisa quando è in vista e, se c'è, l'apertura è finita; la pianta di Parigi quando è in vista
+  document.addEventListener(
+    'pave:aperto',
+    () => void show({ id: 'ciao', pose: 'saluta', say: 'Ciao, sono Pavé. Tocca una città: ti ci porto io.' }),
+    { once: true },
+  );
+  document.addEventListener(
+    'pave:livelli',
+    () =>
+      void show({
+        id: 'livelli',
+        pose: 'indica',
+        say: 'Ogni segno sulla pianta è un episodio, sul suo luogo. Toccane uno: ti ci porto.',
+      }),
+    { once: true },
+  );
   if (tourTip()) return;
   playTip();
   whenSeen(document.querySelector('nav.pager'), next, 0.6);

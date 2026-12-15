@@ -62,6 +62,7 @@ async function draw(svg: SVGSVGElement): Promise<void> {
     await document.fonts.ready;
     render(svg, m, B);
     svg.classList.add('ready');
+    svg.dispatchEvent(new CustomEvent('pave:ready', { bubbles: true })); // per page/world.ts
   } catch (e) {
     console.error(id, e);
     svg.innerHTML = '<text x="20" y="40">Tavola non disponibile</text>';

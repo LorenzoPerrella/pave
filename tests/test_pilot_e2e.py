@@ -118,3 +118,74 @@ def test_reduced_motion_and_file(browser: Any) -> None:
     anim = pg.eval_on_selector(".pv-row .pv-eye", "e => getComputedStyle(e).animationName")
     assert anim == "none", "con il movimento ridotto Pavé non sbatte le palpebre"
     assert not errors
+
+
+# P1. La carta come mondo
+
+EU = "svg[data-map=meuropa]"
+
+
+def europe(pg: Any) -> None:
+    pg.evaluate(f"document.querySelector('{EU}').scrollIntoView({{block: 'center'}})")
+    pg.wait_for_selector(f"{EU} g.world .go")
+
+
+def test_opening_lights_the_days_and_can_be_skipped(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/index.html")
+    europe(pg)
+    pg.wait_for_function(f"document.querySelector('{EU}').dataset.opening === '1'")
+    pg.wait_for_function("/^1[789]\\d\\d$/.test(document.querySelector('.tslide output').textContent)")
+    pg.click(f"{EU}", position={"x": 300, "y": 120})
+    pg.wait_for_function(f"!document.querySelector('{EU}').dataset.opening")
+    assert pg.locator(".tslide output").inner_text() == "Tutti gli anni"
+    pg.wait_for_selector(".guide.in .pv-saluta")  # finita l'apertura, Pavé invita a scegliere una città
+    assert not errors
+
+
+def test_city_card_and_flight(browser: Any, base: str) -> None:
+    pg, _ = page(browser, f"{base}/index.html", reduced_motion="reduce")
+    europe(pg)
+    assert pg.evaluate(f"document.querySelector('{EU}').dataset.opening") is None, "niente apertura"
+    pg.hover(f"{EU} g.go[data-key=milano] .go-hit")
+    pg.wait_for_selector(".pcard")
+    assert "Cinque giornate" in pg.locator(".pcard").inner_text()
+    pg.click(f"{EU} g.go[data-key=berlino] .go-hit")
+    pg.wait_for_selector(".pcard.pinned")
+    assert pg.locator(".pcard .pc-item").count() == 2, "Berlino: la scheda chiede quale episodio"
+    pg.keyboard.press("Escape")
+    pg.click(f"{EU} g.go[data-key=milano] .go-hit")
+    pg.wait_for_url("**/episodi/milano-1848.html")
+    mini = pg.locator("a.mini")
+    assert mini.get_attribute("href") == "../index.html#citta"
+
+
+def test_touch_first_tap_shows_second_opens(browser: Any, base: str) -> None:
+    pg, _ = page(browser, f"{base}/index.html", has_touch=True, reduced_motion="reduce")
+    europe(pg)
+    hit = pg.locator(f"{EU} g.go[data-key=napoli] .go-hit")
+    hit.tap()
+    pg.wait_for_selector(".pcard.pinned")
+    assert pg.url.endswith("index.html")
+    hit.tap()
+    pg.wait_for_url("**/episodi/napoli-1943.html")
+
+
+def test_time_slider_lights_cities(browser: Any, base: str) -> None:
+    pg, _ = page(browser, f"{base}/index.html", reduced_motion="reduce")
+    europe(pg)
+    pg.locator(".tslide input").fill("1917")
+    pg.wait_for_selector(f"{EU} g.go[data-key=pietrogrado] .yr-halo")
+    assert pg.locator(f"{EU} g.go[data-key=milano] .yr-halo").count() == 0
+    pg.click(".tslide .ts-all")
+    assert pg.locator(f"{EU} .yr-halo").count() == 0
+
+
+def test_paris_levels(browser: Any, base: str) -> None:
+    pg, _ = page(browser, f"{base}/parigi.html", reduced_motion="reduce")
+    pg.evaluate("document.querySelector('svg[data-map=m0]').scrollIntoView({block: 'center'})")
+    pg.wait_for_selector("svg[data-map=m0] g.world .go")
+    assert pg.locator("svg[data-map=m0] g.world .go").count() == 14
+    pg.locator("svg[data-map=m0] g.go[data-key=e1968]").focus()
+    pg.wait_for_selector(".pcard")
+    pg.keyboard.press("Enter")
+    pg.wait_for_url("**/episodi/1968.html")

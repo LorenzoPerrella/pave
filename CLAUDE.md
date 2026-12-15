@@ -109,6 +109,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     chrome.ts              testa, barra, precedente/successivo, piede, indice: HTML statico inserito in build
     chronology.ts          corsie, cronologia verticale, striscia «sei qui», sintesi: HTML statico da data/events.ts
     md.ts verifica.ts      Markdown minimo e pagina dei registri di verifica
+    minimap.ts             mini-carta in testa agli episodi (build)
     notes.ts               note con le fonti dai registri: nel testo (build) e nella chiave (virtual:pave-notes)
     gloss.ts               link del glossario negli episodi ed elenchi di idee.html (build)
     analysis.ts            figure di numeri.html: matrice, morti, piante delle vie (build)
@@ -121,6 +122,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
                            deeplink.ts hash.ts (link diretti #ID/fase/vista) tour.ts (barra del percorso)
                            search.ts (ricerca) keys.ts (pannello delle scorciatoie)
                            guide.ts pave-glyph.ts (Pavé, la guida: suggerimenti e pose)
+                           world.ts preview.ts (la carta come mondo, scheda d'anteprima)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
@@ -399,6 +401,8 @@ Prima i pilot, sul branch `pilot/esperienza`, provati su uno o due casi e descri
 - Esclusi dall'utente: il telefono «come console» (gesti sulle fasi) e il quiz di previsione.
 
 Fatto sul branch: **P5, Pavé** (`page/guide.ts`, `page/pave-glyph.ts`, `pave mascotte`). La pietra è un rendering 3D (raymarching in numpy, grana dalla foto CC0 del trofeo della Paris-Roubaix), viso e braccia sono tratti SVG proiettati sulla faccia: sei pose (saluta, indica, ferma, pensa, legge, raccolto), con palpebre che battono. Suggerimenti: carta d'Europa, primo player in vista (con il pulsante che lo fa partire), fine riproduzione e fondo dell'episodio («E adesso?» dai link del «Confronto», senza il precedente e il successivo), tappe del percorso, ricerca vuota. Una volta per pagina (`pave-guida-visti`); nelle pagine gravi (`GRAVE`: giugno 1848, 1871, Berlino 1919, Varsavia 1944, epilogo) tace e compare raccolto in fondo. Con `window.PAVE_STATIC` (pave shots) non parla. È anche logo e favicon.
+
+Fatto sul branch: **P1, la carta come mondo** (`page/world.ts`, `page/preview.ts`, `data/levels.ts`, `minimap.ts`). Sulla carta d'Europa le città hanno un segno che pulsa: scheda d'anteprima al passaggio (o al primo tocco), clic = camera sulla città e poi la pagina; cursore del tempo sotto la carta (anni di `EVENTS`); la prima volta per sessione l'apertura accende le giornate dal 1789 al 1968 (`pave:aperto` sveglia Pavé). Sulla pianta `m0` gli episodi di Parigi sono livelli sul luogo chiave (`LEVELS`). In testa agli episodi la mini-carta, generata in build da `vite.config.ts` con le acque semplificate di `meuropa`. Eventi delle tavole: `pave:ready`, `pave:player`, `pave:play`, `pave:played`.
 
 Pubblicazione (GitHub Pages, anteprime `og:image`): repository e push solo con il via esplicito dell'utente.
 

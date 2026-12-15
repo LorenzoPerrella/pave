@@ -12,6 +12,7 @@ import { initSearch } from './page/search';
 import { tactics } from './page/tactics';
 import { initTheme } from './page/theme';
 import { initTour } from './page/tour';
+import { initWorld } from './page/world';
 
 window.ATLAS = ATLAS;
 initTheme();
@@ -19,6 +20,7 @@ const diagram = document.querySelector<SVGSVGElement>('svg[data-diagram]');
 if (diagram) tactics(diagram);
 initGalleries();
 initAtlas();
+initWorld();
 initDeepLinks();
 initNotes();
 initTour();

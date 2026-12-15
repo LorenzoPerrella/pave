@@ -11,6 +11,7 @@ import { deaths, matrix, streets } from './web/src/analysis';
 import { fill as fillChrome } from './web/src/chrome';
 import { dataFiles } from './web/src/data/export';
 import { glossaryHTML, glossLinks, peopleHTML, uses } from './web/src/gloss';
+import { type Mini, minimap, simplify } from './web/src/minimap';
 import { keyNotes, textNotes } from './web/src/notes';
 import { verifica } from './web/src/verifica';
 
@@ -78,11 +79,26 @@ function figures(html: string): string {
     .replace('<!--pave:numeri:vie-->', () => streets());
 }
 
+let miniBase: Mini | null = null;
+
+/** Mini-carta in testa agli episodi (minimap.ts), dal fondo della carta d'Europa: si calcola una volta sola. */
+function mini(html: string): string {
+  const page = /<body[^>]*data-page="([^"]+)"/.exec(html)?.[1] ?? '';
+  const root = /<html[^>]*data-root="([^"]*)"/.exec(html)?.[1] ?? './';
+  if (!/<section class="band ep" id="[^"]+"><div class="wrap">/.test(html)) return html;
+  if (!miniBase) {
+    const B = JSON.parse(readFileSync(join(WEB, 'public', 'data', 'base', 'meuropa.json'), 'utf8'));
+    miniBase = { d: simplify(B.L.water, B.v, 30000, 160000), v: B.v, c: B.c };
+  }
+  const m = minimap(page, root, miniBase);
+  return html.replace(/(<section class="band ep" id="[^"]+"><div class="wrap">)/, `$1${m}`);
+}
+
 /** Segnaposto comuni (chrome.ts), link del glossario (gloss.ts), note con le fonti nel testo e registri di
     verifica (notes.ts, verifica.ts). */
 function fill(html: string): string {
   const reg = registers();
-  return textNotes(figures(glossary(glossLinks(fillChrome(html)))), reg).replace('<!--pave:verifica-->', () =>
+  return textNotes(figures(glossary(glossLinks(mini(fillChrome(html))))), reg).replace('<!--pave:verifica-->', () =>
     verifica(reg),
   );
 }
