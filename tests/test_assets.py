@@ -1,7 +1,8 @@
 """Nessun file orfano negli asset pubblicati: ogni file in web/public deve corrispondere a una voce di configurazione.
 
 Fondi (data/base) ↔ geo/maps.json; immagini (img) e piramidi (dz) ↔ config/images.json; tasselli (tiles) ↔
-geo/plans.toml e geo/relief.toml. Un orfano pesa sul repository e sulla build senza servire a nulla.
+geo/plans.toml e geo/relief.toml; video ↔ web/src/data/trailers.json. Un orfano pesa sul repository e sulla
+build senza servire a nulla.
 """
 
 from __future__ import annotations
@@ -9,7 +10,7 @@ from __future__ import annotations
 import json
 import tomllib
 
-from pave.paths import BASES, CONFIG, DZ, GEO, IMG, MASCOT, PUBLIC
+from pave.paths import BASES, CONFIG, DZ, GEO, IMG, MASCOT, PUBLIC, VIDEO, WEB
 
 
 def _images() -> list[dict[str, object]]:
@@ -65,3 +66,18 @@ def test_mascot_files() -> None:
     data = json.loads(js[js.index("=") + 1 : js.rindex(";")])
     assert set(data["img"]) == {"testa", "mano"}
     assert {p["b"] for p in data["pose"].values()} <= set(data["img"])
+
+
+def test_trailer_videos() -> None:
+    """Ogni trailer di trailers.json ha il suo MP4 e la locandina (pave video trailer), e niente altro in video/."""
+    trailers = json.loads((WEB / "src" / "data" / "trailers.json").read_text())
+    images = {str(m["id"]) for m in _images()}
+    allowed = {f"{ep}.{ext}" for ep in trailers for ext in ("mp4", "jpg")}
+    files = {p.name for p in VIDEO.iterdir() if p.name != ".DS_Store"} if VIDEO.is_dir() else set()
+    assert files == allowed, f"web/public/video: in più {sorted(files - allowed)}, mancano {sorted(allowed - files)}"
+    for ep, t in trailers.items():
+        assert t["phases"] >= 1, ep
+        assert set(t["imgs"]) <= images, f"{ep}: immagini fuori da config/images.json"
+        assert set(t.get("z", {})) <= set(t["imgs"]), f"{ep}: z per immagini che il trailer non usa"
+        head = (VIDEO / f"{ep}.mp4").read_bytes()[:64]
+        assert head[4:8] == b"ftyp" and b"moov" in head, f"{ep}.mp4: il moov va in testa (mp4.defragment)"

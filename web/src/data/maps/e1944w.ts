@@ -65,6 +65,10 @@ mvarsavia:{lm:['wawrynek','wawzolib','wawgdanski','wawwola','wawgesia','wawziele
  {t:'z',s:'ins',pg:FINE[2],ph:'resa'},
  {t:'q',s:'neu',np:[20.94600,52.19400],ph:'resa',n:20,x:`Il 2 ottobre, a Ożarów, al comando di von dem Bach, i delegati di Bór-Komorowski firmano la capitolazione; alle 21 si smette di sparare. Agli insorti sono riconosciuti i diritti dei combattenti: in più di 11.000 vanno prigionieri, con Bór e Monter. La popolazione è cacciata attraverso il campo di transito di Pruszków; poi i tedeschi distruggono sistematicamente quel che resta della città.`},
  {t:'q',s:'neu',np:[20.95600,52.19400],ph:'resa',n:21,x:`Quanti morti? Tra gli insorti circa 16.000 tra morti e dispersi (le stime vanno da 15.200 a 18.000), tra i civili tra 150.000 e 200.000. Le perdite tedesche sono incerte: le stime vanno da 2.000 a 17.000 morti e dispersi.`},
+ // immagini d'epoca, dove la didascalia dice luogo e giorno
+ {t:'i',s:'neu',img:'1944-waw-gesiowka',at:'wawgesia',ph:'wola'},
+ {t:'i',s:'neu',img:'1944-waw-pasta',p:[21.00712,52.23541],ph:'starowka'},
+ {t:'i',s:'neu',img:'1944-waw-prudential',at:'wawprud',ph:'fiume'},
  ]},
 
 dvarsavia:{lm:['wawrynek','wawzamkowy','wawkras','wawwlaz','wawdanil','wawwarecka','wawbank','wawbankowy','wawteatr','wawraczyn','wawjacek','wawkilin','wawsimons','wawmirow','wawsaski'],
@@ -92,5 +96,8 @@ dvarsavia:{lm:['wawrynek','wawzamkowy','wawkras','wawwlaz','wawdanil','wawwareck
  {t:'p',s:'ins',at:'wawwlaz',ph:'canali'},
  {t:'p',s:'ins',at:'wawwarecka',ph:'canali'},
  {t:'p',s:'ger',at:'wawraczyn',ph:'canali',n:10,x:`2 settembre: i tedeschi entrano nella Città vecchia. Nel palazzo Raczyński, ospedale degli insorti, uccidono i feriti rimasti: 430 secondo il Museo di Varsavia.`},
+ // immagini d'epoca, dove la didascalia dice luogo e giorno
+ {t:'i',s:'neu',img:'1944-waw-borgward',p:[21.00880,52.24950],ph:'assedio'},
+ {t:'i',s:'neu',img:'1944-waw-kanal',p:[21.01775,52.23580],ph:'canali'},
  ]},
 } satisfies Record<string, MapDef>;

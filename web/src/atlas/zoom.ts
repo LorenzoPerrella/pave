@@ -278,9 +278,14 @@ export function interact(svg: SVGSVGElement, A: Atlas): void {
     const p = toMap(svg, e.clientX, e.clientY);
     if (p) tween(svg, A, zoomAt(A, p, e.shiftKey ? 1 / 2 : 2), 320);
   });
-  // clic su un numero: evidenzia la voce nella chiave
+  // clic su un numero: evidenzia la voce nella chiave; su un'immagine: la apre in grande (page/gallery.ts)
   svg.addEventListener('click', (e) => {
     if (moved > 4) return;
+    const pin = (e.target as Element).closest<SVGGElement>('.pin');
+    if (pin) {
+      svg.dispatchEvent(new CustomEvent('pave:image', { bubbles: true, detail: { id: pin.dataset.img } }));
+      return;
+    }
     const b = (e.target as Element).closest<SVGGElement>('.bdg');
     if (!b) return;
     const li = svg.closest('.fig')?.querySelector(`[data-key] li[data-n="${b.dataset.n}"]`);
@@ -311,6 +316,7 @@ export function interact(svg: SVGSVGElement, A: Atlas): void {
     tween(svg, A, nv, 240);
   });
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && wrap.classList.contains('big')) big(false);
+    // con la vista grande di un'immagine aperta, Esc chiude solo quella
+    if (e.key === 'Escape' && wrap.classList.contains('big') && !document.querySelector('dialog[open]')) big(false);
   });
 }

@@ -226,7 +226,17 @@ function initHero(h: HTMLElement): void {
   b.addEventListener('click', () => lbOpen(list, list.indexOf(i)));
 }
 
+/** Apre la vista grande sull'immagine id, nella galleria della sua sezione. */
+export function openImage(id: string): void {
+  const i = IM.find((x) => x.id === id);
+  if (!i) return;
+  const list = IM.filter((x) => x.sec === i.sec);
+  lbOpen(list, list.indexOf(i));
+}
+
 export function initGalleries(): void {
+  // immagini appuntate sulle tavole (t:'i' in atlas/overlay.ts)
+  document.addEventListener('pave:image', (e) => openImage((e as CustomEvent<{ id: string }>).detail.id));
   for (const h of document.querySelectorAll<HTMLElement>('header.hero[data-img]')) initHero(h);
   for (const g of document.querySelectorAll<HTMLElement>('[data-gal]')) initGallery(g);
   for (const f of document.querySelectorAll<HTMLElement>('figure[data-img]')) initInline(f);

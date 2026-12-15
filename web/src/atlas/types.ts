@@ -108,13 +108,21 @@ export interface Building extends ItemBase {
   pg: readonly Pt[];
   dash?: Flag;
 }
+/** Immagine d'epoca appuntata sulla tavola, nel punto da cui guarda (at o p): id di images.gen.json.
+    Solo dove la didascalia dice il luogo e il momento; il clic apre la vista grande. */
+export interface Picture extends ItemBase {
+  t: 'i';
+  img: string;
+  at?: PlaceKey;
+  p?: LonLat;
+}
 /** Solo il numero, in np. */
 export interface NumberOnly extends ItemBase {
   t: 'q';
   np: LonLat;
 }
 
-export type Item = Arrow | Zone | Barricades | Markers | Spot | Front | Axis | Building | NumberOnly;
+export type Item = Arrow | Zone | Barricades | Markers | Spot | Front | Axis | Building | Picture | NumberOnly;
 
 /** Una tavola. */
 export interface MapDef {

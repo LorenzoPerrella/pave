@@ -357,3 +357,71 @@ def test_crumbs_and_page_transitions(browser: Any, base: str) -> None:
     assert trail == "Europa › Napoli 1943"
     assert pg.get_attribute(".crumb-map", "href") == "../index.html#citta"
     assert not errors
+
+
+# P4. Multimedia al posto giusto
+
+
+def test_pictures_on_the_map_open_the_image(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/1830.html", reduced_motion="reduce")
+    pg.evaluate("document.querySelector('svg[data-map=m1830]').scrollIntoView({block: 'center'})")
+    pg.wait_for_selector("svg[data-map=m1830] g.pin")
+    assert pg.locator("svg[data-map=m1830] g.pin").count() == 5
+    pin = pg.locator('svg[data-map=m1830] g.pin[data-img="1830-hdv"]')
+    assert "Hôtel de Ville" in (pin.get_attribute("aria-label") or "")
+    pin.click()
+    pg.wait_for_selector("dialog.lb[open]")
+    assert "Hôtel de Ville" in pg.inner_text("dialog.lb .lbcap")
+    pg.keyboard.press("Escape")
+    assert pg.locator("dialog.lb[open]").count() == 0
+    assert not errors
+
+
+def test_story_thumbnails_pause_and_resume(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/episodi/1830.html")
+    pg.click(".hero-go")
+    pg.wait_for_selector(f"{STORY}.big .st-txt .nb")
+    pg.keyboard.press("ArrowRight")
+    assert pg.inner_text(".st-ph") == "28 luglio"
+    thumbs = pg.locator(".st-imgs button[data-img]")
+    assert thumbs.count() == 3, "le immagini della fase accanto ai sottotitoli"
+    thumbs.first.click()
+    pg.wait_for_selector("dialog.lb[open]")
+    assert pg.locator(".mapwrap.st-paused").count() == 1, "l'immagine ferma il racconto"
+    pg.keyboard.press("Escape")
+    assert pg.locator("dialog.lb[open]").count() == 0
+    assert pg.locator(f"{STORY}.big").count() == 1, "Esc chiude l'immagine, non il racconto"
+    assert not errors
+
+
+def test_trailer_page_runs_without_the_answer(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/trailer.html?ep=e1944&speed=8", viewport={"width": 1280, "height": 720})
+    pg.wait_for_selector(".tr-q.on")
+    assert "Come può farcela?" in pg.inner_text(".tr-q")
+    pg.wait_for_selector(".tr-map.on")
+    seen = set()
+    while not pg.evaluate("document.body.dataset.done"):
+        seen.add(pg.text_content(".tr-cap b") or "")
+        pg.wait_for_timeout(100)
+    assert seen <= {"", "19 agosto", "20 agosto", "22–24 agosto"}, "le fasi si fermano prima dell'arrivo della 2ª DB"
+    assert pg.locator(".tr-end.on .pv-legge").count() == 1
+    assert pg.get_attribute(".tr-acts a", "href") == "./episodi/1944.html"
+    assert not errors
+
+
+def test_trailer_in_the_preview_card(browser: Any, base: str) -> None:
+    pg, errors = page(browser, f"{base}/index.html", reduced_motion="reduce")
+    europe(pg)
+    pg.hover(f"{EU} g.go[data-key=parigi] .go-hit")
+    pg.wait_for_selector(".pcard .pc-tr")
+    assert "1944" in pg.inner_text(".pcard .pc-tr"), "il volume di Parigi offre il trailer del 1944"
+    pg.click(".pcard .pc-tr")
+    pg.wait_for_selector("dialog.trdlg[open] video")
+    assert pg.locator(".pcard").count() == 0
+    video = pg.locator("dialog.trdlg video")
+    assert (pg.get_attribute("dialog.trdlg source", "src") or "").endswith("video/e1944.mp4")
+    assert (video.get_attribute("poster") or "").endswith("video/e1944.jpg")
+    assert video.get_attribute("autoplay") is None, "con la riduzione del movimento non parte da solo"
+    pg.keyboard.press("Escape")
+    pg.wait_for_function("!document.querySelector('dialog.trdlg')")
+    assert not errors

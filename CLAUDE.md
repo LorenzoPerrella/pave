@@ -102,6 +102,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   percorso.html            il percorso guidato: le tre regole in dodici tappe
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
   pilota.html              i pilot della wave 4: che cosa provare (anche nella build, non linkata)
+  trailer.html             trailer di un episodio: trailer.html?ep=ID (non linkata; pave video lo registra)
   debug.html               fondo e luoghi sopra il Plan IGN (solo npm run dev; raster in web/debug/)
   src/
     main.ts                ingresso unico: tema, schema tattico, gallerie, tavole, link diretti, note
@@ -125,6 +126,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
                            world.ts preview.ts (la carta come mondo, scheda d'anteprima)
                            story.ts («Guarda la giornata»: tavola a schermo intero con i sottotitoli)
                            hud.ts (barra di lettura e indice a pallini degli episodi)
+                           trailer.ts (trailer.html e la finestra del video dalla scheda d'anteprima)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
@@ -136,6 +138,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
       routes.gen.json      percorsi (generato da pave route --all)
       widths.gen.json      larghezza delle vie del centro di Parigi (generato da pave analysis widths)
       images.gen.json      immagini con crediti (generato da pave images fetch)
+      trailers.json        trailer: domanda, tavola, fasi, immagini (letto anche dai test degli asset)
     styles/                base.css atlas.css page.css
   public/
     data/base/<id>.json    fondi già proiettati (generati da pave build)
@@ -144,13 +147,14 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     tiles/<pianta>/<r>/    tasselli WebP delle piante d'epoca (generati da pave plans tiles)
     tiles/rilievo-<città>/ tasselli del rilievo ombreggiato (generati da pave relief)
     mascotte/              la guida Pavé: testa.webp, mano.webp, pose.js, icona.png (generati da pave mascotte)
+    video/                 <episodio>.mp4 e la locandina <episodio>.jpg (generati da pave video trailer)
 dist/                      build (npm run build, ignorata da git): si apre con doppio clic; dist/dati/ i dati scaricabili
 src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
   cli.py paths.py          comandi e percorsi del repo
   geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans hist analysis relief
   images/                  commons search fetch deepzoom
   mascot/                  la guida Pavé: scene (rendering 3D della pietra), strokes (tratti a fumetto), cli
-  qa/                      shots check
+  qa/                      shots check video mp4 (trailer in MP4, senza ffmpeg)
 scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
 tests/                     pytest (test_assets: nessun file orfano in web/public)
 config/images.json         elenco delle immagini
@@ -244,6 +248,7 @@ Il tema scuro funziona sia con `prefers-color-scheme` sia con `data-theme` sulla
 - `g`: edificio, poligono pieno.
 - `w`: muro o cancellata.
 - `q`: solo il numero.
+- `i`: immagine della galleria (`img`, id di `config/images.json`) appuntata in `at` o `p`: un riquadro con il segno della foto, il clic apre la vista grande. Solo dove la didascalia dice luogo e giorno; due riquadri troppo vicini si affiancano. Non sopra un luogo con etichetta e numero, se si può evitare.
 
 **Campi comuni degli elementi.**
 
@@ -365,6 +370,7 @@ uv run pave hist vienna berlin milano napoli barcellona varsavia dublino berlin1
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 uv run pave analysis widths            # web/src/data/widths.gen.json (estrae una volta gli edifici OSM del centro)
 uv run pave mascotte [fetch] [--render] # la guida: grana da Commons, rendering in cache in geo/raw/mascotte/, web/public/mascotte/
+uv run pave video trailer [ID]          # trailer in web/public/video/ (dalla build: prima npm run build; dura quanto il trailer)
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
 uv run pave shots [--file] [--compare] # tutte le pagine generali ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
@@ -410,9 +416,4 @@ Fatto sul branch: **P2, apertura e racconto** (`page/story.ts`, `initHero` in `p
 
 Fatto sul branch: **P3, navigazione da gioco**, in tutto il sito. Anteprime dei link agli episodi e al volume (`initPeek` e `linkTarget` in `page/preview.ts`: dopo 300 ms, solo con il mouse; non nel pager né nelle briciole). Briciole degli episodi (`crumbs` in `chrome.ts`): a Parigi sono la riga di testa della striscia «sei qui», altrove la fascia `.crumbs-band`; «Carta» porta a `parigi.html#m0` o a `index.html#citta`. `page/hud.ts`: barra di lettura e, da 1400 px, indice a pallini dagli h3 dell'episodio. Transizioni tra pagine con `@view-transition` (la barra e la mini-carta hanno un `view-transition-name`); da file:// non ci sono.
 
-Pubblicazione (GitHub Pages, anteprime `og:image`): repository e push solo con il via esplicito dell'utente.
-
-## Idee ancora aperte
-
-- Tavole regionali per il 1870–71 (assedio prussiano, forti) e per il 1944 (avanzata della 2ª DB da Rambouillet).
-- Fondi più fedeli per il 1871: oggi sono isolati OSM con le vie posteriori tolte (la pianta di Logerot, commutabile, aiuta a vedere le differenze).
+Fatto sul branch: **P4, multimedia al posto giusto**, provato su 1830, Varsavia 1944 e Parigi 1944. Immagini sulla tavola: elemento `t:'i'` (riquadro con la foto in `overlay.ts`, evento `pave:image`, `openImage` in `gallery.ts`), solo dove la didascalia dice luogo e giorno; nel racconto («Guarda») le immagini della fase sono miniature accanto ai sottotitoli, il clic mette in pausa e apre la vista grande (Esc chiude l'immagine, non il racconto). Trailer (`trailer.html?ep=ID`, `page/trailer.ts`, `data/trailers.json`): la domanda, la tavola nelle prime fasi (fino a `phases`, prima della risposta) con la prima frase della chiave, tre immagini con un lento zoom (`z` toglie il cartoncino delle stampe), Pavé con la carta in mano. `pave video trailer` lo registra dalla build: fotogrammi JPEG dallo screencast di Chromium, rimessi in tempo reale su un canvas e codificati con MediaRecorder in H.264; `qa/mp4.py` riscrive l'MP4 frammentato di MediaRecorder come MP4 normale con il moov in testa (durata giusta su iPhone, QuickTime, WhatsApp). Il trailer sta fuori dalla scheda: «▶ Trailer» nella scheda d'anteprima (episodio, e volume di Parigi sulla carta d'Europa) apre il video in una finestra; con la riduzione del movimento non parte da solo. Esclusi, con il motivo in `pilota.html`: le voci appuntate sulla tavola (le pagine non dicono il luogo), il canto (l'unico citato, «Warszawskie dzieci», non è libero), il filmato «La Libération de Paris» (licenza incerta: commento di Pierre Bost, marchio INA; da decidere con l'utente).

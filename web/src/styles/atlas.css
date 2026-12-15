@@ -541,3 +541,19 @@ html.mapbig .fig.scrolly > div:first-child {
 .plbar .plink {
   margin-left: auto;
 }
+
+/* immagini d'epoca appuntate sulla tavola (t:'i'): il clic apre la vista grande */
+svg.map .pin {
+  cursor: zoom-in;
+}
+svg.map .pin rect {
+  transition: fill 0.15s;
+}
+svg.map .pin:hover rect {
+  fill: var(--ins);
+}
+@media (prefers-reduced-motion: reduce) {
+  svg.map .pin rect {
+    transition: none;
+  }
+}

@@ -122,7 +122,8 @@ function geometry(i: Item): Geometry | null {
     case 'f':
       return { type: 'MultiPoint', coordinates: i.p.map(pt) };
     case 'x':
-    case 'p': {
+    case 'p':
+    case 'i': {
       const q = i.at ? pt(i.at) : i.p ? pos(i.p) : null;
       return q ? { type: 'Point', coordinates: q } : null;
     }
@@ -152,6 +153,7 @@ const KIND: Record<Item['t'], string> = {
   r: 'asse di Haussmann',
   g: 'edificio',
   w: 'muro',
+  i: 'immagine',
   q: 'nota',
 };
 
@@ -174,6 +176,7 @@ export function mapGeoJSON(id: string): FeatureCollection {
         attenuata_dopo: i.to ?? null,
         ...(i.t === 'b' ? { angoli: i.p.map((q) => q[2] ?? null) } : {}),
         ...(i.t === 'a' ? { reparto: i.u ?? null, tratteggio: Boolean(i.dash) } : {}),
+        ...(i.t === 'i' ? { immagine: i.img } : {}),
       },
     })),
   };

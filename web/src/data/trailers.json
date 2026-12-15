@@ -1,0 +1,16 @@
+{
+  "e1944": {
+    "where": "Parigi, agosto 1944",
+    "q": "Parigi insorge con poche migliaia di armi contro circa 16–20.000 soldati tedeschi. Come può farcela?",
+    "map": "m1944",
+    "phases": 3,
+    "imgs": [
+      "1944-combats",
+      "1944-barricade",
+      "1944-somua"
+    ],
+    "z": {
+      "1944-somua": 1.32
+    }
+  }
+}

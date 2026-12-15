@@ -8,6 +8,7 @@ import { EVENTS, type Ev } from '../data/events';
 import IMAGES from '../data/images.gen.json';
 import { EPISODES, type Episode } from '../episodes';
 import { root } from './root';
+import { openTrailer, trailerButton } from './trailer';
 
 /** Dove porta un elemento della carta: un episodio o il volume di Parigi. */
 export type Target = { ep: Episode } | { vol: 'parigi' };
@@ -38,9 +39,11 @@ const days = (evs: readonly Ev[]): string =>
 function item(t: Target): string {
   if ('ep' in t) {
     const e = t.ep;
-    return `<a class="pc-item" href="${targetHref(t)}">${thumb(e.id)}<span class="pc-txt"><span class="pc-date">${esc(e.date)}</span><b>${esc(e.title)}</b>${days(EVENTS.filter((x) => x.ep === e.id))}</span></a>`;
+    return `<a class="pc-item" href="${targetHref(t)}">${thumb(e.id)}<span class="pc-txt"><span class="pc-date">${esc(e.date)}</span><b>${esc(e.title)}</b>${days(EVENTS.filter((x) => x.ep === e.id))}</span></a>${trailerButton(e.id)}`;
   }
-  return `<a class="pc-item" href="${targetHref(t)}">${thumb('e1830')}<span class="pc-txt"><span class="pc-date">1789–1968 · ${PARIS.length} episodi</span><b>Parigi in armi</b>${days(EVENTS.filter((x) => x.city === 'parigi'))}</span></a>`;
+  // il volume di Parigi offre il trailer del primo episodio che ne ha uno
+  const tr = PARIS.map((e) => trailerButton(e.id, `Trailer · ${e.nav}`)).find(Boolean) ?? '';
+  return `<a class="pc-item" href="${targetHref(t)}">${thumb('e1830')}<span class="pc-txt"><span class="pc-date">1789–1968 · ${PARIS.length} episodi</span><b>Parigi in armi</b>${days(EVENTS.filter((x) => x.city === 'parigi'))}</span></a>${tr}`;
 }
 
 let card: HTMLElement | null = null;
@@ -86,6 +89,12 @@ export function showCard(
   c.addEventListener('pointerenter', () => clearTimeout(closeTimer));
   c.addEventListener('pointerleave', () => {
     if (!pinned) hideSoon();
+  });
+  c.addEventListener('click', (ev) => {
+    const b = (ev.target as Element).closest<HTMLElement>('[data-tr]');
+    if (!b) return;
+    hideCard(true);
+    openTrailer(b.dataset.tr as string);
   });
   if (opts.onGo)
     for (const [i, a] of [...c.querySelectorAll<HTMLAnchorElement>('a.pc-item')].entries())

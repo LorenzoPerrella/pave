@@ -1,6 +1,8 @@
 /* Simboli della tavola: ridisegnati a ogni livello di zoom, così testi e numeri restano della stessa
    misura sullo schermo (k = PXK / scala). Ordine di posizionamento: spazi riservati (scala grafica,
    pulsanti), numeri fissati a mano, etichette dei luoghi, numeri automatici. */
+
+import IMAGES from '../data/images.gen.json';
 import { along, blob, centroid, f1, offset, smooth } from './geom';
 import type { Atlas, Geo } from './prepare';
 import { COL, esc, side } from './sides';
@@ -89,6 +91,8 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
   const ar: string[] = [];
   const mk: string[] = [];
   const pts: string[] = [];
+  const pins: string[] = [];
+  const pinAt: XY[] = [];
   const badges: Badge[] = [];
   // scala grafica (in basso a sinistra) e pulsanti dello zoom (in alto a destra): zone da lasciare libere
   const nice = [20, 50, 100, 200, 250, 500, 1000, 2000, 5000, 1e4, 2e4, 5e4, 1e5, 2e5, 2.5e5, 5e5];
@@ -225,6 +229,20 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
       );
       occ.push(around(q, 7 * k, 7 * k));
       cands = [q];
+    } else if (i.t === 'i' && g.c) {
+      // immagine d'epoca: un riquadro con il segno della foto; il clic apre la vista grande (zoom.ts, page/gallery.ts).
+      // Due riquadri troppo vicini (a vista intera) si mettono uno accanto all'altro: il punto è indicativo.
+      const r = 11 * k;
+      let q: XY = g.c;
+      while (pinAt.some((o) => Math.abs(o[0] - q[0]) < 2 * r + 2 * k && Math.abs(o[1] - q[1]) < 2 * r + 2 * k))
+        q = [q[0] + 2 * r + 3 * k, q[1]];
+      pinAt.push(q);
+      const cap = (IMAGES as { id: string; cap: string }[]).find((x) => x.id === i.img)?.cap ?? '';
+      pins.push(
+        `<g class="pin" data-img="${esc(i.img)}" role="button" aria-label="Immagine d'epoca: ${esc(cap)}"${dn}${ph(i)}><title>${esc(cap)}</title><rect x="${f1(q[0] - r)}" y="${f1(q[1] - r)}" width="${f1(2 * r)}" height="${f1(2 * r)}" rx="${f1(4 * k)}" style="fill:var(--ink);stroke:var(--land);stroke-width:${f1(2 * k)}"/><path d="M${f1(q[0] - 6.5 * k)},${f1(q[1] + 5 * k)} l${f1(4.5 * k)},${f1(-6 * k)} l${f1(3.2 * k)},${f1(3.6 * k)} l${f1(2.2 * k)},${f1(-2.4 * k)} l${f1(3.6 * k)},${f1(4.8 * k)}z" style="fill:var(--land)"/><circle cx="${f1(q[0] + 3.6 * k)}" cy="${f1(q[1] - 4.2 * k)}" r="${f1(1.9 * k)}" style="fill:var(--land)"/></g>`,
+      );
+      occ.push(around(q, r + 2 * k, r + 2 * k));
+      cands = [q];
     }
     if (i.n)
       badges.push({
@@ -330,7 +348,7 @@ export function overlay(svg: SVGSVGElement, A: Atlas): void {
   const sb = `<g class="scale"><rect x="${f1(sx - 6 * k)}" y="${f1(sy - 26 * k)}" width="${f1(sw)}" height="${f1(36 * k)}" rx="${f1(3 * k)}" style="fill:var(--land);fill-opacity:.82"/><path d="M${f1(sx)},${f1(sy - 6 * k)} V${f1(sy)} H${f1(sx + len)} V${f1(sy - 6 * k)} M${f1(sx + len / 2)},${f1(sy - 3.5 * k)} V${f1(sy)}" style="fill:none;stroke:var(--ink);stroke-width:${f1(1.6 * k)}"/>${txt(sx + len + 6 * k, sy, 14 * k, '', (d) => `font:400 ${f1((14 * k) / d)}px ${FONT};fill:var(--ink)`, lt)}<path d="M${f1(sx + 6 * k)},${f1(sy - 22 * k)} l${f1(4 * k)},${f1(10 * k)} l${f1(-4 * k)},${f1(-3 * k)} l${f1(-4 * k)},${f1(3 * k)}z" style="fill:var(--ink)"/>${txt(sx + 16 * k, sy - 12 * k, 12 * k, '', (d) => `font:600 ${f1((12 * k) / d)}px ${FONT};fill:var(--ink)`, 'N')}</g>`;
   const layer = svg.querySelector('g.ov');
   if (layer)
-    layer.innerHTML = `<g clip-path="url(#cp-${uid})">${sl}${z.join('')}${ln.join('')}${ar.join('')}${mk.join('')}${pts.join('')}</g>${lb}${bd.join('')}${sb}`;
+    layer.innerHTML = `<g clip-path="url(#cp-${uid})">${sl}${z.join('')}${ln.join('')}${ar.join('')}${mk.join('')}${pts.join('')}</g>${pins.join('')}${lb}${bd.join('')}${sb}`;
   if (A.hl && performance.now() < A.hl.t)
     for (const e of svg.querySelectorAll(`g.ov [data-n="${A.hl.n}"]`)) e.classList.add('hl');
 }

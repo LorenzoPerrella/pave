@@ -20,6 +20,12 @@ m1830:{lm:['tuil','hdv','bastille','vendome','innocents','etoile','pr','louvre']
  {t:'x',s:'ins',at:'hdv',n:5,ph:'28 luglio, sera',x:`Sera del 28: le colonne isolate, senza viveri, ripiegano a fatica verso le Tuileries.`},
  {t:'p',s:'def',at:'vendome',n:6,ph:'29 luglio',x:`29 luglio: il 5° e il 53° di linea, schierati a place Vendôme, fraternizzano con la folla. Il fronte di Marmont si apre.`},
  {t:'a',s:'ins',p:[[2.34200,48.85970],[2.33950,48.86030],[2.33760,48.86060],[2.33520,48.86130]],n:7,ph:'29 luglio',u:'fol',x:`Gli insorti prendono il Louvre; gli svizzeri ripiegano in disordine e la ritirata diventa rotta.`},
- {t:'a',s:'gov',p:[[2.32900,48.86330],[2.32120,48.86560],[2.30800,48.86970],[2.29500,48.87380],[2.28600,48.87700]],dash:1,n:8,ph:'29 luglio, sera',u:'inf',x:`Le truppe abbandonano Parigi verso Saint-Cloud. Morti: tra 500 e 800 tra gli insorti (504 nomi sono incisi sulla colonna di Luglio), circa 150–200 tra i soldati.`}
+ {t:'a',s:'gov',p:[[2.32900,48.86330],[2.32120,48.86560],[2.30800,48.86970],[2.29500,48.87380],[2.28600,48.87700]],dash:1,n:8,ph:'29 luglio, sera',u:'inf',x:`Le truppe abbandonano Parigi verso Saint-Cloud. Morti: tra 500 e 800 tra gli insorti (504 nomi sono incisi sulla colonna di Luglio), circa 150–200 tra i soldati.`},
+ // immagini d'epoca, dove la didascalia dice luogo e giorno (posizione indicativa lungo la via)
+ {t:'i',s:'neu',img:'1830-saintantoine',p:[2.35920,48.85544],ph:'28 luglio'},
+ {t:'i',s:'neu',img:'1830-hdv',at:'greve',ph:'28 luglio'},
+ {t:'i',s:'neu',img:'1830-plan',at:'stdenis',ph:'28 luglio'},
+ {t:'i',s:'neu',img:'1830-louvre',p:[2.34090,48.86080],ph:'29 luglio'},
+ {t:'i',s:'neu',img:'1830-babylone',p:[2.32000,48.85160],ph:'29 luglio'},
  ]},
 } satisfies Record<string, MapDef>;

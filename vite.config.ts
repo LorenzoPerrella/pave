@@ -31,6 +31,7 @@ const PAGES = [
   'percorso.html',
   'prova.html',
   'pilota.html',
+  'trailer.html',
   ...readdirSync(join(WEB, 'episodi'))
     .filter((f) => f.endsWith('.html'))
     .map((f) => `episodi/${f}`),

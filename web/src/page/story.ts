@@ -1,14 +1,18 @@
 /* «Guarda la giornata»: la tavola va a schermo intero e avanza da sola, fase dopo fase; la chiave diventa
    la serie dei sottotitoli, e le citazioni della «voce» (blockquote[data-story="ID"][data-at="FASE|inizio|fine"])
-   compaiono al loro momento. Spazio o un tocco sulla tavola fermano e riprendono, le frecce passano da un
+   compaiono al loro momento, le immagini appuntate sulla tavola (t:'i') accanto ai sottotitoli della loro fase. Spazio o un tocco sulla tavola fermano e riprendono, le frecce passano da un
    sottotitolo all'altro, Esc chiude. Nessun testo nuovo: tutto viene dalla chiave e dalla pagina.
    Pilot: attivo solo nelle pagine con l'apertura (header.hero). */
 import { playerOf } from '../anim/player';
 import { ensure } from '../atlas';
 import type { Atlas } from '../atlas/prepare';
 import { COL, esc, side } from '../atlas/sides';
+import type { Item, Picture } from '../atlas/types';
 import { reduceMotion } from '../atlas/zoom';
+import IMAGES from '../data/images.gen.json';
 import { MAPS } from '../data/maps';
+import { openImage } from './gallery';
+import { root } from './root';
 
 /** Un sottotitolo: fase della tavola (−1 prima della prima fase, n stato finale), numero della voce, testo. */
 interface Cap {
@@ -17,6 +21,8 @@ interface Cap {
   html: string;
   len: number;
   end?: boolean;
+  /** immagini appuntate sulla tavola in questa fase */
+  imgs?: string[];
 }
 
 const PLAY =
@@ -25,6 +31,20 @@ const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3
 
 /** Tempo di lettura di un sottotitolo, in millisecondi (circa 18 caratteri al secondo). */
 export const readMs = (len: number): number => Math.min(17000, Math.max(4000, 1500 + len * 55));
+
+const IM = IMAGES as { id: string; cap: string; th: string }[];
+/** Miniature delle immagini della fase: il clic le apre in grande (e ferma il racconto). */
+const thumbs = (ids: readonly string[]): string =>
+  ids.length
+    ? `<div class="st-imgs">${ids
+        .map((id) => IM.find((x) => x.id === id))
+        .filter((x) => !!x)
+        .map(
+          (x) =>
+            `<button type="button" data-img="${esc(x.id)}" aria-label="Immagine d'epoca: ${esc(x.cap)}" title="${esc(x.cap)}"><img src="${esc(root() + x.th)}" alt="" loading="lazy" decoding="async"></button>`,
+        )
+        .join('')}</div>`
+    : '';
 
 /** Testo della citazione senza i rimandi alle note. */
 function quote(b: HTMLElement): string {
@@ -43,14 +63,16 @@ function captions(A: Atlas, id: string): Cap[] {
   const caps: Cap[] = at('inizio').map((q) => ({ j: -1, ...q }));
   A.phases.forEach((ph, j) => {
     const items = A.m.it.filter((i) => i.ph === ph && i.n && i.x).sort((a, b) => (a.n as number) - (b.n as number));
+    const imgs = A.m.it.filter((i: Item): i is Picture => i.t === 'i' && i.ph === ph).map((i) => i.img);
     for (const i of items)
       caps.push({
         j,
         n: i.n,
         html: `<p><span class="nb" style="background:${COL[side(i)]}">${i.n}</span> ${esc(i.x)}</p>`,
         len: i.x?.length ?? 0,
+        imgs,
       });
-    if (!items.length) caps.push({ j, html: '', len: 0 });
+    if (!items.length) caps.push({ j, html: '', len: 0, imgs });
     for (const q of at(ph)) caps.push({ j, ...q });
   });
   for (const q of at('fine')) caps.push({ j: n, ...q });
@@ -133,7 +155,7 @@ async function start(svg: SVGSVGElement, from: HTMLElement): Promise<void> {
       (txt.querySelector('button') as HTMLElement | null)?.focus({ preventScroll: true });
       return;
     }
-    txt.innerHTML = c.html;
+    txt.innerHTML = thumbs(c.imgs ?? []) + c.html;
     txt.scrollTop = 0;
     if (c.n) {
       A.hl = { n: c.n, t: performance.now() + 2800 };
@@ -151,6 +173,7 @@ async function start(svg: SVGSVGElement, from: HTMLElement): Promise<void> {
   };
 
   const onKey = (e: KeyboardEvent) => {
+    if (document.querySelector('dialog[open]')) return; // la vista grande di un'immagine ha i suoi tasti
     if (e.key === 'Escape') {
       stop();
       return;
@@ -172,6 +195,12 @@ async function start(svg: SVGSVGElement, from: HTMLElement): Promise<void> {
     down = null;
   };
   sub.addEventListener('click', (e) => {
+    const im = (e.target as Element).closest<HTMLButtonElement>('button[data-img]');
+    if (im) {
+      setPaused(true);
+      openImage(im.dataset.img ?? '');
+      return;
+    }
     const b = (e.target as Element).closest<HTMLButtonElement>('button[data-s]');
     if (!b) return;
     switch (b.dataset.s) {

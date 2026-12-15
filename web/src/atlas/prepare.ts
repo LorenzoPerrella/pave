@@ -114,7 +114,8 @@ export function prepare(svg: SVGSVGElement, m: MapDef, B: BaseData): Atlas {
         g.bb = i.p.map((q) => [pt([q[0], q[1]]), q[2]]);
         break;
       case 'x':
-      case 'p': {
+      case 'p':
+      case 'i': {
         const q = i.at ?? i.p;
         if (q) g.c = pt(q);
         break;

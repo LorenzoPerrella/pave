@@ -13,6 +13,7 @@
     pave analysis widths    larghezza delle vie del centro nel 1830 e oggi
     pave relief [ID ...]    rilievo ombreggiato dai modelli del terreno (geo/relief.toml)
     pave mascotte [fetch]   la guida Pavé: rendering, tratti delle pose, icona (web/public/mascotte/)
+    pave video trailer [ID] trailer degli episodi in MP4 (web/public/video/), dalla build
 
 `pave <comando> -h` mostra le opzioni di ciascuno.
 """
@@ -34,6 +35,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "hist": ("pave.geo.hist", "fondi d'epoca ricavati dalle piante (geo/hist/<città>.geojson)"),
     "fmt-maps": ("pave.geo.mapsfmt", "riformatta geo/maps.json nel formato compatto"),
     "shots": ("pave.qa.shots", "screenshot e controlli delle tavole"),
+    "video": ("pave.qa.video", "trailer degli episodi in MP4 (web/public/video/), dalla build"),
     "check": ("pave.qa.check", "controlli automatici sui dati delle tavole (docs/verifica/auto.md)"),
     "analysis": ("pave.geo.analysis", "analisi per numeri.html (larghezza delle vie)"),
     "relief": ("pave.geo.relief", "rilievo ombreggiato: quote, ombreggiatura, tasselli (geo/relief.toml)"),

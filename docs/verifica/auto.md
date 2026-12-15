@@ -19,7 +19,7 @@ Soglie: barricate a più di 20 m dalla via più vicina dell'epoca, vertici delle
 | m1794 | 8 | 4 | 0 | 5 |
 | m1795 | 7 | 6 | 0 | 5 |
 | m1827 | 5 | 4 | 0 | 0 |
-| m1830 | 9 | 8 | 0 | 5 |
+| m1830 | 14 | 8 | 0 | 5 |
 | m1848f | 10 | 9 | 0 | 8 |
 | m1848g | 12 | 8 | 0 | 0 |
 | d1848 | 7 | 6 | 0 | 1 |
@@ -39,8 +39,8 @@ Soglie: barricate a più di 20 m dalla via più vicina dell'epoca, vertici delle
 | dbarcellona | 19 | 12 | 0 | 0 |
 | mnapoli | 19 | 17 | 0 | 0 |
 | dnapoli | 9 | 8 | 0 | 0 |
-| mvarsavia | 37 | 21 | 0 | 0 |
-| dvarsavia | 16 | 10 | 0 | 0 |
+| mvarsavia | 40 | 21 | 0 | 0 |
+| dvarsavia | 18 | 10 | 0 | 0 |
 | m1851 | 9 | 8 | 0 | 1 |
 | m1871a | 8 | 7 | 0 | 0 |
 | m1871b | 13 | 8 | 0 | 0 |
