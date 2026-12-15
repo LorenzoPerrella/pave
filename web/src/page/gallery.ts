@@ -1,8 +1,9 @@
 /* Gallerie d'epoca: le immagini della sezione [data-gal] in una striscia con scroll-snap, oppure
    tutte insieme in una griglia («Tutte»); le figure nel testo (figure[data-img]); un clic apre la
    vista grande in un <dialog> (frecce, Esc). Le immagini con zoom profondo (dz) si aprono in
-   OpenSeadragon, che riceve la descrizione della piramide come oggetto: niente XHR, va anche da file://. */
-import OpenSeadragon from 'openseadragon';
+   OpenSeadragon, che riceve la descrizione della piramide come oggetto: niente XHR, va anche da file://.
+   OpenSeadragon non sta nel bundle: si carica alla prima immagine con zoom profondo (loadOSD). */
+import type OpenSeadragon from 'openseadragon';
 import { esc } from '../atlas/sides';
 import IMAGES from '../data/images.gen.json';
 import { root } from './root';
@@ -55,14 +56,40 @@ function dziSource(i: Img & { dz: Dzi }, base = root()): object {
   };
 }
 
+type OSD = typeof OpenSeadragon;
+
+declare global {
+  interface Window {
+    OpenSeadragon?: OSD;
+  }
+}
+
+let osdLib: Promise<OSD> | null = null;
+
+/** OpenSeadragon a richiesta: in sviluppo come modulo; nella build assets/openseadragon.js inserito come
+   <script> (va anche da file://), che definisce window.OpenSeadragon. */
+function loadOSD(): Promise<OSD> {
+  osdLib ??= import.meta.env.DEV
+    ? import('openseadragon').then((m) => m.default)
+    : new Promise<OSD>((resolve, reject) => {
+        if (window.OpenSeadragon) return resolve(window.OpenSeadragon);
+        const s = document.createElement('script');
+        s.src = `${root()}assets/openseadragon.js`;
+        s.onload = () => (window.OpenSeadragon ? resolve(window.OpenSeadragon) : reject(new Error('OpenSeadragon')));
+        s.onerror = () => reject(new Error('assets/openseadragon.js non trovato'));
+        document.head.append(s);
+      });
+  return osdLib;
+}
+
 let lb: HTMLDialogElement | null = null;
 let osd: OpenSeadragon.Viewer | null = null;
 let lbList: Img[] = [];
 let lbAt = 0;
 
-function deepView(box: HTMLElement): OpenSeadragon.Viewer {
+function deepView(OSD: OSD, box: HTMLElement): OpenSeadragon.Viewer {
   if (osd) return osd;
-  osd = OpenSeadragon({
+  osd = OSD({
     element: box,
     drawer: 'canvas',
     showNavigationControl: false,
@@ -96,7 +123,9 @@ function lbShow(k: number): void {
   if (i.dz) {
     img.removeAttribute('src');
     box.setAttribute('aria-label', i.cap);
-    deepView(box).open({ tileSource: dziSource(i as Img & { dz: Dzi }) });
+    void loadOSD().then((OSD) => {
+      if (lbList[lbAt] === i && lb?.open) deepView(OSD, box).open({ tileSource: dziSource(i as Img & { dz: Dzi }) });
+    });
   } else {
     osd?.close();
     img.src = root() + i.src;
@@ -207,20 +236,25 @@ function initInline(f: HTMLElement): void {
 }
 
 /** Apertura dell'episodio (header.hero[data-img]): l'immagine a tutta larghezza sotto titolo e domanda,
-    inquadrata da data-pos; il clic la apre in grande, con la didascalia intera. */
+    inquadrata da data-pos; il clic la apre in grande, con la didascalia intera. Nell'HTML c'è già la miniatura
+    (chrome.ts, heroes): qui si passa all'immagine grande appena è scaricata. */
 function initHero(h: HTMLElement): void {
   const i = IM.find((x) => x.id === h.dataset.img);
-  if (!i) return;
+  const b = h.querySelector<HTMLButtonElement>('.hero-ph');
+  const img = b?.querySelector('img');
+  if (!i || !b || !img) return;
   const list = IM.filter((x) => x.sec === i.sec);
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'hero-ph';
-  b.setAttribute('aria-label', `Ingrandisci l'immagine: ${i.cap}`);
-  b.innerHTML = `<img src="${esc(root() + i.src)}" width="${i.w}" height="${i.h}" alt="" decoding="async" fetchpriority="high"${h.dataset.pos ? ` style="object-position:${esc(h.dataset.pos)}"` : ''}>`;
+  const full = new Image();
+  full.src = root() + i.src;
+  full
+    .decode()
+    .then(() => {
+      img.src = full.src;
+    })
+    .catch(() => undefined);
   const cr = document.createElement('p');
   cr.className = 'hero-cr';
   cr.innerHTML = credit(i);
-  h.prepend(b);
   h.append(cr);
   h.classList.add('on');
   b.addEventListener('click', () => lbOpen(list, list.indexOf(i)));

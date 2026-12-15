@@ -20,6 +20,7 @@
 <li><a href="#p2">P2. Apertura e racconto</a></li>
 <li><a href="#p3">P3. Navigazione da gioco</a></li>
 <li><a href="#p4">P4. Multimedia al posto giusto</a></li>
+<li><a href="#p7">P7. Il sito sul telefono</a></li>
 </ol></nav>
 
 <h3 id="p5">P5. Pavé, la guida</h3>
@@ -84,6 +85,15 @@
 <li>Il filmato d'archivio: «La Libération de Paris» (1944) è su Commons come opera anonima, ma i titoli di testa nominano l'autore del commento, Pierre Bost (morto nel 1975), e ogni fotogramma porta il marchio dell'INA. La licenza è incerta. I filmati americani della sfilata del 29 agosto sono di pubblico dominio, ma la pagina del 1944 non ne parla: sarebbero fatti nuovi.</li>
 </ul>
 <p>Da decidere: se le immagini sulla tavola aiutano o affollano; se fare il trailer anche per altri episodi; che cosa fare del filmato della Liberazione.</p>
+<h3 id="p7">P7. Il sito sul telefono</h3>
+<p>Gli amici apriranno il sito dal telefono. Misurato su un telefono simulato: rete «4G lenta» (1,6 Mbit/s, 150 ms di latenza) e processore quattro volte più lento di quello di un portatile.</p>
+<ol>
+<li>Il codice comune a tutte le pagine pesa un terzo in meno: lo zoom profondo delle immagini (OpenSeadragon) si carica solo alla prima immagine che lo usa. Da 978 a 630 KB, da 264 a 178 KB compressi come li manda un hosting.</li>
+<li>L'immagine dell'apertura (P2) è già nella pagina, in piccolo, e passa a quella grande appena è arrivata: sul telefono la prima immagine grande compare in circa un secondo e mezzo, invece di più di otto.</li>
+<li>Le tavole si disegnano quando ci si avvicina, come prima: sul telefono lento il disegno ferma lo schermo per due o tre decimi di secondo (il caso peggiore è la Settimana di sangue, un terzo di secondo).</li>
+<li>Resta pesante il rilievo ombreggiato: sulla pianta d'insieme di Parigi circa mezzo megabyte. Comprimerlo di più fa comparire gradini nell'ombra, quindi resta com'è; si spegne con «Rilievo» sotto la tavola, e la scelta vale per tutte.</li>
+</ol>
+<p>Da decidere: se sul telefono il rilievo debba partire spento.</p>
 </div></section>
 </main>
 <!--pave:foot-->

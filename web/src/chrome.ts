@@ -3,6 +3,7 @@
    sia in sviluppo sia nella build, così la navigazione c'è anche senza JavaScript. */
 import { chrono, lanes, strip, synthesis } from './chronology';
 import { CITIES, type CityId } from './data/events';
+import IMAGES from './data/images.gen.json';
 import { bibliography } from './data/sources';
 import { EPISODES, type Episode } from './episodes';
 import { tourList } from './tour';
@@ -151,10 +152,23 @@ function data(root: string): string {
 }
 
 /** Sostituisce i segnaposto di una pagina; page e root vengono da <body data-page> e <html data-root>. */
+/** L'immagine dell'apertura degli episodi (header.hero[data-img]) già nell'HTML, così il browser la chiede
+    insieme alla pagina: subito la miniatura, leggera; l'immagine grande la mette page/gallery.ts quando è arrivata. */
+export function heroes(html: string, root: string): string {
+  return html.replace(/<header class="hero"([^>]*)>/g, (tag, attrs: string) => {
+    const id = /data-img="([^"]+)"/.exec(attrs)?.[1];
+    const pos = /data-pos="([^"]+)"/.exec(attrs)?.[1];
+    const i = (IMAGES as { id: string; cap: string; th: string; w: number; h: number }[]).find((x) => x.id === id);
+    if (!i) return tag;
+    const style = pos ? ` style="object-position:${esc(pos)}"` : '';
+    return `${tag}<button type="button" class="hero-ph" aria-label="${esc(`Ingrandisci l'immagine: ${i.cap}`)}"><img src="${root}${i.th}" width="${i.w}" height="${i.h}" alt="" fetchpriority="high"${style}></button>`;
+  });
+}
+
 export function fill(html: string): string {
   const page = /<body[^>]*data-page="([^"]+)"/.exec(html)?.[1] ?? '';
   const root = /<html[^>]*data-root="([^"]*)"/.exec(html)?.[1] ?? './';
-  return html
+  return heroes(html, root)
     .replace('<!--pave:head-->', head(root))
     .replace('<!--pave:top-->', top(page, root))
     .replace('<!--pave:pager-->', pager(page, root))

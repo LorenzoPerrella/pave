@@ -3,7 +3,7 @@
    Build (npm run build): un solo bundle IIFE (assets/pave.js) e un CSS, pagine HTML statiche con
    percorsi relativi, fondi come data/base/<id>.js. Niente moduli ES e niente fetch: dist/ si apre anche
    con doppio clic (file://) e si può pubblicare così com'è su GitHub Pages. */
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -86,9 +86,9 @@ let miniBase: Mini | null = null;
 function mini(html: string): string {
   const page = /<body[^>]*data-page="([^"]+)"/.exec(html)?.[1] ?? '';
   const root = /<html[^>]*data-root="([^"]*)"/.exec(html)?.[1] ?? './';
-  // in testa alla sezione, o dentro l'apertura con l'immagine (header.hero) dove c'è
+  // in testa alla sezione, o dentro l'apertura con l'immagine (header.hero, dopo l'immagine: chrome.ts heroes)
   const at =
-    /(<section class="band ep" id="[^"]+"><header class="hero"[^>]*>|<section class="band ep" id="[^"]+"><div class="wrap">)/;
+    /(<section class="band ep" id="[^"]+"><header class="hero"[^>]*>(?:<button type="button" class="hero-ph".*?<\/button>)?|<section class="band ep" id="[^"]+"><div class="wrap">)/;
   if (!at.test(html)) return html;
   if (!miniBase) {
     const B = JSON.parse(readFileSync(join(WEB, 'public', 'data', 'base', 'meuropa.json'), 'utf8'));
@@ -154,6 +154,11 @@ const buildPages: Plugin = {
       mkdirSync(dirname(join(OUT, 'dati', f)), { recursive: true });
       writeFileSync(join(OUT, 'dati', f), text);
     }
+    // OpenSeadragon fuori dal bundle: page/gallery.ts lo carica alla prima immagine con zoom profondo
+    copyFileSync(
+      resolve(import.meta.dirname, 'node_modules/openseadragon/build/openseadragon/openseadragon.min.js'),
+      join(OUT, 'assets', 'openseadragon.js'),
+    );
     const base = join(OUT, 'data', 'base');
     for (const f of readdirSync(base).filter((x) => x.endsWith('.json'))) {
       const id = f.slice(0, -5);

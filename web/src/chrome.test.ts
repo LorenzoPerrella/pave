@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { crumbs, fill, pager, top } from './chrome';
+import { crumbs, fill, heroes, pager, top } from './chrome';
 import { EPISODES } from './episodes';
 
 describe('parti comuni delle pagine', () => {
@@ -53,6 +53,13 @@ describe('parti comuni delle pagine', () => {
     expect(crumbs('idee', './')).toBe('');
   });
 
+  it("apertura: la miniatura dell'immagine già nell'HTML, inquadrata come dice data-pos", () => {
+    const h = heroes('<header class="hero" data-img="1830-hdv" data-pos="50% 25%" data-go="Guarda"><div>', '../');
+    expect(h).toContain('<button type="button" class="hero-ph"');
+    expect(h).toContain('src="../img/1830-hdv-t.jpg"');
+    expect(h).toContain('style="object-position:50% 25%"');
+    expect(heroes('<header class="hero" data-img="nessuna">', './')).toBe('<header class="hero" data-img="nessuna">');
+  });
   it('riempie i segnaposto usando data-page e data-root', () => {
     const html = fill(
       '<html data-root="./"><head><!--pave:head--></head><body data-page="home"><!--pave:top--><!--pave:index--><!--pave:foot--></body></html>',

@@ -1,8 +1,10 @@
-"""I pilot della wave 4 nel browser, sulla build (dist/): Pavé, la carta come mondo, apertura e racconto.
+"""I pilot della wave 4 nel browser, sulla build (dist/): Pavé, la carta come mondo, apertura e racconto,
+navigazione da gioco, multimedia, il sito sul telefono.
 
 Si saltano se manca dist/ (npm run build) o se Playwright non trova Chromium.
 """
 
+import gzip
 from collections.abc import Iterator
 from typing import Any
 
@@ -424,4 +426,21 @@ def test_trailer_in_the_preview_card(browser: Any, base: str) -> None:
     assert video.get_attribute("autoplay") is None, "con la riduzione del movimento non parte da solo"
     pg.keyboard.press("Escape")
     pg.wait_for_function("!document.querySelector('dialog.trdlg')")
+    assert not errors
+
+
+# P7. Il sito sul telefono
+
+
+def test_light_bundle_and_hero_from_the_html(browser: Any, base: str) -> None:
+    js = (DIST / "assets" / "pave.js").read_bytes()
+    assert b"versionStr" not in js, "OpenSeadragon si carica a richiesta, non sta nel bundle"
+    assert (DIST / "assets" / "openseadragon.js").exists()
+    assert len(gzip.compress(js)) < 220_000, "il bundle compresso resta sotto i 220 KB"
+    html = (DIST / "episodi" / "1830.html").read_text()
+    assert 'class="hero-ph"' in html and "../img/1830-hdv-t.jpg" in html, "la miniatura parte con la pagina"
+    pg, errors = page(browser, f"{base}/episodi/1830.html")
+    pg.wait_for_function("document.querySelector('.hero-ph img').src.endsWith('/img/1830-hdv.jpg')")
+    order = pg.evaluate("[...document.querySelector('header.hero').children].map(e => e.className)")
+    assert order[:2] == ["hero-ph", "mini"], "la mini-carta sta sopra l'immagine"
     assert not errors
