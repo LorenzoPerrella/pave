@@ -103,6 +103,7 @@ export function initPlayer(svg: SVGSVGElement, A: Atlas): Player | null {
       if (t >= n) {
         playing = false;
         setT(n);
+        svg.dispatchEvent(new CustomEvent('pave:played', { bubbles: true })); // la guida suggerisce che cosa vedere dopo
       } else setT(t);
     }
     if (go || playing) raf = requestAnimationFrame(frame);
@@ -118,6 +119,7 @@ export function initPlayer(svg: SVGSVGElement, A: Atlas): Player | null {
       go = null;
       if (phaseAt(clock, n) < 0 || clock >= n - 0.001) setT(0);
       playing = true;
+      svg.dispatchEvent(new CustomEvent('pave:play', { bubbles: true }));
       ui();
       run();
     },
@@ -221,5 +223,7 @@ export function initPlayer(svg: SVGSVGElement, A: Atlas): Player | null {
 
   A.hooks.push(() => applyState(svg, A, A.t));
   ui();
+  // eventi per la guida (page/guide.ts): player pronto, riproduzione avviata, riproduzione finita
+  svg.dispatchEvent(new CustomEvent('pave:player', { bubbles: true }));
   return P;
 }

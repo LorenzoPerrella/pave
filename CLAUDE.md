@@ -101,6 +101,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
   epilogo.html             dopo il '68: cinque piazze dal 1974 al 2014
   percorso.html            il percorso guidato: le tre regole in dodici tappe
   prova.html               una tavola alla volta: prova.html?m=ID (anche nella build, non linkata)
+  pilota.html              i pilot della wave 4: che cosa provare (anche nella build, non linkata)
   debug.html               fondo e luoghi sopra il Plan IGN (solo npm run dev; raster in web/debug/)
   src/
     main.ts                ingresso unico: tema, schema tattico, gallerie, tavole, link diretti, note
@@ -119,6 +120,7 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     page/                  theme.ts gallery.ts tactics.ts root.ts notes.ts (scheda delle note e del glossario)
                            deeplink.ts hash.ts (link diretti #ID/fase/vista) tour.ts (barra del percorso)
                            search.ts (ricerca) keys.ts (pannello delle scorciatoie)
+                           guide.ts pave-glyph.ts (Pavé, la guida: suggerimenti e pose)
     data/
       places.ts            PLACES: chiave -> [lon, lat, etichetta, ancora]
       tracks.ts            tracciati disegnati a mano usati da più tavole
@@ -137,11 +139,13 @@ web/                       sito: sorgente di Vite (TypeScript, CSS, HTML)
     dz/<id>/               piramidi DZI delle immagini a zoom profondo (generate da pave images fetch)
     tiles/<pianta>/<r>/    tasselli WebP delle piante d'epoca (generati da pave plans tiles)
     tiles/rilievo-<città>/ tasselli del rilievo ombreggiato (generati da pave relief)
+    mascotte/              la guida Pavé: testa.webp, mano.webp, pose.js, icona.png (generati da pave mascotte)
 dist/                      build (npm run build, ignorata da git): si apre con doppio clic; dist/dati/ i dati scaricabili
 src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, uv, venv .venv)
   cli.py paths.py          comandi e percorsi del repo
   geo/                     proj gpkg svg fetch osm build route where mapsfmt georef tiles plans hist analysis relief
   images/                  commons search fetch deepzoom
+  mascot/                  la guida Pavé: scene (rendering 3D della pietra), strokes (tratti a fumetto), cli
   qa/                      shots check
 scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
 tests/                     pytest (test_assets: nessun file orfano in web/public)
@@ -356,6 +360,7 @@ uv run pave relief [ID ...]            # rilievo ombreggiato in web/public/tiles
 uv run pave hist vienna berlin milano napoli barcellona varsavia dublino berlin1919  # geo/hist/<città>.geojson dalle piante raddrizzate; poi pave build
 uv run pave images fetch               # immagini, crediti e piramidi dello zoom profondo
 uv run pave analysis widths            # web/src/data/widths.gen.json (estrae una volta gli edifici OSM del centro)
+uv run pave mascotte [fetch] [--render] # la guida: grana da Commons, rendering in cache in geo/raw/mascotte/, web/public/mascotte/
 npm run dev                            # sviluppo: http://localhost:5173/ (anche /prova.html?m=ID, /debug.html)
 npm run build                          # dist/
 uv run pave shots [--file] [--compare] # tutte le pagine generali ed episodi a 1280 e 390 px, chiaro e scuro, sulla build
@@ -392,6 +397,8 @@ Prima i pilot, sul branch `pilot/esperienza`, provati su uno o due casi e descri
 - **Navigazione da gioco:** anteprime dei link agli episodi, barra di avanzamento e indice laterale, briciole con il pulsante «Carta», transizioni tra pagine.
 - **Prestazioni su telefono:** gli amici apriranno il sito dal telefono.
 - Esclusi dall'utente: il telefono «come console» (gesti sulle fasi) e il quiz di previsione.
+
+Fatto sul branch: **P5, Pavé** (`page/guide.ts`, `page/pave-glyph.ts`, `pave mascotte`). La pietra è un rendering 3D (raymarching in numpy, grana dalla foto CC0 del trofeo della Paris-Roubaix), viso e braccia sono tratti SVG proiettati sulla faccia: sei pose (saluta, indica, ferma, pensa, legge, raccolto), con palpebre che battono. Suggerimenti: carta d'Europa, primo player in vista (con il pulsante che lo fa partire), fine riproduzione e fondo dell'episodio («E adesso?» dai link del «Confronto», senza il precedente e il successivo), tappe del percorso, ricerca vuota. Una volta per pagina (`pave-guida-visti`); nelle pagine gravi (`GRAVE`: giugno 1848, 1871, Berlino 1919, Varsavia 1944, epilogo) tace e compare raccolto in fondo. Con `window.PAVE_STATIC` (pave shots) non parla. È anche logo e favicon.
 
 Pubblicazione (GitHub Pages, anteprime `og:image`): repository e push solo con il via esplicito dell'utente.
 

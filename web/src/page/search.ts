@@ -8,6 +8,7 @@ import { MAPS } from '../data/maps';
 import { PEOPLE } from '../data/people';
 import { PLACES } from '../data/places';
 import { EPISODES } from '../episodes';
+import { searchEmpty } from './guide';
 import { root } from './root';
 
 export interface Entry {
@@ -204,6 +205,14 @@ export function initSearch(): void {
         ? `${hits.length}${hits.length === 40 ? '+' : ''} risultati`
         : 'Nessun risultato'
       : '';
+    if (q && !hits.length) {
+      // la guida, se è accesa, propone una parola che c'è di sicuro
+      list.innerHTML = '';
+      void searchEmpty().then((h) => {
+        if (input.value.trim() === q && h) list.innerHTML = `<li class="srch-none">${h}</li>`;
+      });
+      return;
+    }
     list.innerHTML = hits
       .map(
         ({ e }) =>
@@ -231,7 +240,13 @@ export function initSearch(): void {
     else links[j]?.focus();
   });
   list.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('a')) dlg.close();
+    const tg = e.target as HTMLElement;
+    const t = tg.closest<HTMLElement>('[data-try]');
+    if (t) {
+      input.value = t.dataset.try ?? '';
+      input.focus();
+      run();
+    } else if (tg.closest('a')) dlg.close();
   });
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg) dlg.close();

@@ -1882,3 +1882,270 @@ kbd {
     gap: 6px 10px;
   }
 }
+
+/* Pavé, la guida (page/guide.ts, page/pave-glyph.ts): la pietra è un'immagine, viso e braccia sono tratti SVG */
+.brand .logo {
+  width: 28px;
+  height: 28px;
+  vertical-align: -8px;
+  margin-right: 5px;
+}
+.pv {
+  display: block;
+  overflow: visible;
+  width: calc(var(--pv-w) * var(--pv, 0.25) * 1px);
+  height: auto;
+}
+.pv .pv-eye {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  animation: pv-blink 5.6s infinite;
+}
+.pv .pv-eye + .pv-eye {
+  animation-delay: 0.04s;
+}
+.pv-saluta .pv-wave {
+  animation: pv-wave 1.1s ease-in-out infinite alternate;
+}
+.pv-pensa .pv-think {
+  animation: pv-think 2.4s ease-in-out infinite alternate;
+}
+@keyframes pv-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes pv-wave {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pv-think {
+  to {
+    transform: translateY(-3px);
+  }
+}
+.guide {
+  position: fixed;
+  z-index: 45;
+  left: max(8px, env(safe-area-inset-left));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  max-width: calc(100vw - 16px);
+}
+body.touring .guide {
+  bottom: 84px;
+}
+.guide .g-fig {
+  pointer-events: auto;
+  flex: none;
+  transform: translateY(130%);
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.55, 1);
+}
+.guide .g-fig {
+  --pv: 0.27;
+}
+.guide .g-bub {
+  pointer-events: auto;
+  position: relative;
+  margin: 0 0 64px -4px;
+  max-width: 300px;
+  padding: 10px 30px 8px 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+  font:
+    400 16px / 1.35 "IBM Plex Sans Condensed",
+    sans-serif;
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: 0 100%;
+  transition:
+    opacity 0.25s 0.3s,
+    transform 0.3s 0.3s cubic-bezier(0.3, 1.5, 0.55, 1);
+}
+/* la punta della nuvoletta, verso Pavé */
+.guide .g-bub::before,
+.guide .g-bub::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  bottom: 14px;
+  border: 7px solid transparent;
+  border-right: 13px solid var(--ink);
+  border-left: 0;
+}
+.guide .g-bub::after {
+  left: -9px;
+  border-right-color: var(--bg);
+}
+.guide.in .g-fig {
+  transform: none;
+}
+.guide.in .g-bub {
+  opacity: 1;
+  transform: none;
+}
+.guide.out .g-fig {
+  transform: translateY(130%);
+  transition-duration: 0.35s;
+  transition-timing-function: ease-in;
+}
+.guide.out .g-bub {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.guide .g-bub p {
+  margin: 0;
+}
+.guide .g-act {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.guide .g-act a,
+.guide .g-act button {
+  display: block;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.guide .g-act a span {
+  color: var(--mute);
+}
+.guide .g-act a:hover,
+.guide .g-act button:hover,
+.guide .g-act a:focus-visible,
+.guide .g-act button:focus-visible {
+  border-color: var(--ins);
+}
+.guide .g-act button {
+  align-self: flex-start;
+  font-weight: 600;
+}
+.guide .g-off {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.guide .g-x {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+/* nelle pagine gravi: in silenzio, in fondo, col berretto in mano */
+.pv-still {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 18px;
+}
+.pv-still {
+  --pv: 0.3;
+}
+/* la ricerca senza risultati */
+.srch-none {
+  list-style: none;
+}
+.srch-pv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+}
+.srch-pv {
+  --pv: 0.2;
+}
+.srch-pv .pv {
+  flex: none;
+}
+.srch-pv p {
+  margin: 0;
+}
+.srch-pv button {
+  padding: 1px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+/* le pose in fila (pilota.html) */
+.pv-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: flex-end;
+}
+.pv-row figure {
+  margin: 0;
+  text-align: center;
+  font:
+    400 14px "IBM Plex Sans Condensed",
+    sans-serif;
+  color: var(--mute);
+}
+.pv-row {
+  --pv: 0.36;
+}
+@media (max-width: 640px) {
+  .guide .g-fig {
+    --pv: 0.2;
+  }
+  .guide .g-bub {
+    margin-bottom: 46px;
+    max-width: calc(100vw - 110px);
+    font-size: 15px;
+  }
+  .pv-row {
+    --pv: 0.26;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv *,
+  .guide .g-fig,
+  .guide .g-bub {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .guide,
+  .pv-still {
+    display: none;
+  }
+}

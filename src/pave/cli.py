@@ -12,6 +12,7 @@
     pave shots ...          screenshot di controllo e report delle sovrapposizioni
     pave analysis widths    larghezza delle vie del centro nel 1830 e oggi
     pave relief [ID ...]    rilievo ombreggiato dai modelli del terreno (geo/relief.toml)
+    pave mascotte [fetch]   la guida Pavé: rendering, tratti delle pose, icona (web/public/mascotte/)
 
 `pave <comando> -h` mostra le opzioni di ciascuno.
 """
@@ -36,6 +37,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "check": ("pave.qa.check", "controlli automatici sui dati delle tavole (docs/verifica/auto.md)"),
     "analysis": ("pave.geo.analysis", "analisi per numeri.html (larghezza delle vie)"),
     "relief": ("pave.geo.relief", "rilievo ombreggiato: quote, ombreggiatura, tasselli (geo/relief.toml)"),
+    "mascotte": ("pave.mascot.cli", "la guida Pavé: rendering 3D, tratti delle pose, icona (web/public/mascotte/)"),
 }
 
 

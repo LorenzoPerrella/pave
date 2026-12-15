@@ -104,6 +104,14 @@ CC BY-SA (`pave images fetch` rifiuta il resto e un test lo ricontrolla).
 Autore, data, licenza e pagina Commons di ogni immagine sono in `web/public/img/credits.json`, in
 [IMMAGINI.md](IMMAGINI.md) e nella didascalia in pagina.
 
+## La guida, Pavé (`web/public/mascotte/`)
+
+Le immagini della pietra, i tratti delle pose e l'icona li scrive `pave mascotte` (rendering 3D e disegno
+dell'atlante, CC BY-SA 4.0 come le tavole). La grana della pietra viene dalla foto del trofeo della
+Paris-Roubaix Challenge 2019 di Julien Massa, CC0
+([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Troph%C3%A9e_du_Paris-Roubaix_Challenge_2019.jpg)),
+scaricata da `pave mascotte fetch` in `geo/raw/mascotte/`.
+
 ## Testi e codice
 
 - **Testi e tavole** (pagine in `web/`, simboli e chiavi delle tavole, registri in `docs/`):

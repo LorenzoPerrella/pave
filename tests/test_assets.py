@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import tomllib
 
-from pave.paths import BASES, CONFIG, DZ, GEO, IMG, PUBLIC
+from pave.paths import BASES, CONFIG, DZ, GEO, IMG, MASCOT, PUBLIC
 
 
 def _images() -> list[dict[str, object]]:
@@ -55,3 +55,13 @@ def test_reliefs_used() -> None:
         assert users, f"{rid}: nessuna tavola lo usa"
         for k in users:
             assert maps[k].get("city", "paris") == cfg["city"], f"{k}: città diversa da quella del rilievo {rid}"
+
+
+def test_mascot_files() -> None:
+    """web/public/mascotte contiene i file di pave mascotte, e pose.js nomina solo immagini che ci sono."""
+    files = {p.name for p in MASCOT.iterdir() if p.name != ".DS_Store"}
+    assert files == {"testa.webp", "mano.webp", "pose.js", "icona.png"}, f"web/public/mascotte: {sorted(files)}"
+    js = (MASCOT / "pose.js").read_text()
+    data = json.loads(js[js.index("=") + 1 : js.rindex(";")])
+    assert set(data["img"]) == {"testa", "mano"}
+    assert {p["b"] for p in data["pose"].values()} <= set(data["img"])

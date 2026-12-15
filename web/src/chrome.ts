@@ -22,9 +22,10 @@ const APPARATO: readonly (readonly [string, string, string])[] = [
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const href = (root: string, e: Episode) => `${root}episodi/${e.file}.html`;
 
-/** Font e tema salvato, applicato prima del disegno. */
-function head(): string {
+/** Font, icona e tema salvato, applicato prima del disegno. */
+function head(root: string): string {
   return [
+    `<link rel="icon" type="image/png" href="${root}mascotte/icona.png">`,
     '<link rel="preconnect" href="https://fonts.googleapis.com">',
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     `<link rel="stylesheet" href="${FONTS}">`,
@@ -53,7 +54,7 @@ export function top(page: string, root: string): string {
     ? `<a class="grp" href="${root}parigi.html"${cur(page === 'parigi')}>Parigi</a>${paris}<a class="grp" href="${root}index.html#citta">Altre città</a>`
     : `<a href="${root}parigi.html">Parigi</a>${cities}<a href="${root}index.html#sintesi">Sintesi</a>`;
   return `<header class="top${inParis ? ' long' : ''}"><div class="topin">
-<a class="brand" href="${root}index.html"${cur(page === 'home')}>${SITE}<span class="tag"> · atlante delle insurrezioni urbane</span></a>
+<a class="brand" href="${root}index.html"${cur(page === 'home')}><img class="logo" src="${root}mascotte/icona.png" alt="" width="28" height="28">${SITE}<span class="tag"> · atlante delle insurrezioni urbane</span></a>
 <nav class="eps" aria-label="${inParis ? 'Episodi di Parigi' : 'Città'}">${nav}<a href="${root}idee.html"${cur(page === 'idee')}>Idee</a><a href="${root}numeri.html"${cur(page === 'numeri')}>Numeri</a><a href="${root}fonti.html"${cur(APPARATO.some((a) => a[0] === page))}>Fonti</a></nav>
 <button type="button" class="srch-btn" data-search hidden aria-label="Cerca (/)" title="Cerca (/)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg></button><button type="button" class="theme" data-theme-toggle aria-label="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z"/></svg></button>
 </div></header>${strip(page, root)}`;
@@ -87,7 +88,7 @@ function apparato(page: string, root: string): string {
 
 /** Piede comune. */
 function foot(root: string): string {
-  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> <a href="${root}percorso.html">Il percorso: le tre regole in dodici tappe</a>. Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944. <a href="${root}idee.html">Le idee dell'insurrezione</a> · <a href="${root}idee.html#glossario">Glossario</a> · <a href="${root}numeri.html">I numeri</a> · <a href="${root}epilogo.html">Dopo il '68</a> · <a href="${root}fonti.html">Fonti, cartografia e licenze</a> · <a href="${root}metodo.html">Come è fatto</a> · <a href="${root}verifica.html">Registri di verifica</a> · <a href="${root}metodo.html#dati">Dati</a><span data-keys hidden> · <a href="#">Scorciatoie da tastiera</a></span>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
+  return `<footer class="site band"><div class="wrap"><p><b>${SITE_LONG}.</b> <a href="${root}percorso.html">Il percorso: le tre regole in dodici tappe</a>. Volume I: <a href="${root}parigi.html">Parigi in armi, 1789–1968</a>; altre città: Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944. <a href="${root}idee.html">Le idee dell'insurrezione</a> · <a href="${root}idee.html#glossario">Glossario</a> · <a href="${root}numeri.html">I numeri</a> · <a href="${root}epilogo.html">Dopo il '68</a> · <a href="${root}fonti.html">Fonti, cartografia e licenze</a> · <a href="${root}metodo.html">Come è fatto</a> · <a href="${root}verifica.html">Registri di verifica</a> · <a href="${root}metodo.html#dati">Dati</a><span data-keys hidden> · <a href="#">Scorciatoie da tastiera</a></span><span data-guida hidden> · <a href="#">Riaccendi Pavé, la guida</a></span>. Testi e tavole CC BY-SA 4.0, codice MIT.</p></div></footer>`;
 }
 
 const card = (root: string, e: Episode) =>
@@ -135,7 +136,7 @@ export function fill(html: string): string {
   const page = /<body[^>]*data-page="([^"]+)"/.exec(html)?.[1] ?? '';
   const root = /<html[^>]*data-root="([^"]*)"/.exec(html)?.[1] ?? './';
   return html
-    .replace('<!--pave:head-->', head())
+    .replace('<!--pave:head-->', head(root))
     .replace('<!--pave:top-->', top(page, root))
     .replace('<!--pave:pager-->', pager(page, root))
     .replace('<!--pave:index-->', index(root))
