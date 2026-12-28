@@ -1,5 +1,9 @@
 # Pavé, atlante delle insurrezioni urbane
 
+[![CI](https://github.com/LorenzoPerrella/pave/actions/workflows/ci.yml/badge.svg)](https://github.com/LorenzoPerrella/pave/actions/workflows/ci.yml)
+
+**Il sito: <https://lorenzoperrella.github.io/pave/>**
+
 Un atlante illustrato, in italiano, delle insurrezioni urbane. Non racconta le rivoluzioni in
 generale: guarda la piazza. Chi aveva le armi, chi le ha voltate, dove si è alzata una barricata
 e dove l'ha spazzata via un cannone.
@@ -39,7 +43,10 @@ Parigi nel 1830 e oggi, per rispondere alla domanda se Haussmann abbia ucciso la
 
 ## Aprire il sito
 
-Dopo la build basta un doppio clic su `dist/index.html`. Il sito non usa moduli ES né `fetch`,
+Il sito è pubblicato su GitHub Pages: <https://lorenzoperrella.github.io/pave/>. Ogni push su
+`main` lo ricompila e lo ripubblica, se i controlli passano.
+
+In locale, dopo la build basta un doppio clic su `dist/index.html`. Il sito non usa moduli ES né `fetch`,
 quindi funziona anche da file://. Le uniche risorse remote sono i font di Google.
 
 ```sh
@@ -79,6 +86,7 @@ src/pave/              pipeline in Python (CLI `pave`)
   images/              immagini da Wikimedia Commons, crediti, zoom profondo
   qa/                  controllo delle tavole e screenshot
 tests/                 pytest (i test del sito sono accanto al codice, *.test.ts)
+.github/workflows/     CI: controlli a ogni push, pubblicazione su GitHub Pages da main
 config/images.json     elenco delle immagini
 geo/                   tavole (maps.json), percorsi, piante d'epoca (plans.toml, gcp/), rilievo (relief.toml)
 docs/verifica/         registri della verifica storica e geografica (anche in verifica.html)
@@ -125,6 +133,9 @@ uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest 
 npm run check                                                                     # tsc, Biome, Vitest, build
 uv run pave check                                                                 # tavole: 0 problemi aperti
 ```
+
+La CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) lancia i primi due a ogni push, con i test nel
+browser sulla build; `pave check` resta in locale, perché legge i dati grezzi di `geo/raw/`.
 
 ## Licenze
 
