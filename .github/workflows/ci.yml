@@ -1,0 +1,84 @@
+# Controlli a ogni push e pull request; da main la stessa build va su GitHub Pages.
+# Fuori dalla CI: pave check e la rigenerazione dei dati (servono geo/raw/), pave shots (gli screenshot vanno guardati).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: Controlli e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Dipendenze
+        run: |
+          npm ci
+          uv sync --locked
+
+      - name: TypeScript, Biome, Vitest e build
+        run: npm run check
+
+      - name: Ruff e mypy
+        run: |
+          uv run ruff check
+          uv run ruff format --check
+          uv run mypy
+
+      - name: Chromium per i test nel browser
+        run: uv run playwright install --with-deps --only-shell chromium
+
+      # i test nel browser si saltano se manca Chromium o dist/: qui un test saltato è un errore
+      - name: pytest, anche nel browser sulla build
+        run: |
+          uv run pytest -rs | tee pytest.log
+          if tail -n 1 pytest.log | grep -q skipped; then
+            echo "::error::test saltati: in CI devono girare tutti"
+            exit 1
+          fi
+
+      - name: Sito per GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Pubblicazione su GitHub Pages
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

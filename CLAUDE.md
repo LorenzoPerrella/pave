@@ -1,6 +1,6 @@
 # Pavé, atlante delle insurrezioni urbane
 
-Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`; in futuro su GitHub Pages. È nato come artifact di claude.ai, fermo alla wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo git è solo locale, senza remoto. I messaggi di commit sono in italiano. Licenze: testi e tavole CC BY-SA 4.0 (le tavole con dati ALPAGE CC BY-SA 2.0), codice MIT (`LICENSE`, `LICENSES/`).
+Atlante illustrato in italiano delle insurrezioni urbane. Il volume I, «Parigi in armi, 1789–1968», segue le insurrezioni di Parigi attento agli aspetti tattici e militari e alle dinamiche di piazza; sotto «Altre città» ci sono i confronti (Berlino, Vienna e Milano nel 1848, Dublino nel 1916, Pietrogrado nel 1917, Berlino nel 1919, Barcellona nel 1936, Napoli nel 1943, Varsavia nel 1944). È un sito statico che si apre in locale, anche con doppio clic su `dist/index.html`, ed è pubblicato su GitHub Pages: https://lorenzoperrella.github.io/pave/. È nato come artifact di claude.ai, fermo alla wave 1 e non più aggiornato: nessun vincolo di claude.ai vale più. Il repo è pubblico su GitHub, `LorenzoPerrella/pave` (remoto `origin`). I messaggi di commit sono in italiano. Licenze: testi e tavole CC BY-SA 4.0 (le tavole con dati ALPAGE CC BY-SA 2.0), codice MIT (`LICENSE`, `LICENSES/`).
 
 ## Le domande di partenza
 
@@ -145,6 +145,7 @@ src/pave/                  pacchetto Python, CLI unica `pave` (pyproject.toml, u
   qa/                      shots check
 scripts/export-data.mjs    esporta tavole, luoghi ed episodi in JSON per pave check
 tests/                     pytest (test_assets: nessun file orfano in web/public)
+.github/workflows/ci.yml   CI: controlli a ogni push; da main pubblica dist/ su GitHub Pages
 config/images.json         elenco delle immagini
 geo/maps.json              per ogni tavola: era del fondo, anno, pianta d'epoca (plan), rilievo (relief), bbox, etichette delle vie (sl), bastille
 geo/plans.toml             piante d'epoca: titolo, attribuzione, sorgente (scansione o WMS IGN), livelli
@@ -369,13 +370,15 @@ npm run check                          # tsc, biome, vitest, build
 
 Python: ruff (regole E F W I UP B SIM RUF PTH N, righe da 120), mypy `--strict` su `src/pave` e `tests`, pytest. TypeScript: `strict`, Biome (lint e formattazione; i file di `web/src/data` non si riformattano), Vitest. Il codice nuovo va tipizzato e deve passare tutti i controlli. Le rigenerazioni sono deterministiche: dopo `pave build` e `pave route --all` non deve esserci diff sui dati, salvo modifiche volute.
 
+**CI e pubblicazione** (`.github/workflows/ci.yml`). A ogni push e pull request: `npm run check`, ruff, mypy e pytest con i test nel browser sulla build (Chromium da `playwright install --only-shell`; un test saltato fa fallire la CI). Su `main` la stessa `dist/` va su GitHub Pages (artifact `github-pages`, ambiente `github-pages`, sorgente «GitHub Actions» nelle impostazioni). Restano in locale `pave check` (legge `geo/raw/`, che non è nel repo) e `pave shots` (gli screenshot vanno guardati). I percorsi della build sono tutti relativi, quindi il sito funziona anche sotto `/pave/`.
+
 `pave shots` serve `dist/` in HTTP (o la apre da file:// con `--file`) e salva gli screenshot in `shots/` (`fig-<tavola>-…`, `gal-<sezione>-…`, `page-<pagina>-…-full`). Stampa errori di console, richieste fallite, risorse esterne diverse dai font, immagini mancanti e sovrapposizioni tra numeri, etichette e controlli. `--compare` confronta in pixel con `shots/ref/` e scrive le differenze in `shots/diff/`. Guarda sempre gli screenshot, non solo il report. Per le posizioni, `debug.html` sovrappone tutto al Plan IGN attuale.
 
 **Node e certificati.** Il Node di Homebrew cerca le CA nel `cert.pem` di openssl@3, che su questa macchina manca: se npm dà `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, usare `NODE_OPTIONS=--use-bundled-ca npm install` (oppure `brew postinstall ca-certificates openssl@3`).
 
 ## Stato
 
-Le wave 1–3 sono chiuse e tutto è in `main` (unico branch). La wave 3 ha portato le altre città, le piante d'epoca per ogni città, l'apparato (note, registri, metodo, dati, link diretti), le idee, i numeri, il rilievo, l'epilogo, il momento del giorno delle fasi, il percorso, la ricerca e le scorciatoie. La pagina «Confronta» (due tavole alla stessa scala) è stata scartata dall'utente. Qualità (accessibilità, stampa, hook) e pubblicazione passano alla wave 4.
+Le wave 1–3 sono chiuse e tutto è in `main` (unico branch). La wave 3 ha portato le altre città, le piante d'epoca per ogni città, l'apparato (note, registri, metodo, dati, link diretti), le idee, i numeri, il rilievo, l'epilogo, il momento del giorno delle fasi, il percorso, la ricerca e le scorciatoie. La pagina «Confronta» (due tavole alla stessa scala) è stata scartata dall'utente. Qualità (accessibilità, stampa, hook) e anteprime `og:image` passano alla wave 4. Il sito è su GitHub Pages da dicembre 2026.
 
 La cartella va rinominata da `paris` a `pave` a sessione chiusa (`mv paris pave`, copiando la memoria di Claude Code nella cartella del progetto nuovo).
 
@@ -393,7 +396,7 @@ Prima i pilot, sul branch `pilot/esperienza`, provati su uno o due casi e descri
 - **Prestazioni su telefono:** gli amici apriranno il sito dal telefono.
 - Esclusi dall'utente: il telefono «come console» (gesti sulle fasi) e il quiz di previsione.
 
-Pubblicazione (GitHub Pages, anteprime `og:image`): repository e push solo con il via esplicito dell'utente.
+Pubblicazione: il sito è su GitHub Pages; restano le anteprime `og:image`. Push solo con il via esplicito dell'utente: un push su `main` ripubblica il sito.
 
 ## Idee ancora aperte
 
